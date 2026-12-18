@@ -1,7 +1,10 @@
+import { startSession } from "./session";
 import "./style.css";
 import { Practice } from "./midi";
 
 const practice = new Practice();
+const launch = document.querySelector<HTMLButtonElement>("#practice")!;
+launch.onclick = () => startSession(practice.melody, message.textContent!, launch);
 const button = document.querySelector("button")!;
 const picker = document.querySelector("input")!;
 const error = document.querySelector('[role="alert"]')!;
@@ -28,6 +31,7 @@ picker.onchange = async () => {
   message.textContent = practice.tracks.some(track => !track.reason)
     ? "Elige una pista para practicar."
     : "No hay pistas compatibles. Abre otro archivo .mid.";
+  launch.hidden = true;
   list.replaceChildren();
   practice.tracks.forEach(({ name, notes, reason }, index) => {
     const row = document.createElement("label");
@@ -41,6 +45,7 @@ picker.onchange = async () => {
     detail.textContent = reason || notes.length + (notes.length === 1 ? " nota" : " notas");
     radio.onchange = () => {
       practice.select(index);
+      launch.hidden = false;
       message.textContent = "Pista seleccionada · " + title.textContent;
     };
     row.append(radio, title, detail);

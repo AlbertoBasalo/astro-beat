@@ -18,9 +18,25 @@
       <section>
         <h2>Elige una melodía</h2>
         <p role="status">Abre un archivo .mid y elige una pista para tocar una nota a la vez.</p>
+        <button id="practice" hidden>Practicar</button>
         <div role="radiogroup" aria-label="Pistas"></div>
       </section>
     </main>
+    <article id="session" hidden>
+      <header>
+        <button id="back">‹ Pistas</button>
+        <h2></h2>
+        <button id="sound">Silenciar</button>
+      </header>
+      <p role="alert"></p>
+      <div class="controls">
+        <button id="play">Reproducir</button>
+        <button id="reset">Reiniciar</button>
+        <label>Velocidad <input id="speed" type="range" min="25" max="100" step="5" value="100"><output for="speed">100 %</output></label>
+      </div>
+      <progress aria-label="Posición"></progress>
+      <canvas aria-label="Notas y teclado de la pista"></canvas>
+    </article>
   </body>
 </html>
 

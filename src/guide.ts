@@ -1,0 +1,57 @@
+import { keyboard, type Player } from "./player";
+
+export function guide(canvas: HTMLCanvasElement, player: Player) {
+  const ctx = canvas.getContext("2d")!;
+  const { keys, whites } = keyboard(player.notes);
+  return () => {
+    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const scale = devicePixelRatio;
+    if (canvas.width !== Math.round(w * scale) || canvas.height !== Math.round(h * scale)) {
+      canvas.width = Math.round(w * scale);
+      canvas.height = Math.round(h * scale);
+    }
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    const unit = w / whites;
+    const depth = Math.min(130, h * .29);
+    const line = h - depth;
+    const pixels = line / 3;
+    ctx.fillStyle = "#233858";
+    for (let i = 1; i < whites; i++) ctx.fillRect(i * unit, 0, 1, line);
+    let active = -1;
+    for (let i = player.first(); i < player.notes.length; i++) {
+      const note = player.notes[i];
+      const delta = note.start - player.position;
+      if (delta > 3) break;
+      const key = keys.get(note.midi)!;
+      const width = unit * (key.black ? .46 : .78);
+      const bottom = line - Math.max(0, delta) * pixels;
+      const top = line - (delta + note.duration) * pixels;
+      if (delta <= 0) active = note.midi;
+      ctx.fillStyle = key.black ? "#37d6b1" : "#4ade80";
+      ctx.beginPath();
+      const height = Math.max(3, bottom - top);
+      ctx.roundRect(key.center * unit - width / 2, bottom - height, width, height, 4);
+      ctx.fill();
+    }
+    for (const black of [false, true]) {
+      for (const [midi, key] of keys) {
+        if (key.black !== black) continue;
+        const x = key.center * unit;
+        const width = unit * (black ? .58 : 1);
+        ctx.fillStyle = midi === active ? "#4ade80" : black ? "#101927" : "#eaf4ff";
+        ctx.beginPath();
+        ctx.roundRect(x - width / 2 + .75, line, Math.max(1,width - 1.5), depth * (black ? .62 : 1), 3);
+        ctx.fill();
+        if (midi % 12 === 0 && unit >= 18) {
+          ctx.fillStyle = "#203658";
+          ctx.font = "bold " + Math.min(16, unit * .55) + "px system-ui";
+          ctx.textAlign = "center";
+          ctx.fillText("C" + (midi / 12 - 1), x, h - 9);
+        }
+      }
+    }
+    ctx.fillStyle = "#60a5fa";
+    ctx.fillRect(0, line - 2, w, 2);
+  };
+}
