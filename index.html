@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>Astro-beat</title>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Astro-beat</h1>
+        <button type="button">Abrir MIDI</button>
+        <input type="file" accept=".mid" hidden />
+      </header>
+      <p role="alert"></p>
+      <section>
+        <h2>Elige una melodía</h2>
+        <p role="status">Abre un archivo .mid y elige una pista para tocar una nota a la vez.</p>
+        <div role="radiogroup" aria-label="Pistas"></div>
+      </section>
+    </main>
+  </body>
+</html>
+

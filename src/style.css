@@ -1,0 +1,29 @@
+@font-face {
+  font-family: Audiowide;
+  src: url("./audiowide.woff2");
+}
+:root {
+  color-scheme: dark;
+  font: 18px system-ui, sans-serif;
+  color: #eaf4ff;
+  background: #080f1d;
+}
+body { margin: 0; background: radial-gradient(ellipse at top, #142b4c, transparent 70%); min-height: 100dvh; }
+main { width: min(90%, 840px); margin: auto; padding-block: 2rem; }
+header, label { display: flex; align-items: center; gap: 1rem; }
+header { justify-content: space-between; flex-wrap: wrap; }
+h1 { margin: 0; font: clamp(1.5rem, 5vw, 2rem) Audiowide, sans-serif; color: #60a5fa; }
+button, label { padding: .8rem 1rem; border-radius: .7rem; cursor: pointer; }
+button { font: inherit; font-weight: 650; color: #080f1d; background: #60a5fa; border: none; }
+button:hover { background: #93c5fd; }
+section { margin-top: 2rem; border-top: 1px solid #344964; overflow-wrap: anywhere; }
+h2 { margin-bottom: .4rem; }
+p, small { color: #bfd2eb; }
+[role=alert] { color: #ffb6ac; }
+label { margin-top: .65rem; background: #12223a; border: 1px solid #344964; min-height: 32px; }
+label:hover { border-color: #60a5fa; }
+label:has(:checked) { background: #10332f; border-color: #4ade80; }
+label:has(:disabled) { background: #101927; color: #acbbcf; cursor: default; }
+input { accent-color: #4ade80; width: 22px; height: 22px; flex: none; }
+small { margin-left: auto; text-align: right; }
+button:focus-visible, label:has(:focus-visible) { outline: 3px solid white; outline-offset: 3px; }

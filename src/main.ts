@@ -1,0 +1,49 @@
+import "./style.css";
+import { Practice } from "./midi";
+
+const practice = new Practice();
+const button = document.querySelector("button")!;
+const picker = document.querySelector("input")!;
+const error = document.querySelector('[role="alert"]')!;
+const list = document.querySelector('[role="radiogroup"]')!;
+const message = document.querySelector('[role="status"]')!;
+
+button.onclick = () => picker.click();
+picker.onchange = async () => {
+  const file = picker.files?.[0];
+  if (!file) return;
+  picker.value = "";
+  button.disabled = true;
+  try {
+    await practice.open(file);
+  } catch {
+    error.textContent = "No se pudo leer el MIDI. Prueba con otro archivo .mid.";
+    return;
+  } finally {
+    button.disabled = false;
+    button.focus();
+  }
+  error.textContent = "";
+  document.querySelector("h2")!.textContent = practice.file;
+  message.textContent = practice.tracks.some(track => !track.reason)
+    ? "Elige una pista para practicar."
+    : "No hay pistas compatibles. Abre otro archivo .mid.";
+  list.replaceChildren();
+  practice.tracks.forEach(({ name, notes, reason }, index) => {
+    const row = document.createElement("label");
+    const radio = document.createElement("input");
+    radio.type = "radio";
+    radio.name = "track";
+    radio.disabled = !!reason;
+    const title = document.createElement("span");
+    title.textContent = ["Pista " + (index + 1), name].filter(Boolean).join(" · ");
+    const detail = document.createElement("small");
+    detail.textContent = reason || notes.length + (notes.length === 1 ? " nota" : " notas");
+    radio.onchange = () => {
+      practice.select(index);
+      message.textContent = "Pista seleccionada · " + title.textContent;
+    };
+    row.append(radio, title, detail);
+    list.append(row);
+  });
+};
