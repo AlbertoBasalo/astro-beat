@@ -13,3 +13,4 @@
 21:25 INFO  El usuario confirmó la validación en Tauri. S0001 archivada.
 21:30 INFO  S0002 implementada. Pasan tipos, 7 pruebas, build y controles básicos en Edge sin ventana. Ejecutable anterior en uso conservado como astro-beat-S0001.exe. Compilación Tauri correcta. Pendiente validar sonido y guía en escritorio y Surface.
 21:30 INFO  El usuario confirmó el sonido y el funcionamiento en Windows. S0002 archivada. Pendientes el empaquetado y la validación en Surface.
+21:36 INFO  S0003 pasa tipos, 9 pruebas, build Tauri y verificación del ZIP. Cadencia simulada en Edge. Pendiente prueba física en Surface.

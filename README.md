@@ -4,12 +4,14 @@
 
 ## Primeros pasos
 
-La base de Astro-beat muestra una pantalla inicial. Para ejecutarla en Windows, instala [Bun](https://bun.com/docs/installation) y los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) (Rust con Cargo, Microsoft C++ Build Tools y WebView2).
+Abre un MIDI, elige una pista compatible y pulsa Practicar. Para ejecutarla en Windows, instala [Bun](https://bun.com/docs/installation) y los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) (Rust con Cargo, Microsoft C++ Build Tools y WebView2).
 
 1. Ejecuta `bun install --frozen-lockfile` para instalar las dependencias de `bun.lock`.
 2. Ejecuta `bun run tauri dev` para abrir la ventana de Astro-beat.
 3. Ejecuta `bun check` y `bun test` para comprobar los tipos y correr las pruebas.
 4. Ejecuta `bun run tauri build --no-bundle` para compilar el ejecutable de Windows.
+
+5. En PowerShell, ejecuta `./scripts/portable.ps1` tras compilar para crear y verificar el ZIP en `src-tauri/target/release/`. Incluye una melodía original y la [guía de prueba](docs/process/PRUEBA.txt). La Surface necesita WebView2.
 
 ## Documentos del proyecto
 

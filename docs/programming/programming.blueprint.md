@@ -52,4 +52,4 @@ Al incorporar código, ejecutar `bun check` para comprobar tipos y `bun test` co
 
 ## Distribución
 
-Generar el paquete de Windows con `bun run tauri build` una vez configurado el proyecto. El formato del instalador queda por decidir. [Instaladores de Tauri para Windows](https://v2.tauri.app/distribute/windows-installer/).
+Compilar con `bun run tauri build --no-bundle` y generar el ZIP portátil con `./scripts/portable.ps1` en PowerShell. El paquete de prueba requiere WebView2. [Instaladores de Tauri para Windows](https://v2.tauri.app/distribute/windows-installer/).

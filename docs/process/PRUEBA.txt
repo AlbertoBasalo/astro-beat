@@ -1,0 +1,16 @@
+Astro-beat · Prueba en Surface
+Windows con WebView2 · Pantalla horizontal a 60 Hz
+
+1. Extrae todo el ZIP en una carpeta y abre astro-beat.exe.
+2. Pulsa Abrir MIDI y elige Orbita.mid en esa carpeta. Selecciona Melodía y pulsa Practicar.
+3. Al 25 %, pulsa Reproducir. Prueba Pausar, Continuar, Silenciar y Activar piano por tacto. Comprueba que cada sonido coincide con la llegada de la nota a su tecla.
+4. Reinicia y reproduce la pista completa al 25 % sin cambiar de ventana. Tócala en el teclado físico. Anota el resultado al terminar.
+5. Repite al 100 %. La melodía dura aproximadamente 66 segundos al 25 % y 16 segundos al 100 %.
+
+Los fps indican la frecuencia de actualización de la guía en el último intervalo de aproximadamente un segundo. Máx. bajo 55 fps muestra la racha más larga de intervalos lentos. El objetivo es acercarse a 60 fps. Reiniciar, repetir o cambiar la velocidad borra la medición.
+
+Modelo de Surface y frecuencia de pantalla __________________
+25 %    Últimos fps ____    Racha máxima ____ s    Sincronía ____
+100 %   Últimos fps ____    Racha máxima ____ s    Sincronía ____
+¿Pudiste seguir la melodía completa? __________________________
+¿Algún problema con los controles táctiles? ___________________
