@@ -20,3 +20,11 @@ Característica: Validar el paquete portátil en Surface
       | ritmo |
       | 25    |
       | 100   |
+
+  @S0003R4
+  Escenario: Preparar la distribución portátil
+    Dado que el entorno de desarrollo de Windows está preparado
+    Cuando ejecuto "bun run release" en la raíz del proyecto
+    Entonces obtengo un ZIP verificado tras superar las pruebas y compilar
+    Y contiene el ejecutable, la guía y la licencia de Audiowide
+    Y conserva midi/Orbita.mid, midi/oxygene-4.mid y los casos de midi/S0001/
