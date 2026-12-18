@@ -1,3 +1,4 @@
+import { Cadence } from "./cadence";
 import type { Note } from "./midi";
 import { Player } from "./player";
 import { Piano } from "./piano";
@@ -18,11 +19,15 @@ export function startSession(notes: Note[], title: string, back: HTMLButtonEleme
   const player = new Player(notes);
   player.rate = Number(speed.value) / 100;
   const draw = guide(screen.querySelector("canvas")!, player);
+  const counter = screen.querySelector("#cadence")!;
+  let meter = new Cadence();
   let frame = 0;
   let closed = false;
 
   function render() {
     draw();
+    const label = meter.label;
+    if (counter.textContent !== label) counter.textContent = label;
     play.textContent = player.running ? "Pausar" : player.position === player.duration
       ? "Repetir" : player.position ? "Continuar" : "Reproducir";
     sound.textContent = muted ? "Activar piano" : "Silenciar";
@@ -32,7 +37,8 @@ export function startSession(notes: Note[], title: string, back: HTMLButtonEleme
     progress.value = player.position;
   }
 
-  function tick() {
+  function tick(timestamp?: number) {
+    if (timestamp !== undefined) meter.sample(timestamp);
     player.update(performance.now());
     if (!muted) piano.schedule(player);
     render();
@@ -41,6 +47,7 @@ export function startSession(notes: Note[], title: string, back: HTMLButtonEleme
 
   function refresh() {
     cancelAnimationFrame(frame);
+    if (!player.running) meter.pause();
     piano.stop();
     if (!muted && player.running) piano.sync(player);
     tick();
@@ -61,6 +68,7 @@ export function startSession(notes: Note[], title: string, back: HTMLButtonEleme
     else {
       if (!muted) await enable();
       if (closed) return;
+      if (player.position >= player.duration) meter = new Cadence();
       player.play(performance.now());
     }
     refresh();
@@ -73,10 +81,12 @@ export function startSession(notes: Note[], title: string, back: HTMLButtonEleme
     refresh();
   };
   speed.oninput = () => {
+    meter = new Cadence();
     player.speed(Number(speed.value) / 100, performance.now());
     refresh();
   };
   screen.querySelector<HTMLButtonElement>("#reset")!.onclick = () => {
+    meter = new Cadence();
     player.reset();
     refresh();
   };
