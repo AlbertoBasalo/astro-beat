@@ -5,5 +5,7 @@ S0002 cerrada. El usuario confirmó el sonido y el funcionamiento en Windows. Pa
 
 S0003 en curso. ZIP portátil generado y verificado en src-tauri/target/release/. Nueve pruebas superadas.
 
+Release local con bun run release. Se verificaron los nueve archivos, incluidos los seis MIDI. La explicación de Tauri está en docs/programming/architecture.diagram.md.
+
 Siguiente paso
 Seguir PRUEBA.txt en la Surface y registrar los resultados al 25 % y al 100 %.

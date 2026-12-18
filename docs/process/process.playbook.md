@@ -27,6 +27,20 @@ Guardar cada avance coherente en un commit local con un mensaje descriptivo en e
 4. Medir la cadencia de la animación durante una sesión en la Surface a 25 % y 100 %. En una pantalla configurada a 60 Hz, comprobar si se mantiene cerca de 60 fps (unos 16,7 ms por fotograma) y registrar las caídas sostenidas.
 5. Registrar el resultado y las comprobaciones pendientes.
 
+## Release portátil en Windows
+
+Con el [entorno de desarrollo](../../README.md#primeros-pasos) preparado, cierra la copia de Astro-beat que esté ejecutándose desde la carpeta de compilación. Desde la raíz ejecuta un único comando.
+
+```powershell
+bun run release
+```
+
+El [script](../../scripts/portable.ps1) comprueba que las versiones de package.json y tauri.conf.json coinciden, ejecuta las pruebas y compila con Tauri. La compilación incluye la comprobación de tipos y Vite. El script compara el SHA-256 de cada archivo comprimido con su original antes de reemplazar el ZIP anterior. Usa el resultado solo cuando termine correctamente y muestre la ruta y la huella del paquete.
+
+1. Recoge `src-tauri/target/release/Astro-beat-<versión>-portable.zip`. Incluye el ejecutable, la licencia de Audiowide, [PRUEBA.txt](PRUEBA.txt) y todos los archivos .mid de [midi/](../../midi/), respetando las subcarpetas.
+2. Extrae el ZIP en el equipo de destino y sigue la guía. Usa Orbita.mid para medir la cadencia y oxygene-4.mid para probar varias pistas. S0001 contiene casos de validación con errores intencionados.
+3. Anota versión, arquitectura, SHA-256 y resultados en el log. El comando prepara el paquete local. Antes de compartirlo públicamente, revisa los permisos de distribución de los MIDI incluidos y completa la verificación en Surface.
+
 ## Registros de sesión
 
 En los cambios Spec-less, actualizar las [notas de sesión](session.notes.txt) con el último resultado, el siguiente paso y los bloqueos o preguntas pendientes. Añadir al log diario una entrada por avance o comprobación relevante, con hora local, nivel y resultado. Guardar cada día en `docs/process/logs/YYYY-MM-DD.log` y añadir las entradas en orden cronológico.
