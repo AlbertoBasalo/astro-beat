@@ -1,0 +1,55 @@
+# Astro-beat — Blueprint técnico
+
+> Astro-beat usará Tauri 2 con la plantilla Vanilla TypeScript de Vite. Bun gestionará dependencias, scripts, tipos y pruebas.
+
+## Arquitectura
+
+### Lectura de archivos MIDI
+
+- Responsabilidad. Leer el archivo `.mid` local, identificar sus pistas y convertir las notas de la pista elegida a una línea de tiempo que respete el tempo del archivo.
+- Entorno. TypeScript con `@tonejs/midi` para leer el archivo en el WebView y obtener las notas de cada pista. [Documentación de @tonejs/midi](https://github.com/Tonejs/Midi).
+- Interfaz. Recibe el contenido del archivo y devuelve las pistas disponibles y, para una pista seleccionada, las alturas, los instantes de inicio y las duraciones de las notas.
+
+### Motor de práctica
+
+- Responsabilidad. Calcular el estado de cada nota a partir de la melodía y el tiempo transcurrido.
+- Entorno. TypeScript ejecutable con Bun para las pruebas, sin dependencias de la ventana.
+- Interfaz. Recibe la melodía de una sola pista y la posición de reproducción. Calcula qué notas deben mostrarse y su distancia temporal al instante de pulsación. La posición avanza al ritmo seleccionado, entre 0,25 y 1 veces la velocidad original, se conserva en pausa y vuelve al inicio al reiniciar.
+
+### Interfaz de práctica
+
+- Responsabilidad. Abrir archivos, presentar sus pistas, dibujar el teclado y las notas, y manejar los controles de reproducción, pausa, reinicio y velocidad.
+- Entorno. HTML, CSS y TypeScript sin framework de UI, con Vite para el desarrollo y la compilación del frontend.
+- Estilos. Usar Blades CSS para los elementos HTML y los colores del [sistema de diseño](../product/DESIGN.md) también en el lienzo. [Blades CSS](https://blades.dev/).
+- Interfaz. Consume el estado del motor y traduce sus notas a posiciones sobre el teclado. La posición se calcula desde el tiempo transcurrido, para que un fotograma perdido no acumule retraso.
+- Renderizado. Dibujar notas y teclado con Canvas 2D y programar los fotogramas con `requestAnimationFrame`. Usar su marca de tiempo para sincronizar la animación con el motor, con un objetivo de 60 fps durante la reproducción en la Surface. Los controles se implementan con elementos HTML.
+
+### Ventana de escritorio
+
+- Responsabilidad. Abrir la interfaz en una ventana y gestionar su ciclo de vida.
+- Entorno. Tauri 2 con WebView2 en Windows. El MVP conserva el arranque en Rust generado por la plantilla, sin lógica de aplicación ni comandos Rust propios. [Creación de proyectos Tauri](https://v2.tauri.app/start/create-project/) · [Tauri con Vite](https://v2.tauri.app/start/frontend/vite/).
+
+### Audio opcional
+
+- Responsabilidad. Ofrecer una escucha previa de la pista seleccionada. Si se incorpora, la salida de audio compartirá la posición, el estado y la velocidad del motor de práctica.
+- Dependencia. Incorporar Tone.js únicamente si se implementa el audio. La lectura de archivos queda a cargo de `@tonejs/midi`.
+
+## Integridad de los datos
+
+Validar el archivo y la pista antes de iniciar la sesión. La pista elegida debe contener notas sin solapamientos, con instantes de inicio finitos y no negativos, duraciones positivas y alturas representables en el teclado. Si un archivo no se puede leer o la pista contiene notas simultáneas, mostrar el motivo y permitir elegir otro archivo o pista.
+
+## Desarrollo local
+
+Comprobar el entorno con `bun --version`. La referencia inicial es Bun 1.4.5. Para compilar Tauri en Windows se necesitan Rust, Microsoft C++ Build Tools y WebView2. Una vez creada la plantilla, usar `bun install` para instalar dependencias y `bun run tauri dev` para abrir la aplicación en desarrollo. [Bun 1.4.5](https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5) · [Prerrequisitos de Tauri](https://v2.tauri.app/start/prerequisites/) · [Desarrollo con Tauri](https://v2.tauri.app/develop/).
+
+## Requisitos
+
+Usar la [plantilla Spec](https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/programming/specs/id.slug.spec.md) cuando la ruta de cambio requiera una especificación.
+
+## Verificación
+
+Al incorporar código, ejecutar `bun check` para comprobar tipos y `bun test` con `bun:test` para probar la lectura y el motor. Cubrir archivos inválidos, selección en archivos multipista, pistas con notas solapadas, cambios de tempo del archivo, correspondencia nota-tecla, pausa, reinicio y los extremos de velocidad. [Tipos en Bun](https://bun.com/docs/runtime/check) · [Pruebas en Bun](https://bun.com/docs/test).
+
+## Distribución
+
+Generar el paquete de Windows con `bun run tauri build` una vez configurado el proyecto. El formato del instalador queda por decidir. [Instaladores de Tauri para Windows](https://v2.tauri.app/distribute/windows-installer/).

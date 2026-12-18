@@ -1,0 +1,54 @@
+# Astro-beat — Brief
+
+> Aprende a tocar melodías sencillas con una mano siguiendo notas que caen hacia un teclado en pantalla.
+
+## Contexto
+
+### Usuarios
+
+Personas que empiezan a tocar el piano y tienen un teclado físico con el que practicar. La aplicación está pensada para una Surface con Windows colocada en horizontal como atril.
+
+### Problema
+
+Al empezar, identificar la tecla correcta y saber cuándo pulsarla son dos tareas que compiten por la atención. Una guía visual en movimiento permite anticipar ambas.
+
+## Intención del producto
+
+Que el usuario pueda seguir en la pantalla una melodía sencilla y tocarla en su propio teclado. La posición horizontal de cada nota indica la tecla y su llegada al teclado indica el momento de pulsarla.
+
+### Medida de éxito
+
+En una prueba de aceptación, una persona principiante abre un archivo MIDI local, elige una pista de melodía y la sigue hasta el final en su teclado físico usando la guía visual, sin instrucciones externas.
+
+## Alcance
+
+Consulta el [Roadmap del MVP](../../ROADMAP.md) para ver el orden de los hitos.
+
+### Incluido
+
+- Abrir un archivo `.mid` desde disco y elegir una sola pista de melodía con una nota cada vez.
+- Teclado dibujado en la parte inferior y notas que caen hacia la tecla correspondiente.
+- Controles para reproducir, pausar, reiniciar y ajustar la velocidad entre el 25 % y el 100 % del tempo original.
+- Audio opcional para escuchar la melodía antes de tocarla.
+
+### Fuera del alcance del MVP
+
+- Conexión al teclado MIDI.
+- Acordes, práctica con la mano izquierda y partitura.
+- Puntuación, cuentas y catálogo online.
+
+## Dominio
+
+- Una **melodía** ordena notas en el tiempo.
+- Cada **nota** tiene altura, instante de inicio y duración.
+- Una **sesión de práctica** es un recorrido por una melodía desde su inicio hasta el final o hasta que el usuario la reinicia.
+
+## Interfaz de usuario
+
+La pantalla principal muestra las notas sobre el teclado virtual y mantiene la relación entre cada nota y su tecla. En una Surface en horizontal, la selección de pista y los controles de reproducción deben poder usarse por tacto mientras el dispositivo está en el atril.
+
+La interfaz sigue el [sistema de diseño](DESIGN.md), con fondo espacial azul noche, acentos azules y verdes y Audiowide para los títulos destacados.
+
+## Comportamiento
+
+Al reproducir la pista elegida, cada nota alcanza su tecla cuando toca pulsarla. La pausa conserva la posición y reiniciar vuelve al principio de la pista. El ajuste de velocidad cambia el ritmo de caída. Si se incorpora el audio opcional, seguirá la posición y la velocidad de la reproducción. Los escenarios de aceptación se pueden desarrollar con la [plantilla Feature de AIDDbook](https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/product/features/id.slug.feature).
