@@ -8,17 +8,17 @@
 
 La base de Astro-beat arranca en Windows con Bun, Tauri 2 y Vite con TypeScript. Pasaron las comprobaciones de Bun y el ejecutable de release abrió sin Vite. [Spec S0000](docs/programming/specs/archive/S0000.base-escritorio.spec.md).
 
-## Ahora
-
 ### Abrir un MIDI y elegir una pista
 
-El hito se cumple cuando el usuario puede abrir un archivo `.mid` local, elegir una pista de un archivo multipista y recibir un mensaje claro si la pista contiene notas simultáneas. [Spec S0001](docs/programming/specs/S0001.abrir-midi.spec.md).
+El usuario ya puede abrir un archivo `.mid` local, elegir una pista de un archivo multipista y recibir un mensaje claro si la pista contiene notas simultáneas. [Spec S0001](docs/programming/specs/archive/S0001.abrir-midi.spec.md).
 
-## Siguiente
+## Ahora
 
 ### Completar la práctica visual
 
 Mostrar las notas sobre su tecla y añadir reproducción, pausa, reinicio y velocidad del 25 % al 100 %. El hito se cumple cuando se puede seguir una melodía completa en un teclado físico usando esos controles.
+
+## Siguiente
 
 ### Validar y empaquetar el MVP
 

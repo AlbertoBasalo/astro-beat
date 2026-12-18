@@ -9,3 +9,5 @@
 20:45 INFO  Verificado el arranque del ejecutable de release sin el servidor Vite.
 20:45 ERROR La instalación congelada devuelve EPERM al copiar undici-types desde la caché en la sesión automatizada.
 20:49 INFO  El usuario confirmó la instalación congelada. S0000 se cerró y archivó.
+21:21 INFO  S0001 pasa bun check, bun test (4 pruebas), bun run build y cuatro escenarios en Edge sin ventana. Verificados los ejemplos de midi/S0001 con el lector. Pendiente Tauri por fallo de inicio del control de Windows.
+21:25 INFO  El usuario confirmó la validación en Tauri. S0001 archivada.

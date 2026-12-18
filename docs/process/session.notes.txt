@@ -1,18 +1,5 @@
-Session notes
-=============
+Último resultado
+S0001 cerrada. El usuario confirmó los cuatro casos pendientes en Tauri.
 
-LAST
-----
-- Cerrada y archivada S0000. Confirmados la instalación congelada, el arranque en desarrollo y el del ejecutable de Windows sin Vite.
-
-NEXT
-----
-- Implementar S0001 para abrir un MIDI local y elegir una pista, y verificar los escenarios de F0001.
-
-BLOCK
------
-- Ninguno para cerrar S0000.
-
-QUESTION
---------
-- Queda por decidir si el MVP incorporará audio.
+Siguiente paso
+Preparar S0002 con guía visual, piano y silencio.
