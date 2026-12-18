@@ -20,6 +20,6 @@ La guía muestra las notas sobre sus teclas. Permite reproducir, pausar, reinici
 
 ### Validar y empaquetar el MVP
 
-El usuario probó Astro-beat en Surface y confirmó que funciona bien. Queda documentar los resultados de la [guía de prueba](docs/process/PRUEBA.txt) de [S0003](docs/programming/specs/S0003.surface.spec.md). Seguir una melodía completa en un teclado físico y comprobar la sincronía del piano con la guía. Verificar los controles táctiles desde el atril y medir la animación frente al objetivo de 60 fps.
+En Surface, el usuario confirmó que los controles táctiles funcionan bien y que pudo seguir la melodía con el teclado físico. Queda registrar la sincronía y la cadencia al 25 % y al 100 % según la [guía de prueba](docs/process/PRUEBA.txt) de [S0003](docs/programming/specs/S0003.surface.spec.md).
 
 El [Brief](docs/product/product.brief.md#alcance) define los límites del MVP.

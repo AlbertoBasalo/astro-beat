@@ -8,4 +8,4 @@ S0003 en curso. El usuario probó Astro-beat en Surface con resultado positivo. 
 Release local con bun run release. Se verificaron los nueve archivos, incluidos los seis MIDI. La explicación de Tauri está en docs/programming/architecture.diagram.md.
 
 Siguiente paso
-Completar R3 con los resultados de tacto, teclado físico, sincronía y cadencia al 25 % y al 100 %.
+Los controles táctiles y la práctica con teclado físico están confirmados. Completar R3 con los resultados de sincronía y cadencia al 25 % y al 100 %.
