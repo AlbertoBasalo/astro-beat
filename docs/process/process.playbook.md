@@ -17,7 +17,7 @@ Usar las [plantillas de AIDDbook](https://github.com/AIDDlabs/AIDDbook/tree/main
 
 ## Flujo de Git
 
-La rama base y las convenciones de integración quedan pendientes hasta que el proyecto tenga repositorio.
+Guardar cada avance coherente en un commit local con un mensaje descriptivo en español. Revisar git status y el diff antes de confirmar, incluir solo los archivos del avance y comprobar el estado final. Registrar las verificaciones y los pendientes antes de cerrar la sesión. Publicar en remoto solo cuando se solicite.
 
 ## Verificación y publicación
 
