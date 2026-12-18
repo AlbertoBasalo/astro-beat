@@ -1,5 +1,7 @@
 Último resultado
 S0001 cerrada. El usuario confirmó los cuatro casos pendientes en Tauri.
 
+S0002 implementada con piano sintetizado. Pasan bun check, bun test (7 pruebas), build y compilación Tauri sin instalador. Edge sin ventana verificó los controles básicos y la creación de osciladores.
+
 Siguiente paso
-Preparar S0002 con guía visual, piano y silencio.
+Recorrer F0002 en el ejecutable actualizado. Comprobar sonido y sincronía en Windows, tacto y fluidez en Surface al 25 % y al 100 %.
