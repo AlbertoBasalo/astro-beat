@@ -3,9 +3,9 @@ S0001 cerrada. El usuario confirmó los cuatro casos pendientes en Tauri.
 
 S0002 cerrada. El usuario confirmó el sonido y el funcionamiento en Windows. Pasan bun check, bun test (7 pruebas), build y compilación Tauri sin instalador. Edge sin ventana verificó los controles básicos y la creación de osciladores.
 
-S0003 en curso. ZIP portátil generado y verificado en src-tauri/target/release/. Nueve pruebas superadas.
+S0003 en curso. El usuario probó Astro-beat en Surface con resultado positivo. ZIP portátil generado y verificado en src-tauri/target/release/. Nueve pruebas superadas.
 
 Release local con bun run release. Se verificaron los nueve archivos, incluidos los seis MIDI. La explicación de Tauri está en docs/programming/architecture.diagram.md.
 
 Siguiente paso
-Seguir PRUEBA.txt en la Surface y registrar los resultados al 25 % y al 100 %.
+Completar R3 con los resultados de tacto, teclado físico, sincronía y cadencia al 25 % y al 100 %.
