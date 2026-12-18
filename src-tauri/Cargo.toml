@@ -1,0 +1,18 @@
+[package]
+name = "astro-beat"
+version = "0.1.0"
+description = "Práctica de melodías de piano a una mano"
+edition = "2021"
+
+[lib]
+name = "astro_beat_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
