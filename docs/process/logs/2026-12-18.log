@@ -17,3 +17,4 @@
 21:47 INFO  bun run release completado para Windows x64 0.1.0 tras adaptar SHA-256 a .NET. Tipos, 9 pruebas, compilación y 9 archivos verificados. ZIP SHA-256 0D940C97DBCEBF399EF662E7643647E59F8173A9872B0A17DDCD3A01A7063A32. Pendiente Surface.
 22:03 INFO  El usuario confirmó el buen funcionamiento general en Surface. Pendientes los resultados detallados de R3.
 22:04 INFO  Confirmados los controles táctiles y el seguimiento de la melodía con teclado físico en Surface. Pendientes sincronía y cifras de cadencia.
+22:05 INFO  Cierre de sesión. Próxima sesión dedicada a compactar el menú y permitir retroceder y avanzar en la melodía.
