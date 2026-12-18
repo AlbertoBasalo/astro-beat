@@ -16,18 +16,12 @@ El usuario ya puede abrir un archivo `.mid` local, elegir una pista de un archiv
 
 ### Completar la práctica visual
 
-Mostrar las notas sobre su tecla y añadir reproducción, pausa, reinicio y velocidad del 25 % al 100 %. El hito se cumple cuando se puede seguir una melodía completa en un teclado físico usando esos controles.
+[S0002](docs/programming/specs/S0002.practica.spec.md). Incorporar piano con silencio. Mostrar las notas sobre su tecla y añadir reproducción, pausa, reinicio y velocidad del 25 % al 100 %. El hito se cumple cuando se puede seguir una melodía completa en un teclado físico usando esos controles.
 
 ## Siguiente
 
 ### Validar y empaquetar el MVP
 
 Probar el paquete de Windows en una Surface en horizontal. Verificar los controles táctiles desde el atril y medir la animación frente al objetivo de 60 fps.
-
-## Más adelante
-
-### Decidir si se incorpora la escucha previa
-
-Evaluar si oír la pista antes de tocar aporta valor a la sesión. El audio es opcional para el MVP y no condiciona el cierre de la práctica visual.
 
 El [Brief](docs/product/product.brief.md#alcance) define los límites del MVP.

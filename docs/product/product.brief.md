@@ -29,7 +29,7 @@ Consulta el [Roadmap del MVP](../../ROADMAP.md) para ver el orden de los hitos.
 - Abrir un archivo `.mid` desde disco y elegir una sola pista de melodía con una nota cada vez.
 - Teclado dibujado en la parte inferior y notas que caen hacia la tecla correspondiente.
 - Controles para reproducir, pausar, reiniciar y ajustar la velocidad entre el 25 % y el 100 % del tempo original.
-- Audio opcional para escuchar la melodía antes de tocarla.
+- Piano con botón de silencio para escuchar la melodía antes de tocarla.
 
 ### Fuera del alcance del MVP
 
@@ -51,4 +51,4 @@ La interfaz sigue el [sistema de diseño](DESIGN.md), con fondo espacial azul no
 
 ## Comportamiento
 
-Al reproducir la pista elegida, cada nota alcanza su tecla cuando toca pulsarla. La pausa conserva la posición y reiniciar vuelve al principio de la pista. El ajuste de velocidad cambia el ritmo de caída. Si se incorpora el audio opcional, seguirá la posición y la velocidad de la reproducción. Los escenarios de aceptación se pueden desarrollar con la [plantilla Feature de AIDDbook](https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/product/features/id.slug.feature).
+Al reproducir la pista elegida, cada nota alcanza su tecla cuando toca pulsarla. La pausa conserva la posición y reiniciar vuelve al principio de la pista. El ajuste de velocidad cambia el ritmo de caída. El piano seguirá la posición y la velocidad de la reproducción. Los escenarios de aceptación se pueden desarrollar con la [plantilla Feature de AIDDbook](https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/product/features/id.slug.feature).

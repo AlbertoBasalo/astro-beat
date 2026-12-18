@@ -7,7 +7,7 @@
 ### Lectura de archivos MIDI
 
 - Responsabilidad. Leer el archivo `.mid` local, identificar sus pistas y convertir las notas de la pista elegida a una línea de tiempo que respete el tempo del archivo.
-- Entorno. TypeScript con `@tonejs/midi` para leer el archivo en el WebView y obtener las notas de cada pista. [Documentación de @tonejs/midi](https://github.com/Tonejs/Midi).
+- Entorno. TypeScript con el lector local de S0001 (SMF 0 y 1 con división por pulsos por negra) para leer el archivo en el WebView y obtener las notas de cada pista. [Documentación de @tonejs/midi](https://github.com/Tonejs/Midi).
 - Interfaz. Recibe el contenido del archivo y devuelve las pistas disponibles y, para una pista seleccionada, las alturas, los instantes de inicio y las duraciones de las notas.
 
 ### Motor de práctica
@@ -22,17 +22,17 @@
 - Entorno. HTML, CSS y TypeScript sin framework de UI, con Vite para el desarrollo y la compilación del frontend.
 - Estilos. Usar Blades CSS para los elementos HTML y los colores del [sistema de diseño](../product/DESIGN.md) también en el lienzo. [Blades CSS](https://blades.dev/).
 - Interfaz. Consume el estado del motor y traduce sus notas a posiciones sobre el teclado. La posición se calcula desde el tiempo transcurrido, para que un fotograma perdido no acumule retraso.
-- Renderizado. Dibujar notas y teclado con Canvas 2D y programar los fotogramas con `requestAnimationFrame`. Usar su marca de tiempo para sincronizar la animación con el motor, con un objetivo de 60 fps durante la reproducción en la Surface. Los controles se implementan con elementos HTML.
+- Renderizado. Dibujar notas y teclado con Canvas 2D y programar los fotogramas con `requestAnimationFrame`. Usar performance.now() también en los controles para sincronizar la animación con el motor, con un objetivo de 60 fps durante la reproducción en la Surface. Los controles se implementan con elementos HTML.
 
 ### Ventana de escritorio
 
 - Responsabilidad. Abrir la interfaz en una ventana y gestionar su ciclo de vida.
 - Entorno. Tauri 2 con WebView2 en Windows. El MVP conserva el arranque en Rust generado por la plantilla, sin lógica de aplicación ni comandos Rust propios. [Creación de proyectos Tauri](https://v2.tauri.app/start/create-project/) · [Tauri con Vite](https://v2.tauri.app/start/frontend/vite/).
 
-### Audio opcional
+### Piano y silencio
 
-- Responsabilidad. Ofrecer una escucha previa de la pista seleccionada. Si se incorpora, la salida de audio compartirá la posición, el estado y la velocidad del motor de práctica.
-- Dependencia. Incorporar Tone.js únicamente si se implementa el audio. La lectura de archivos queda a cargo de `@tonejs/midi`.
+- Responsabilidad. Ofrecer una escucha previa de la pista seleccionada. La salida de audio compartirá la posición, el estado y la velocidad del motor de práctica.
+- Síntesis local con Web Audio, envolventes y armónicos. Programar las notas con antelación y resincronizar al cambiar la velocidad o activar el piano.
 
 ## Integridad de los datos
 
