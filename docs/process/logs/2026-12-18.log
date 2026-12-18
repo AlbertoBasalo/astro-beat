@@ -12,3 +12,4 @@
 21:21 INFO  S0001 pasa bun check, bun test (4 pruebas), bun run build y cuatro escenarios en Edge sin ventana. Verificados los ejemplos de midi/S0001 con el lector. Pendiente Tauri por fallo de inicio del control de Windows.
 21:25 INFO  El usuario confirmó la validación en Tauri. S0001 archivada.
 21:30 INFO  S0002 implementada. Pasan tipos, 7 pruebas, build y controles básicos en Edge sin ventana. Ejecutable anterior en uso conservado como astro-beat-S0001.exe. Compilación Tauri correcta. Pendiente validar sonido y guía en escritorio y Surface.
+21:30 INFO  El usuario confirmó el sonido y el funcionamiento en Windows. S0002 archivada. Pendientes el empaquetado y la validación en Surface.
