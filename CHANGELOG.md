@@ -2,6 +2,13 @@
 
 > Novedades para quienes practican con Astro-beat.
 
+## 0.1.0-beta.2 · En preparación
+
+- El selector recomienda pistas para una mano e indica la dificultad estimada con colores. La percusión y los efectos siguen sonando como acompañamiento.
+- La guía admite pequeños solapamientos de hasta 70 ms sin cambiar el audio.
+- Tras silencios largos, una cuenta atrás azul y el brillo del teclado avisan de los tres últimos segundos.
+- En Mis temas puedes buscar actualizaciones y decidir si instalarlas. Esta beta se instala a mano. A partir de ella podrás actualizar desde la aplicación sin sustituir tus temas ni tus preferencias.
+
 ## 0.1.0-beta.1 · 2026-12-19
 
 ### Añadido

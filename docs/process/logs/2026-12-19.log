@@ -39,3 +39,4 @@
 19:12 ERROR Detectado y corregido el fallo de restauración de File.Replace con ruta nula en Windows PowerShell.
 19:13 INFO Acordados SHA-256 para uso personal y firma obligatoria cuando se integre la clave pública. Las betas admiten betas y estables.
 19:15 INFO Verificados Edge, API de GitHub, enlaces, escenarios, 30 pruebas de Bun, prueba Rust, PowerShell y compilación de escritorio. Pendiente instalar entre dos versiones reales en Surface. Sin ZIP ni publicación.
+19:20 INFO Preparada la beta 2 local y documentado el paso a beta 3 con título de tema. Verificados cuatro manifiestos, tipos y 30 pruebas. Sin ZIP, tag ni publicación.

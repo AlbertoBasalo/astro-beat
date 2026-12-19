@@ -18,3 +18,28 @@ Modelo de Surface y frecuencia de pantalla __________________
 100 %   Últimos fps ____    Racha máxima ____ s    Sincronía ____
 ¿Pudiste seguir la melodía completa? __________________________
 ¿Algún problema con los controles táctiles? ___________________
+
+Prueba de actualización en Surface · De beta 2 a beta 3
+
+Guarda tus resultados en una nota aparte. Este archivo se reemplaza al actualizar.
+
+Primera prueba · Instala la beta 2 a mano
+
+1. Cierra Astro-beat. Conserva la carpeta que usas habitualmente. Extrae la beta 2 en una carpeta nueva con permiso de escritura. Copia allí midi/, config.json y temas.json de tu instalación anterior si los tienes.
+2. Abre astro-beat.exe desde la carpeta nueva. Comprueba que Mis temas muestra 0.1.0-beta.2. Haz la prueba de Primer vuelo al 70 % y al 100 % descrita arriba. Anota los resultados antes de cambiar de velocidad.
+3. Abre un MIDI con varias pistas. Si tienes Modell, elige Melody 2. Prueba los colores del selector. En un silencio largo comprueba que el número gris pasa a azul al llegar a 3 y que la pausa congela el aviso.
+4. Deja ese tema al 70 %, con Piano y Todas las demás. Vuelve a Mis temas, cierra y abre de nuevo. Comprueba la pista y los ajustes. Anota el tema, la pista y el número de temas.
+5. Sin conexión, pulsa Buscar actualizaciones. Debe avisarte y dejarte tocar. Recupera la conexión. Conserva esta carpeta y haz una copia con la aplicación cerrada.
+
+Segunda prueba · Cuando esté publicada la beta 3
+
+1. Abre la beta 2. En Mis temas pulsa Buscar actualizaciones. Comprueba que ofrece 0.1.0-beta.3. Pulsa Cancelar y confirma que sigues en la beta 2.
+2. Repite la búsqueda y pulsa Actualizar y reiniciar. Espera sin abrir otra copia. Debe volver a abrirse sola en la misma carpeta y mostrar 0.1.0-beta.3.
+3. Comprueba que están todos los temas. Abre el anterior y revisa pista, 70 %, Piano y Todas las demás. Comprueba el título de la ventana, por ejemplo «Astro-beat · Modell — Kraftwerk». Al volver a Mis temas debe decir «Astro-beat».
+4. Cierra y abre de nuevo. Comprueba la versión y los ajustes. Si no se ha publicado otra versión, una nueva búsqueda debe indicar que estás al día.
+
+Si algo falla, anota el paso y el mensaje. Conserva la carpeta de prueba y usa la copia anterior. No mezcles las dos carpetas.
+
+Versión inicial ____  Versión final ____  Cancelación ____  Reinicio automático ____
+Tema y pista ______________  Temas antes/después ____  Ajustes conservados ____
+Título durante la práctica ____  Título al volver ____  Incidencias ______________

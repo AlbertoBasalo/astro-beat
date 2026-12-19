@@ -3,6 +3,7 @@ Notas de sesión
 
 NEXT
 ----
+- Empaquetar y validar la beta 2 en Surface cuando se autorice. Reservar el título del tema y el artista para la beta 3.
 - Validar S0014 en Surface entre dos versiones publicadas. Configurar la clave de firma antes de distribuir la edición firmada.
 - Valorar en Surface la facilidad de Melody 2 de Modell y Strings de The Unknown Man.
 - Completar repertorio.json con los temas MIDI existentes y las URL de descarga de BitMidi.
@@ -15,6 +16,7 @@ BLOCK
 
 LAST
 ----
+- Preparada 0.1.0-beta.2 en los manifiestos y el historial. Plan de publicación en S0014 y prueba en PRUEBA.txt. Sin paquete, tag ni publicación.
 - S0014 implementada y compilada sin ZIP. Comprobados canales, SHA-256, firma temporal, conservación de datos y recuperación. GitHub solo ofrece 0.1.0-beta.1.
 - S0012 y S0013 cerradas y archivadas. Selección para una mano, dificultad por colores y aviso de entrada. Verificados cuatro MIDI, Edge, 28 pruebas y compilación web. El ZIP de prueba anterior no incluye el nuevo selector ni la cuenta atrás.
 - Actualización portátil añadida al roadmap después del buscador MIDI.
