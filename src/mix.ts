@@ -4,16 +4,17 @@ export const modes = ["Solo la elegida", "Todas las demás", "Todas las pistas",
 export type Mode = typeof modes[number];
 
 export function createMix(tracks: Track[], selected: number) {
-  const melody = tracks[selected].notes;
+  const original = tracks[selected].notes;
+  const melody = tracks[selected].guide ?? original;
   const byTime = (a: Note, b: Note) => a.start - b.start;
   const others = tracks.flatMap((track, i) => {
-    if (i === selected || (track.reason && track.reason !== "Notas solapadas")) return [];
+    if (i === selected || (track.reason && track.reason !== "Notas solapadas" && track.reason !== "Percusión o efectos")) return [];
     return validate(track.notes) ? [] : track.notes;
   }).sort(byTime);
-  const all = [...melody, ...others].sort(byTime);
+  const all = [...original, ...others].sort(byTime);
   const duration = all.reduce((end, n) => Math.max(end, n.start + n.duration), 0);
   const audio: Record<Mode, Note[]> = {
-    "Solo la elegida": melody,
+    "Solo la elegida": original,
     "Todas las demás": others,
     "Todas las pistas": all,
     "Silenciado": [],

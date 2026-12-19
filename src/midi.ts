@@ -1,5 +1,5 @@
 export type Note = { midi: number; start: number; duration: number; channel?: number; velocity?: number; program?: number };
-export type Track = { name: string; notes: Note[]; reason: string };
+export type Track = { name: string; notes: Note[]; reason: string; guide?: Note[]; difficulty?: number };
 
 export function validate(notes: Note[]) {
   if (!notes.length) return "Sin notas";
@@ -143,11 +143,37 @@ export function readMidi(buffer: ArrayBuffer): Track[] {
       start: seconds(begin), duration: seconds(end) - seconds(begin)
     }));
     reason ||= validate(notes);
-    // Comparar ticks evita falsos solapamientos por redondeo en segundos.
-    if (!reason && events.some((event,i) => i > 0 && event.begin < events[i-1].end))
-      reason = "Notas solapadas";
-    return { name, notes, reason };
+    if (!reason && notes.some(n => n.channel === 9 || n.program >= 112))
+      reason = "Percusión o efectos";
+    let guide: Note[] | undefined;
+    for (let i = 1; !reason && i < events.length; i++) {
+      const prev = events[i - 1], next = events[i];
+      if (next.begin >= prev.end) continue;
+      const overlap = seconds(prev.end) - seconds(next.begin);
+      if (next.begin === prev.begin || next.end <= prev.end || overlap > 0.070 + 1e-9) {
+        reason = "Notas solapadas";
+        break;
+      }
+      guide ??= notes.slice();
+      guide[i - 1] = { ...notes[i - 1], duration: notes[i].start - notes[i - 1].start };
+    }
+    return { name, notes, reason, guide: reason ? undefined : guide,
+      difficulty: reason ? undefined : difficulty(notes) };
   });
+}
+
+function difficulty(notes: Note[]) {
+  let low = 127, high = 0, effort = 0;
+  for (const [i, note] of notes.entries()) {
+    low = Math.min(low, note.midi);
+    high = Math.max(high, note.midi);
+    if (!i) continue;
+    const previous = notes[i - 1];
+    const jump = Math.abs(note.midi - previous.midi);
+    const speed = 1 / Math.max(0.05, note.start - previous.start);
+    effort += speed * (1 + jump / 5);
+  }
+  return (high - low) / 12 + effort / Math.max(1, notes.length - 1);
 }
 
 export class Practice {
@@ -155,7 +181,9 @@ export class Practice {
   tracks: Track[] = [];
   selected: number | null = null;
   get melody() {
-    return this.selected === null ? [] : this.tracks[this.selected].notes;
+    if (this.selected === null) return [];
+    const track = this.tracks[this.selected];
+    return track.guide ?? track.notes;
   }
   async open(file?: Pick<File, "name" | "arrayBuffer">) {
     if (!file) return;

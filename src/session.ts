@@ -1,10 +1,11 @@
-import { listening, type Preferences } from "./library";
+import { listening, playableOrder, type Preferences } from "./library";
 import { Cadence } from "./cadence";
 import { modes, type Mode, createMix } from "./mix";
 import type { Practice } from "./midi";
 import { Player } from "./player";
 import { Playback } from "./playback";
 import { guide } from "./guide";
+import { entryCue, trackLabel } from "./indicators";
 
 const screen = document.querySelector<HTMLElement>("#session")!;
 const library = document.querySelector("main")!;
@@ -26,22 +27,25 @@ export function startSession(
   player.rate = Number(speed.value) / 100;
   const canvas = screen.querySelector("canvas")!;
   let draw = guide(canvas, player);
-  const resize = () => draw();
+  const resize = () => render();
   const picker = screen.querySelector<HTMLElement>("#track-picker")!;
   const select = picker.querySelector("select")!;
   const hint = picker.querySelector("small")!;
   select.replaceChildren();
-  practice.tracks.forEach(({ name, reason, notes }, index) => {
-    if (reason) return;
-    const label = [index + 1, name].filter(Boolean).join(" · ");
-    select.add(new Option(label + " · " + notes.length + (notes.length === 1 ? " nota" : " notas"), String(index)));
+  playableOrder(practice.tracks).forEach(index => {
+    const { dot, level, title, count } = trackLabel(practice.tracks, index);
+    const option = new Option(dot + " " + title + " · " + count, String(index));
+    option.setAttribute("aria-label", [title, level, count].join(", "));
+    select.add(option);
   });
   select.disabled = select.length < 2;
   picker.querySelector("span")!.textContent = select.disabled ? "Pista" : "Pista ▾";
   function showTrack() {
     const index = practice.selected!;
     select.value = String(index);
-    picker.querySelector("strong")!.textContent = [index + 1, practice.tracks[index].name].filter(Boolean).join(" · ");
+    const { dot, level, title } = trackLabel(practice.tracks, index);
+    picker.querySelector("strong")!.textContent = dot + " " + title;
+    picker.title = title + " · " + level;
   }
   showTrack();
   const counter = screen.querySelector("#cadence")!;
@@ -50,11 +54,14 @@ export function startSession(
   let closed = false;
 
   function render() {
-    draw();
-    const next = player.notes[player.first()];
-    const wait = next ? Math.ceil((next.start - player.position) / player.rate) : 0;
-    const text = !next ? "Fin de pista" : wait > 3 ? "Nota en " + wait + " s" : "";
-    if (hint.textContent !== text) hint.textContent = text;
+    const { text, light } = entryCue(player);
+    draw(light);
+    if (hint.textContent !== text) {
+      hint.textContent = text;
+      hint.classList.toggle("waiting", !light && /^\d+$/.test(text));
+      hint.classList.toggle("countdown", light > 0);
+    }
+    if (light) hint.style.setProperty("--light", String(light));
     const label = meter.label;
     if (counter.textContent !== label) counter.textContent = label;
     play.children[0]!.textContent = player.running ? "Ⅱ" : "▶";

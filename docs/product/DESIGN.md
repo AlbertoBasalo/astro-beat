@@ -38,4 +38,6 @@ Mantener cada nota centrada sobre la tecla correspondiente. Reducir los elemento
 
 ### Controles
 
+En el selector, indicar dificultad con círculos verdes, amarillos y naranjas. Incluir el nivel en el nombre accesible de cada opción. Durante la espera, mostrar solo los segundos en gris. En los tres últimos segundos, destacar la cifra y el borde superior del teclado con un pulso azul que se congela al pausar.
+
 Usar controles HTML con nombres accesibles, foco visible y espacio suficiente para pulsarlos con el dedo. Permitir el recorrido con Tab y la activación con teclado.

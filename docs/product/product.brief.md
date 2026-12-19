@@ -22,7 +22,7 @@ Sigue la melodía hasta el final en su teclado físico sin ayuda externa.
 ### Incluido en el MVP
 
 - **Biblioteca** — Mis temas permite importar archivos `.mid`. Muestra primero los temas por último uso y después los nuevos por título.
-- **Práctica** — Cada tema se abre en pausa con la última pista elegida o la primera compatible.
+- **Práctica** — Cada tema se abre en pausa con la última pista elegida si sigue siendo compatible. En otro caso se propone la más fácil para una mano.
 - **Controles** — El usuario puede reproducir, pausar, reiniciar y saltar cinco segundos en ambos sentidos. Puede practicar al 70 %, 90 % o 100 % del tempo original.
 - **Sonido** — El usuario puede escuchar la pista elegida, las demás o todas. Puede usar los instrumentos MIDI o el piano y silenciar el audio.
 - **Portabilidad** — La carpeta portátil conserva los temas, la pista y la velocidad de cada tema. También conserva las preferencias generales de sonido, escucha y velocidad.

@@ -66,10 +66,24 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Dado que reproduzco solo la elegida al 90 %
     Cuando elijo otra pista compatible desde la barra lateral
     Entonces escucho y veo la nueva pista desde la posición actual al 90 %
-    Y el selector conserva la numeración original y oculta las pistas incompatibles
+    Y el selector oculta las pistas incompatibles
     Cuando pauso, activo «Todas las demás» y cambio de pista
     Entonces la guía cambia y la posición permanece en pausa
     Cuando continúo
     Entonces escucho el acompañamiento sin la nueva pista
     Cuando vuelvo a Mis temas
     Entonces veo la última pista elegida junto al título del tema
+
+  @SC0022 @S0013R1
+  Escenario: Distinguir las pistas
+    Cuando despliego el selector
+    Entonces veo el color de dificultad, el nombre y la cantidad de notas
+    Y solo veo el número original en pistas sin nombre o con nombre repetido
+
+  @SC0023 @S0013R2
+  Escenario: Preparar la entrada tras un silencio largo
+    Dado que faltan cinco segundos para tocar
+    Entonces veo solo el número 5 en gris sin pulso
+    Cuando quedan tres segundos
+    Entonces veo la cuenta atrás y un pulso azul sobre el teclado
+    Y al pausar se congelan ambos hasta continuar

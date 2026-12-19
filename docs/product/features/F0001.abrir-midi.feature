@@ -11,7 +11,7 @@ Característica: Elegir un tema desde la biblioteca
 
   @SC0001 @S0011R2
   Escenario: Abrir un tema nuevo
-    Dado un MIDI con una pista inválida seguida de dos compatibles
+    Dado un MIDI con una pista inválida seguida de dos compatibles de igual dificultad
     Cuando pulso el tema
     Entonces entro en práctica en pausa con la pista 2
     Y solo puedo elegir las pistas 2 y 3 en la barra lateral
@@ -24,8 +24,15 @@ Característica: Elegir un tema desde la biblioteca
 
   @SC0002 @S0011R2
   Escenario: Abrir un tema sin pistas compatibles
-    Cuando abro un tema con notas solapadas en todas las pistas
+    Cuando abro un tema con acordes en todas las pistas
     Entonces veo un aviso en la biblioteca y puedo elegir otro tema
+
+  @SC0021 @S0012R1 @S0012R2 @S0012R3
+  Escenario: Recomendar una pista para una mano
+    Dado un tema nuevo con bombo, aplausos, un bajo rápido y una melodía lenta con pasos cortos y solapamientos de 20 ms
+    Cuando abro el tema
+    Entonces el selector ofrece primero la melodía y después el bajo
+    Y la guía separa las notas sin alterar el audio de las cuatro pistas
 
   @SC0004 @S0011R2
   Escenario: Intentar abrir un MIDI ilegible

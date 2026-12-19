@@ -28,3 +28,10 @@
 12:08 WARN Cierre de sesión. Publicados 4f69d0d, 8352ff3 y 2f2f831 en origin/main tras git diff --check. Pendiente S0003R3 en Surface.
 12:43 INFO Spec-less. Añadida al roadmap la actualización portátil tras el MVP. Revisados los destinos locales, los ID existentes y el alcance de la distribución en Windows.
 13:03 INFO Creado repertorio.json con cinco MIDI remotos y sus páginas fuente. Primer vuelo queda como entrada local sin descarga. Se excluye temp/ del commit.
+18:30 INFO Comprobadas la lectura y la selección de pistas con los cuatro MIDI locales. El filtro admite percusión y efectos sin solapamientos. Sin cambios en la aplicación.
+18:34 INFO S0012 iniciada para recomendar pistas de una mano y ajustar la guía hasta 70 ms.
+18:37 INFO Verificados los cuatro MIDI, enlaces, tipos, 25 pruebas, compilación de escritorio y contenido de Prueba-pistas.zip. Pendiente valoración en Surface.
+18:53 INFO S0013 iniciada para distinguir pistas y anticipar la entrada.
+18:56 INFO Verificados tipos, 28 pruebas, compilación web y dos esperas en Edge. Corregido el ID repetido de la recomendación de pistas.
+19:01 INFO Contador discreto hasta los tres segundos finales. Verificados Edge, compilación web y 28 pruebas.
+19:03 INFO Cierre local de S0012 y S0013. Revisados enlaces, identificadores y escenarios. Verificados tipos, 28 pruebas y compilación web. Sin nuevo ZIP ni publicación. Pendiente prueba en Surface.

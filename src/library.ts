@@ -67,9 +67,17 @@ export function describe(path: string) {
   return { title: format(title), author: format(author) };
 }
 
-export function firstPlayable(tracks: { reason: string }[], saved?: number) {
+type Candidate = { reason: string; difficulty?: number; notes?: unknown[] };
+
+export function playableOrder(tracks: Candidate[]) {
+  const fragment = (i: number) => Number((tracks[i].notes?.length ?? 4) < 4);
+  return tracks.map((_, i) => i).filter(i => !tracks[i].reason)
+    .sort((a, b) => fragment(a) - fragment(b) || (tracks[a].difficulty ?? 0) - (tracks[b].difficulty ?? 0));
+}
+
+export function firstPlayable(tracks: Candidate[], saved?: number) {
   if (saved && tracks[saved - 1]?.reason === "") return saved - 1;
-  return tracks.findIndex(track => !track.reason);
+  return playableOrder(tracks)[0] ?? -1;
 }
 
 export class Library {

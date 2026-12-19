@@ -1,5 +1,7 @@
 import { expect, test } from "bun:test";
 import { Practice, readMidi, validate } from "../src/midi";
+import { createMix } from "../src/mix";
+import { firstPlayable, playableOrder } from "../src/library";
 
 function midi(...tracks: number[][]) {
   return new Uint8Array([
@@ -9,7 +11,7 @@ function midi(...tracks: number[][]) {
 }
 
 const melody = [0,144,60,90, 100,60,0, 0,64,90, 100,64,0];
-const chord = [0,144,60,90, 99,64,90, 1,60,0, 100,64,0];
+const chord = [0,144,60,90, 0,64,90, 1,60,0, 100,64,0];
 
 test("selección única, notas contiguas y cambio de tempo dentro de una nota", async () => {
   const practice = new Practice();
@@ -27,11 +29,32 @@ test("selección única, notas contiguas y cambio de tempo dentro de una nota", 
   expect(practice.selected).toBe(2);
 });
 
-test("distingue pistas vacías, solapamiento de un tick y notas inválidas", () => {
+test("distingue pistas vacías, acordes y notas inválidas", () => {
   expect(readMidi(midi([], chord, [0,144,60,90,0,60,0], [0,144,60,90]))
     .map(t => t.reason)).toEqual(["Sin notas","Notas solapadas","Datos inválidos","Datos inválidos"]);
   for (const [start,duration] of [[-1,1],[NaN,1],[0,Infinity],[0,-1]])
     expect(validate([{ midi: 60, start, duration }])).toBe("Datos inválidos");
+});
+
+test("ajusta hasta 70 ms en la guía y conserva el audio y la percusión", () => {
+  const legato = (ticks: number) => [0,144,60,90, 100-ticks,64,90, ticks,60,0, 100,64,0];
+  const tracks = readMidi(midi(legato(1), legato(14), legato(15),
+    [0,153,36,90,10,36,0], [0,193,126,0,145,60,90,10,60,0]));
+  expect(playableOrder(tracks)).toEqual([0,1]);
+  const mix = createMix(tracks, 1);
+  expect(mix.melody[0].duration).toBeCloseTo(0.43);
+  expect(mix.audio["Solo la elegida"][0].duration).toBeCloseTo(0.5);
+  expect(mix.audio["Todas las demás"]).toContain(tracks[3].notes[0]);
+  expect(mix.audio["Todas las pistas"]).toContain(tracks[4].notes[0]);
+});
+
+test("prioriza pasos lentos y cercanos, salvo elección guardada", () => {
+  const line = (step: number, time: number) =>
+    [60,60+step,60,60+step].flatMap(key => [0,144,key,90,time,key,0]);
+  const tracks = readMidi(midi(line(12,100),line(2,20),line(2,100),melody));
+  expect(playableOrder(tracks)).toEqual([2,0,1,3]);
+  expect(firstPlayable(tracks)).toBe(2);
+  expect(firstPlayable(tracks, 2)).toBe(1);
 });
 
 test("cancelar y fallar conservan la selección, otro MIDI la limpia", async () => {

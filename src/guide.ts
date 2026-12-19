@@ -3,7 +3,7 @@ import { keyboard, type Player } from "./player";
 export function guide(canvas: HTMLCanvasElement, player: Player) {
   const ctx = canvas.getContext("2d")!;
   const { keys, whites } = keyboard(player.notes);
-  return () => {
+  return (light = 0) => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     const scale = devicePixelRatio;
     if (canvas.width !== Math.round(w * scale) || canvas.height !== Math.round(h * scale)) {
@@ -51,7 +51,14 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
         }
       }
     }
-    ctx.fillStyle = "#60a5fa";
+    if (light) {
+      const glow = ctx.createLinearGradient(0, line - 24, 0, line);
+      glow.addColorStop(0, "transparent");
+      glow.addColorStop(1, "rgba(40,160,255," + light + ")");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, line - 24, w, 24);
+    }
+    ctx.fillStyle = light ? "#82e4ff" : "#60a5fa";
     ctx.fillRect(0, line - 2, w, 2);
   };
 }

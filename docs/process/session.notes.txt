@@ -3,6 +3,7 @@ Notas de sesión
 
 NEXT
 ----
+- Valorar en Surface la facilidad de Melody 2 de Modell y Strings de The Unknown Man.
 - Completar repertorio.json con los temas MIDI existentes y las URL de descarga de BitMidi.
 - Añadir al roadmap el catálogo curado de MIDI remotos consumido por la app y editable en local.
 - Registrar en Surface la sincronía, los fps y la racha máxima bajo 55 fps al 70 % y al 100 % para completar S0003R3.
@@ -13,6 +14,7 @@ BLOCK
 
 LAST
 ----
+- S0012 y S0013 cerradas y archivadas. Selección para una mano, dificultad por colores y aviso de entrada. Verificados cuatro MIDI, Edge, 28 pruebas y compilación web. El ZIP de prueba anterior no incluye el nuevo selector ni la cuenta atrás.
 - Actualización portátil añadida al roadmap después del buscador MIDI.
 - README y AGENTS.md simplificados. Cambios de documentación publicados en GitHub.
 - Roadmap ampliado con el buscador después del MVP y la generación de MIDI con IA a futuro.
