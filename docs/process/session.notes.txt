@@ -3,8 +3,6 @@ Notas de sesión
 
 NEXT
 ----
-- Implementar el empaquetado local y subir el ZIP verificado a GitHub Release.
-- Comprobar la restauración de la caché en el próximo tag de publicación.
 - Valorar la edición del repertorio portátil sin recompilar.
 - Configurar la clave de firma antes de distribuir la edición firmada.
 - Valorar en Surface la facilidad de Melody 2 de Modell y Strings de The Unknown Man.
@@ -12,12 +10,14 @@ NEXT
 
 BLOCK
 -----
-- Versión estable pendiente de validar en Surface. Los MIDI de BitMidi se mantienen fuera del ZIP. Sus permisos de redistribución siguen sin confirmar.
+- La licencia del arreglo de Canon 3 no es verificable en la página de BitMidi.
 
 LAST
 ----
+- 0.1.0-beta.4 publicada en GitHub. Actions pasó. Verificados seis archivos, un único MIDI y SHA-256 remoto. Commit 9d639a9.
 - Generación y publicación del paquete local añadidas como prioridad siguiente del roadmap.
-- Beta 4 preparada con Canon 3 como único MIDI incluido. Verificados 36 tests, 2 pruebas Rust, 2 pruebas PowerShell, seis archivos del ZIP y SHA-256 local. Publicación de GitHub pendiente.
+- Generación y publicación del paquete local añadidas como prioridad siguiente del roadmap.
+- Beta 4 empaquetada con Canon 3. Verificados 36 pruebas, 2 pruebas Rust, 2 pruebas PowerShell, seis archivos del ZIP y SHA-256 local. Subidos main y el tag v0.1.0-beta.4.
 - Canon 3 de BitMidi sustituye a Primer vuelo como tema predeterminado del próximo paquete. Seis pistas compatibles en la prueba local. Licencia de repositorio verificada; licencia del arreglo del archivo no verificable independientemente.
 - La fuente de BitMidi presenta Canon 3 como utilizable sin restricciones. La página no incluye una licencia verificable del arreglo musical.
 - Now We Are Free (Gladiator, v2) añadido al repertorio. La única pista con notas contiene solapamientos y no es compatible.
