@@ -50,8 +50,16 @@ El [script](../../scripts/portable.ps1) comprueba que las versiones de package.j
 
 ## Registros de sesión
 
-Al terminar, resumir en las [notas de sesión](session.notes.txt) el último resultado (LAST), el siguiente paso (NEXT) y el bloqueo (BLOCK, o «Ninguno»). Conservar como máximo dos preguntas abiertas (QUESTION).
+Actualizar las [notas de sesión](session.notes.txt) durante el trabajo y al cerrar la sesión.
+
+- Añadir cada acción a NEXT en cuanto se conozca.
+- Si el usuario no indica la siguiente acción, elegir la primera fuente aplicable en este orden. Primero, el trabajo pendiente de la sesión. Después, una Request o incidencia abierta. Por último, el primer elemento de [Ahora](../../ROADMAP.md#ahora).
+- Al cerrar, pasar lo completado de NEXT a LAST. Actualizar BLOCK con los bloqueos o «Ninguno» y conservar hasta dos preguntas abiertas en QUESTION.
 
 Registrar acciones y comprobaciones en [logs](logs/) por fecha local, en orden cronológico. Usar `YYYY-MM-DD.log` y empezar cada entrada con la hora local. Usar INFO para avances y comprobaciones correctas, WARN para publicaciones y ERROR para fallos o hallazgos de revisión.
 
-Añadir los hallazgos al [registro de incidencias](../../ISSUELOG.md) con ID, tipo, estado, referencias y resultado. Conservar los resueltos. Al publicar una versión, resumir los cambios para el usuario en `CHANGELOG.md` según la [plantilla](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.5/examples/templates/CHANGELOG.md).
+Mantener solo incidencias abiertas en el [registro de incidencias](../../ISSUELOG.md). Cada hallazgo lleva una fila en el índice enlazada a su sección. Registrar el ID, la fecha y hora locales de detección (`YYYY-MM-DD HH:MM`), el tipo (`functional` o `implementation`), las referencias aplicables, lo observado, lo esperado y la causa si se conoce. Avanzar el siguiente ID sin reutilizar números.
+
+Tras verificar la corrección, anotar el ID, la solución y las comprobaciones en el log diario. Después, retirar la fila y la sección de la incidencia.
+
+Al publicar una versión, resumir los cambios para el usuario en `CHANGELOG.md` según la [plantilla](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.5/examples/templates/CHANGELOG.md).

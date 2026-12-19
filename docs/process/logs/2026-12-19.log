@@ -8,3 +8,5 @@
 09:46 INFO bun run build:desktop generó astro-beat.exe en Windows. Petición de experiencia de desarrollo cerrada.
 09:51 ERROR I0001. El selector impide probar el 25 % de F0002 y F0003 en la interfaz.
 09:51 INFO Adaptada la documentación a AIDDbook v0.9.5. Revisados Brief, Blueprint y Playbook. Verificados 64 enlaces locales y git diff --check.
+10:29 INFO Aplicados los cambios locales de AIDDbook hasta 3cf66d2. NEXT encabeza las notas y el registro conserva solo incidencias abiertas. I0001 mantiene la hora de detección del log.
+10:29 INFO Verificados 77 enlaces locales, el orden de las notas y git diff --check.

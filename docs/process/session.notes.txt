@@ -1,17 +1,17 @@
 Notas de sesión
 ================
 
-LAST
-----
-- Documentación actualizada con AIDDbook v0.9.5. I0001 registra la discrepancia de velocidad.
-
 NEXT
 ----
-- Reducir el menú de práctica y añadir controles para retroceder y avanzar dentro de la melodía.
+- Resolver I0001 antes de validar el 25 % en Surface.
 
 BLOCK
 -----
-- I0001 impide completar S0003 R3 al 25 %. Quedan pendientes la sincronía, la cadencia y la comprobación táctil de la nueva barra en Surface.
+- El selector de velocidad impide probar S0003 R3 al 25 %. Quedan pendientes las pruebas de sincronía y cadencia en Surface.
+
+LAST
+----
+- Se actualizaron las notas de sesión y el registro de incidencias según AIDDbook. I0001 sigue abierta.
 
 QUESTION
 --------

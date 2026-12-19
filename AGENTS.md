@@ -4,6 +4,7 @@
 
 ## Antes de empezar
 
+- Lee las [notas de sesión](docs/process/session.notes.txt) y añade cada acción a NEXT en cuanto la conozcas. Sigue el [Playbook](docs/process/process.playbook.md#registros-de-sesión) para actualizar los demás apartados.
 - Consulta el [alcance](docs/product/product.brief.md#alcance) en el Brief.
 - Revisa la [arquitectura](docs/programming/programming.blueprint.md#arquitectura) en el Blueprint.
 - Sigue la ruta que indique el usuario. Usa [Spec-first](docs/process/process.playbook.md#rutas-de-cambio) por defecto y mantén los archivos `.feature` al día. Para cambios pequeños o arreglos por vibe coding, usa Spec-less y registra los avances en las notas de sesión y en el log diario.
