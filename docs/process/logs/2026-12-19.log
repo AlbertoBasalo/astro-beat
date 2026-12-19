@@ -18,3 +18,4 @@
 11:13 INFO S0011. Biblioteca verificada con 23 pruebas y Edge. ZIP 0.1.0 Windows x64 con seis archivos verificados. SHA256 6A59EFC8C088D24536409B18F8B1F83C8B10473E6B498894A65C4D20F74B9926.
 11:15 INFO S0011 cerrada con la aceptación del usuario. La validación en Surface sigue pendiente en S0003.
 11:23 INFO Spec-less. Documentación adaptada a AIDDbook v0.9.7. Comprobados 92 enlaces locales, destinos del tag y referencias de 20 escenarios con IDs únicos. bun run verify pasó con 23 pruebas. Siguen pendientes S0003R3 y el borrador de S0008.
+11:28 INFO Retirado Equinox V por la separación de pistas. Tres ejemplos restantes, 23 pruebas correctas. El ZIP anterior solo incluía Oxygen IV.

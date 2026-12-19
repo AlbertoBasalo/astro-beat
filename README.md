@@ -17,9 +17,8 @@ Las versiones portátiles para Windows x64 estarán en [GitHub Releases](https:/
 
 Guarda los ejemplos en `midi/` con el formato `tema.autor.mid`. Usa minúsculas sin tildes, números y guiones entre palabras. Mantén el mismo identificador para cada autor. Por ejemplo, `oxygen-iv.jmj-jarre.mid`. Anota la procedencia y las condiciones de distribución de cada arreglo antes de incluirlo en una descarga. La aplicación puede abrir archivos con otros nombres.
 
-El ZIP de prueba incluye solo Oxygen IV. Los cuatro archivos MIDI incluidos en el repositorio se descargaron de [BitMidi](https://bitmidi.com/).
+El ZIP de prueba incluye solo Oxygen IV. Los tres archivos MIDI incluidos en el repositorio se descargaron de [BitMidi](https://bitmidi.com/).
 
-- [Equinox V](midi/equinox-v.jmj-jarre.mid) · Jean-Michel Jarre
 - [Modell](midi/modell.kraftwerk.mid) · Kraftwerk
 - [Oxygen IV](midi/oxygen-iv.jmj-jarre.mid) · Jean-Michel Jarre
 - [The Unknown Man](midi/the-unknown-man.vangelis.mid) · Vangelis
