@@ -22,7 +22,7 @@ En una prueba de aceptación, una persona principiante abre un archivo MIDI loca
 
 ## Alcance
 
-Consulta el [Roadmap del MVP](../../ROADMAP.md) para ver el orden de los hitos.
+Consulta el [Roadmap](../../ROADMAP.md) para ver los hitos del MVP y las mejoras previstas para después.
 
 ### Incluido
 

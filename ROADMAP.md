@@ -1,6 +1,6 @@
-# Astro-beat — Roadmap del MVP
+# Astro-beat — Roadmap
 
-> Prioridades para llevar la primera sesión de práctica a una Surface con Windows.
+> Prioridades para completar el MVP en Surface y ampliar las formas de encontrar y preparar melodías para practicar.
 
 ## Completado
 
@@ -33,3 +33,15 @@ En Surface, el usuario confirmó que los controles táctiles funcionan bien y qu
 La [beta para Windows x64](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0-beta.1) ya está publicada según [S0008](docs/programming/specs/S0008.release.spec.md). Falta la validación en Surface antes de publicar la versión estable. La beta incluye solo el ejercicio original Primer vuelo. Los [temas de BitMidi](README.md#temas-midi) se descargan por separado desde GitHub.
 
 El [Brief](docs/product/product.brief.md#alcance) define los límites del MVP.
+
+## Después del MVP
+
+### Buscar archivos MIDI por título o artista
+
+La primera mejora será un buscador en «Mis temas». El usuario podrá buscar una canción por título o artista, consultar la procedencia de cada resultado y elegir qué archivo descargar. Al importarlo, Astro-beat indicará qué pistas se pueden practicar con una mano. El tema quedará disponible sin conexión.
+
+## A futuro
+
+### Generar un MIDI a partir de una partitura o una grabación
+
+Si el usuario no encuentra un MIDI adecuado, podrá aportar una partitura o un archivo de audio. La IA transcribirá la melodía a una pista que se pueda tocar con una mano. Antes de guardarla en «Mis temas», el usuario podrá escuchar el resultado y comprobarlo en la guía visual.
