@@ -56,3 +56,4 @@
 20:20 INFO S0016 verificada en Windows con descarga y reapertura de Oxygène y rechazo de Enola Gay. Comprobados los siete enlaces de descarga del repertorio. Blade Runner ofrece seis pistas y el segundo arreglo de Chariots of Fire dos. Pasaron 36 pruebas y la compilación web.
 20:22 INFO Añadido el MIDI 54916. Verificadas búsqueda por título, película y artistas y descarga desde BitMidi. Seis pistas vacías y una con 56 notas solapadas.
 20:24 INFO Canon 3 sustituirá a Primer vuelo en el próximo paquete. MIDI 21743 descargado, 7 pistas, 6 compatibles. Pasan 36 pruebas y compilación web. BitMidi lo presenta como utilizable sin restricciones, sin licencia verificable del arreglo.
+20:27 INFO Preparada beta 4 con Canon 3. Bun 36/36, Rust 2/2, PowerShell OK. ZIP con seis archivos, un único MIDI. SHA256 8A5A57B7E9ADFA2EF319DB158F0CBC2C8574136D503B1D02D02B1CE4E84B50AA.

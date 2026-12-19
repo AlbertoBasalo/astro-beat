@@ -6,9 +6,9 @@
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 [![Windows x64](https://img.shields.io/badge/Windows-x64-60A5FA)](#toca-tu-primera-melodía)
 
-## [Descargar Astro-beat 0.1.0-beta.3 para Windows x64 (ZIP)](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.3/Astro-beat-0.1.0-beta.3-windows-x64.zip)
+## [Descargar Astro-beat 0.1.0-beta.4 para Windows x64 (ZIP)](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.4/Astro-beat-0.1.0-beta.4-windows-x64.zip)
 
-[Novedades e instrucciones de instalación](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0-beta.3) · [Historial de cambios](CHANGELOG.md)
+[Novedades e instrucciones de instalación](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0-beta.4) · [Historial de cambios](CHANGELOG.md)
 
 Si tienes la beta 2, guarda una copia de la carpeta con la aplicación cerrada. Abre `astro-beat.exe` desde el Explorador de Windows y pulsa **Mis temas → Buscar actualizaciones → Actualizar y reiniciar**.
 
