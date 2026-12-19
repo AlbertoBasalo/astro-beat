@@ -3,18 +3,16 @@ Notas de sesión
 
 NEXT
 ----
-- Preparar, probar y publicar una descarga portátil de Windows x64 con un ejemplo original.
-- Confirmar los permisos del arreglo de Oxygen IV y comprobar el borrador cuando se autorice enviar el tag.
 - Registrar en Surface la sincronía, los fps y la racha máxima bajo 55 fps al 70 % y al 100 % para completar S0003R3.
 
 BLOCK
 -----
-- Publicación pendiente de comprobar la redistribución del MIDI y validar el paquete en Surface.
+- Versión estable pendiente de validar en Surface. Oxygen IV queda fuera de las descargas hasta confirmar sus permisos.
 
 LAST
 ----
 - Equinox V retirado de los ejemplos y de la copia local de release.
-- Documentación actualizada a AIDDbook v0.9.7. Verificados 92 enlaces locales, 20 identificadores de escenario y 23 pruebas de Bun.
+- Publicada v0.1.0-beta.1 para Windows x64 con Primer vuelo. Comprobados el arranque del ZIP de GitHub y la descarga pública.
 
 QUESTION
 --------
