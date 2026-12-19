@@ -2,9 +2,11 @@
 
 > Practica melodías con una mano en tu teclado. Sigue las notas que caen en la pantalla y toca cada tecla cuando la nota llegue a ella.
 
-## [Descargar Astro-beat 0.1.0-beta.2 para Windows x64 (ZIP)](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.2/Astro-beat-0.1.0-beta.2-windows-x64.zip)
+## [Descargar Astro-beat 0.1.0-beta.3 para Windows x64 (ZIP)](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.3/Astro-beat-0.1.0-beta.3-windows-x64.zip)
 
-[Novedades e instrucciones de instalación](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0-beta.2) · [Historial de cambios](CHANGELOG.md)
+[Novedades e instrucciones de instalación](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0-beta.3) · [Historial de cambios](CHANGELOG.md)
+
+Si tienes la beta 2, guarda una copia de la carpeta con la aplicación cerrada. Abre `astro-beat.exe` desde el Explorador de Windows y pulsa **Mis temas → Buscar actualizaciones → Actualizar y reiniciar**.
 
 Si vienes de la beta 1, cierra Astro-beat y extrae el ZIP en una carpeta nueva. Copia tus MIDI a la nueva carpeta `midi/` y los archivos `config.json` y `temas.json` junto al nuevo ejecutable. Conserva la carpeta anterior como respaldo.
 

@@ -44,3 +44,8 @@
 19:33 WARN Publicada la versión preliminar v0.1.0-beta.2 Windows x64 para probar en Surface. Actions 50523597872. ZIP público verificado con SHA-256 62C31F553DCCC5C7521DE8554A1FB9EDBE2A21119A8DC630D296251B7656179A. Arranque correcto en Windows. Actualizado el enlace en README.
 19:37 INFO Revisados el modelo de cambios, la Request R0033 y las plantillas de AIDDbook 0.10.0.
 19:41 INFO R0001 aplicada. Verificados 79 enlaces locales, 5 Features, 26 escenarios y 31 casos con ejemplos. Sin etiquetas de requisito ni ID repetidos. Máximo de 9 escenarios por Spec contando las etiquetas heredadas. Revisión documental sin cambios de código.
+19:43 INFO El usuario confirma la instalación de beta 2 en Surface y autoriza publicar beta 3.
+19:45 WARN Tag v0.1.0-beta.3 enviado tras 31 pruebas, validación de PowerShell y prueba de SC0030 con y sin artista en Windows.
+19:52 WARN Publicada la beta 3 preliminar Windows x64. Actions 50525509332. ZIP y SHA-256 públicos verificados. CCD667C28F3CFDD005AD07D22E9D9E2E28793DFB319920A28EF12656BF686843.
+19:53 ERROR La ruta de módulos heredada de PowerShell 7 impide resolver Get-FileHash en Windows PowerShell al iniciar la beta 2 desde esa terminal.
+19:55 INFO Repetida la prueba sin heredar PSModulePath. Cancelación, reinicio, binario de beta 3 y título correctos. Los hashes de ambos JSON y dos MIDI coinciden antes y después. Pendiente Surface.
