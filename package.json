@@ -17,6 +17,7 @@
     "build": "bun check && bun ./node_modules/vite/bin/vite.js build",
     "build:desktop": "bun run tauri build --no-bundle",
     "tauri": "powershell.exe -NoProfile -File ./scripts/tauri.ps1",
+    "version": "bun scripts/version.ts",
     "release": "powershell.exe -NoProfile -File ./scripts/portable.ps1"
   },
   "devDependencies": {

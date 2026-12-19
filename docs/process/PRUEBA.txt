@@ -2,12 +2,12 @@ Astro-beat · Prueba en Surface
 Windows con WebView2 · Pantalla horizontal a 60 Hz
 
 1. Extrae todo el ZIP en una carpeta y abre astro-beat.exe.
-2. Pulsa Abrir MIDI y elige midi/Orbita.mid. Selecciona Melodía y pulsa Practicar.
+2. Pulsa Abrir MIDI y elige midi/oxygen-iv.jmj-jarre.mid. Selecciona KALIMBA y pulsa Practicar.
 3. Pulsa Velocidad dos veces para pasar del 100 % al 90 % y luego al 70 %. Pulsa Reproducir. Prueba a pausar, continuar, silenciar y reactivar el sonido por tacto. Comprueba que cada sonido coincide con la llegada de la nota a su tecla.
 4. Reinicia y reproduce la pista completa al 70 % sin cambiar de ventana. Tócala en el teclado físico. Anota el resultado al terminar.
-5. Repite al 100 %. La melodía dura aproximadamente 23,5 segundos al 70 % y 16,4 segundos al 100 %.
+5. Repite al 100 %. La melodía dura aproximadamente 5 min 32 s al 70 % y 3 min 52 s al 100 %.
 
-Para probar más pistas, abre midi/oxygene-4.mid y elige KALIMBA o SYNBRASS 2. La carpeta midi/S0001 contiene casos de prueba, incluidos errores intencionados.
+La primera nota de KALIMBA entra a los 6,5 segundos del tema. Pulsa el nombre de la pista para alternar entre acompañamiento, mezcla completa, silencio y melodía sola.
 
 Los fps indican la frecuencia de actualización de la guía en el último intervalo de aproximadamente un segundo. Máx. bajo 55 fps muestra la racha más larga de intervalos lentos. El objetivo es acercarse a 60 fps. Reiniciar, repetir o cambiar la velocidad borra la medición.
 

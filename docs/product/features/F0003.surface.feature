@@ -4,7 +4,7 @@ Característica: Validar el paquete portátil en Surface
   @S0003R1 @S0003R3
   Escenario: Tocar desde el atril
     Dado que he extraído el ZIP en una Surface con Windows en horizontal
-    Cuando abro Astro-beat y elijo la pista Melodía del MIDI de prueba
+    Cuando abro Astro-beat y elijo la pista KALIMBA de oxygen-iv.jmj-jarre.mid
     Entonces puedo reproducir, pausar, reiniciar y silenciar por tacto
     Y puedo seguir la melodía completa en mi teclado físico
 
@@ -21,10 +21,17 @@ Característica: Validar el paquete portátil en Surface
       | 70    |
       | 100   |
 
-  @S0003R4
+  @S0003R4 @S0008R1
   Escenario: Preparar la distribución portátil
     Dado que el entorno de desarrollo de Windows está preparado
     Cuando ejecuto "bun run release" en la raíz del proyecto
     Entonces obtengo un ZIP verificado tras superar las pruebas y compilar
     Y contiene el ejecutable, la guía y la licencia de Audiowide
-    Y conserva midi/Orbita.mid, midi/oxygene-4.mid y los casos de midi/S0001/
+    Y el único tema incluido inicialmente es midi/oxygen-iv.jmj-jarre.mid
+    Y la suma del ZIP coincide con SHA256SUMS.txt
+
+  @S0008R2
+  Escenario: Preparar una versión desde un tag
+    Cuando envío un tag de versión que coincide con los manifiestos
+    Entonces GitHub Actions prepara un borrador con el ZIP y sus sumas
+    Y la publicación requiere una acción manual

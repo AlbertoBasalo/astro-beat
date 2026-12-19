@@ -68,7 +68,7 @@ test("los cambios de programa se comparten entre pistas del mismo canal", () => 
 });
 
 test("Oxygene conserva bajo, kalimba y canal de percusión", async () => {
-  const tracks = readMidi(await Bun.file("midi/oxygene-4.mid").arrayBuffer());
+  const tracks = readMidi(await Bun.file("midi/oxygen-iv.jmj-jarre.mid").arrayBuffer());
   expect(tracks[1].notes[0].program).toBe(35);
   expect(tracks[2].notes[0].program).toBe(108);
   expect(tracks[9].notes.every(note => note.channel === 9)).toBe(true);

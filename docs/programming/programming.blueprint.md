@@ -61,4 +61,4 @@ Al incorporar código, ejecutar `bun check` para comprobar tipos y `bun test` co
 
 ## Distribución
 
-Usar `bun run build:desktop` para generar el ejecutable o seguir el [Playbook](../process/process.playbook.md#release-portátil-en-windows) para crear el ZIP con `bun run release`. El paquete de prueba requiere WebView2. [Instaladores de Tauri para Windows](https://v2.tauri.app/distribute/windows-installer/).
+Usar `bun run build:desktop` para generar el ejecutable o seguir el [Playbook](../process/process.playbook.md#release-portátil-en-windows) para crear el ZIP con `bun run release`. El paquete de Windows x64 requiere WebView2. Consulta la [distribución por versión](specs/S0008.release.spec.md). [Instaladores de Tauri para Windows](https://v2.tauri.app/distribute/windows-installer/).

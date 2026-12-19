@@ -2,6 +2,14 @@
 
 > Astro-beat ayuda a principiantes a tocar melodías de archivos MIDI con una mano, siguiendo notas que caen en la pantalla de una Surface con Windows colocada en horizontal como atril.
 
+## Descargas
+
+Las versiones portátiles para Windows x64 estarán en [GitHub Releases](https://github.com/AlbertoBasalo/astro-beat/releases). Descarga el ZIP de Windows, extráelo y abre `astro-beat.exe`. Requiere WebView2. Consulta el [historial de cambios](CHANGELOG.md).
+
+## Temas MIDI
+
+Guarda los ejemplos en `midi/` con el formato `tema.autor.mid`. Usa minúsculas sin tildes, números y guiones entre palabras. Mantén el mismo identificador para cada autor. Por ejemplo, `oxygen-iv.jmj-jarre.mid`. Anota la procedencia y las condiciones de distribución de cada arreglo antes de incluirlo en una descarga. La aplicación puede abrir archivos con otros nombres.
+
 ## Primeros pasos
 
 Abre un MIDI, elige una pista compatible y pulsa Practicar. Para ejecutarla en Windows, instala [Bun](https://bun.com/docs/installation) y los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) (Rust con Cargo, Microsoft C++ Build Tools y WebView2).
@@ -18,7 +26,8 @@ Abre un MIDI, elige una pista compatible y pulsa Practicar. Para ejecutarla en W
 | `bun run verify` | Ejecuta `bun check` y `bun test`. |
 | `bun run build` | Comprueba los tipos y compila la interfaz en `dist/`. |
 | `bun run build:desktop` | Genera `src-tauri/target/release/astro-beat.exe` sin instalador. |
-| `bun run release` | Crea el [ZIP portátil verificado](docs/process/process.playbook.md#release-portátil-en-windows) con los ejemplos MIDI. |
+| `bun run version 0.1.0` | Sincroniza las versiones del proyecto. |
+| `bun run release` | Crea el [ZIP portátil verificado](docs/process/process.playbook.md#release-portátil-en-windows) con los temas seleccionados. |
 
 ## Documentos del proyecto
 

@@ -28,7 +28,7 @@ test("sin acompañamiento, las demás quedan en silencio", () => {
 });
 
 test("Oxygene combina las trece pistas con notas y permite excluir KALIMBA", async () => {
-  const tracks = readMidi(await Bun.file("midi/oxygene-4.mid").arrayBuffer());
+  const tracks = readMidi(await Bun.file("midi/oxygen-iv.jmj-jarre.mid").arrayBuffer());
   const { audio } = createMix(tracks, 2);
   expect(tracks[2].name).toBe("KALIMBA");
   expect(audio["Todas las pistas"]).toHaveLength(tracks.flatMap(t => t.notes).length);

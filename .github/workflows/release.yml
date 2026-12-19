@@ -1,0 +1,48 @@
+name: Release portátil
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+      - run: bun scripts/version.ts --check "$env:GITHUB_REF_NAME"
+      - run: bun install --frozen-lockfile
+      - run: bun run release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64
+          if-no-files-found: error
+          path: |
+            src-tauri/target/release/Astro-beat-*-windows-x64.zip
+            src-tauri/target/release/SHA256SUMS.txt
+
+  draft:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: windows-x64
+      - name: Crear borrador
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum --check SHA256SUMS.txt
+          flags=(--draft --verify-tag --generate-notes)
+          if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --title "Astro-beat $GITHUB_REF_NAME" "${flags[@]}" \
+            "Astro-beat-${GITHUB_REF_NAME#v}-windows-x64.zip" SHA256SUMS.txt

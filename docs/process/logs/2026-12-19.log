@@ -11,3 +11,4 @@
 10:29 INFO Aplicados los cambios locales de AIDDbook hasta 3cf66d2. NEXT encabeza las notas y el registro conserva solo incidencias abiertas. I0001 mantiene la hora de detección del log.
 10:29 INFO Verificados 77 enlaces locales, el orden de las notas y git diff --check.
 10:31 INFO I0001 resuelta por decisión del usuario. Retirado el requisito del 25 %. El selector conserva 100 %, 90 % y 70 %. Actualizados los escenarios y la guía de Surface. Pasaron los tipos y 18 pruebas. Orbita.mid dura 23,5 s al 70 % y 16,4 s al 100 %.
+10:38 INFO S0008. ZIP 0.1.0 Windows x64 con Oxygene y seis archivos verificados. SHA256 4818E98062994C0F0DDABADF866C0CD548FD17442B80EB99E63227178ECE3351. Probadas versión beta y discrepancia de tag. Pendientes GitHub y Surface.

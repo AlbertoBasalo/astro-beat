@@ -42,11 +42,11 @@ Con el [entorno de desarrollo](../../README.md#primeros-pasos) preparado, cierra
 bun run release
 ```
 
-El [script](../../scripts/portable.ps1) comprueba que las versiones de package.json y tauri.conf.json coinciden, ejecuta las pruebas y compila con Tauri. La compilación incluye la comprobación de tipos y Vite. El script compara el SHA-256 de cada archivo comprimido con su original antes de reemplazar el ZIP anterior. Usa el resultado solo cuando termine correctamente y muestre la ruta y la huella del paquete.
+El [script](../../scripts/portable.ps1) verifica las versiones, ejecuta las pruebas, compila y compara cada archivo del ZIP con su original. Genera `Astro-beat-<versión>-windows-x64.zip` y `SHA256SUMS.txt` en `src-tauri/target/release/`. Distribuye el ejecutable, las licencias, [PRUEBA.txt](PRUEBA.txt) y solo los [temas](../../README.md#temas-midi) de la lista `$samples`. Orbita y los casos S0001 quedan en el repositorio.
 
-1. Recoge `src-tauri/target/release/Astro-beat-<versión>-portable.zip`. Incluye el ejecutable, la licencia de Audiowide, [PRUEBA.txt](PRUEBA.txt) y todos los archivos .mid de [midi/](../../midi/), respetando las subcarpetas.
-2. Extrae el ZIP en el equipo de destino y sigue la guía. Usa Orbita.mid para medir la cadencia y oxygene-4.mid para probar varias pistas. S0001 contiene casos de validación con errores intencionados.
-3. Anota versión, arquitectura, SHA-256 y resultados en el log. El comando prepara el paquete local. Antes de compartirlo públicamente, revisa los permisos de distribución de los MIDI incluidos y completa la verificación en Surface.
+1. Ejecuta `bun run version 0.1.0` con la versión elegida. Para una preliminar usa, por ejemplo, `0.2.0-beta.1`. Revisa el [historial](../../CHANGELOG.md), las licencias y los permisos de cada MIDI. Confirma los cambios y comprueba el paquete local.
+2. Con autorización, sube main y el tag anotado correspondiente, por ejemplo con `git tag -a v0.1.0 -m "Astro-beat 0.1.0"` y `git push origin v0.1.0`. El [flujo](../../.github/workflows/release.yml) rechaza versiones incoherentes, compila en Windows y adjunta el ZIP y su suma a un borrador. Los tags con sufijo generan una versión preliminar.
+3. Descarga el ZIP del borrador, compara su SHA-256 con la suma adjunta y sigue la guía en Surface. Registra versión, arquitectura, suma y resultados en el log. Revisa las notas del borrador y publica manualmente tras la validación y la autorización.
 
 ## Registros de sesión
 
@@ -62,4 +62,4 @@ Mantener solo incidencias abiertas en el [registro de incidencias](../../ISSUELO
 
 Tras verificar la corrección, anotar el ID, la solución y las comprobaciones en el log diario. Después, retirar la fila y la sección de la incidencia.
 
-Al publicar una versión, resumir los cambios para el usuario en `CHANGELOG.md` según la [plantilla](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.5/examples/templates/CHANGELOG.md).
+Al publicar una versión, resumir los cambios para el usuario en el [historial](../../CHANGELOG.md) según la [plantilla](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.5/examples/templates/CHANGELOG.md).

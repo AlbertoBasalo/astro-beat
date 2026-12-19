@@ -9,9 +9,8 @@ Push-Location (Split-Path $PSScriptRoot)
 try {
     Add-Type -AssemblyName System.IO.Compression.FileSystem
     $version = (Get-Content -Raw package.json | ConvertFrom-Json).version
-    if ($version -ne (Get-Content -Raw src-tauri/tauri.conf.json | ConvertFrom-Json).version) {
-        throw 'Las versiones de package.json y tauri.conf.json deben coincidir.'
-    }
+    bun scripts/version.ts --check
+    if ($LASTEXITCODE -ne 0) { throw 'Versiones incompatibles.' }
     $env:Path = "$HOME\.cargo\bin;$env:Path"
     bun test
     if ($LASTEXITCODE -ne 0) { throw 'Han fallado las pruebas.' }
@@ -20,19 +19,21 @@ try {
 
     $files = [ordered]@{
         'astro-beat.exe' = 'src-tauri/target/release/astro-beat.exe'
-        'audiowide-LICENSE.txt' = 'src/audiowide-LICENSE.txt'
+        'LICENSE' = 'LICENSE'
+        'licenses/audiowide-LICENSE.txt' = 'src/audiowide-LICENSE.txt'
+        'licenses/dependencies.md' = 'dist/licenses.md'
         'PRUEBA.txt' = 'docs/process/PRUEBA.txt'
     }
+    # Solo se distribuyen los temas elegidos expresamente.
+    $samples = @('oxygen-iv.jmj-jarre.mid')
+    foreach ($sample in $samples) {
+        if ($sample -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*[.][a-z0-9]+(-[a-z0-9]+)*[.]mid$') {
+            throw "Nombre de tema incorrecto: $sample"
+        }
+        $files["midi/$sample"] = "midi/$sample"
+    }
     $root = (Get-Location).Path
-    foreach ($file in Get-ChildItem midi -Recurse -File -Filter '*.mid') {
-        $entry = $file.FullName.Substring($root.Length + 1).Replace('\', '/')
-        $files[$entry] = $file.FullName
-    }
-    foreach ($sample in 'midi/Orbita.mid', 'midi/oxygene-4.mid') {
-        if (!$files.Contains($sample)) { throw "Falta $sample" }
-    }
-
-    $zip = Join-Path $root "src-tauri/target/release/Astro-beat-$version-portable.zip"
+    $zip = Join-Path $root "src-tauri/target/release/Astro-beat-$version-windows-x64.zip"
     $pending = "$zip.$([guid]::NewGuid()).partial"
     $archive = [IO.Compression.ZipFile]::Open($pending, 'Create')
     try {
@@ -57,7 +58,11 @@ try {
     Move-Item -LiteralPath $pending -Destination $zip -Force
     Write-Output "$($files.Count) archivos verificados."
     Write-Output $zip
-    Write-Output ("SHA256 " + (Get-ReleaseDigest ([IO.File]::OpenRead($zip))))
+    $digest = Get-ReleaseDigest ([IO.File]::OpenRead($zip))
+    $sumFile = Join-Path (Split-Path $zip) 'SHA256SUMS.txt'
+    [IO.File]::WriteAllText($sumFile, "$digest  $([IO.Path]::GetFileName($zip))" + [char]10)
+    Write-Output $sumFile
+    Write-Output "SHA256 $digest"
 } finally {
     Pop-Location
 }
