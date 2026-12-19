@@ -40,6 +40,12 @@ El [Brief](docs/product/product.brief.md#alcance) define los límites del MVP.
 
 La primera mejora será un buscador en «Mis temas». El usuario podrá buscar una canción por título o artista, consultar la procedencia de cada resultado y elegir qué archivo descargar. Al importarlo, Astro-beat indicará qué pistas se pueden practicar con una mano. El tema quedará disponible sin conexión.
 
+### Actualizar Astro-beat sin perder temas ni preferencias
+
+El usuario podrá comprobar si hay una versión más reciente en GitHub Releases. Si acepta actualizar, Astro-beat descargará el ZIP de Windows en una carpeta temporal, verificará su firma y lo descomprimirá allí.
+
+Un script externo cerrará Astro-beat, esperará a que termine el proceso y copiará solo los archivos de la aplicación a la carpeta portátil. Después abrirá la nueva versión. Si falla la copia, el script restaurará la versión anterior.
+
 ## A futuro
 
 ### Generar un MIDI a partir de una partitura o una grabación

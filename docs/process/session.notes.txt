@@ -11,6 +11,7 @@ BLOCK
 
 LAST
 ----
+- Actualización portátil añadida al roadmap después del buscador MIDI.
 - README y AGENTS.md simplificados. Cambios de documentación publicados en GitHub.
 - Roadmap ampliado con el buscador después del MVP y la generación de MIDI con IA a futuro.
 - Brief, Blueprint y Playbook revisados en español técnico simple. Glosario de producto enlazado desde el Brief y AGENTS.md.
