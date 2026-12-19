@@ -3,6 +3,7 @@
   "windows": ["main"],
   "permissions": [
     "fs:allow-exists",
+    "fs:allow-read-dir",
     "fs:allow-read-file",
     "fs:allow-write-file",
     "fs:allow-mkdir",
@@ -15,7 +16,7 @@
         { "path": "$RESOURCE/temas.json" },
         { "path": "$RESOURCE/temas.json.tmp" },
         { "path": "$RESOURCE/midi" },
-        { "path": "$RESOURCE/midi/*.mid" }
+        { "path": "$RESOURCE/midi/*.[mM][iI][dD]" }
       ]
     }
   ]

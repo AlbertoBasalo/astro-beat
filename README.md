@@ -15,16 +15,16 @@ Guarda los ejemplos en `midi/` con el formato `tema.autor.mid`. Usa minúsculas 
 Extrae el ZIP en una carpeta con permiso de escritura. Al abrir la aplicación se crean dos archivos junto a `astro-beat.exe`. Los cambios se guardan automáticamente. Para trasladar la biblioteca, copia la carpeta completa con los dos JSON y `midi/`.
 
 - `config.json` guarda la velocidad para temas nuevos (100, 90 o 70), el sonido (`midi` o `piano`) y la escucha (`elegida`, `otras`, `todas` o `silencio`).
-- `temas.json` guarda hasta ocho temas recientes con ruta relativa, fecha de último uso y, al elegir una pista, su número y velocidad. La velocidad del tema tiene prioridad sobre la general.
+- `temas.json` guarda las preferencias de los temas abiertos con ruta relativa, fecha de último uso y, al elegir una pista, su número y velocidad. La velocidad del tema tiene prioridad sobre la general.
 
-Al abrir un MIDI externo se copia en `midi/`. Si ya existe con otro contenido se añade un sufijo numérico. Salir del historial conserva la copia en disco. Si falta `temas.json`, se intenta importar el historial del WebView del equipo. Para empezar con un historial vacío, cierra la aplicación y guarda `[]` en ese archivo.
+Al abrir un MIDI externo se copia en `midi/`. Si ya existe con otro contenido se añade un sufijo numérico. Mis temas muestra los MIDI de esa carpeta por último uso y los nuevos por orden alfabético. Al volver a la ventana se actualiza la lista. Si falta `temas.json`, se intenta importar el historial del WebView del equipo. Para empezar con un historial vacío, cierra la aplicación y guarda `[]` en ese archivo.
 
 ## Primeros pasos
 
-Abre un MIDI, elige una pista compatible y pulsa Practicar. Para ejecutarla en Windows, instala [Bun](https://bun.com/docs/installation) y los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) (Rust con Cargo, Microsoft C++ Build Tools y WebView2).
+Pulsa un tema o usa Abrir MIDI para entrar en pausa. El selector Pista permite cambiar la melodía. Para ejecutarla en Windows, instala [Bun](https://bun.com/docs/installation) y los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) (Rust con Cargo, Microsoft C++ Build Tools y WebView2).
 
 1. Ejecuta `bun install --frozen-lockfile` para instalar las dependencias de `bun.lock`.
-2. Ejecuta `bun start` para iniciar Vite y abrir Astro-beat en una ventana de Tauri.
+2. Ejecuta `bun start` para iniciar Vite y abrir Astro-beat en una ventana de Tauri. En desarrollo se copian los MIDI nuevos del proyecto junto al ejecutable de depuración sin sobrescribir los existentes.
 
 ## Comandos de desarrollo
 

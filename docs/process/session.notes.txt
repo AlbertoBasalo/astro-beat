@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- S0009 aceptada. S0010 guarda preferencias e historial junto al ejecutable. ZIP actualizado y 21 pruebas superadas.
+- Mis temas abre la práctica en pausa y recupera pista y velocidad. ZIP actualizado y 23 pruebas superadas.
 
 QUESTION
 --------

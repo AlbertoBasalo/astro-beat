@@ -6,9 +6,9 @@
 
 El [diagrama de arquitectura](architecture.diagram.md) muestra cómo se relacionan Tauri y la interfaz.
 
-### Temas recientes
+### Biblioteca de temas
 
-La [configuración portátil](specs/archive/S0010.configuracion.spec.md) sustituye el almacenamiento de [S0005](specs/archive/S0005.temas.spec.md). La [biblioteca](../../src/library.ts) conserva hasta ocho temas en temas.json y las preferencias generales en config.json. Las rutas apuntan a copias en midi/. Las escrituras se serializan. Un error de lectura bloquea la sobrescritura del JSON afectado durante esa ejecución.
+La [configuración portátil](specs/archive/S0010.configuracion.spec.md) sustituye el almacenamiento de [S0005](specs/archive/S0005.temas.spec.md). La [biblioteca](../../src/library.ts) enumera los MIDI de primer nivel al abrir o recuperar el foco y al volver de la práctica. [S0011](specs/archive/S0011.biblioteca.spec.md) conserva las selecciones sin límite de ocho en temas.json y las preferencias generales en config.json. Las rutas apuntan a copias en midi/. Las escrituras se serializan. Un error de lectura bloquea la sobrescritura del JSON afectado durante esa ejecución.
 
 En Windows, [archivos](../../src/files.ts) usa el plugin oficial de Tauri con [permisos acotados](../../src-tauri/capabilities/portable.json) junto al ejecutable. Los JSON se reemplazan desde temporales. En navegador se usa la carpeta portable de OPFS. Si falta el historial nuevo, [recents.ts](../../src/recents.ts) recupera los datos anteriores del origen actual. Consulta el [formato](../../README.md#configuración-portátil).
 

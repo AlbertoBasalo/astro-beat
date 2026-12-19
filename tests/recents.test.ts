@@ -1,11 +1,12 @@
 import { expect, test } from "bun:test";
-import { importMidi, Library, parseHistory, preferences } from "../src/library";
+import { describe, firstPlayable, importMidi, Library, parseHistory, preferences } from "../src/library";
 import { parseSongs } from "../src/recents";
 
 function memory() {
   const data = new Map<string, Uint8Array>();
   return {
     data,
+    async list() { return [...data.keys()].filter(p => p.startsWith("midi/")).map(p => p.slice(5)); },
     async read(path: string) { return data.get(path); },
     async write(path: string, bytes: Uint8Array) { data.set(path, bytes); }
   };
@@ -24,7 +25,7 @@ test("migra OPFS una vez y conserva homónimos sin reemplazar originales", async
   await lib.init(async () => { throw Error("Migración repetida"); });
 });
 
-test("restaura la configuración y las últimas ocho selecciones tras reiniciar", async () => {
+test("restaura la configuración y más de ocho selecciones tras reiniciar", async () => {
   const files = memory();
   const lib = new Library(files, () => {});
   for (let i=0; i<10; i++) lib.touch("midi/" + i + ".mid");
@@ -39,7 +40,7 @@ test("restaura la configuración y las últimas ocho selecciones tras reiniciar"
   const reopened = new Library(files, () => {});
   await reopened.init(async () => []);
   expect(reopened.config).toEqual(lib.config);
-  expect(reopened.songs).toHaveLength(8);
+  expect(reopened.songs).toHaveLength(10);
   expect(reopened.songs[0].pista).toBe(2);
   expect(reopened.songs[1]).toEqual({ archivo:"midi/5.mid", pista:3, velocidad:70, ultimoUso:"2026-12-19" });
 });
@@ -67,4 +68,24 @@ test("un fallo de escritura no impide conservar los cambios en memoria", async (
   await lib.saveHistory();
   expect(lib.songs).toHaveLength(1);
   expect(warnings).toBeGreaterThan(0);
+});
+
+test("la biblioteca descubre MIDI nuevos, omite ausentes y conserva el orden de uso", async () => {
+  const files = memory();
+  const lib = new Library(files, () => {});
+  for (const name of ["z.mid","b.mid","a.MID","c.mid","a.txt","sub/d.mid"])
+    files.data.set("midi/" + name, new Uint8Array());
+  lib.touch("midi/b.mid");
+  lib.touch("midi/ausente.mid");
+  lib.touch("midi/z.mid");
+  expect((await lib.catalog()).map(s => s.archivo)).toEqual(["midi/z.mid","midi/b.mid","midi/a.MID","midi/c.mid"]);
+  expect(describe("midi/oxygen-iv.jmj-jarre.mid")).toEqual({ title: "Oxygen IV", author: "JMJ Jarre" });
+  expect(describe("midi/tema.mid")).toEqual({ title: "Tema", author: "" });
+});
+
+test("selecciona la pista recordada o la primera compatible con su índice original", () => {
+  const tracks = [{ reason: "Sin notas" }, { reason: "" }, { reason: "" }];
+  expect(firstPlayable(tracks, 3)).toBe(2);
+  for (const saved of [undefined, 1, 8]) expect(firstPlayable(tracks, saved)).toBe(1);
+  expect(firstPlayable(tracks.slice(0, 1))).toBe(-1);
 });

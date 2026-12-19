@@ -26,8 +26,8 @@ Consulta el [Roadmap del MVP](../../ROADMAP.md) para ver el orden de los hitos.
 
 ### Incluido
 
-- Abrir un archivo `.mid` desde disco o recuperar uno de los ocho temas recientes. Elegir una sola pista entre las compatibles, con una nota cada vez. Cambiar de pista durante la práctica sin perder la posición.
-- Recordar la pista y la velocidad de cada tema reciente. Conservar las preferencias de sonido, escucha y velocidad para temas nuevos al trasladar la carpeta portátil.
+- Mostrar los archivos `.mid` de la biblioteca por último uso y después los nuevos por título. Al elegir o importar un tema, abrir en pausa con la pista recordada o la primera compatible. Cambiar de pista durante la práctica sin perder la posición.
+- Recordar la pista y la velocidad de cada tema. Conservar las preferencias de sonido, escucha y velocidad para temas nuevos al trasladar la carpeta portátil.
 - Teclado dibujado en la parte inferior y notas que caen hacia la tecla correspondiente.
 - Controles para reproducir, pausar, reiniciar y ajustar la velocidad al 70 %, 90 % o 100 % del tempo original.
 - Escuchar la pista elegida, las demás o todas con los instrumentos MIDI o con piano. Permitir silenciar el audio. La guía muestra solo la elegida.
@@ -46,7 +46,7 @@ Consulta el [Roadmap del MVP](../../ROADMAP.md) para ver el orden de los hitos.
 
 ## Interfaz de usuario
 
-La pantalla principal muestra las notas sobre el teclado virtual y mantiene la relación entre cada nota y su tecla. En una Surface en horizontal, la selección de pista y los controles de reproducción deben poder usarse por tacto mientras el dispositivo está en el atril.
+La pantalla principal muestra los temas y permite importar MIDI. La pantalla de práctica muestra las notas sobre el teclado virtual y mantiene la relación entre cada nota y su tecla. En una Surface en horizontal, la selección de pista y los controles de reproducción deben poder usarse por tacto mientras el dispositivo está en el atril.
 
 La interfaz sigue el [sistema de diseño](DESIGN.md), con fondo espacial azul noche, acentos azules y verdes y Audiowide para los títulos destacados.
 

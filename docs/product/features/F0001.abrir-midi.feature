@@ -1,68 +1,40 @@
 # language: es
-# Alcance: ../product.brief.md#alcance
-@F0001 @S0001 @S0005
-Característica: Abrir un MIDI local y elegir una pista
-  Como persona que practica piano a una mano
-  Quiero abrir un MIDI local y elegir una pista de una nota a la vez
-  Para preparar una melodía que pueda seguir en el teclado
+@F0001 @S0011
+Característica: Elegir un tema desde la biblioteca
 
-  @SC0001 @S0001R1 @S0001R2
-  Escenario: Elegir una de varias pistas compatibles
-    Dado un archivo "practica.mid" con una pista compatible llamada "Melodía" y una pista compatible sin nombre
-    Cuando abro "practica.mid"
-    Entonces veo el nombre del archivo y ambas pistas identificadas
-    Cuando selecciono "Melodía" y luego selecciono la pista sin nombre
-    Entonces queda seleccionada únicamente la pista sin nombre
+  @S0011R1
+  Escenario: Descubrir temas
+    Dado que hay más de ocho MIDI en midi/
+    Cuando abro la biblioteca
+    Entonces veo los temas practicados por último uso y después los nuevos en orden alfabético
+    Y cada tema aparece una sola vez con su título y autor si consta en el nombre
 
-  @SC0002 @S0005R2
-  Escenario: Identificar pistas no disponibles
-    Dado un archivo con una pista con notas solapadas y una pista vacía
-    Cuando abro el archivo
-    Entonces el selector de pistas está vacío
-    Y la aplicación indica que puedo abrir otro archivo
+  @SC0001 @SC0006 @S0011R2
+  Escenario: Abrir un tema nuevo
+    Dado un MIDI con una pista inválida seguida de dos compatibles
+    Cuando pulso el tema
+    Entonces entro en práctica en pausa con la pista 2
+    Y solo puedo elegir las pistas 2 y 3 en la barra lateral
 
-  @SC0003 @S0001R4
-  Escenario: Cancelar la apertura de otro archivo
-    Dado que tengo "practica.mid" abierto con una pista seleccionada
-    Cuando cancelo el selector de archivos
-    Entonces "practica.mid" sigue abierto con la misma pista seleccionada
+  @SC0002 @SC0004 @S0011R2
+  Escenario: Intentar abrir un MIDI ilegible o sin pistas compatibles
+    Cuando intento abrir un archivo ilegible o sin melodías compatibles
+    Entonces veo un aviso en la biblioteca y puedo elegir otro tema
 
-  @SC0004 @S0001R5
-  Escenario: Intentar abrir un MIDI ilegible
-    Dado que tengo "practica.mid" abierto con una pista seleccionada
-    Cuando intento abrir un archivo ".mid" que no se puede leer como MIDI
-    Entonces veo un mensaje de error
-    Y "practica.mid" sigue abierto con la misma pista seleccionada
+  @SC0003 @S0011R1
+  Escenario: Cancelar una importación
+    Cuando cancelo Abrir MIDI
+    Entonces se conserva la biblioteca sin cambios
 
-  @SC0005 @S0001R6
-  Escenario: Sustituir el archivo abierto
-    Dado que tengo "practica.mid" abierto con una pista seleccionada
-    Cuando abro por primera vez "otra-melodia.mid"
-    Entonces se muestran las pistas de "otra-melodia.mid"
-    Y ninguna pista queda seleccionada
-
-  @SC0006 @S0005R2
-  Escenario: Ocultar una pista con duración inválida
-    Dado un archivo con una pista con una nota de duración cero y otra pista compatible
-    Cuando abro el archivo
-    Entonces solo veo la segunda pista con su número original
-    Y puedo seleccionar la segunda pista
-
-  @S0005R1
-  Escenario: Retomar un tema
-    Dado que abrí "uno.mid" y después "dos.mid"
-    Cuando reinicio la aplicación y elijo "uno.mid" en recientes
-    Entonces veo sus pistas compatibles sin buscar el archivo
-    Y "uno.mid" aparece una sola vez al principio del historial
-
-  @S0010R1 @S0010R2
-  Escenario: Recuperar preferencias al trasladar la carpeta portátil
+  @SC0005 @S0010R1 @S0010R2 @S0011R2
+  Escenario: Retomar una práctica
     Dado que elegí la pista 3 al 70 % y después practiqué otro tema al 90 %
-    Cuando abro la copia de la carpeta completa y recupero el primer tema
-    Entonces aparece seleccionada la pista 3 y la práctica empieza al 70 %
-    Y se conservan el sonido y el modo de escucha generales
+    Cuando reinicio la aplicación y pulso el primer tema
+    Entonces entro en pausa en la pista 3 al 70 % con el sonido y la escucha generales
+    Y al volver veo ese tema primero con su pista y velocidad
+    Y si la pista guardada deja de ser compatible se usa la primera disponible
 
   @S0010R3
   Escenario: Practicar sin permiso de escritura
-    Cuando abro un MIDI en una carpeta portátil de solo lectura
+    Cuando abro un MIDI compatible en una carpeta portátil de solo lectura
     Entonces puedo practicar y veo que los cambios no se han guardado

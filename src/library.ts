@@ -14,7 +14,7 @@ export type Preferences = {
   sonido: "midi" | "piano";
   escucha: keyof typeof listening;
 };
-export type Recent = { archivo: string; pista?: number; velocidad?: number; ultimoUso: string };
+export type Recent = { archivo: string; pista?: number; nombrePista?: string; velocidad?: number; ultimoUso: string };
 
 export function preferences(value: Partial<Preferences> = {}): Preferences {
   return {
@@ -25,15 +25,16 @@ export function preferences(value: Partial<Preferences> = {}): Preferences {
 }
 
 function validPath(path: string) {
-  return /^midi\/[^\\/:*?"<>|\x00-\x1f]+\.mid$/.test(path) && !path.includes("\n");
+  return /^midi\/[^\\/:*?"<>|\x00-\x1f]+\.mid$/i.test(path) && !path.includes("\n");
 }
 
 export function parseHistory(value: unknown): Recent[] {
   if (!Array.isArray(value)) throw Error("Historial inválido");
-  return value.slice(0, 8).map(item => {
+  return value.map(item => {
     if (typeof item?.archivo !== "string" || !validPath(item.archivo)) throw Error("Ruta inválida");
     return {
       archivo: item.archivo,
+      nombrePista: typeof item.nombrePista === "string" ? item.nombrePista : undefined,
       pista: Number.isSafeInteger(item.pista) && item.pista > 0 ? item.pista : undefined,
       velocidad: [70,90,100].includes(item.velocidad) ? item.velocidad : undefined,
       ultimoUso: typeof item.ultimoUso === "string" ? item.ultimoUso : ""
@@ -54,6 +55,21 @@ export async function importMidi(files: Files, name: string, data: Uint8Array) {
     if (previous.length === data.length && previous.every((byte, i) => data[i] === byte)) return path;
   }
   throw Error("Demasiados archivos homónimos");
+}
+
+export function describe(path: string) {
+  const name = path.slice(5, -4);
+  const split = name.lastIndexOf(".");
+  const title = split > 0 ? name.slice(0, split) : name;
+  const author = split > 0 ? name.slice(split + 1) : "";
+  const format = (text: string) => text.split(/[-_. ]+/).filter(Boolean).map(word =>
+    /^(iv|vi{0,3}|ix|jmj|omd)$/.test(word) ? word.toUpperCase() : word[0].toUpperCase() + word.slice(1)).join(" ");
+  return { title: format(title), author: format(author) };
+}
+
+export function firstPlayable(tracks: { reason: string }[], saved?: number) {
+  if (saved && tracks[saved - 1]?.reason === "") return saved - 1;
+  return tracks.findIndex(track => !track.reason);
 }
 
 export class Library {
@@ -92,11 +108,18 @@ export class Library {
     });
   }
 
+  async catalog(): Promise<Recent[]> {
+    const entries = new Set((await this.files.list()).map(name => "midi/" + name).filter(validPath));
+    const known = this.songs.filter(song => entries.delete(song.archivo));
+    const fresh = [...entries].sort((a,b) => a.localeCompare(b, "es", { numeric: true }));
+    return [...known, ...fresh.map(archivo => ({ archivo, ultimoUso: "" }))];
+  }
+
   touch(archivo: string, date = new Date()) {
     const song = this.songs.find(s => s.archivo === archivo) ?? { archivo, ultimoUso: "" };
     song.ultimoUso = [date.getFullYear(), date.getMonth() + 1, date.getDate()]
       .map(value => String(value).padStart(2, "0")).join("-");
-    this.songs = [song, ...this.songs.filter(s => s.archivo !== archivo)].slice(0, 8);
+    this.songs = [song, ...this.songs.filter(s => s.archivo !== archivo)];
     return song;
   }
 
