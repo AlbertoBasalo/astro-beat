@@ -2,11 +2,11 @@
   "version": 1,
   "temas": [
     {
-      "titulo": "Primer vuelo",
-      "archivo": "primer-vuelo.astro-beat.mid",
+      "titulo": "Canon 3",
+      "archivo": "canon-3.astro-beat.mid",
       "artista": "Astro-beat",
-      "url": "",
-      "paginaFuente": ""
+      "url": "https://bitmidi.com/uploads/21743.mid",
+      "paginaFuente": "https://bitmidi.com/canon-3-mid"
     },
     {
       "titulo": "Oxygène Part 4",

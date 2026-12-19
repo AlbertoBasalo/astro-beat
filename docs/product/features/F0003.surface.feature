@@ -4,7 +4,7 @@ Característica: Practicar en Surface
   @SC0017
   Escenario: Tocar desde el atril
     Dado que he extraído el ZIP en una Surface con Windows en horizontal
-    Cuando abro Astro-beat y elijo Primer vuelo en Mis temas
+    Cuando abro Astro-beat y elijo Canon 3 en Mis temas
     Entonces puedo reproducir, pausar, reiniciar y silenciar por tacto
     Y puedo seguir la melodía completa en mi teclado físico
 

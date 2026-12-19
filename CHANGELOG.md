@@ -5,6 +5,7 @@
 ## 0.1.0-beta.3 · 2026-12-19
 
 - La barra de la ventana muestra el tema y el artista durante la práctica. Al volver a Mis temas recupera el título Astro-beat.
+- Canon 3 sustituye a Primer vuelo como tema incluido por defecto.
 
 ## 0.1.0-beta.2 · 2026-12-19
 

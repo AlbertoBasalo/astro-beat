@@ -14,15 +14,15 @@ Si tienes la beta 2, guarda una copia de la carpeta con la aplicación cerrada. 
 
 Si vienes de la beta 1, cierra Astro-beat y extrae el ZIP en una carpeta nueva. Copia tus MIDI a la nueva carpeta `midi/` y los archivos `config.json` y `temas.json` junto al nuevo ejecutable. Conserva la carpeta anterior como respaldo.
 
-## Toca tu primera melodía
+## Toca Canon 3
 
 1. Extrae el ZIP en una carpeta donde puedas guardar archivos y abre `astro-beat.exe`. Requiere WebView2.
-2. En **Mis temas**, elige **Primer vuelo**. Coloca la mano sobre las cinco teclas blancas de do a sol, desde el do central.
+2. En **Mis temas**, elige **Canon 3** y una de sus pistas compatibles.
 3. Ajusta la velocidad al **70 %** y pulsa **Reproducir**. Para repetir un pasaje, pausa y retrocede cinco segundos.
 
 ## Temas MIDI
 
-El ZIP incluye solo **Primer vuelo**. Estos temas opcionales se descargaron de [BitMidi](https://bitmidi.com/) y se renombraron para Astro-beat.
+El ZIP incluye solo **Canon 3**. Estos temas opcionales se descargaron de [BitMidi](https://bitmidi.com/) y se renombraron para Astro-beat.
 
 | Descargar MIDI | Artista |
 | --- | --- |
@@ -44,4 +44,4 @@ Para desarrollar en Windows, instala [Bun](https://bun.com/docs/installation) y 
 
 [Producto](docs/product/product.brief.md) · [Roadmap](ROADMAP.md) · [Diseño](docs/product/DESIGN.md) · [Arquitectura](docs/programming/programming.blueprint.md) · [Desarrollo y publicación](docs/process/process.playbook.md)
 
-[Alberto Basalo](https://albertobasalo.dev) · [Licencia MIT](LICENSE) para el código y [Primer vuelo](midi/primer-vuelo.astro-beat.mid). [Audiowide](src/audiowide-LICENSE.txt) y los MIDI de terceros conservan sus propias condiciones de uso.
+[Alberto Basalo](https://albertobasalo.dev) · [Licencia MIT](LICENSE) para el código y [Canon 3](midi/canon-3.astro-beat.mid). [Audiowide](src/audiowide-LICENSE.txt) y los MIDI de terceros conservan sus propias condiciones de uso.
