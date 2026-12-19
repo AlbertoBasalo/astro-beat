@@ -26,11 +26,15 @@ La [barra lateral](docs/programming/specs/archive/S0004.barra.spec.md) permite s
 
 ## Ahora
 
+### Publicar desde un paquete local
+
+Preparar y verificar el ZIP de Windows en el equipo local. Subir el paquete y su SHA-256 a GitHub Release sin recompilar en Actions. Mantener Actions para comprobar el tag y crear el borrador, y documentar el proceso para que la instalación en Surface sea repetible.
+
 ### Validar y empaquetar el MVP
 
 En Surface, el usuario confirmó que los controles táctiles funcionan bien y que pudo seguir la melodía con el teclado físico. Queda registrar la sincronía y la cadencia al 70 % y al 100 % según la [guía de prueba](docs/process/PRUEBA.txt) de [S0003](docs/programming/specs/S0003.surface.spec.md).
 
-La [beta para Windows x64](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0-beta.1) ya está publicada según [S0008](docs/programming/specs/S0008.release.spec.md). Falta la validación en Surface antes de publicar la versión estable. La beta incluye solo el ejercicio original Primer vuelo. Los [temas de BitMidi](README.md#temas-midi) se descargan por separado desde GitHub.
+La [beta para Windows x64](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0-beta.3) ya está publicada según [S0008](docs/programming/specs/S0008.release.spec.md). Falta registrar la sincronía y la cadencia antes de publicar la versión estable. Los temas opcionales se descargan desde el buscador o desde el [repertorio](README.md#temas-midi).
 
 El [Brief](docs/product/product.brief.md#alcance) define los límites del MVP.
 
