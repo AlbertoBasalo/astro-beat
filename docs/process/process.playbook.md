@@ -42,7 +42,7 @@ Con el [entorno de desarrollo](../../README.md#primeros-pasos) preparado, cierra
 bun run release
 ```
 
-El [script](../../scripts/portable.ps1) verifica las versiones, ejecuta las pruebas, compila y compara cada archivo del ZIP con su original. Genera `Astro-beat-<versión>-windows-x64.zip` y `SHA256SUMS.txt` en `src-tauri/target/release/`. Distribuye el ejecutable, las licencias, [PRUEBA.txt](PRUEBA.txt) y solo los [temas](../../README.md#temas-midi) de la lista `$samples`. Orbita y los casos S0001 quedan en el repositorio.
+El [script](../../scripts/portable.ps1) verifica las versiones, ejecuta las pruebas, compila y compara cada archivo del ZIP con su original. Genera `Astro-beat-<versión>-windows-x64.zip` y `SHA256SUMS.txt` en `src-tauri/target/release/`. Distribuye el ejecutable, las licencias, [PRUEBA.txt](PRUEBA.txt) y solo los [temas](../../README.md#temas-midi) de la lista `$samples`.
 
 1. Ejecuta `bun run version 0.1.0` con la versión elegida. Para una preliminar usa, por ejemplo, `0.2.0-beta.1`. Revisa el [historial](../../CHANGELOG.md), las licencias y los permisos de cada MIDI. Confirma los cambios y comprueba el paquete local.
 2. Con autorización, sube main y el tag anotado correspondiente, por ejemplo con `git tag -a v0.1.0 -m "Astro-beat 0.1.0"` y `git push origin v0.1.0`. El [flujo](../../.github/workflows/release.yml) rechaza versiones incoherentes, compila en Windows y adjunta el ZIP y su suma a un borrador. Los tags con sufijo generan una versión preliminar.

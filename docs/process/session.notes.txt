@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- Preparados el flujo por tag y el ZIP 0.1.0 con oxygen-iv.jmj-jarre.mid. Verificados los seis archivos y la suma externa.
+- Retirados Orbita y los ejemplos de S0001. Pasaron las 18 pruebas. Enola Gay y The Song of the Sun no tienen pistas monofónicas disponibles.
 
 QUESTION
 --------
