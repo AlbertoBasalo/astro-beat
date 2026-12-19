@@ -10,6 +10,13 @@ Las versiones portátiles para Windows x64 estarán en [GitHub Releases](https:/
 
 Guarda los ejemplos en `midi/` con el formato `tema.autor.mid`. Usa minúsculas sin tildes, números y guiones entre palabras. Mantén el mismo identificador para cada autor. Por ejemplo, `oxygen-iv.jmj-jarre.mid`. Anota la procedencia y las condiciones de distribución de cada arreglo antes de incluirlo en una descarga. La aplicación puede abrir archivos con otros nombres.
 
+Los cuatro archivos MIDI incluidos en el repositorio se descargaron de [BitMidi](https://bitmidi.com/).
+
+- [Equinox V](midi/equinox-v.jmj-jarre.mid) · Jean-Michel Jarre
+- [Modell](midi/modell.kraftwerk.mid) · Kraftwerk
+- [Oxygen IV](midi/oxygen-iv.jmj-jarre.mid) · Jean-Michel Jarre
+- [The Unknown Man](midi/the-unknown-man.vangelis.mid) · Vangelis
+
 ## Configuración portátil
 
 Extrae el ZIP en una carpeta con permiso de escritura. Al abrir la aplicación se crean dos archivos junto a `astro-beat.exe`. Los cambios se guardan automáticamente. Para trasladar la biblioteca, copia la carpeta completa con los dos JSON y `midi/`.
