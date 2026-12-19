@@ -4,7 +4,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
   Antecedentes:
     Dado que he elegido una pista compatible y abierto la práctica
 
-  @SC0010 @S0002R1 @S0002R4
+  @SC0010
   Escenario: Seguir una melodía
     Cuando pulso Reproducir
     Entonces cada nota llega a su tecla al sonar la melodía
@@ -14,7 +14,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Cuando activo el audio
     Entonces escucho la melodía desde la posición actual
 
-  @SC0011 @S0002R2 @S0002R3
+  @SC0011
   Escenario: Ensayar lentamente
     Cuando reproduzco al 70 % durante dos segundos
     Entonces la melodía avanza 1,4 segundos
@@ -25,8 +25,8 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Cuando reinicio
     Entonces vuelvo al inicio en pausa
 
-  @SC0012 @S0002R2 @S0002R4
-  Escenario: Repetir y cambiar de pista
+  @SC0012
+  Escenario: Repetir y volver a Mis temas
     Cuando termina la última nota del tema y vuelvo a reproducir
     Entonces la melodía comienza de nuevo
     Cuando vuelvo a Mis temas
@@ -34,24 +34,22 @@ Característica: Practicar con guía visual y sonido MIDI o piano
 
   @SC0013 @S0004
   Escenario: Controlar la sesión desde la izquierda
-    Entonces la barra queda a la izquierda y la guía ocupa la altura disponible
+    Dado que la práctica está en pausa al 100 %
     Cuando pulso tres veces la velocidad desde el 100 %
     Entonces veo sucesivamente 90 %, 70 % y 100 %
     Cuando adelanto o retrocedo cinco segundos
     Entonces la posición queda dentro de la pista y se conserva la pausa
 
-  @SC0014 @S0006R1 @S0006R2
+  @SC0014 @S0006
   Escenario: Cambiar de modo durante la reproducción
     Dado que suenan las notas de la elegida y hay otra pista con acordes
-    Y veo «Solo la elegida» y la velocidad sin deslizador
+    Y el modo inicial es «Solo la elegida»
     Cuando pulso cuatro veces el botón de escucha
-    Entonces muestra sucesivamente «Todas las demás», «Todas las pistas», «Silenciado» y «Solo la elegida»
-    Y el nombre de la pista permanece visible en el selector de pista
-    Y escucho sucesivamente los acordes solos, la mezcla completa, silencio y la melodía sola
-    Y la guía sigue mostrando únicamente la elegida sin saltos de posición
-    Y el audio se silencia al tercer toque y vuelve a sonar al cuarto durante la reproducción
+    Entonces paso por «Todas las demás», «Todas las pistas», «Silenciado» y «Solo la elegida»
+    Y escucho los acordes, la mezcla, silencio y la melodía sola en ese orden
+    Y la guía sigue mostrando la pista elegida sin saltos de posición
 
-  @SC0015 @S0007R1 @S0007R2
+  @SC0015 @S0007
   Escenario: Comparar los instrumentos del archivo con el piano
     Dado un tema con melodía y percusión en el canal 10
     Cuando reproduzco todas las pistas
@@ -61,7 +59,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Cuando pauso o vuelvo a Mis temas
     Entonces dejan de sonar también los golpes de percusión
 
-  @SC0016 @S0009R1 @S0009R2
+  @SC0016 @S0009
   Escenario: Comparar pistas durante el mismo pasaje
     Dado que reproduzco solo la elegida al 90 %
     Cuando elijo otra pista compatible desde la barra lateral
@@ -74,16 +72,15 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Cuando vuelvo a Mis temas
     Entonces veo la última pista elegida junto al título del tema
 
-  @SC0022 @S0013R1
+  @SC0022 @S0013
   Escenario: Distinguir las pistas
     Cuando despliego el selector
     Entonces veo el color de dificultad, el nombre y la cantidad de notas
     Y solo veo el número original en pistas sin nombre o con nombre repetido
 
-  @SC0023 @S0013R2
+  @SC0023 @S0013
   Escenario: Preparar la entrada tras un silencio largo
-    Dado que faltan cinco segundos para tocar
-    Entonces veo solo el número 5 en gris sin pulso
+    Dado que el contador muestra un 5 gris sin pulso durante un silencio
     Cuando quedan tres segundos
     Entonces veo la cuenta atrás y un pulso azul sobre el teclado
     Y al pausar se congelan ambos hasta continuar

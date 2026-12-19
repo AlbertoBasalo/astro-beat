@@ -12,7 +12,7 @@
 
 - Redacta los documentos fundacionales en español técnico simple. Usa los términos del [glosario](docs/product/glossary.md).
 - Sigue el [sistema de diseño](docs/product/DESIGN.md) para los cambios de interfaz.
-- Mantén los escenarios `.feature` al día.
+- Define el comportamiento observable en escenarios `.feature`. Reserva EARS para restricciones de calidad. Sigue la [trazabilidad del Playbook](docs/process/process.playbook.md#trazabilidad-y-cierre).
 
 ## Cierre
 

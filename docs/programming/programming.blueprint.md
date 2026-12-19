@@ -2,6 +2,16 @@
 
 > La aplicación lee archivos MIDI locales y sincroniza la guía visual con el sonido.
 
+## Requisitos
+
+Estas restricciones se aplican a toda la aplicación. Cada [Spec](specs/) recoge en Verificación solo las restricciones propias de su función.
+
+- `B1` La aplicación deberá permitir el uso de la biblioteca local y la práctica sin conexión a Internet.
+- `B2` La aplicación deberá mantener los controles accesibles por tacto y teclado, con nombre accesible y foco visible.
+- `B3` Si falla la lectura de un archivo de configuración o historial, entonces la aplicación deberá impedir su sobrescritura durante esa ejecución.
+
+Comprueba B1 sin red, B2 con tacto y Tab en ambas pantallas y B3 con copias dañadas de cada JSON. Compara los archivos antes y después.
+
 ## Arquitectura
 
 Tauri 2 abre la interfaz en WebView2 para Windows. Vite compila el HTML, el CSS y el TypeScript.
@@ -28,7 +38,7 @@ La aplicación guarda los datos junto al ejecutable. En el navegador usa la carp
 - La velocidad del tema tiene prioridad sobre la general. Si falta el historial, [recents.ts](../../src/recents.ts) intenta recuperar el anterior.
 
 Serializa las escrituras. Sustituye cada JSON mediante un archivo temporal.
-Si falla la lectura, bloquea la sobrescritura de ese archivo durante la ejecución.
+Aplica B3 por separado a cada archivo.
 Consulta las decisiones de [configuración](specs/archive/S0010.configuracion.spec.md) y [biblioteca](specs/archive/S0011.biblioteca.spec.md).
 
 ### Lectura de archivos MIDI
@@ -64,7 +74,7 @@ El selector excluye pistas vacías, notas inválidas, percusión y efectos (cana
 La guía acorta hasta 70 ms el final de una nota si la siguiente empieza y termina después. Excluye ataques simultáneos, notas contenidas y reataques ambiguos. El audio conserva las duraciones originales.
 Ordena por dificultad creciente según rapidez, saltos y extensión. Deja los fragmentos de menos de cuatro notas al final y conserva el número de pista original.
 El selector usa verde por debajo de 5, amarillo desde 5 y naranja desde 8. El aviso de entrada se calcula con la posición y la velocidad de práctica. Solo se activa en silencios de al menos tres segundos reales.
-Si el archivo es ilegible o ninguna pista sirve, muestra un aviso y permite elegir otro tema.
+Consulta los casos de apertura en la [Feature de biblioteca](../product/features/F0001.abrir-midi.feature).
 
 ## Desarrollo local
 

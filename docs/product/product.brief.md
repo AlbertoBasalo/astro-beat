@@ -44,10 +44,12 @@ Aplica el [sistema de diseño](DESIGN.md) a las dos pantallas.
 
 ## Comportamiento
 
-Desde Mis temas se puede [buscar una actualización](features/F0004.actualizacion.feature) de forma manual. Una versión estable ofrece estables posteriores. Una beta también ofrece betas posteriores. Solo la aplicación portátil de Windows x64 permite aceptar la instalación y reiniciar.
+Los escenarios definen lo que el usuario puede hacer y observar.
 
-La guía muestra solo la pista elegida. Cada nota llega a su tecla cuando toca pulsarla.
-La pausa y el cambio de pista conservan la posición. Reiniciar devuelve el tema al inicio en pausa.
-El audio y la guía avanzan juntos hasta el final de la última nota válida del tema.
+- [Biblioteca](features/F0001.abrir-midi.feature) para descubrir, abrir y retomar temas.
+- [Práctica](features/F0002.practica.feature) para seguir la guía y controlar el sonido.
+- [Surface](features/F0003.surface.feature) para practicar por tacto y consultar la cadencia.
+- [Actualización](features/F0004.actualizacion.feature) para buscar e instalar versiones desde Mis temas.
+- [Publicación](features/F0005.publicacion.feature) para preparar el borrador de una versión portátil.
 
-Consulta los escenarios de [biblioteca](features/F0001.abrir-midi.feature), [práctica](features/F0002.practica.feature) y [Surface](features/F0003.surface.feature).
+Las restricciones comunes están en el [Blueprint](../programming/programming.blueprint.md#requisitos).

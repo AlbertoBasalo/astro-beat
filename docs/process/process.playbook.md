@@ -13,7 +13,7 @@ Si el usuario no indica la tarea, sigue este orden de prioridad.
 
 ## Documentación
 
-Antes de crear un documento, consulta el [catálogo](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) y las [plantillas de AIDDbook](https://github.com/AIDDlabs/AIDDbook/tree/v0.9.7/examples/templates).
+Antes de crear un documento, consulta el [catálogo](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) y las [plantillas de AIDDbook](https://github.com/AIDDlabs/AIDDbook/tree/v0.10.0/examples/templates).
 Crea solo los documentos necesarios y enlázalos desde el documento fundacional de su área.
 Acuerda el plan antes de fusionar plantillas en un proyecto existente. Conserva las decisiones locales.
 
@@ -24,19 +24,23 @@ Divide por temas los documentos de más de 100 líneas, salvo los logs diarios y
 
 ## Rutas de cambio
 
-[AGENTS.md](../../AGENTS.md#inicio) indica qué ruta elegir. Aplica el [modelo de cambios](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/docs/aiddbot/change-model.md) de AIDDbook.
+[AGENTS.md](../../AGENTS.md#inicio) indica qué ruta elegir. Aplica el [modelo de cambios](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.0/docs/aiddbot/change-model.md) de AIDDbook.
 
-- **Spec-less** — Acuerda el resultado y compruébalo directamente. Registra el avance en las notas de sesión y el log diario.
-- **Spec-first** — Antes del código, describe el problema, la solución y la verificación en una [Spec](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/examples/templates/docs/programming/specs/id.slug.spec.md) temporal. Tras verificarla, [archívala](../programming/specs/archive/). Crea otra Spec para cada ampliación posterior.
-- **Spec-anchored** — Abre una [Request](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/examples/templates/docs/process/requests/id.slug.request.md) en `docs/process/requests/`. Actualiza las [Specs vigentes](../programming/specs/) antes del código. Crea una por función independiente. Si solo cambia la implementación, verifica las Specs existentes. Registra el resultado y mueve la Request a `requests/archive/`. Conserva las Specs vigentes.
+- **Spec-less** — Acuerda el resultado y compruébalo directamente. Si una tarea de mantenimiento no altera el comportamiento ni las restricciones, no necesita Spec ni requisitos nuevos. Registra el avance en las notas de sesión y el log diario.
+- **Spec-first** — Antes del código, describe el problema, la solución y la verificación en una [Spec](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.0/examples/templates/docs/programming/specs/id.slug.spec.md) temporal. Tras verificarla, [archívala](../programming/specs/archive/) sin volver a abrirla. Crea otra Spec para cada ampliación posterior.
+- **Spec-anchored** — Si cambian escenarios o restricciones de una Spec vigente, abre una [Request](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.0/examples/templates/docs/process/requests/id.slug.request.md) en `docs/process/requests/`. Actualiza las [Specs vigentes](../programming/specs/) antes del código. Crea una por función independiente. Registra el resultado y mueve la Request a `requests/archive/`. Conserva las Specs vigentes.
 
 ### Trazabilidad y cierre
 
-- Conserva las [Features](../product/features/) y las pruebas aplicables en todas las rutas. Usa la [plantilla de Feature](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/examples/templates/docs/product/features/id.slug.feature) para escenarios nuevos.
+- Conserva las [Features](../product/features/) y las pruebas aplicables en todas las rutas. Usa la [plantilla de Feature](https://github.com/AIDDlabs/AIDDbook/blob/v0.10.0/examples/templates/docs/product/features/id.slug.feature) para escenarios nuevos.
 - Consulta el archivo antes de asignar un ID. Conserva el ID de cada escenario aunque cambie de archivo.
 - Relaciona Requests y Specs con `related`. Asigna como máximo una Spec principal por Feature.
-- Numera los requisitos de R1 a R9. Divide la Spec por función antes del décimo requisito.
-- Usa el ID completo en las etiquetas Gherkin. Por ejemplo, `@S0003R3` identifica R3 de S0003.
+- Los escenarios definen el comportamiento observable. Describe el caso con Dado, Cuando y Entonces. Mantén separadas la automatización y la evidencia.
+- Cada escenario lleva su ID, por ejemplo `@SC0018`. Hereda la Spec principal de la Feature. Añade solo las demás Specs que cubre, por ejemplo `@S0008`. No etiquetes requisitos.
+- Reserva EARS para restricciones de calidad. Usa «El sistema deberá…» o «Si ocurre…, entonces el sistema deberá…». Evita repetir el escenario en la Spec.
+- En Verificación de cada Spec, enlaza sus Features y comprueba las restricciones locales `R1` a `R9`. Las transversales llevan ID `B` en el [Blueprint](../programming/programming.blueprint.md#requisitos).
+- Divide la Spec por función antes del décimo escenario o de la décima restricción. Para contar escenarios incluye las etiquetas heredadas.
+- Identifica cada prueba nueva por el escenario, la restricción local completa o la transversal que verifica. Ejemplos válidos son `SC0018`, `S0003R3` y `B1`.
 - En Requests y Specs, usa `draft` durante la definición y `active` durante el trabajo y la verificación.
 - Usa `done` tras verificar el resultado o `failed` si abandonas el cambio. Mantén `active` mientras falten comprobaciones.
 
@@ -55,6 +59,8 @@ Incluye solo los archivos del cambio. Guarda cada avance coherente en un commit 
 Comprueba el estado final. Publica en remoto solo a petición del usuario.
 
 ## Release portátil en Windows
+
+El [escenario de publicación](../product/features/F0005.publicacion.feature) define el resultado del envío del tag. Comprueba las restricciones de la [distribución](../programming/specs/S0008.release.spec.md#verificación) antes de publicar.
 
 Para comprobar el actualizador, ejecuta `powershell.exe -NoProfile -File tests/update.ps1` y `cargo test --manifest-path src-tauri/Cargo.toml --lib`. Comprueba en una carpeta de prueba el paso de una beta a otra sin modificar los MIDI ni los JSON.
 

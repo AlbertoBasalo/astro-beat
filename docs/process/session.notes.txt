@@ -16,6 +16,7 @@ BLOCK
 
 LAST
 ----
+- R0001 cerrada. Modelo de AIDDbook 0.10.0 aplicado a las Features, las Specs activas y los documentos fundacionales. Los ID retirados se conservan en la Request.
 - Beta 2 publicada en GitHub. Verificados ZIP público, SHA-256, versión y arranque en Windows. Enlace directo actualizado en README.
 - Preparada 0.1.0-beta.2 en los manifiestos y el historial. Plan de publicación en S0014 y prueba en PRUEBA.txt. Sin paquete, tag ni publicación.
 - S0014 implementada y compilada sin ZIP. Comprobados canales, SHA-256, firma temporal, conservación de datos y recuperación. GitHub solo ofrece 0.1.0-beta.1.
