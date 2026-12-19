@@ -16,8 +16,13 @@
       </header>
       <section aria-labelledby="topics">
         <h2 id="topics">Mis temas</h2>
+        <input id="search" type="search" aria-label="Buscar por título o artista" placeholder="Buscar por título o artista" disabled />
         <p role="alert"></p>
         <div id="songs" aria-live="polite"></div>
+        <div id="repertoire" hidden>
+          <h3>Repertorio de BitMidi</h3>
+          <div id="results"></div>
+        </div>
       </section>
       <footer id="updates">
         <small></small>

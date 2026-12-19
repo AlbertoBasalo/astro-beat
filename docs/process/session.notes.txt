@@ -3,12 +3,10 @@ Notas de sesión
 
 NEXT
 ----
-- Preparar el buscador de Mis temas a partir del repertorio local y comprobar la descarga de MIDI.
+- Valorar la edición del repertorio portátil sin recompilar.
 - Comprobar la restauración de la caché en el próximo tag de publicación.
 - Configurar la clave de firma antes de distribuir la edición firmada.
 - Valorar en Surface la facilidad de Melody 2 de Modell y Strings de The Unknown Man.
-- Completar repertorio.json con los temas MIDI existentes y las URL de descarga de BitMidi.
-- Añadir al roadmap el catálogo curado de MIDI remotos consumido por la app y editable en local.
 - Registrar en Surface la sincronía, los fps y la racha máxima bajo 55 fps al 70 % y al 100 % para completar S0003R3.
 
 BLOCK
@@ -17,6 +15,7 @@ BLOCK
 
 LAST
 ----
+- Buscador local y repertorio de siete MIDI remotos. Probados Blade Runner y Chariots of Fire de Vangelis. Sin nueva publicación.
 - Insignias verificadas en GitHub. Corregida I0002 en el código para la próxima versión de Windows.
 - El usuario confirma que la actualización a beta 3 funciona en Surface. Insignias de versión, licencia y Windows x64 verificadas en el README.
 - Caché precargada en main. El paso de compilación bajó de 253 s a 110 s, con 5 s de restauración. Sin nueva publicación.

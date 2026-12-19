@@ -53,3 +53,4 @@
 20:06 INFO Actions 50526729415 y 50527255588 completadas sin publicar. Compilación sin caché 253 s. Restauración 5 s y compilación con caché 110 s. Pendiente medir el próximo tag.
 20:12 INFO El usuario confirma la actualización en Surface. Verificadas las tres insignias de Shields.io en el README. La versión incluye preliminares. La licencia se indica como MIT según LICENSE porque GitHub no la identifica automáticamente.
 20:15 INFO Verificadas las tres insignias en main. Resuelta I0002 al retirar PSModulePath solo del proceso hijo. Las dos pruebas de Rust pasan con la ruta limitada a los módulos de PowerShell 7.
+20:20 INFO S0016 verificada en Windows con descarga y reapertura de Oxygène y rechazo de Enola Gay. Comprobados los siete enlaces de descarga del repertorio. Blade Runner ofrece seis pistas y el segundo arreglo de Chariots of Fire dos. Pasaron 36 pruebas y la compilación web.

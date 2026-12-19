@@ -38,6 +38,8 @@ Mantener cada nota centrada sobre la tecla correspondiente. Reducir los elemento
 
 ### Controles
 
+En Mis temas, colocar el buscador antes de la lista. Separar las coincidencias locales de los resultados de BitMidi. Mostrar la fuente y el botón «Descargar y abrir» junto a cada resultado remoto.
+
 Durante la práctica, mantener visible el nombre de la pista elegida. Mostrar la velocidad en un botón sin deslizador.
 
 En el selector, indicar dificultad con círculos verdes, amarillos y naranjas. Incluir el nivel en el nombre accesible de cada opción. Durante la espera, mostrar solo los segundos en gris. En los tres últimos segundos, destacar la cifra y el borde superior del teclado con un pulso azul que se congela al pausar.

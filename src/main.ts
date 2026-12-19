@@ -7,12 +7,17 @@ import { startSession } from "./session";
 import { Practice } from "./midi";
 import "./style.css";
 import { setupUpdates } from "./updates";
+import { downloadSong, searchSongs, type Entry } from "./search";
 
 const main = document.querySelector("main")!;
 const button = document.querySelector<HTMLButtonElement>("#open")!;
-const picker = main.querySelector("input")!;
+const picker = main.querySelector<HTMLInputElement>('input[type="file"]')!;
 const error = main.querySelector('[role="alert"]')!;
 const list = document.querySelector<HTMLElement>("#songs")!;
+const search = document.querySelector<HTMLInputElement>("#search")!;
+const repertoire = document.querySelector<HTMLElement>("#repertoire")!;
+const results = document.querySelector<HTMLElement>("#results")!;
+let catalog: Recent[] = [];
 const library = new Library(files, warn);
 let busy = true;
 
@@ -42,23 +47,58 @@ function songButton(song: Recent) {
   return item;
 }
 
+function resultRow(entry: Entry) {
+  const row = document.createElement("div");
+  const source = document.createElement("a");
+  source.href = entry.paginaFuente;
+  source.target = "_blank";
+  source.rel = "noopener noreferrer";
+  source.textContent = "BitMidi ↗";
+  const label = document.createElement("span");
+  label.textContent = entry.titulo + " · " + entry.artista;
+  label.append(document.createElement("br"), source);
+  const download = document.createElement("button");
+  download.textContent = "Descargar y abrir";
+  download.onclick = async () => {
+    download.textContent = "Descargando…";
+    await openSong(entry);
+    download.textContent = "Descargar y abrir";
+  };
+  row.append(label, download);
+  return row;
+}
+
+function display(focus?: string) {
+  const { local, remote } = searchSongs(catalog, search.value);
+  const rows = local.map(songButton);
+  list.replaceChildren(...rows);
+  if (!rows.length) list.textContent = search.value.trim()
+    ? remote.length ? "No está en tu biblioteca." : "Sin resultados en la biblioteca ni en el repertorio."
+    : "Abre un MIDI o busca un tema para empezar.";
+  results.replaceChildren(...remote.map(resultRow));
+  repertoire.hidden = !remote.length;
+  if (focus) (rows[local.findIndex(s => s.archivo === focus)] ?? search).focus();
+}
+
+search.oninput = () => {
+  error.textContent = "";
+  display();
+};
+
 async function render(focus?: string) {
   try {
-    const songs = await library.catalog();
-    const rows = songs.map(songButton);
-    list.replaceChildren(...rows);
-    if (!rows.length) list.textContent = "Abre un MIDI para empezar tu biblioteca.";
-    if (focus) (rows[songs.findIndex(s => s.archivo === focus)] ?? button).focus();
+    catalog = await library.catalog();
   } catch {
     warn();
-    list.replaceChildren(...library.songs.map(songButton));
+    catalog = library.songs;
   }
+  display(focus);
 }
 
 setupUpdates(() => library.flush(), () => !busy && !main.hidden);
 library.init(loadSongs).then(() => render()).finally(() => {
   busy = false;
-  button.disabled = false;
+  button.disabled = search.disabled = false;
 });
 
 window.addEventListener("focus", () => {
@@ -72,13 +112,20 @@ picker.onchange = () => {
   if (file) void openSong(file);
 };
 
-async function openSong(source: File | Recent) {
+async function openSong(source: File | Recent | Entry) {
   if (busy) return;
   busy = true;
-  button.disabled = true;
-  list.inert = true;
+  button.disabled = search.disabled = true;
+  list.inert = repertoire.inert = true;
   error.textContent = "";
   try {
+    if ("url" in source) {
+      try { source = await downloadSong(source); }
+      catch {
+        error.textContent = "No se pudo descargar el tema de BitMidi. Comprueba la conexión o prueba otro tema.";
+        return;
+      }
+    }
     const name = source instanceof File ? source.name : source.archivo.slice(5);
     const data = source instanceof File ? await source.arrayBuffer() : (await files.read(source.archivo))?.slice().buffer;
     if (!data) throw Error("Falta el MIDI");
@@ -123,8 +170,8 @@ async function openSong(source: File | Recent) {
     error.textContent = "No se pudo leer el MIDI. Prueba con otro archivo .mid.";
     await render();
   } finally {
-    button.disabled = false;
-    list.inert = false;
+    button.disabled = search.disabled = false;
+    list.inert = repertoire.inert = false;
     busy = false;
   }
 }

@@ -38,11 +38,11 @@ El [Brief](docs/product/product.brief.md#alcance) define los límites del MVP.
 
 ### Buscar archivos MIDI por título o artista
 
-La primera mejora será un buscador en «Mis temas». El usuario podrá buscar una canción por título o artista, consultar la procedencia de cada resultado y elegir qué archivo descargar. Al importarlo, Astro-beat indicará qué pistas se pueden practicar con una mano. El tema quedará disponible sin conexión.
+En desarrollo, el buscador de Mis temas consulta la biblioteca y un [repertorio seleccionado](repertorio.json) por título o artista. El catálogo se edita en el proyecto y se incluye al compilar. Cada descarga conserva su fuente y se valida antes de importarla. Queda poder editar el catálogo de la carpeta portátil sin recompilar.
 
 ### Actualizar Astro-beat sin perder temas ni preferencias
 
-La edición personal permite buscar versiones en GitHub desde Mis temas y verificar la descarga con SHA-256. Queda validar la instalación entre dos versiones en Surface y configurar la firma de publicación.
+La edición personal permite buscar versiones en GitHub desde Mis temas y verificar la descarga con SHA-256. La actualización entre las betas 2 y 3 se probó en Surface. Queda configurar la firma de publicación.
 
 ## A futuro
 

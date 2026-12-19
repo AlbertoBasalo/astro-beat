@@ -52,5 +52,6 @@ Los escenarios definen lo que el usuario puede hacer y observar.
 - [Actualización](features/F0004.actualizacion.feature) para buscar e instalar versiones desde Mis temas.
 - [Publicación](features/F0005.publicacion.feature) para preparar el borrador de una versión portátil.
 - [Título de la ventana](features/F0006.titulo.feature) para identificar el tema durante la práctica.
+- [Buscador](features/F0007.buscador.feature) para localizar temas de la biblioteca y del repertorio por título o artista.
 
 Las restricciones comunes están en el [Blueprint](../programming/programming.blueprint.md#requisitos).

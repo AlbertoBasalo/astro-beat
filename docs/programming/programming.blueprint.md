@@ -26,6 +26,8 @@ Consulta la [especificación](specs/S0014.actualizacion.spec.md).
 
 ### Biblioteca de temas
 
+El [buscador](../../src/search.ts) combina los nombres locales con el [repertorio](../../repertorio.json) incluido al compilar. Cada entrada identifica su archivo, título, artista, URL de descarga y página de origen. Una URL vacía identifica un tema solo local. Al descargar se aplica el mismo lector y filtro de compatibilidad que al abrir un MIDI.
+
 La [biblioteca](../../src/library.ts) lee los archivos `.mid` del primer nivel de `midi/`.
 Actualiza la lista al abrir la ventana, recuperar el foco o volver de la práctica.
 Al importar, copia el archivo. Si el mismo nombre identifica otro contenido, añade un sufijo numérico.
