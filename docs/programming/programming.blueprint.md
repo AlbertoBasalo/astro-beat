@@ -4,13 +4,16 @@
 
 ## Arquitectura
 
-El [diagrama de arquitectura](architecture.diagram.md) muestra cómo se relacionan Tauri y la interfaz.
+Mantener la lógica del MVP en TypeScript, sin framework de interfaz ni código Rust propio. El [diagrama de arquitectura](architecture.diagram.md) muestra cómo se relacionan Tauri y la interfaz.
 
 ### Biblioteca de temas
 
 La [configuración portátil](specs/archive/S0010.configuracion.spec.md) sustituye el almacenamiento de [S0005](specs/archive/S0005.temas.spec.md). La [biblioteca](../../src/library.ts) enumera los MIDI de primer nivel al abrir o recuperar el foco y al volver de la práctica. [S0011](specs/archive/S0011.biblioteca.spec.md) conserva las selecciones sin límite de ocho en temas.json y las preferencias generales en config.json. Las rutas apuntan a copias en midi/. Las escrituras se serializan. Un error de lectura bloquea la sobrescritura del JSON afectado durante esa ejecución.
 
-En Windows, [archivos](../../src/files.ts) usa el plugin oficial de Tauri con [permisos acotados](../../src-tauri/capabilities/portable.json) junto al ejecutable. Los JSON se reemplazan desde temporales. En navegador se usa la carpeta portable de OPFS. Si falta el historial nuevo, [recents.ts](../../src/recents.ts) recupera los datos anteriores del origen actual. Consulta el [formato](../../README.md#configuración-portátil).
+En Windows, [archivos](../../src/files.ts) usa el plugin oficial de Tauri con [permisos acotados](../../src-tauri/capabilities/portable.json) junto al ejecutable. Los JSON se reemplazan desde temporales. En navegador se usa la carpeta portable de OPFS. Si falta el historial nuevo, [recents.ts](../../src/recents.ts) recupera los datos anteriores del origen actual.
+
+- `config.json` guarda la velocidad para temas nuevos (100, 90 o 70), el sonido (`midi` o `piano`) y la escucha (`elegida`, `otras`, `todas` o `silencio`).
+- `temas.json` guarda las preferencias de los temas abiertos con ruta relativa, fecha de último uso y, al elegir una pista, su número y velocidad. La velocidad del tema tiene prioridad sobre la general.
 
 ### Lectura de archivos MIDI
 
@@ -53,7 +56,7 @@ Validar el archivo y la pista antes de iniciar la sesión. La [mezcla](../../src
 
 ## Desarrollo local
 
-Comprobar el entorno con `bun --version`. La referencia inicial es Bun 1.4.5. Para compilar Tauri en Windows se necesitan Rust, Microsoft C++ Build Tools y WebView2. Seguir los [primeros pasos](../../README.md#primeros-pasos) y ejecutar `bun start`. Usar `bun run build` para compilar la interfaz. [Bun 1.4.5](https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5) · [Prerrequisitos de Tauri](https://v2.tauri.app/start/prerequisites/) · [Desarrollo con Tauri](https://v2.tauri.app/develop/).
+Comprobar el entorno con `bun --version`. La referencia inicial es Bun 1.4.5. Para compilar Tauri en Windows se necesitan Rust, Microsoft C++ Build Tools y WebView2. Seguir los [primeros pasos](../../README.md#desarrollo) y ejecutar `bun start`. Usar `bun run build` para compilar la interfaz. [Bun 1.4.5](https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5) · [Prerrequisitos de Tauri](https://v2.tauri.app/start/prerequisites/) · [Desarrollo con Tauri](https://v2.tauri.app/develop/).
 
 ## Requisitos
 
@@ -61,7 +64,7 @@ Consultar las [Specs](specs/) y su [archivo](specs/archive/). Usar la [plantilla
 
 ## Verificación
 
-Al incorporar código, ejecutar `bun check` para comprobar tipos y `bun test` con `bun:test` para probar la lectura y el motor. Cubrir archivos inválidos, selección en archivos multipista, pistas con notas solapadas, cambios de tempo del archivo, correspondencia nota-tecla, pausa, reinicio y los extremos de velocidad. [Tipos en Bun](https://bun.com/docs/runtime/check) · [Pruebas en Bun](https://bun.com/docs/test).
+Preferir las herramientas nativas de Bun siempre que cubran el caso. Al incorporar código, ejecutar `bun check` para comprobar tipos y `bun test` con `bun:test` para probar la lectura y el motor. Cubrir archivos inválidos, selección en archivos multipista, pistas con notas solapadas, cambios de tempo del archivo, correspondencia nota-tecla, pausa, reinicio y los extremos de velocidad. [Tipos en Bun](https://bun.com/docs/runtime/check) · [Pruebas en Bun](https://bun.com/docs/test).
 
 ## Distribución
 

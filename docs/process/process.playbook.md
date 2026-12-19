@@ -8,7 +8,9 @@ Dejar constancia del motivo de cada cambio, de su resultado y de cómo comprobar
 
 ## Documentación
 
-Consultar el [catálogo de AIDDbook](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) para elegir el tipo y la ruta. Adaptar las [plantillas v0.9.7](https://github.com/AIDDlabs/AIDDbook/tree/v0.9.7/examples/templates) al español. En proyectos existentes, presentar el plan y acordar la integración antes de fusionar plantillas. Conservar las decisiones locales.
+Redactar los documentos fundacionales en español. Crear solo los documentos necesarios y enlazarlos desde el documento fundacional correspondiente.
+
+Antes de añadir un documento, consultar el [catálogo de AIDDbook](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) para elegir el tipo y la ruta. Adaptar las [plantillas v0.9.7](https://github.com/AIDDlabs/AIDDbook/tree/v0.9.7/examples/templates) al español. En proyectos existentes, presentar el plan y acordar la integración antes de fusionar plantillas. Conservar las decisiones locales.
 
 Usar un título principal y una frase de propósito en cita. Si un documento supera las 100 líneas, dividirlo por temas y enlazar las partes. Los logs diarios y el historial de versiones pueden ser más largos.
 
@@ -18,7 +20,7 @@ Leer las [notas de sesión](session.notes.txt), consultar el [Brief](../product/
 
 ## Rutas de cambio
 
-Aplicar el [modelo de cambios](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/docs/aiddbot/change-model.md) con las preferencias de [Astro-beat](../../AGENTS.md). Usar **Spec-first** como ruta habitual. Usar **Spec-less** para cambios pequeños o arreglos por vibe coding. Seguir la ruta que indique el usuario cuando la especifique para un cambio.
+Aplicar el [modelo de cambios](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/docs/aiddbot/change-model.md). Seguir la ruta que indique el usuario. En su defecto, usar **Spec-first**, salvo para cambios pequeños o arreglos por vibe coding, que siguen **Spec-less**.
 
 - **Spec-first**. Antes de implementar, redactar una Spec temporal con el problema, la solución y la verificación. Tras verificar el resultado, archivar la Spec en `docs/programming/specs/archive/` al cerrar el cambio. Para una ampliación posterior, crear otra Spec y conservar la archivada como evidencia histórica. Guardar los escenarios de aceptación en archivos `.feature` bajo `docs/product/features/` y actualizarlos cuando evolucione el comportamiento que describen.
 - **Spec-less**. Acordar el resultado y verificarlo directamente. Registrar los avances tanto en las notas de sesión como en el log diario. Actualizar los archivos `.feature` afectados si el cambio modifica un comportamiento que ya describen.
@@ -47,7 +49,7 @@ Guardar cada avance coherente en un commit local con un mensaje descriptivo en e
 
 ## Release portátil en Windows
 
-Con el [entorno de desarrollo](../../README.md#primeros-pasos) preparado, cierra la copia de Astro-beat que esté ejecutándose desde la carpeta de compilación. Desde la raíz ejecuta un único comando.
+Con el [entorno de desarrollo](../../README.md#desarrollo) preparado, cierra la copia de Astro-beat que esté ejecutándose desde la carpeta de compilación. Desde la raíz ejecuta un único comando.
 
 ```powershell
 bun run release
