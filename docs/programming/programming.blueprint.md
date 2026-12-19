@@ -91,4 +91,6 @@ Comprueba la relación entre nota y tecla, la pausa, el reinicio y las velocidad
 
 ## Distribución
 
+La [clave de caché](../../scripts/cargo-cache.ts) depende del compilador, la plataforma y los manifiestos de Cargo. Ignora la versión de Astro-beat. Solo `main` guarda la caché después de retirar los artefactos de la aplicación. Los tags reutilizan las dependencias y compilan la aplicación con los archivos del tag.
+
 Sigue el [Playbook](../process/process.playbook.md#release-portátil-en-windows) para generar el ZIP de Windows x64 y verificar [S0008](specs/S0008.release.spec.md).

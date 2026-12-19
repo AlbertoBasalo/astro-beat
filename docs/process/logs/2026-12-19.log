@@ -49,3 +49,5 @@
 19:52 WARN Publicada la beta 3 preliminar Windows x64. Actions 50525509332. ZIP y SHA-256 públicos verificados. CCD667C28F3CFDD005AD07D22E9D9E2E28793DFB319920A28EF12656BF686843.
 19:53 ERROR La ruta de módulos heredada de PowerShell 7 impide resolver Get-FileHash en Windows PowerShell al iniciar la beta 2 desde esa terminal.
 19:55 INFO Repetida la prueba sin heredar PSModulePath. Cancelación, reinicio, binario de beta 3 y título correctos. Los hashes de ambos JSON y dos MIDI coinciden antes y después. Pendiente Surface.
+19:57 INFO S0008R3 implementada en main. Las betas 2 y 3 comparten la clave de dependencias. Pasaron 32 pruebas.
+20:06 INFO Actions 50526729415 y 50527255588 completadas sin publicar. Compilación sin caché 253 s. Restauración 5 s y compilación con caché 110 s. Pendiente medir el próximo tag.

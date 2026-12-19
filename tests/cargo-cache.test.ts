@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { cacheKey } from "../scripts/cargo-cache";
 
-test("la caché sobrevive al cambio de beta y distingue dependencias y compilador", () => {
+test("S0008R3 la caché sobrevive al cambio de beta y distingue dependencias y compilador", () => {
   const key = (version: string, dep = "1", rust = "rustc 1") => {
     const app = 'name = "astro-beat"\nversion = "' + version + '"';
     return cacheKey(rust, "[package]\n" + app, '[[package]]\n' + app + '\n[[package]]\nname = "tauri"\nversion = "' + dep + '"');

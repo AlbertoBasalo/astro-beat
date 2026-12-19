@@ -60,6 +60,10 @@ Comprueba el estado final. Publica en remoto solo a petición del usuario.
 
 ## Release portátil en Windows
 
+El [flujo de GitHub Actions](../../.github/workflows/release.yml) precarga las dependencias de Rust desde `main` al cambiar los manifiestos de Cargo, el cálculo de la clave o el propio flujo. Si cambian las dependencias, espera a que termine la precarga antes de enviar el tag para aprovecharla. Sin caché, la publicación compila desde cero.
+
+Para comprobar la caché sin publicar, ejecuta «Release portátil» manualmente sobre `main`. Revisa «Recuperar dependencias de Rust» y «Compilar sin publicar». Solo el envío de un tag `v*` prepara el ZIP y el borrador.
+
 El [escenario de publicación](../product/features/F0005.publicacion.feature) define el resultado del envío del tag. Comprueba las restricciones de la [distribución](../programming/specs/S0008.release.spec.md#verificación) antes de publicar.
 
 Para comprobar el actualizador, ejecuta `powershell.exe -NoProfile -File tests/update.ps1` y `cargo test --manifest-path src-tauri/Cargo.toml --lib`. Comprueba en una carpeta de prueba el paso de una beta a otra sin modificar los MIDI ni los JSON.
