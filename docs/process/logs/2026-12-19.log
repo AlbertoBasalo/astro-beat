@@ -21,3 +21,4 @@
 11:28 INFO Retirado Equinox V por la separación de pistas. Tres ejemplos restantes, 23 pruebas correctas. El ZIP anterior solo incluía Oxygen IV.
 11:30 INFO S0008. Beta 0.1.0-beta.1 para Windows x64 con Primer vuelo, 30 notas compatibles. bun run release, seis archivos, arranque extraído y creación de JSON verificados. SHA256 local C4A140D14AD9CA05A38F894E3B0F86A660F9579EC7E54E4DCFFDD6806D281C1E. S0003R3 pendiente para la estable.
 11:34 WARN Publicada v0.1.0-beta.1 para Windows x64. GitHub Actions 50476483263 correcto. ZIP del borrador extraído, seis archivos, arranque y JSON comprobados. Descarga pública sin autenticación verificada con SHA256 8048016B2F1247F5149C494C45731CBB7C5CA312B40462ECBE7901C2D76D783E. Pendiente S0003R3.
+11:55 INFO README y notas públicas de la beta con enlaces a tres MIDI opcionales de BitMidi. Descargas anónimas verificadas por SHA-256, 92 enlaces locales comprobados. El ZIP conserva solo Primer vuelo como MIDI.

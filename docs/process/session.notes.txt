@@ -7,11 +7,11 @@ NEXT
 
 BLOCK
 -----
-- Versión estable pendiente de validar en Surface. Oxygen IV queda fuera de las descargas hasta confirmar sus permisos.
+- Versión estable pendiente de validar en Surface. Los MIDI de BitMidi se mantienen fuera del ZIP. Sus permisos de redistribución siguen sin confirmar.
 
 LAST
 ----
-- Equinox V retirado de los ejemplos y de la copia local de release.
+- README y beta con descargas individuales de los tres MIDI de BitMidi. Archivos comprobados por SHA-256.
 - Publicada v0.1.0-beta.1 para Windows x64 con Primer vuelo. Comprobados el arranque del ZIP de GitHub y la descarga pública.
 
 QUESTION

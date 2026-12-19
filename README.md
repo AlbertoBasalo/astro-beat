@@ -6,6 +6,8 @@
 
 [Descargar Astro-beat 0.1.0 beta 1 para Windows x64](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.1/Astro-beat-0.1.0-beta.1-windows-x64.zip) · [Otras versiones](https://github.com/AlbertoBasalo/astro-beat/releases). Descarga el ZIP de Windows, extráelo y abre `astro-beat.exe`. Requiere WebView2. Consulta el [historial de cambios](CHANGELOG.md).
 
+[Descargar temas MIDI opcionales](#temas-midi)
+
 ## Practicar una melodía
 
 1. Pulsa un tema en **Mis temas** o usa **Abrir MIDI**. La práctica empieza en pausa. Elige en **Pista** una melodía sin notas solapadas.
@@ -15,13 +17,21 @@
 
 ## Temas MIDI
 
-Guarda los ejemplos en `midi/` con el formato `tema.autor.mid`. Usa minúsculas sin tildes, números y guiones entre palabras. Mantén el mismo identificador para cada autor. Por ejemplo, `oxygen-iv.jmj-jarre.mid`. Anota la procedencia y las condiciones de distribución de cada arreglo antes de incluirlo en una descarga. La aplicación puede abrir archivos con otros nombres.
+Estos tres archivos se descargaron de [BitMidi](https://bitmidi.com/) y se renombraron para Astro-beat. Puedes descargarlos por separado desde GitHub. El ZIP de la aplicación solo incluye **Primer vuelo**. Los arreglos de terceros conservan sus propios derechos y quedan fuera de la licencia MIT del proyecto.
 
-El ZIP incluye [Primer vuelo](midi/primer-vuelo.astro-beat.mid), una melodía original de 30 notas en una sola pista bajo la licencia MIT del proyecto. Los otros tres MIDI del repositorio se descargaron de [BitMidi](https://bitmidi.com/).
+| Tema | Artista | Descarga |
+| --- | --- | --- |
+| Oxygen IV | Jean-Michel Jarre | [Descargar Oxygen IV (.mid)](https://github.com/AlbertoBasalo/astro-beat/raw/refs/heads/main/midi/oxygen-iv.jmj-jarre.mid) |
+| Modell | Kraftwerk | [Descargar Modell (.mid)](https://github.com/AlbertoBasalo/astro-beat/raw/refs/heads/main/midi/modell.kraftwerk.mid) |
+| The Unknown Man | Vangelis | [Descargar The Unknown Man (.mid)](https://github.com/AlbertoBasalo/astro-beat/raw/refs/heads/main/midi/the-unknown-man.vangelis.mid) |
 
-- [Modell](midi/modell.kraftwerk.mid) · Kraftwerk
-- [Oxygen IV](midi/oxygen-iv.jmj-jarre.mid) · Jean-Michel Jarre
-- [The Unknown Man](midi/the-unknown-man.vangelis.mid) · Vangelis
+En **Mis temas**, pulsa **Abrir MIDI** y elige el archivo en **Descargas**. Astro-beat lo copia a tu biblioteca. Si descargas varios, puedes guardarlos directamente en la carpeta `midi` junto a `astro-beat.exe`. Al volver a la ventana de Astro-beat, aparecerán en **Mis temas**.
+
+[Primer vuelo](midi/primer-vuelo.astro-beat.mid) es una melodía original de 30 notas en una sola pista bajo la licencia MIT del proyecto.
+
+### Nombres de archivo
+
+Para que la biblioteca separe título y autor, usa `tema.autor.mid`, por ejemplo `oxygen-iv.jmj-jarre.mid`. En el repositorio usamos minúsculas sin tildes, números y guiones entre palabras. La aplicación también abre archivos con otros nombres. Documenta el origen y los permisos de cada arreglo antes de incorporarlo al paquete.
 
 ## Configuración portátil
 

@@ -30,6 +30,6 @@ La [barra lateral](docs/programming/specs/archive/S0004.barra.spec.md) permite s
 
 En Surface, el usuario confirmó que los controles táctiles funcionan bien y que pudo seguir la melodía con el teclado físico. Queda registrar la sincronía y la cadencia al 70 % y al 100 % según la [guía de prueba](docs/process/PRUEBA.txt) de [S0003](docs/programming/specs/S0003.surface.spec.md).
 
-La [beta para Windows x64](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0-beta.1) ya está publicada según [S0008](docs/programming/specs/S0008.release.spec.md). Falta la validación en Surface antes de publicar la versión estable. La beta incluye solo el ejercicio original Primer vuelo. Oxygen IV queda fuera mientras no se confirme el permiso de redistribución.
+La [beta para Windows x64](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0-beta.1) ya está publicada según [S0008](docs/programming/specs/S0008.release.spec.md). Falta la validación en Surface antes de publicar la versión estable. La beta incluye solo el ejercicio original Primer vuelo. Los [temas de BitMidi](README.md#temas-midi) se descargan por separado desde GitHub.
 
 El [Brief](docs/product/product.brief.md#alcance) define los límites del MVP.
