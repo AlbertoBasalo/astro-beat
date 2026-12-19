@@ -14,3 +14,4 @@
 10:38 INFO S0008. ZIP 0.1.0 Windows x64 con Oxygene y seis archivos verificados. SHA256 4818E98062994C0F0DDABADF866C0CD548FD17442B80EB99E63227178ECE3351. Probadas versión beta y discrepancia de tag. Pendientes GitHub y Surface.
 10:49 INFO Retirados Orbita y los cuatro MIDI de S0001. Las pruebas generan sus propios casos. Tipos, 18 pruebas y 71 enlaces correctos. Cuatro de los seis temas locales ofrecen pistas compatibles.
 10:55 INFO S0009 verificada con 19 pruebas y Edge. ZIP 0.1.0 Windows x64 actualizado, seis archivos verificados. SHA256 323F09AA39A31BFC8C0AD87652DFCB8FD0B56F89A1DDDC19784A04FE48BDA4C5.
+11:05 INFO S0009 aceptada. S0010 verificada con 21 pruebas, escritura nativa, arranque del ZIP y recarga en Edge. Windows x64 0.1.0 SHA256 2EB9C5D36DEC8FDDE6D299BB587BA112A635532BCCF70A9D84E0651AD3D3629C. Pendiente el traslado a Surface.

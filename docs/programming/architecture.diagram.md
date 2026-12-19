@@ -14,6 +14,7 @@ flowchart TD
   T --> E["astro-beat.exe"]
   E --> W["Ventana con WebView2"]
   D -->|Solo en desarrollo| W
+  W <-->|Plugin de archivos| P["config.json, temas.json y midi/ junto al ejecutable"]
   M["Archivo MIDI local"] -->|Lo elige el usuario| W
 ```
 

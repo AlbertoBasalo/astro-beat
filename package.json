@@ -26,6 +26,8 @@
     "vite": "8.4.2"
   },
   "dependencies": {
+    "@tauri-apps/api": "2",
+    "@tauri-apps/plugin-fs": "2",
     "webaudio-tinysynth": "1.1.3"
   }
 }

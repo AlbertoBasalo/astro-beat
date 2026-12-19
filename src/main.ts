@@ -1,11 +1,21 @@
-import { decode, encode, loadSongs, remember, saveSongs, type Song } from "./recents";
+import { loadSongs } from "./recents";
+import { files } from "./files";
+import { importMidi, Library, type Recent } from "./library";
 import { startSession } from "./session";
 import "./style.css";
 import { Practice } from "./midi";
 
 const practice = new Practice();
 const launch = document.querySelector<HTMLButtonElement>("#practice")!;
-launch.onclick = () => startSession(practice, () => {
+launch.onclick = () => startSession(practice, library.config, active?.velocidad, (change) => {
+  if (change) {
+    Object.assign(library.config, change);
+    void library.saveConfig();
+    if (!change.velocidad) return;
+    if (active) active.velocidad = change.velocidad;
+  }
+  saveSelection();
+}, () => {
   renderTracks();
   launch.focus();
 });
@@ -16,14 +26,28 @@ const list = document.querySelector('[role="radiogroup"]')!;
 const message = document.querySelector('[role="status"]')!;
 
 const recent = document.querySelector<HTMLElement>("#recent")!;
-let songs: Song[] = [];
+let active: Recent | undefined;
+function warn() {
+  const text = "No se pudo leer o guardar el historial o la configuración. Comprueba los archivos y los permisos de la carpeta.";
+  error.textContent = text;
+  if (document.querySelector("main")!.hidden) document.querySelector("#session p")!.textContent = text;
+}
+const library = new Library(files, warn);
 
-function renderSongs(active?: Song) {
+function saveSelection() {
+  if (!active || practice.selected === null) return;
+  active.pista = practice.selected + 1;
+  active.velocidad ??= library.config.velocidad;
+  void library.saveHistory();
+}
+
+function renderSongs(active?: Recent) {
   recent.replaceChildren();
+  const songs = library.songs;
   if (!songs.length) recent.textContent = "Aquí aparecerán los últimos temas que abras.";
   for (const song of songs) {
     const item = document.createElement("button");
-    item.textContent = (song === active ? "✓ " : "") + song.name;
+    item.textContent = (song === active ? "✓ " : "") + song.archivo.slice(5);
     item.setAttribute("aria-pressed", String(song === active));
     item.onclick = () => openSong(song);
     recent.append(item);
@@ -31,11 +55,7 @@ function renderSongs(active?: Song) {
   if (active) recent.scrollLeft = 0;
 }
 
-loadSongs().then(items => {
-  songs = items;
-}).catch(() => {
-  error.textContent = "No se pudo recuperar el historial. Puedes abrir un MIDI.";
-}).finally(() => {
+library.init(loadSongs).finally(() => {
   renderSongs();
   button.disabled = false;
 });
@@ -47,22 +67,26 @@ picker.onchange = () => {
   if (file) void openSong(file);
 };
 
-async function openSong(source: File | Song) {
+async function openSong(source: File | Recent) {
   button.disabled = true;
   recent.inert = true;
   error.textContent = "";
   try {
-    const data = source instanceof File ? await source.arrayBuffer() : decode(source);
-    await practice.open({ name: source.name, arrayBuffer: async () => data });
-    renderTracks();
+    const name = source instanceof File ? source.name : source.archivo.slice(5);
+    const data = source instanceof File ? await source.arrayBuffer() : (await files.read(source.archivo))?.slice().buffer;
+    if (!data) throw Error("Falta el MIDI");
+    await practice.open({ name, arrayBuffer: async () => data });
+    active = undefined;
     try {
-      const song = source instanceof File ? encode(source.name, data) : source;
-      songs = remember(songs, song);
-      renderSongs(song);
-      await saveSongs(songs);
+      const path = source instanceof File ? await importMidi(files, name, new Uint8Array(data)) : source.archivo;
+      active = library.touch(path);
+      if (active.pista) practice.select(active.pista - 1);
+      await library.saveHistory();
     } catch {
-      error.textContent = "No se pudo guardar el historial. Puedes seguir practicando.";
+      warn();
     }
+    renderTracks();
+    renderSongs(active);
   } catch {
     error.textContent = "No se pudo leer el MIDI. Prueba con otro archivo .mid.";
   } finally {
@@ -99,6 +123,7 @@ function renderTracks() {
     if (radio.checked) showSelection();
     radio.onchange = () => {
       practice.select(index);
+      saveSelection();
       showSelection();
     };
     row.append(radio, title, detail);

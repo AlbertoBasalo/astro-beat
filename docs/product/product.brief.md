@@ -27,6 +27,7 @@ Consulta el [Roadmap del MVP](../../ROADMAP.md) para ver el orden de los hitos.
 ### Incluido
 
 - Abrir un archivo `.mid` desde disco o recuperar uno de los ocho temas recientes. Elegir una sola pista entre las compatibles, con una nota cada vez. Cambiar de pista durante la práctica sin perder la posición.
+- Recordar la pista y la velocidad de cada tema reciente. Conservar las preferencias de sonido, escucha y velocidad para temas nuevos al trasladar la carpeta portátil.
 - Teclado dibujado en la parte inferior y notas que caen hacia la tecla correspondiente.
 - Controles para reproducir, pausar, reiniciar y ajustar la velocidad al 70 %, 90 % o 100 % del tempo original.
 - Escuchar la pista elegida, las demás o todas con los instrumentos MIDI o con piano. Permitir silenciar el audio. La guía muestra solo la elegida.

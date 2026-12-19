@@ -1,3 +1,4 @@
+import { listening, type Preferences } from "./library";
 import { Cadence } from "./cadence";
 import { modes, type Mode, createMix } from "./mix";
 import type { Practice } from "./midi";
@@ -10,9 +11,14 @@ const library = document.querySelector("main")!;
 const play = document.querySelector<HTMLButtonElement>("#play")!;
 const speed = document.querySelector<HTMLButtonElement>("#cycle")!;
 const audio = new Playback();
-let muted = false;
 
-export function startSession(practice: Practice, back: () => void) {
+export function startSession(
+  practice: Practice, config: Preferences, rate: number | undefined,
+  save: (change?: Partial<Preferences>) => void, back: () => void
+) {
+  let muted = false;
+  speed.value = String(rate ?? config.velocidad);
+  speed.querySelector("output")!.textContent = speed.value + " %";
   let song = createMix(practice.tracks, practice.selected!);
   library.hidden = true;
   screen.hidden = false;
@@ -89,10 +95,12 @@ export function startSession(practice: Practice, back: () => void) {
   }
 
   const sound = screen.querySelector<HTMLSelectElement>("#instrument select")!;
+  sound.value = config.sonido;
   audio.useMidi = sound.value === "midi";
   sound.onchange = () => {
     player.update(performance.now());
     audio.useMidi = sound.value === "midi";
+    save({ sonido: audio.useMidi ? "midi" : "piano" });
     refresh();
   };
 
@@ -117,6 +125,7 @@ export function startSession(practice: Practice, back: () => void) {
     speed.querySelector("output")!.textContent = speed.value + " %";
     meter = new Cadence();
     player.speed(Number(speed.value) / 100, performance.now());
+    save({ velocidad: Number(speed.value) });
     refresh();
   };
   const mix = screen.querySelector<HTMLButtonElement>("#mix")!;
@@ -127,9 +136,10 @@ export function startSession(practice: Practice, back: () => void) {
     mix.querySelector("span")!.textContent = mode;
     mix.querySelector("small")!.hidden = mode !== "Todas las demás" || song.audio[mode].length > 0;
   }
-  setMode(muted ? "Silenciado" : "Solo la elegida");
+  setMode(listening[config.escucha]);
   select.onchange = () => {
     practice.select(Number(select.value));
+    save();
     song = createMix(practice.tracks, practice.selected!);
     player.notes = song.melody;
     draw = guide(canvas, player);
@@ -144,6 +154,8 @@ export function startSession(practice: Practice, back: () => void) {
   mix.onclick = async () => {
     const wasMuted = muted;
     setMode(modes[(modes.indexOf(mode) + 1) % modes.length]!);
+    const keys = Object.keys(listening) as Preferences["escucha"][];
+    save({ escucha: keys.find(key => listening[key] === mode)! });
     if (wasMuted && !muted && player.running) await enable();
     if (closed) return;
     player.update(performance.now());

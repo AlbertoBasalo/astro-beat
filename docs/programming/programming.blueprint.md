@@ -8,7 +8,9 @@ El [diagrama de arquitectura](architecture.diagram.md) muestra cómo se relacion
 
 ### Temas recientes
 
-[Temas recientes](specs/archive/S0005.temas.spec.md) usa [recents.ts](../../src/recents.ts) para guardar hasta ocho copias MIDI en Base64 con su nombre en temas.json, dentro del sistema de archivos privado del origen (OPFS). Reabrir una copia conserva el contenido de la última importación. Para incorporar cambios del original hay que abrirlo desde disco. Si falla el almacenamiento se puede seguir practicando.
+La [configuración portátil](specs/archive/S0010.configuracion.spec.md) sustituye el almacenamiento de [S0005](specs/archive/S0005.temas.spec.md). La [biblioteca](../../src/library.ts) conserva hasta ocho temas en temas.json y las preferencias generales en config.json. Las rutas apuntan a copias en midi/. Las escrituras se serializan. Un error de lectura bloquea la sobrescritura del JSON afectado durante esa ejecución.
+
+En Windows, [archivos](../../src/files.ts) usa el plugin oficial de Tauri con [permisos acotados](../../src-tauri/capabilities/portable.json) junto al ejecutable. Los JSON se reemplazan desde temporales. En navegador se usa la carpeta portable de OPFS. Si falta el historial nuevo, [recents.ts](../../src/recents.ts) recupera los datos anteriores del origen actual. Consulta el [formato](../../README.md#configuración-portátil).
 
 ### Lectura de archivos MIDI
 
@@ -37,7 +39,7 @@ El [selector](../../src/session.ts) alterna entre 100 %, 90 % y 70 %. El [motor]
 ### Ventana de escritorio
 
 - Responsabilidad. Abrir la interfaz en una ventana y gestionar su ciclo de vida.
-- Entorno. Tauri 2 con WebView2 en Windows. El MVP conserva el arranque en Rust generado por la plantilla, sin lógica de aplicación ni comandos Rust propios. [Creación de proyectos Tauri](https://v2.tauri.app/start/create-project/) · [Tauri con Vite](https://v2.tauri.app/start/frontend/vite/).
+- Entorno. Tauri 2 con WebView2 en Windows. El MVP registra el plugin oficial de archivos en el arranque de Tauri, sin lógica de aplicación ni comandos Rust propios. [Creación de proyectos Tauri](https://v2.tauri.app/start/create-project/) · [Tauri con Vite](https://v2.tauri.app/start/frontend/vite/).
 
 ### Instrumentos MIDI, piano y silencio
 

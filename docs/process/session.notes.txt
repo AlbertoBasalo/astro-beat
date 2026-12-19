@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- Se puede comparar pistas durante la práctica. ZIP actualizado y 19 pruebas superadas.
+- S0009 aceptada. S0010 guarda preferencias e historial junto al ejecutable. ZIP actualizado y 21 pruebas superadas.
 
 QUESTION
 --------

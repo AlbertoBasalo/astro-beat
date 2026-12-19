@@ -37,7 +37,7 @@ Característica: Abrir un MIDI local y elegir una pista
   @SC0005 @S0001R6
   Escenario: Sustituir el archivo abierto
     Dado que tengo "practica.mid" abierto con una pista seleccionada
-    Cuando abro correctamente "otra-melodia.mid"
+    Cuando abro por primera vez "otra-melodia.mid"
     Entonces se muestran las pistas de "otra-melodia.mid"
     Y ninguna pista queda seleccionada
 
@@ -54,3 +54,15 @@ Característica: Abrir un MIDI local y elegir una pista
     Cuando reinicio la aplicación y elijo "uno.mid" en recientes
     Entonces veo sus pistas compatibles sin buscar el archivo
     Y "uno.mid" aparece una sola vez al principio del historial
+
+  @S0010R1 @S0010R2
+  Escenario: Recuperar preferencias al trasladar la carpeta portátil
+    Dado que elegí la pista 3 al 70 % y después practiqué otro tema al 90 %
+    Cuando abro la copia de la carpeta completa y recupero el primer tema
+    Entonces aparece seleccionada la pista 3 y la práctica empieza al 70 %
+    Y se conservan el sonido y el modo de escucha generales
+
+  @S0010R3
+  Escenario: Practicar sin permiso de escritura
+    Cuando abro un MIDI en una carpeta portátil de solo lectura
+    Entonces puedo practicar y veo que los cambios no se han guardado

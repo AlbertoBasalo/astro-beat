@@ -1,0 +1,22 @@
+{
+  "identifier": "portable",
+  "windows": ["main"],
+  "permissions": [
+    "fs:allow-exists",
+    "fs:allow-read-file",
+    "fs:allow-write-file",
+    "fs:allow-mkdir",
+    "fs:allow-rename",
+    {
+      "identifier": "fs:scope",
+      "allow": [
+        { "path": "$RESOURCE/config.json" },
+        { "path": "$RESOURCE/config.json.tmp" },
+        { "path": "$RESOURCE/temas.json" },
+        { "path": "$RESOURCE/temas.json.tmp" },
+        { "path": "$RESOURCE/midi" },
+        { "path": "$RESOURCE/midi/*.mid" }
+      ]
+    }
+  ]
+}
