@@ -19,6 +19,17 @@
         <p role="alert"></p>
         <div id="songs" aria-live="polite"></div>
       </section>
+      <footer id="updates">
+        <small></small>
+        <button>Buscar actualizaciones</button>
+        <p role="status"></p>
+        <dialog aria-labelledby="update-title">
+          <h2 id="update-title"></h2>
+          <p>Astro-beat descargará la actualización y se reiniciará. Se conservarán tus temas y preferencias.</p>
+          <button id="cancel" autofocus>Cancelar</button>
+          <button id="install">Actualizar y reiniciar</button>
+        </dialog>
+      </footer>
     </main>
     <article id="session" hidden>
       <aside aria-label="Controles de práctica">

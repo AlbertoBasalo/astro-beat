@@ -44,6 +44,8 @@ Aplica el [sistema de diseño](DESIGN.md) a las dos pantallas.
 
 ## Comportamiento
 
+Desde Mis temas se puede [buscar una actualización](features/F0004.actualizacion.feature) de forma manual. Una versión estable ofrece estables posteriores. Una beta también ofrece betas posteriores. Solo la aplicación portátil de Windows x64 permite aceptar la instalación y reiniciar.
+
 La guía muestra solo la pista elegida. Cada nota llega a su tecla cuando toca pulsarla.
 La pausa y el cambio de pista conservan la posición. Reiniciar devuelve el tema al inicio en pausa.
 El audio y la guía avanzan juntos hasta el final de la última nota válida del tema.

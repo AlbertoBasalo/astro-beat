@@ -12,6 +12,7 @@ crate-type = ["staticlib", "cdylib", "rlib"]
 tauri-build = { version = "2", features = [] }
 
 [dependencies]
+semver = "1"
 tauri = { version = "2", features = [] }
 tauri-plugin-fs = "2"
 

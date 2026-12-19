@@ -134,3 +134,12 @@ main [role=alert]:empty { display: none; }
   #instrument { padding-block: 2px; }
   #cadence { font-size: 12px; }
 }
+#updates { margin-top: 2rem; text-align: center; }
+#updates > small { display: block; margin: 0 0 .4rem; text-align: center; }
+#updates > button, #cancel { background: #142945; color: #b7d8ff; }
+#updates button { min-height: 48px; font-size: 16px; }
+#updates button:disabled { opacity: .7; cursor: wait; }
+#updates dialog { width: min(80vw, 430px); background: #101f36; color: #eaf4ff; border: 1px solid #344964; border-radius: 16px; padding: 1.5rem; }
+#updates dialog::backdrop { background: #040911cc; }
+#updates dialog h2 { margin: 0; }
+#updates dialog button { margin: .2rem; }

@@ -28,6 +28,8 @@ Astro-beat guarda tus canciones en `midi/` y recuerda la pista y la velocidad de
 
 ## Desarrollo
 
+En la versión de desarrollo, **Buscar actualizaciones** consulta GitHub al pulsarlo. El navegador permite consultar versiones. El ejecutable portátil de Windows x64 permite instalarlas tras confirmar. La edición personal comprueba la suma SHA-256 publicada junto al ZIP. Esta comprobación detecta daños, pero no identifica al editor. La primera instalación del actualizador requiere sustituir manualmente la versión anterior.
+
 Para desarrollar en Windows, instala [Bun](https://bun.com/docs/installation) y los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/). Ejecuta `bun install --frozen-lockfile`, luego `bun start`. Comprueba los tipos y las pruebas con `bun run verify`.
 
 [Producto](docs/product/product.brief.md) · [Roadmap](ROADMAP.md) · [Diseño](docs/product/DESIGN.md) · [Arquitectura](docs/programming/programming.blueprint.md) · [Desarrollo y publicación](docs/process/process.playbook.md)

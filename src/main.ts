@@ -4,6 +4,7 @@ import { describe, firstPlayable, importMidi, Library, type Recent } from "./lib
 import { startSession } from "./session";
 import { Practice } from "./midi";
 import "./style.css";
+import { setupUpdates } from "./updates";
 
 const main = document.querySelector("main")!;
 const button = document.querySelector<HTMLButtonElement>("#open")!;
@@ -47,6 +48,7 @@ async function render(focus?: string) {
   }
 }
 
+setupUpdates(() => library.flush(), () => !busy && !main.hidden);
 library.init(loadSongs).then(() => render()).finally(() => {
   busy = false;
   button.disabled = false;

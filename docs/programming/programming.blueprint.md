@@ -5,8 +5,14 @@
 ## Arquitectura
 
 Tauri 2 abre la interfaz en WebView2 para Windows. Vite compila el HTML, el CSS y el TypeScript.
-Mantén la lógica del MVP en TypeScript. No añadas un framework de interfaz ni código Rust propio.
+Mantén la lógica del MVP en TypeScript sin framework de interfaz. La actualización portátil añade un puente nativo limitado al reinicio y la preparación del proceso externo.
 El [diagrama de arquitectura](architecture.diagram.md) muestra el arranque y la distribución.
+
+### Actualización de Windows
+
+La [consulta](../../src/updates.ts) compara hasta cien publicaciones de GitHub con la versión instalada. El [puente de Windows](../../src-tauri/src/updates.rs) comprueba el canal y la versión de nuevo. Solo se habilita en compilaciones de distribución x64.
+El [script integrado](../../scripts/update.ps1) descarga en una carpeta temporal junto al ejecutable y verifica el paquete antes de extraer. El modo personal compara SHA-256 y nombre. Con clave pública exige firma. El script avisa al proceso principal, espera su salida y reemplaza solo los cinco archivos de la aplicación. Conserva una copia para deshacer cambios si falla la sustitución.
+Consulta la [especificación](specs/S0014.actualizacion.spec.md).
 
 ### Biblioteca de temas
 

@@ -19,12 +19,25 @@ jobs:
       - run: bun scripts/version.ts --check "$env:GITHUB_REF_NAME"
       - run: bun install --frozen-lockfile
       - run: bun run release
+      - name: Firmar la actualización si hay clave configurada
+        shell: pwsh
+        env:
+          ASTRO_SIGNING_KEY: ${{ secrets.ASTRO_SIGNING_KEY }}
+        run: |
+          $version = $env:GITHUB_REF_NAME.Substring(1)
+          $file = "src-tauri/target/release/Astro-beat-$version-windows-x64.zip"
+          if ($env:ASTRO_SIGNING_KEY) {
+            ./scripts/sign-update.ps1 -File $file -Version $version
+          } elseif ((Get-Content -Raw src-tauri/update-public.xml).Trim().StartsWith('<RSAKeyValue>')) {
+            throw 'Falta ASTRO_SIGNING_KEY'
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: windows-x64
           if-no-files-found: error
           path: |
             src-tauri/target/release/Astro-beat-*-windows-x64.zip
+            src-tauri/target/release/Astro-beat-*-windows-x64.zip.sig
             src-tauri/target/release/SHA256SUMS.txt
 
   draft:
@@ -43,6 +56,9 @@ jobs:
           sha256sum --check SHA256SUMS.txt
           flags=(--draft --verify-tag --generate-notes)
           if [[ "$GITHUB_REF_NAME" == *-* ]]; then flags+=(--prerelease); fi
+          zip="Astro-beat-${GITHUB_REF_NAME#v}-windows-x64.zip"
+          files=("$zip" SHA256SUMS.txt)
+          if [[ -f "$zip.sig" ]]; then files+=("$zip.sig"); fi
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
             --title "Astro-beat $GITHUB_REF_NAME" "${flags[@]}" \
-            "Astro-beat-${GITHUB_REF_NAME#v}-windows-x64.zip" SHA256SUMS.txt
+            "${files[@]}"

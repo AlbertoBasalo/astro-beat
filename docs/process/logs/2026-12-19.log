@@ -35,3 +35,7 @@
 18:56 INFO Verificados tipos, 28 pruebas, compilación web y dos esperas en Edge. Corregido el ID repetido de la recomendación de pistas.
 19:01 INFO Contador discreto hasta los tres segundos finales. Verificados Edge, compilación web y 28 pruebas.
 19:03 INFO Cierre local de S0012 y S0013. Revisados enlaces, identificadores y escenarios. Verificados tipos, 28 pruebas y compilación web. Sin nuevo ZIP ni publicación. Pendiente prueba en Surface.
+19:06 INFO Iniciada S0014 para actualizar la carpeta portátil sin cambiar datos personales.
+19:12 ERROR Detectado y corregido el fallo de restauración de File.Replace con ruta nula en Windows PowerShell.
+19:13 INFO Acordados SHA-256 para uso personal y firma obligatoria cuando se integre la clave pública. Las betas admiten betas y estables.
+19:15 INFO Verificados Edge, API de GitHub, enlaces, escenarios, 30 pruebas de Bun, prueba Rust, PowerShell y compilación de escritorio. Pendiente instalar entre dos versiones reales en Surface. Sin ZIP ni publicación.

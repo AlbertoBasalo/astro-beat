@@ -42,9 +42,7 @@ La primera mejora será un buscador en «Mis temas». El usuario podrá buscar u
 
 ### Actualizar Astro-beat sin perder temas ni preferencias
 
-El usuario podrá comprobar si hay una versión más reciente en GitHub Releases. Si acepta actualizar, Astro-beat descargará el ZIP de Windows en una carpeta temporal, verificará su firma y lo descomprimirá allí.
-
-Un script externo cerrará Astro-beat, esperará a que termine el proceso y copiará solo los archivos de la aplicación a la carpeta portátil. Después abrirá la nueva versión. Si falla la copia, el script restaurará la versión anterior.
+La edición personal permite buscar versiones en GitHub desde Mis temas y verificar la descarga con SHA-256. Queda validar la instalación entre dos versiones en Surface y configurar la firma de publicación.
 
 ## A futuro
 

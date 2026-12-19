@@ -56,6 +56,10 @@ Comprueba el estado final. Publica en remoto solo a petición del usuario.
 
 ## Release portátil en Windows
 
+Para comprobar el actualizador, ejecuta `powershell.exe -NoProfile -File tests/update.ps1` y `cargo test --manifest-path src-tauri/Cargo.toml --lib`. Comprueba en una carpeta de prueba el paso de una beta a otra sin modificar los MIDI ni los JSON.
+
+La edición personal usa el SHA-256 de GitHub. Para exigir firma, sustituye el marcador de [clave pública](../../src-tauri/update-public.xml) por la exportación RSA pública XML de al menos 3072 bits y configura la privada XML solo en el secreto de Actions `ASTRO_SIGNING_KEY`. El [firmante](../../scripts/sign-update.ps1) firma la versión, un espacio y el SHA-256 hexadecimal en mayúsculas con RSA PKCS#1 y SHA-256. Distribuye la primera edición con clave por un canal de confianza. Las siguientes exigen el archivo adjunto `.zip.sig`.
+
 1. Prepara el [entorno](../../README.md#desarrollo). Cierra la aplicación si se ejecuta desde la carpeta de compilación.
 2. Sustituye la versión de ejemplo en `bun run version 0.1.0`. Usa un sufijo como `-beta.1` para una versión preliminar.
 3. Resume las novedades para el usuario en el [historial](../../CHANGELOG.md). Revisa las licencias y los permisos de cada MIDI incluido en `$samples`.

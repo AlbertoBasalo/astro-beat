@@ -84,6 +84,7 @@ export class Library {
   config = preferences();
   songs: Recent[] = [];
   private pending = Promise.resolve();
+  flush() { return this.pending; }
   private blocked = new Set<string>();
 
   constructor(private files: Files, private warn: () => void) {}
