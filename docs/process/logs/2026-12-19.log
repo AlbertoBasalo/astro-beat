@@ -25,3 +25,4 @@
 11:58 INFO Roadmap ampliado con búsqueda de MIDI y futura transcripción de partituras o audio con IA. Alcance del MVP sin cambios. Verificados 92 enlaces locales.
 12:00 INFO Spec-less. README reducido de 843 a 281 palabras. AGENTS.md remite a las reglas del Playbook y Blueprint. Verificados 85 enlaces locales y git diff --check.
 12:05 INFO Spec-less. Revisión de documentos fundacionales y AGENTS.md. Glosario según AIDDbook v0.9.7. Recuento de frases sin títulos ni URL en Brief, Blueprint y Playbook de 28, 52 y 86. Comprobados 82 enlaces locales y 20 ID de escenario.
+12:08 WARN Cierre de sesión. Publicados 4f69d0d, 8352ff3 y 2f2f831 en origin/main tras git diff --check. Pendiente S0003R3 en Surface.
