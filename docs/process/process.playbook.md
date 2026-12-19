@@ -1,78 +1,81 @@
 # Astro-beat — Playbook
 
-> Flujo de trabajo para definir, implementar y verificar cambios en Astro-beat.
-
-## Objetivos
-
-Dejar constancia del motivo de cada cambio, de su resultado y de cómo comprobarlo. La sesión siguiente debe poder continuar desde NEXT sin reconstruir el trabajo a partir de los commits.
-
-## Documentación
-
-Redactar los documentos fundacionales en español. Crear solo los documentos necesarios y enlazarlos desde el documento fundacional correspondiente.
-
-Antes de añadir un documento, consultar el [catálogo de AIDDbook](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) para elegir el tipo y la ruta. Adaptar las [plantillas v0.9.7](https://github.com/AIDDlabs/AIDDbook/tree/v0.9.7/examples/templates) al español. En proyectos existentes, presentar el plan y acordar la integración antes de fusionar plantillas. Conservar las decisiones locales.
-
-Usar un título principal y una frase de propósito en cita. Si un documento supera las 100 líneas, dividirlo por temas y enlazar las partes. Los logs diarios y el historial de versiones pueden ser más largos.
+> Cada cambio debe dejar constancia del motivo, el resultado y la forma de comprobarlo.
 
 ## Inicio de sesión
 
-Leer las [notas de sesión](session.notes.txt), consultar el [Brief](../product/product.brief.md) y el [Blueprint](../programming/programming.blueprint.md) según afecte al trabajo y ejecutar `git status --short` cuando el directorio esté bajo Git.
+Sigue la [secuencia de inicio](../../AGENTS.md#inicio).
+Si el usuario no indica la tarea, sigue este orden de prioridad.
+
+1. Retoma el trabajo pendiente.
+2. Busca una Request o una incidencia abierta.
+3. Elige el primer objetivo de [Ahora](../../ROADMAP.md#ahora).
+
+## Documentación
+
+Antes de crear un documento, consulta el [catálogo](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) y las [plantillas de AIDDbook](https://github.com/AIDDlabs/AIDDbook/tree/v0.9.7/examples/templates).
+Crea solo los documentos necesarios y enlázalos desde el documento fundacional de su área.
+Acuerda el plan antes de fusionar plantillas en un proyecto existente. Conserva las decisiones locales.
+
+Usa un título principal y una frase de propósito en cita.
+Para cada documento fundacional, procura escribir entre 10 y 100 frases breves en español técnico simple.
+Expresa una idea por frase. Usa el mismo término para el mismo concepto.
+Divide por temas los documentos de más de 100 líneas, salvo los logs diarios y el historial de versiones.
 
 ## Rutas de cambio
 
-Aplicar el [modelo de cambios](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/docs/aiddbot/change-model.md). Seguir la ruta que indique el usuario. En su defecto, usar **Spec-first**, salvo para cambios pequeños o arreglos por vibe coding, que siguen **Spec-less**.
+[AGENTS.md](../../AGENTS.md#inicio) indica qué ruta elegir. Aplica el [modelo de cambios](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/docs/aiddbot/change-model.md) de AIDDbook.
 
-- **Spec-first**. Antes de implementar, redactar una Spec temporal con el problema, la solución y la verificación. Tras verificar el resultado, archivar la Spec en `docs/programming/specs/archive/` al cerrar el cambio. Para una ampliación posterior, crear otra Spec y conservar la archivada como evidencia histórica. Guardar los escenarios de aceptación en archivos `.feature` bajo `docs/product/features/` y actualizarlos cuando evolucione el comportamiento que describen.
-- **Spec-less**. Acordar el resultado y verificarlo directamente. Registrar los avances tanto en las notas de sesión como en el log diario. Actualizar los archivos `.feature` afectados si el cambio modifica un comportamiento que ya describen.
-- **Spec-anchored**. Cuando el usuario elija esta ruta, abrir una [Request](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/examples/templates/docs/process/requests/id.slug.request.md) en `docs/process/requests/`. Actualizar las Specs vivas afectadas antes del código. Crear una nueva por función independiente. Si solo cambia la implementación, comprobar que sigue cumpliendo las vigentes. Registrar el resultado y archivar la Request al cierre en `requests/archive/`. Mantener las Specs vigentes en su ubicación.
-
-En todas las rutas, conservar las [Features](../product/features/) aplicables. Antes de asignar el siguiente ID de cada tipo, consultar también los archivos históricos. Relacionar Requests y [Specs](../programming/specs/) mediante `related` y usar etiquetas en Gherkin. Comprobar los IDs y enlaces afectados antes del commit.
+- **Spec-less** — Acuerda el resultado y compruébalo directamente. Registra el avance en las notas de sesión y el log diario.
+- **Spec-first** — Antes del código, describe el problema, la solución y la verificación en una [Spec](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/examples/templates/docs/programming/specs/id.slug.spec.md) temporal. Tras verificarla, [archívala](../programming/specs/archive/). Crea otra Spec para cada ampliación posterior.
+- **Spec-anchored** — Abre una [Request](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/examples/templates/docs/process/requests/id.slug.request.md) en `docs/process/requests/`. Actualiza las [Specs vigentes](../programming/specs/) antes del código. Crea una por función independiente. Si solo cambia la implementación, verifica las Specs existentes. Registra el resultado y mueve la Request a `requests/archive/`. Conserva las Specs vigentes.
 
 ### Trazabilidad y cierre
 
-- Asignar un ID estable a cada escenario, incluso si cambia de archivo. Usar como máximo una Spec principal por Feature. Buscar `rg '@S0003R3\b' docs/product/features` para localizar los escenarios de ese requisito. Dentro de S0003 basta con R3.
-- Numerar los requisitos de R1 a R9 por Spec. Antes del décimo, dividir la Spec por función.
-- En Requests y Specs, usar `draft` durante la definición, `active` durante el trabajo y la verificación, `done` tras comprobar el resultado o `failed` si se abandona sin conseguirlo. Una comprobación pendiente mantiene el cambio activo.
-- Registrar en el log diario las comprobaciones aplicables y su resultado. Conservar los escenarios y las pruebas al archivar. Si una prueba falla, revisar primero el comportamiento acordado y el historial antes de modificarla.
-
-## Flujo de Git
-
-Guardar cada avance coherente en un commit local con un mensaje descriptivo en español. Revisar git status y el diff antes de confirmar, incluir solo los archivos del avance y comprobar el estado final. Registrar las verificaciones y los pendientes antes de cerrar la sesión. Publicar en remoto solo cuando se solicite.
+- Conserva las [Features](../product/features/) y las pruebas aplicables en todas las rutas. Usa la [plantilla de Feature](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/examples/templates/docs/product/features/id.slug.feature) para escenarios nuevos.
+- Consulta el archivo antes de asignar un ID. Conserva el ID de cada escenario aunque cambie de archivo.
+- Relaciona Requests y Specs con `related`. Asigna como máximo una Spec principal por Feature.
+- Numera los requisitos de R1 a R9. Divide la Spec por función antes del décimo requisito.
+- Usa el ID completo en las etiquetas Gherkin. Por ejemplo, `@S0003R3` identifica R3 de S0003.
+- En Requests y Specs, usa `draft` durante la definición y `active` durante el trabajo y la verificación.
+- Usa `done` tras verificar el resultado o `failed` si abandonas el cambio. Mantén `active` mientras falten comprobaciones.
 
 ## Verificación y publicación
 
-1. En cambios de documentación, comprobar que los enlaces locales resuelven y que el Brief, el Blueprint y este Playbook son coherentes entre sí.
-2. Cuando haya código, ejecutar `bun run verify` (`bun check` y `bun test`). Para cambios en la ventana, verificar el comportamiento visible en escritorio.
-3. Para una versión distribuible, probar el arranque en una Surface con Windows en horizontal. Abrir un `.mid` local con varias pistas, elegir la melodía y comprobar por tacto la reproducción, la pausa, el reinicio y la velocidad al 70 % y al 100 %. Seguir las notas en un teclado físico. Si se incluye audio, comprobar su sincronía con la guía visual.
-4. Medir la cadencia de la animación durante una sesión en la Surface a 70 % y 100 %. En una pantalla configurada a 60 Hz, comprobar si se mantiene cerca de 60 fps (unos 16,7 ms por fotograma) y registrar las caídas sostenidas.
-5. Registrar resultados y pendientes por separado para cada velocidad.
+1. Comprueba los enlaces locales, los ID y la coherencia entre Brief, Blueprint y Playbook.
+2. Si cambia el código, ejecuta `bun run verify` para comprobar los tipos y las pruebas. Si falla una prueba, revisa el comportamiento acordado y el historial antes de modificarla.
+3. Si cambia la ventana, comprueba el resultado en el escritorio.
+4. Para distribuir la aplicación, sigue la [prueba en Surface](PRUEBA.txt) en horizontal a 60 Hz. Prueba también un MIDI local con varias pistas. Elige la melodía por tacto y síguela en el teclado físico.
+5. Repite la prueba al 70 % y al 100 %. Registra la sincronía, los fps, la racha máxima bajo 55 fps y los pendientes de cada velocidad.
+
+## Flujo de Git
+
+Revisa `git status --short` y `git diff` antes de cada commit.
+Incluye solo los archivos del cambio. Guarda cada avance coherente en un commit local con un mensaje descriptivo en español.
+Comprueba el estado final. Publica en remoto solo a petición del usuario.
 
 ## Release portátil en Windows
 
-Con el [entorno de desarrollo](../../README.md#desarrollo) preparado, cierra la copia de Astro-beat que esté ejecutándose desde la carpeta de compilación. Desde la raíz ejecuta un único comando.
-
-```powershell
-bun run release
-```
-
-El [script](../../scripts/portable.ps1) verifica las versiones, ejecuta las pruebas, compila y compara cada archivo del ZIP con su original. Genera `Astro-beat-<versión>-windows-x64.zip` y `SHA256SUMS.txt` en `src-tauri/target/release/`. Distribuye el ejecutable, las licencias, [PRUEBA.txt](PRUEBA.txt) y solo los [temas](../../README.md#temas-midi) de la lista `$samples`.
-
-1. Ejecuta `bun run version 0.1.0` con la versión elegida. Para una preliminar usa, por ejemplo, `0.2.0-beta.1`. Revisa el [historial](../../CHANGELOG.md), las licencias y los permisos de cada MIDI. Confirma los cambios y comprueba el paquete local.
-2. Con autorización, sube main y el tag anotado correspondiente, por ejemplo con `git tag -a v0.1.0 -m "Astro-beat 0.1.0"` y `git push origin v0.1.0`. El [flujo](../../.github/workflows/release.yml) rechaza versiones incoherentes, compila en Windows y adjunta el ZIP y su suma a un borrador. Los tags con sufijo generan una versión preliminar.
-3. Descarga el ZIP del borrador, compara su SHA-256 con la suma adjunta y sigue la guía en Surface. Registra versión, arquitectura, suma y resultados en el log. Revisa las notas del borrador y publica manualmente tras la validación y la autorización.
+1. Prepara el [entorno](../../README.md#desarrollo). Cierra la aplicación si se ejecuta desde la carpeta de compilación.
+2. Sustituye la versión de ejemplo en `bun run version 0.1.0`. Usa un sufijo como `-beta.1` para una versión preliminar.
+3. Resume las novedades para el usuario en el [historial](../../CHANGELOG.md). Revisa las licencias y los permisos de cada MIDI incluido en `$samples`.
+4. Ejecuta `bun run release` desde la raíz. El [script](../../scripts/portable.ps1) verifica el ZIP y genera `SHA256SUMS.txt` en `src-tauri/target/release/`.
+5. Confirma los cambios. Con autorización, sube `main` y el tag anotado de la versión, por ejemplo `v0.1.0`.
+6. Descarga el ZIP del borrador que genera [GitHub Actions](../../.github/workflows/release.yml). Compara su SHA-256 con la suma adjunta.
+7. Valida el paquete en Surface. Registra la versión, la arquitectura, la suma y los resultados.
+8. Revisa las notas del borrador. Publica manualmente tras la validación y la autorización.
 
 ## Registros de sesión
 
-Actualizar las [notas de sesión](session.notes.txt) durante el trabajo y al cerrar la sesión.
+Actualiza las [notas](session.notes.txt) durante el trabajo. Al cerrar, pasa las acciones completadas de NEXT a LAST.
+Escribe los bloqueos en BLOCK o indica «Ninguno». Conserva hasta dos preguntas abiertas en QUESTION.
 
-- Añadir cada acción a NEXT en cuanto se conozca.
-- Si el usuario no indica la siguiente acción, elegir la primera fuente aplicable en este orden. Primero, el trabajo pendiente de la sesión. Después, una Request o incidencia abierta. Por último, el primer elemento de [Ahora](../../ROADMAP.md#ahora).
-- Al cerrar, pasar lo completado de NEXT a LAST. Actualizar BLOCK con los bloqueos o «Ninguno» y conservar hasta dos preguntas abiertas en QUESTION.
+Registra las acciones y comprobaciones en el [log diario](logs/) por orden cronológico.
+Usa la fecha local para `YYYY-MM-DD.log` y empieza cada entrada con la hora local.
+Usa INFO para avances, WARN para publicaciones y ERROR para fallos o hallazgos.
 
-Registrar acciones y comprobaciones en [logs](logs/) por fecha local, en orden cronológico. Usar `YYYY-MM-DD.log` y empezar cada entrada con la hora local. Usar INFO para avances y comprobaciones correctas, WARN para publicaciones y ERROR para fallos o hallazgos de revisión.
-
-Mantener solo incidencias abiertas en el [registro de incidencias](../../ISSUELOG.md). Cada hallazgo lleva una fila en el índice enlazada a su sección. Registrar el ID, la fecha y hora locales de detección (`YYYY-MM-DD HH:MM`), el tipo (`functional` o `implementation`), las referencias aplicables, lo observado, lo esperado y la causa si se conoce. Avanzar el siguiente ID sin reutilizar números.
-
-Tras verificar la corrección, anotar el ID, la solución y las comprobaciones en el log diario. Después, retirar la fila y la sección de la incidencia.
-
-Al publicar una versión, resumir los cambios para el usuario en el [historial](../../CHANGELOG.md) según la [plantilla](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/examples/templates/CHANGELOG.md).
+Mantén solo [incidencias abiertas](../../ISSUELOG.md). Enlaza cada fila del índice con su sección.
+Anota el ID, la fecha y hora locales, el tipo y las referencias. Usa `YYYY-MM-DD HH:MM` y el tipo `functional` o `implementation`.
+Describe lo observado, lo esperado y la causa conocida. Avanza el ID sin reutilizar números.
+Tras verificar la corrección, registra el ID, la solución y las pruebas en el log diario.
+Después, retira la fila y la sección.

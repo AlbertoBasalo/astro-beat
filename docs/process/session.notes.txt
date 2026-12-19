@@ -12,7 +12,7 @@ BLOCK
 LAST
 ----
 - Roadmap ampliado con el buscador después del MVP y la generación de MIDI con IA a futuro.
-- README y AGENTS.md simplificados. Reglas y detalles técnicos centralizados en Playbook y Blueprint.
+- Brief, Blueprint y Playbook revisados en español técnico simple. Glosario de producto enlazado desde el Brief y AGENTS.md.
 
 QUESTION
 --------
