@@ -6,3 +6,5 @@
 09:34 INFO S0004 cerrada con la conformidad del usuario. Queda pendiente la validación en Surface.
 09:44 INFO Verificados bun start con Vite activo, bun run verify y enlaces locales del README. Añadidos autor y licencia MIT. build:desktop comprobado con --help.
 09:46 INFO bun run build:desktop generó astro-beat.exe en Windows. Petición de experiencia de desarrollo cerrada.
+09:51 ERROR I0001. El selector impide probar el 25 % de F0002 y F0003 en la interfaz.
+09:51 INFO Adaptada la documentación a AIDDbook v0.9.5. Revisados Brief, Blueprint y Playbook. Verificados 64 enlaces locales y git diff --check.

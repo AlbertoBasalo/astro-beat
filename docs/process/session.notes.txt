@@ -1,25 +1,18 @@
-Último resultado
+Notas de sesión
+================
 
-Petición de experiencia de desarrollo cerrada. bun start abrió Astro-beat reutilizando Vite. bun run verify superó tipos y 10 pruebas. bun run build:desktop generó astro-beat.exe. Autoría, licencia MIT y enlaces añadidos.
+LAST
+----
+- Documentación actualizada con AIDDbook v0.9.5. I0001 registra la discrepancia de velocidad.
 
-S0004 cerrada por petición del usuario. Las comprobaciones táctiles y de audio en Surface y la revisión de los escenarios al 25 % quedan para el seguimiento de S0003.
+NEXT
+----
+- Reducir el menú de práctica y añadir controles para retroceder y avanzar dentro de la melodía.
 
-Selector Sonido bajo Velocidad, con Piano como única opción. Pendiente comprobar el uso táctil en Surface.
+BLOCK
+-----
+- I0001 impide completar S0003 R3 al 25 %. Quedan pendientes la sincronía, la cadencia y la comprobación táctil de la nueva barra en Surface.
 
-Silenciado se integra en el ciclo de escucha. Solo los dos modos multipista son visuales. Pendiente comprobar el sonido en Surface.
-
-El rótulo de la pista integra el selector visual de escucha. Edge confirmó que el nombre permanece visible en los tres modos.
-
-Barra lateral sin deslizador y selector de escucha solo visual. Edge verificó ambos ciclos. Pendiente validar por tacto y revisar los escenarios al 25 %, ya inaccesibles desde la interfaz.
-S0001 cerrada. El usuario confirmó los cuatro casos pendientes en Tauri.
-
-S0002 cerrada. El usuario confirmó el sonido y el funcionamiento en Windows. Pasan bun check, bun test (7 pruebas), build y compilación Tauri sin instalador. Edge sin ventana verificó los controles básicos y la creación de osciladores.
-
-S0003 en curso. El usuario probó Astro-beat en Surface con resultado positivo. ZIP portátil generado y verificado en src-tauri/target/release/. Nueve pruebas superadas.
-
-Release local con bun run release. Se verificaron los nueve archivos, incluidos los seis MIDI. La explicación de Tauri está en docs/programming/architecture.diagram.md.
-
-Los controles táctiles y la práctica con teclado físico están confirmados. Completar R3 con los resultados de sincronía y cadencia al 25 % y al 100 %.
-
-Próxima sesión
-Reducir el tamaño del menú de práctica y añadir controles para retroceder y avanzar dentro de la melodía.
+QUESTION
+--------
+- ¿Recuperamos el 25 % en el selector o revisamos el requisito de velocidad?

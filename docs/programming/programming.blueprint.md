@@ -1,13 +1,15 @@
 # Astro-beat — Blueprint técnico
 
-> Astro-beat usará Tauri 2 con la plantilla Vanilla TypeScript de Vite. Bun gestionará dependencias, scripts, tipos y pruebas.
+> Astro-beat usa Tauri 2 con la plantilla Vanilla TypeScript de Vite. Bun gestiona dependencias, scripts, tipos y pruebas.
 
 ## Arquitectura
+
+El [diagrama de arquitectura](architecture.diagram.md) muestra cómo se relacionan Tauri y la interfaz.
 
 ### Lectura de archivos MIDI
 
 - Responsabilidad. Leer el archivo `.mid` local, identificar sus pistas y convertir las notas de la pista elegida a una línea de tiempo que respete el tempo del archivo.
-- Entorno. TypeScript con el lector local de S0001 (SMF 0 y 1 con división por pulsos por negra) para leer el archivo en el WebView y obtener las notas de cada pista. [Documentación de @tonejs/midi](https://github.com/Tonejs/Midi).
+- Entorno. TypeScript con el lector local de S0001 (SMF 0 y 1 con división por pulsos por negra) para leer el archivo en el WebView y obtener las notas de cada pista. Consulta el [lector MIDI](../../src/midi.ts).
 - Interfaz. Recibe el contenido del archivo y devuelve las pistas disponibles y, para una pista seleccionada, las alturas, los instantes de inicio y las duraciones de las notas.
 
 ### Motor de práctica
@@ -15,6 +17,8 @@
 - Responsabilidad. Calcular el estado de cada nota a partir de la melodía y el tiempo transcurrido.
 - Entorno. TypeScript ejecutable con Bun para las pruebas, sin dependencias de la ventana.
 - Interfaz. Recibe la melodía de una sola pista y la posición de reproducción. Calcula qué notas deben mostrarse y su distancia temporal al instante de pulsación. La posición avanza al ritmo seleccionado, entre 0,25 y 1 veces la velocidad original, se conserva en pausa y vuelve al inicio al reiniciar.
+
+El [motor](../../src/player.ts) admite el 25 %, pero el [selector](../../src/session.ts) solo ofrece 100 %, 90 % y 70 %. Véase [I0001](../../ISSUELOG.md).
 
 ### Interfaz de práctica
 
@@ -40,11 +44,11 @@ Validar el archivo y la pista antes de iniciar la sesión. La pista elegida debe
 
 ## Desarrollo local
 
-Comprobar el entorno con `bun --version`. La referencia inicial es Bun 1.4.5. Para compilar Tauri en Windows se necesitan Rust, Microsoft C++ Build Tools y WebView2. Una vez creada la plantilla, usar `bun install` para instalar dependencias y `bun run tauri dev` para abrir la aplicación en desarrollo. [Bun 1.4.5](https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5) · [Prerrequisitos de Tauri](https://v2.tauri.app/start/prerequisites/) · [Desarrollo con Tauri](https://v2.tauri.app/develop/).
+Comprobar el entorno con `bun --version`. La referencia inicial es Bun 1.4.5. Para compilar Tauri en Windows se necesitan Rust, Microsoft C++ Build Tools y WebView2. Seguir los [primeros pasos](../../README.md#primeros-pasos) y ejecutar `bun start`. Usar `bun run build` para compilar la interfaz. [Bun 1.4.5](https://github.com/oven-sh/bun/releases/tag/bun-v1.4.5) · [Prerrequisitos de Tauri](https://v2.tauri.app/start/prerequisites/) · [Desarrollo con Tauri](https://v2.tauri.app/develop/).
 
 ## Requisitos
 
-Usar la [plantilla Spec](https://github.com/AIDDlabs/AIDDbook/blob/main/examples/templates/docs/programming/specs/id.slug.spec.md) cuando la ruta de cambio requiera una especificación.
+Consultar las [Specs](specs/) y su [archivo](specs/archive/). Usar la [plantilla Spec](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.5/examples/templates/docs/programming/specs/id.slug.spec.md) cuando la ruta de cambio requiera una especificación.
 
 ## Verificación
 
@@ -52,4 +56,4 @@ Al incorporar código, ejecutar `bun check` para comprobar tipos y `bun test` co
 
 ## Distribución
 
-Compilar con `bun run tauri build --no-bundle` y generar el ZIP portátil con `./scripts/portable.ps1` en PowerShell. El paquete de prueba requiere WebView2. [Instaladores de Tauri para Windows](https://v2.tauri.app/distribute/windows-installer/).
+Usar `bun run build:desktop` para generar el ejecutable o seguir el [Playbook](../process/process.playbook.md#release-portátil-en-windows) para crear el ZIP con `bun run release`. El paquete de prueba requiere WebView2. [Instaladores de Tauri para Windows](https://v2.tauri.app/distribute/windows-installer/).

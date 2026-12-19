@@ -30,7 +30,7 @@ Abre un MIDI, elige una pista compatible y pulsa Practicar. Para ejecutarla en W
 - [Playbook](docs/process/process.playbook.md) para el flujo de trabajo y la verificación.
 - [AGENTS.md](AGENTS.md) para las instrucciones de los agentes.
 
-La estructura sigue la [fundación de AIDDbook](https://aiddlabs.github.io/AIDDbook/) y sus [plantillas de proyecto](https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates).
+La estructura sigue la [fundación de AIDDbook](https://aiddlabs.github.io/AIDDbook/), el [catálogo de AIDDbook](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) y las [plantillas v0.9.5](https://github.com/AIDDlabs/AIDDbook/tree/v0.9.5/examples/templates).
 
 ## Links
 
