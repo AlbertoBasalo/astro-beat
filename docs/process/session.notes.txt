@@ -3,7 +3,8 @@ Notas de sesión
 
 NEXT
 ----
-- Empaquetar y validar la beta 2 en Surface cuando se autorice. Reservar el título del tema y el artista para la beta 3.
+- Empaquetar y publicar la beta 2 como preliminar para su instalación desde GitHub.
+- Validar beta 2 en Surface. Reservar el título del tema y el artista para la beta 3.
 - Validar S0014 en Surface entre dos versiones publicadas. Configurar la clave de firma antes de distribuir la edición firmada.
 - Valorar en Surface la facilidad de Melody 2 de Modell y Strings de The Unknown Man.
 - Completar repertorio.json con los temas MIDI existentes y las URL de descarga de BitMidi.
