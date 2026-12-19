@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- Mis temas abre la práctica en pausa y recupera pista y velocidad. ZIP actualizado y 23 pruebas superadas.
+- El usuario aceptó «Mis temas» y se cerró S0011.
 
 QUESTION
 --------
