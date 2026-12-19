@@ -7,15 +7,13 @@ import { guide } from "./guide";
 const screen = document.querySelector<HTMLElement>("#session")!;
 const library = document.querySelector("main")!;
 const play = document.querySelector<HTMLButtonElement>("#play")!;
-const sound = document.querySelector<HTMLButtonElement>("#sound")!;
-const speed = document.querySelector<HTMLInputElement>("#speed")!;
+const speed = document.querySelector<HTMLButtonElement>("#cycle")!;
 const piano = new Piano();
 let muted = false;
 
 export function startSession(notes: Note[], title: string, back: HTMLButtonElement) {
   library.hidden = true;
   screen.hidden = false;
-  screen.querySelector("h2")!.textContent = title;
   const player = new Player(notes);
   player.rate = Number(speed.value) / 100;
   const draw = guide(screen.querySelector("canvas")!, player);
@@ -28,10 +26,9 @@ export function startSession(notes: Note[], title: string, back: HTMLButtonEleme
     draw();
     const label = meter.label;
     if (counter.textContent !== label) counter.textContent = label;
-    play.textContent = player.running ? "Pausar" : player.position === player.duration
+    play.children[0]!.textContent = player.running ? "Ⅱ" : "▶";
+    play.children[1]!.textContent = player.running ? "Pausar" : player.position === player.duration
       ? "Repetir" : player.position ? "Continuar" : "Reproducir";
-    sound.textContent = muted ? "Activar piano" : "Silenciar";
-    screen.querySelector("output")!.textContent = speed.value + " %";
     const progress = screen.querySelector("progress")!;
     progress.max = player.duration;
     progress.value = player.position;
@@ -58,7 +55,8 @@ export function startSession(notes: Note[], title: string, back: HTMLButtonEleme
       await piano.enable();
       screen.querySelector("p")!.textContent = "";
     } catch {
-      muted = true;
+      if (closed) return;
+      setMode("Silenciado");
       screen.querySelector("p")!.textContent = "Audio no disponible. Puedes seguir la guía visual.";
     }
   }
@@ -73,16 +71,37 @@ export function startSession(notes: Note[], title: string, back: HTMLButtonEleme
     }
     refresh();
   };
-  sound.onclick = async () => {
-    muted = !muted;
+  for (const [id, seconds] of [["#rewind", -5], ["#forward", 5]] as const) {
+    screen.querySelector<HTMLButtonElement>(id)!.onclick = () => {
+      player.seek(seconds, performance.now());
+      refresh();
+    };
+  }
+  speed.onclick = () => {
+    speed.value = speed.value === "100" ? "90" : speed.value === "90" ? "70" : "100";
+    speed.querySelector("output")!.textContent = speed.value + " %";
+    meter = new Cadence();
+    player.speed(Number(speed.value) / 100, performance.now());
+    refresh();
+  };
+  const mix = screen.querySelector<HTMLButtonElement>("#mix")!;
+  mix.querySelector("strong")!.textContent = title.replace(/^Pista seleccionada · /, "");
+  const modes = ["Solo la elegida", "Todas las demás", "Todas las pistas", "Silenciado"] as const;
+  let mode: typeof modes[number];
+  function setMode(next: typeof modes[number]) {
+    mode = next;
+    muted = mode === "Silenciado";
+    mix.querySelector("span")!.textContent = mode;
+    mix.querySelector("small")!.hidden = muted || mode === "Solo la elegida";
+  }
+  setMode(muted ? "Silenciado" : "Solo la elegida");
+  mix.onclick = async () => {
+    const wasMuted = muted;
+    setMode(modes[(modes.indexOf(mode) + 1) % modes.length]!);
+    if (muted === wasMuted) return;
     if (!muted) await enable();
     if (closed) return;
     player.update(performance.now());
-    refresh();
-  };
-  speed.oninput = () => {
-    meter = new Cadence();
-    player.speed(Number(speed.value) / 100, performance.now());
     refresh();
   };
   screen.querySelector<HTMLButtonElement>("#reset")!.onclick = () => {

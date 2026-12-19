@@ -50,3 +50,19 @@ test("las negras quedan entre las blancas y cada octava ocupa siete blancas", ()
   expect(full.keys.size).toBe(128);
   expect(full.keys.get(127)?.center).toBe(full.whites - .5);
 });
+
+test("los saltos conservan el reloj y respetan ambos extremos", () => {
+  const p = new Player([{ midi: 60, start: 0, duration: 12 }]);
+  p.seek(5, 0);
+  expect(p.running).toBe(false);
+  p.play(0);
+  p.seek(-5, 1000);
+  p.update(2000);
+  expect(p.position).toBe(2);
+  p.seek(-5, 2000);
+  expect(p.position).toBe(0);
+  expect(p.running).toBe(true);
+  p.seek(20, 2000);
+  expect(p.position).toBe(12);
+  expect(p.running).toBe(false);
+});

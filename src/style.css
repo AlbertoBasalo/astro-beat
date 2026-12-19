@@ -29,25 +29,55 @@ small { margin-left: auto; text-align: right; }
 button:focus-visible, label:has(:focus-visible) { outline: 3px solid white; outline-offset: 3px; }
 #practice { position: sticky; top: .5rem; background: #4ade80; }
 #session:not([hidden]) {
+  display: grid;
+  grid-template-columns: 126px minmax(0, 1fr);
+  grid-template-rows: 5px minmax(0, 1fr);
+  height: 100dvh;
+}
+#session aside {
+  grid-row: 1 / -1;
   display: flex;
   flex-direction: column;
-  gap: .65rem;
-  padding: .8rem 2vw;
-  box-sizing: border-box;
-  height: 100dvh;
-  min-height: 390px;
+  gap: clamp(6px, 1.2vh, 14px);
+  padding: 10px 8px;
+  overflow-y: auto;
+  background: #080f1d;
+  border-right: 1px solid #203858;
+  font-size: 15px;
+  text-align: center;
 }
-#session header { flex-wrap: nowrap; }
-#session h2 { margin: 0; font-size: 1rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+#session aside > * { flex: none; }
+#mix strong { display: block; overflow-wrap: anywhere; margin-bottom: 5px; }
+#mix span { color: #93c5fd; }
 #session p:empty { display: none; }
-#session button { white-space: nowrap; min-height: 48px; padding: .6rem 1rem; }
-#session button:not(#play) { background: #203858; color: #eaf4ff; }
-#play { min-width: 8rem; }
-.controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
-.controls label { margin: 0 0 0 auto; padding: .4rem .8rem; flex: 1; }
-#speed { flex: 1; width: auto; min-width: 60px; height: 32px; }
-output { min-width: 3.5rem; text-align: right; }
-progress { width: 100%; height: 6px; accent-color: #60a5fa; }
-canvas { width: 100%; flex: 1; min-height: 130px; background: linear-gradient(#0b1528, #142945); }
-#cadence { flex: none; font-variant-numeric: tabular-nums; }
-@media (max-width: 700px) { #session header { flex-wrap: wrap; } #cadence { order: 1; width: 100%; } }
+#session button { min-height: 48px; padding: 5px; }
+#session button:not(#play) { background: #142945; color: #eaf4ff; }
+#session button:not(#play):hover { background: #25466e; }
+#play span:first-child { display: block; font-size: 21px; }
+#cycle output { color: #60a5fa; font-size: 19px; }
+#instrument {
+  display: block;
+  margin: 0;
+  padding: 5px;
+  border: none;
+  background: #142945;
+  font-weight: 650;
+}
+#instrument:hover { background: #25466e; }
+#instrument select {
+  display: block;
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: #60a5fa;
+  font: inherit;
+  font-size: 19px;
+  text-align: center;
+  cursor: pointer;
+}
+#instrument option { background: #142945; color: #eaf4ff; }
+#instrument:focus-within { outline: 3px solid white; outline-offset: 3px; }
+#mix small:not([hidden]) { display: block; margin-top: 3px; text-align: center; font-weight: 400; }
+progress { width: 100%; height: 100%; accent-color: #60a5fa; }
+canvas { width: 100%; height: 100%; min-width: 0; min-height: 0; background: linear-gradient(#0b1528, #142945); }
+#cadence { margin: auto 0 0; text-align: center; font-variant-numeric: tabular-nums; }

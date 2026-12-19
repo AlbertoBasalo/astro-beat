@@ -18,7 +18,7 @@ colors:
 
 ## Visión general
 
-Interfaz limpia y moderna con fondo espacial azul noche. En horizontal, la caída de notas ocupa el área principal y el teclado virtual permanece debajo. La apertura de archivos, la selección de pista y los controles ocupan una franja accesible desde el atril. Usar Blades CSS como base para los controles HTML. [Blades CSS](https://blades.dev/).
+Interfaz limpia y moderna con fondo espacial azul noche. En horizontal, la caída de notas ocupa el área principal y el teclado virtual permanece debajo. La apertura de archivos y la selección de pista preceden a la práctica. Durante la sesión, los controles se agrupan en una barra a la izquierda. La guía y el teclado ocupan toda la altura disponible bajo el indicador de progreso. Usar Blades CSS como base para los controles HTML. [Blades CSS](https://blades.dev/).
 
 ## Colores
 

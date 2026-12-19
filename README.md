@@ -7,9 +7,18 @@
 Abre un MIDI, elige una pista compatible y pulsa Practicar. Para ejecutarla en Windows, instala [Bun](https://bun.com/docs/installation) y los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) (Rust con Cargo, Microsoft C++ Build Tools y WebView2).
 
 1. Ejecuta `bun install --frozen-lockfile` para instalar las dependencias de `bun.lock`.
-2. Ejecuta `bun run tauri dev` para abrir la ventana de Astro-beat.
-3. Ejecuta `bun check` y `bun test` para comprobar los tipos y correr las pruebas.
-4. Ejecuta `bun run release` para crear el [ZIP portátil verificado](docs/process/process.playbook.md#release-portátil-en-windows) con los ejemplos MIDI.
+2. Ejecuta `bun start` para iniciar Vite y abrir Astro-beat en una ventana de Tauri.
+
+## Comandos de desarrollo
+
+| Comando | Resultado |
+| --- | --- |
+| `bun start` | Abre la aplicación de escritorio en desarrollo. |
+| `bun run dev` | Inicia solo Vite para probar la interfaz en el navegador. |
+| `bun run verify` | Ejecuta `bun check` y `bun test`. |
+| `bun run build` | Comprueba los tipos y compila la interfaz en `dist/`. |
+| `bun run build:desktop` | Genera `src-tauri/target/release/astro-beat.exe` sin instalador. |
+| `bun run release` | Crea el [ZIP portátil verificado](docs/process/process.playbook.md#release-portátil-en-windows) con los ejemplos MIDI. |
 
 ## Documentos del proyecto
 
@@ -22,3 +31,11 @@ Abre un MIDI, elige una pista compatible y pulsa Practicar. Para ejecutarla en W
 - [AGENTS.md](AGENTS.md) para las instrucciones de los agentes.
 
 La estructura sigue la [fundación de AIDDbook](https://aiddlabs.github.io/AIDDbook/) y sus [plantillas de proyecto](https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates).
+
+## Links
+
+[AIDDbook on GitHub](https://github.com/AIDDlabs/AIDDbook) · [AIDDlabs](https://github.com/AIDDlabs) · [AIDDbot](https://aiddbot.com)
+
+[Alberto Basalo](https://albertobasalo.dev) · [X](https://x.com/albertobasalo) · [LinkedIn](https://www.linkedin.com/in/albertobasalo/) · [MIT license](LICENSE)
+
+La licencia MIT cubre el código de Astro-beat. La [fuente Audiowide](src/audiowide-LICENSE.txt) y los archivos MIDI conservan sus propias condiciones de uso.

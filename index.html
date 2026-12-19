@@ -23,21 +23,28 @@
       </section>
     </main>
     <article id="session" hidden>
-      <header>
+      <aside aria-label="Controles de práctica">
         <button id="back">‹ Pistas</button>
-        <h2></h2>
+        <button id="mix" title="Cambiar modo de escucha o silenciar">
+          <strong></strong>
+          <span aria-live="polite"></span>
+          <small>Solo visual</small>
+        </button>
+        <button id="play"><span aria-hidden="true"></span><span></span></button>
+        <button id="reset">↺ Reiniciar</button>
+        <button id="rewind" aria-label="Retroceder 5 segundos">« −5 s</button>
+        <button id="forward" aria-label="Adelantar 5 segundos">+5 s »</button>
+        <button id="cycle" value="100">Velocidad<br><output>100 %</output></button>
+        <label id="instrument">Sonido
+          <select aria-label="Sonido del teclado">
+            <option value="piano">Piano</option>
+          </select>
+        </label>
+        <p role="alert"></p>
         <small id="cadence"></small>
-        <button id="sound">Silenciar</button>
-      </header>
-      <p role="alert"></p>
-      <div class="controls">
-        <button id="play">Reproducir</button>
-        <button id="reset">Reiniciar</button>
-        <label>Velocidad <input id="speed" type="range" min="25" max="100" step="5" value="100"><output for="speed">100 %</output></label>
-      </div>
+      </aside>
       <progress aria-label="Posición"></progress>
       <canvas aria-label="Notas y teclado de la pista"></canvas>
     </article>
   </body>
 </html>
-

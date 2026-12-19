@@ -1,13 +1,22 @@
 {
   "name": "astro-beat",
   "version": "0.1.0",
+  "description": "Aplicación de escritorio para practicar melodías MIDI con una guía visual y piano.",
+  "author": {
+    "name": "Alberto Basalo",
+    "url": "https://albertobasalo.dev"
+  },
+  "license": "MIT",
   "private": true,
   "type": "module",
   "packageManager": "bun@1.4.5",
   "scripts": {
+    "start": "bun run tauri dev",
     "dev": "bun ./node_modules/vite/bin/vite.js",
+    "verify": "bun check && bun test",
     "build": "bun check && bun ./node_modules/vite/bin/vite.js build",
-    "tauri": "tauri",
+    "build:desktop": "bun run tauri build --no-bundle",
+    "tauri": "powershell.exe -NoProfile -File ./scripts/tauri.ps1",
     "release": "powershell.exe -NoProfile -File ./scripts/portable.ps1"
   },
   "devDependencies": {

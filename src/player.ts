@@ -35,6 +35,12 @@ export class Player {
     this.rate = Math.max(.25, Math.min(1, rate));
   }
 
+  seek(seconds: number, now: number) {
+    this.update(now);
+    this.position = Math.max(0, Math.min(this.duration, this.position + seconds));
+    if (this.position === this.duration) this.running = false;
+  }
+
   reset() {
     this.running = false;
     this.position = 0;

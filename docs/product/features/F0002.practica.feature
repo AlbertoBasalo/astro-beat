@@ -31,3 +31,23 @@ Característica: Practicar con guía visual y piano
     Entonces la melodía comienza de nuevo
     Cuando vuelvo a las pistas
     Entonces el piano deja de sonar y puedo elegir otra pista
+
+  @S0004
+  Escenario: Controlar la sesión desde la izquierda
+    Entonces la barra queda a la izquierda y la guía ocupa la altura disponible
+    Cuando pulso tres veces la velocidad desde el 100 %
+    Entonces veo sucesivamente 90 %, 70 % y 100 %
+    Cuando adelanto o retrocedo cinco segundos
+    Entonces la posición queda dentro de la pista y se conserva la pausa
+
+  Escenario: Previsualizar el modo de escucha
+    Dado que veo «Solo la elegida» y la velocidad sin deslizador
+    Cuando pulso cuatro veces el rótulo de la pista
+    Entonces muestra sucesivamente «Todas las demás», «Todas las pistas», «Silenciado» y «Solo la elegida»
+    Y el nombre de la pista permanece visible en el mismo botón
+    Y solo los dos modos multipista indican «Solo visual»
+    Y el piano se silencia al tercer toque y vuelve a sonar al cuarto durante la reproducción
+
+  Escenario: Consultar el sonido del teclado
+    Cuando abro el selector Sonido de la barra lateral
+    Entonces Piano es la única opción disponible y está seleccionada

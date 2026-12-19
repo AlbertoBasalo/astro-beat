@@ -1,0 +1,8 @@
+09:23 INFO Retirado el deslizador y añadido el selector visual de escucha. El audio sigue en la pista elegida.
+09:23 INFO Tipos y compilación correctos, 10 pruebas superadas. Edge con Orbita.mid confirmó ambos ciclos y la ausencia del deslizador.
+09:25 INFO Selector integrado en el rótulo. Edge confirmó los tres modos con Pista 2 · Melodía. Compilación correcta y 10 pruebas superadas.
+09:32 INFO Silencio integrado en el rótulo. Edge confirmó los cuatro estados sin pausar. Compilación correcta y 10 pruebas superadas.
+09:34 INFO Edge confirmó Piano como única opción del selector Sonido. Tipos y compilación correctos, 10 pruebas superadas.
+09:34 INFO S0004 cerrada con la conformidad del usuario. Queda pendiente la validación en Surface.
+09:44 INFO Verificados bun start con Vite activo, bun run verify y enlaces locales del README. Añadidos autor y licencia MIT. build:desktop comprobado con --help.
+09:46 INFO bun run build:desktop generó astro-beat.exe en Windows. Petición de experiencia de desarrollo cerrada.
