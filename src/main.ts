@@ -1,12 +1,14 @@
 import { decode, encode, loadSongs, remember, saveSongs, type Song } from "./recents";
-import { createMix } from "./mix";
 import { startSession } from "./session";
 import "./style.css";
 import { Practice } from "./midi";
 
 const practice = new Practice();
 const launch = document.querySelector<HTMLButtonElement>("#practice")!;
-launch.onclick = () => startSession(createMix(practice.tracks, practice.selected!), message.textContent!, launch);
+launch.onclick = () => startSession(practice, () => {
+  renderTracks();
+  launch.focus();
+});
 const button = document.querySelector("button")!;
 const picker = document.querySelector("input")!;
 const error = document.querySelector('[role="alert"]')!;
@@ -84,15 +86,20 @@ function renderTracks() {
     const radio = document.createElement("input");
     radio.type = "radio";
     radio.name = "track";
+    radio.checked = practice.selected === index;
 
     const title = document.createElement("span");
     title.textContent = ["Pista " + (index + 1), name].filter(Boolean).join(" · ");
     const detail = document.createElement("small");
     detail.textContent = notes.length + (notes.length === 1 ? " nota" : " notas");
-    radio.onchange = () => {
-      practice.select(index);
+    function showSelection() {
       launch.hidden = false;
       message.textContent = "Pista seleccionada · " + title.textContent;
+    }
+    if (radio.checked) showSelection();
+    radio.onchange = () => {
+      practice.select(index);
+      showSelection();
     };
     row.append(radio, title, detail);
     list.append(row);

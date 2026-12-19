@@ -44,9 +44,9 @@ Característica: Practicar con guía visual y sonido MIDI o piano
   Escenario: Cambiar de modo durante la reproducción
     Dado que suenan las notas de la elegida y hay otra pista con acordes
     Y veo «Solo la elegida» y la velocidad sin deslizador
-    Cuando pulso cuatro veces el rótulo de la pista
+    Cuando pulso cuatro veces el botón de escucha
     Entonces muestra sucesivamente «Todas las demás», «Todas las pistas», «Silenciado» y «Solo la elegida»
-    Y el nombre de la pista permanece visible en el mismo botón
+    Y el nombre de la pista permanece visible en el selector de pista
     Y escucho sucesivamente los acordes solos, la mezcla completa, silencio y la melodía sola
     Y la guía sigue mostrando únicamente la elegida sin saltos de posición
     Y el audio se silencia al tercer toque y vuelve a sonar al cuarto durante la reproducción
@@ -60,3 +60,16 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Entonces cambia el timbre sin reiniciar la guía ni cambiar la mezcla
     Cuando pauso o vuelvo a las pistas
     Entonces dejan de sonar también los golpes de percusión
+
+  @S0009R1 @S0009R2
+  Escenario: Comparar pistas durante el mismo pasaje
+    Dado que reproduzco solo la elegida al 90 %
+    Cuando elijo otra pista compatible desde la barra lateral
+    Entonces escucho y veo la nueva pista desde la posición actual al 90 %
+    Y el selector conserva la numeración original y oculta las pistas incompatibles
+    Cuando pauso, activo «Todas las demás» y cambio de pista
+    Entonces la guía cambia y la posición permanece en pausa
+    Cuando continúo
+    Entonces escucho el acompañamiento sin la nueva pista
+    Cuando vuelvo a la lista
+    Entonces queda seleccionada la última pista elegida

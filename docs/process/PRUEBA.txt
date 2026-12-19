@@ -7,7 +7,7 @@ Windows con WebView2 · Pantalla horizontal a 60 Hz
 4. Reinicia y reproduce la pista completa al 70 % sin cambiar de ventana. Tócala en el teclado físico. Anota el resultado al terminar.
 5. Repite al 100 %. La melodía dura aproximadamente 5 min 32 s al 70 % y 3 min 52 s al 100 %.
 
-La primera nota de KALIMBA entra a los 6,5 segundos del tema. Pulsa el nombre de la pista para alternar entre acompañamiento, mezcla completa, silencio y melodía sola.
+La primera nota de KALIMBA entra a los 6,5 segundos del tema. Usa Pista para comparar KALIMBA y SYNBRASS 2 durante el mismo pasaje. Comprueba que se mantienen posición y velocidad. Pulsa el botón de escucha para alternar entre acompañamiento, mezcla completa, silencio y melodía sola.
 
 Los fps indican la frecuencia de actualización de la guía en el último intervalo de aproximadamente un segundo. Máx. bajo 55 fps muestra la racha más larga de intervalos lentos. El objetivo es acercarse a 60 fps. Reiniciar, repetir o cambiar la velocidad borra la medición.
 

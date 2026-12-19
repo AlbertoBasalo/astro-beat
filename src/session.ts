@@ -1,5 +1,6 @@
 import { Cadence } from "./cadence";
-import { modes, type Mode, type createMix } from "./mix";
+import { modes, type Mode, createMix } from "./mix";
+import type { Practice } from "./midi";
 import { Player } from "./player";
 import { Playback } from "./playback";
 import { guide } from "./guide";
@@ -11,12 +12,32 @@ const speed = document.querySelector<HTMLButtonElement>("#cycle")!;
 const audio = new Playback();
 let muted = false;
 
-export function startSession(song: ReturnType<typeof createMix>, title: string, back: HTMLButtonElement) {
+export function startSession(practice: Practice, back: () => void) {
+  let song = createMix(practice.tracks, practice.selected!);
   library.hidden = true;
   screen.hidden = false;
   const player = new Player(song.melody, song.duration);
   player.rate = Number(speed.value) / 100;
-  const draw = guide(screen.querySelector("canvas")!, player);
+  const canvas = screen.querySelector("canvas")!;
+  let draw = guide(canvas, player);
+  const resize = () => draw();
+  const picker = screen.querySelector<HTMLElement>("#track-picker")!;
+  const select = picker.querySelector("select")!;
+  const hint = picker.querySelector("small")!;
+  select.replaceChildren();
+  practice.tracks.forEach(({ name, reason, notes }, index) => {
+    if (reason) return;
+    const label = [index + 1, name].filter(Boolean).join(" · ");
+    select.add(new Option(label + " · " + notes.length + (notes.length === 1 ? " nota" : " notas"), String(index)));
+  });
+  select.disabled = select.length < 2;
+  picker.querySelector("span")!.textContent = select.disabled ? "Pista" : "Pista ▾";
+  function showTrack() {
+    const index = practice.selected!;
+    select.value = String(index);
+    picker.querySelector("strong")!.textContent = [index + 1, practice.tracks[index].name].filter(Boolean).join(" · ");
+  }
+  showTrack();
   const counter = screen.querySelector("#cadence")!;
   let meter = new Cadence();
   let frame = 0;
@@ -24,6 +45,10 @@ export function startSession(song: ReturnType<typeof createMix>, title: string, 
 
   function render() {
     draw();
+    const next = player.notes[player.first()];
+    const wait = next ? Math.ceil((next.start - player.position) / player.rate) : 0;
+    const text = !next ? "Fin de pista" : wait > 3 ? "Nota en " + wait + " s" : "";
+    if (hint.textContent !== text) hint.textContent = text;
     const label = meter.label;
     if (counter.textContent !== label) counter.textContent = label;
     play.children[0]!.textContent = player.running ? "Ⅱ" : "▶";
@@ -95,7 +120,6 @@ export function startSession(song: ReturnType<typeof createMix>, title: string, 
     refresh();
   };
   const mix = screen.querySelector<HTMLButtonElement>("#mix")!;
-  mix.querySelector("strong")!.textContent = title.replace(/^Pista seleccionada · /, "");
   let mode: Mode;
   function setMode(next: typeof modes[number]) {
     mode = next;
@@ -104,6 +128,19 @@ export function startSession(song: ReturnType<typeof createMix>, title: string, 
     mix.querySelector("small")!.hidden = mode !== "Todas las demás" || song.audio[mode].length > 0;
   }
   setMode(muted ? "Silenciado" : "Solo la elegida");
+  select.onchange = () => {
+    practice.select(Number(select.value));
+    song = createMix(practice.tracks, practice.selected!);
+    player.notes = song.melody;
+    draw = guide(canvas, player);
+    showTrack();
+    if (mode === "Todas las pistas" || muted) {
+      render();
+      return;
+    }
+    player.update(performance.now());
+    refresh();
+  };
   mix.onclick = async () => {
     const wasMuted = muted;
     setMode(modes[(modes.indexOf(mode) + 1) % modes.length]!);
@@ -121,12 +158,12 @@ export function startSession(song: ReturnType<typeof createMix>, title: string, 
     closed = true;
     cancelAnimationFrame(frame);
     audio.stop();
-    window.removeEventListener("resize", draw);
+    window.removeEventListener("resize", resize);
     screen.hidden = true;
     library.hidden = false;
-    back.focus();
+    back();
   };
-  window.addEventListener("resize", draw);
+  window.addEventListener("resize", resize);
   render();
   play.focus();
 }

@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- Retirados Orbita y los ejemplos de S0001. Pasaron las 18 pruebas. Enola Gay y The Song of the Sun no tienen pistas monofónicas disponibles.
+- Se puede comparar pistas durante la práctica. ZIP actualizado y 19 pruebas superadas.
 
 QUESTION
 --------

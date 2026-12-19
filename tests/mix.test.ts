@@ -36,3 +36,23 @@ test("Oxygene combina las trece pistas con notas y permite excluir KALIMBA", asy
   expect(audio["Todas las demás"].some(note => melody.has(note))).toBe(false);
   expect(audio["Todas las demás"].length + melody.size).toBe(audio["Todas las pistas"].length);
 });
+
+test("cambiar la guía conserva el reloj y excluye la nueva pista del acompañamiento", () => {
+  const other = { ...solo, notes: [note(67, 1, 3)] };
+  const tracks = [solo, other];
+  const initial = createMix(tracks, 0);
+  const player = new Player(initial.melody, initial.duration);
+  player.speed(.9, 0);
+  player.play(0);
+  player.update(2000);
+  expect(player.first()).toBe(1);
+  const next = createMix(tracks, 1);
+  player.notes = next.melody;
+  expect(player.first()).toBe(0);
+  expect(player.position).toBeCloseTo(1.8);
+  expect(player.running).toBe(true);
+  expect(player.rate).toBe(.9);
+  expect(next.duration).toBe(initial.duration);
+  expect(next.audio["Todas las demás"]).toEqual(solo.notes);
+  expect(next.audio["Todas las pistas"]).toEqual(initial.audio["Todas las pistas"]);
+});

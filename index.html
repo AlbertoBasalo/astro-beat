@@ -31,8 +31,13 @@
     <article id="session" hidden>
       <aside aria-label="Controles de práctica">
         <button id="back">‹ Pistas</button>
-        <button id="mix" title="Cambiar modo de escucha o silenciar">
+        <label id="track-picker">
+          <span>Pista ▾</span>
           <strong></strong>
+          <small></small>
+          <select aria-label="Pista de práctica"></select>
+        </label>
+        <button id="mix" title="Cambiar modo de escucha o silenciar">
           <span aria-live="polite"></span>
           <small hidden>Sin acompañamiento</small>
         </button>

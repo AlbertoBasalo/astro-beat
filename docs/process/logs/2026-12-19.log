@@ -13,3 +13,4 @@
 10:31 INFO I0001 resuelta por decisión del usuario. Retirado el requisito del 25 %. El selector conserva 100 %, 90 % y 70 %. Actualizados los escenarios y la guía de Surface. Pasaron los tipos y 18 pruebas. Orbita.mid dura 23,5 s al 70 % y 16,4 s al 100 %.
 10:38 INFO S0008. ZIP 0.1.0 Windows x64 con Oxygene y seis archivos verificados. SHA256 4818E98062994C0F0DDABADF866C0CD548FD17442B80EB99E63227178ECE3351. Probadas versión beta y discrepancia de tag. Pendientes GitHub y Surface.
 10:49 INFO Retirados Orbita y los cuatro MIDI de S0001. Las pruebas generan sus propios casos. Tipos, 18 pruebas y 71 enlaces correctos. Cuatro de los seis temas locales ofrecen pistas compatibles.
+10:55 INFO S0009 verificada con 19 pruebas y Edge. ZIP 0.1.0 Windows x64 actualizado, seis archivos verificados. SHA256 323F09AA39A31BFC8C0AD87652DFCB8FD0B56F89A1DDDC19784A04FE48BDA4C5.

@@ -47,7 +47,22 @@ button:focus-visible, label:has(:focus-visible) { outline: 3px solid white; outl
   text-align: center;
 }
 #session aside > * { flex: none; }
-#mix strong { display: block; overflow-wrap: anywhere; margin-bottom: 5px; }
+#track-picker {
+  position: relative;
+  display: grid;
+  min-height: 48px;
+  margin: 0;
+  padding: 4px;
+  gap: 2px;
+  background: #142945;
+  overflow-wrap: anywhere;
+}
+#track-picker span { color: #93c5fd; }
+#track-picker small { margin: 0; text-align: center; }
+#track-picker small:empty { display: none; }
+#track-picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+#track-picker:has(:disabled) { background: #142945; color: inherit; }
+#track-picker select:disabled { cursor: default; }
 #mix span { color: #93c5fd; }
 #session p:empty { display: none; }
 #session button { min-height: 48px; padding: 5px; }
@@ -102,3 +117,11 @@ main section header { margin-block: 1rem; }
 }
 #recent button:hover { border-color: #60a5fa; }
 #recent [aria-pressed=true] { border-color: #4ade80; background: #10332f; }
+
+@media (max-height: 640px) {
+  #session aside { gap: 4px; padding-block: 4px; }
+  #session button { padding-block: 2px; }
+  #track-picker { gap: 0; padding: 2px; }
+  #instrument { padding-block: 2px; }
+  #cadence { font-size: 12px; }
+}
