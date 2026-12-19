@@ -4,7 +4,7 @@
 
 ## Descargas
 
-Las versiones portátiles para Windows x64 estarán en [GitHub Releases](https://github.com/AlbertoBasalo/astro-beat/releases). Descarga el ZIP de Windows, extráelo y abre `astro-beat.exe`. Requiere WebView2. Consulta el [historial de cambios](CHANGELOG.md).
+[Descargar Astro-beat 0.1.0 beta 1 para Windows x64](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.1/Astro-beat-0.1.0-beta.1-windows-x64.zip) · [Otras versiones](https://github.com/AlbertoBasalo/astro-beat/releases). Descarga el ZIP de Windows, extráelo y abre `astro-beat.exe`. Requiere WebView2. Consulta el [historial de cambios](CHANGELOG.md).
 
 ## Practicar una melodía
 
@@ -17,7 +17,7 @@ Las versiones portátiles para Windows x64 estarán en [GitHub Releases](https:/
 
 Guarda los ejemplos en `midi/` con el formato `tema.autor.mid`. Usa minúsculas sin tildes, números y guiones entre palabras. Mantén el mismo identificador para cada autor. Por ejemplo, `oxygen-iv.jmj-jarre.mid`. Anota la procedencia y las condiciones de distribución de cada arreglo antes de incluirlo en una descarga. La aplicación puede abrir archivos con otros nombres.
 
-El ZIP de prueba incluye solo Oxygen IV. Los tres archivos MIDI incluidos en el repositorio se descargaron de [BitMidi](https://bitmidi.com/).
+El ZIP incluye [Primer vuelo](midi/primer-vuelo.astro-beat.mid), una melodía original de 30 notas en una sola pista bajo la licencia MIT del proyecto. Los otros tres MIDI del repositorio se descargaron de [BitMidi](https://bitmidi.com/).
 
 - [Modell](midi/modell.kraftwerk.mid) · Kraftwerk
 - [Oxygen IV](midi/oxygen-iv.jmj-jarre.mid) · Jean-Michel Jarre

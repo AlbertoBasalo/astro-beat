@@ -2,7 +2,7 @@
 
 > Novedades para quienes practican con Astro-beat.
 
-## Sin publicar
+## 0.1.0-beta.1 · 2026-12-19
 
 ### Añadido
 
@@ -12,4 +12,4 @@
 - Cambio de pista durante la práctica con aviso de la próxima nota en los silencios largos.
 - Sonidos MIDI o piano. Permite escuchar la melodía, el acompañamiento o ambos.
 - Velocidades del 70 %, 90 % y 100 %, pausa y saltos de cinco segundos.
-- Oxygene IV como tema de ejemplo.
+- Primer vuelo, una melodía de una sola pista para empezar con cinco teclas blancas.

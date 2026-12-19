@@ -25,7 +25,7 @@ try {
         'PRUEBA.txt' = 'docs/process/PRUEBA.txt'
     }
     # Solo se distribuyen los temas elegidos expresamente.
-    $samples = @('oxygen-iv.jmj-jarre.mid')
+    $samples = @('primer-vuelo.astro-beat.mid')
     foreach ($sample in $samples) {
         if ($sample -cnotmatch '^[a-z0-9]+(-[a-z0-9]+)*[.][a-z0-9]+(-[a-z0-9]+)*[.]mid$') {
             throw "Nombre de tema incorrecto: $sample"

@@ -4,7 +4,7 @@ Característica: Validar el paquete portátil en Surface
   @SC0017 @S0003R1 @S0003R3
   Escenario: Tocar desde el atril
     Dado que he extraído el ZIP en una Surface con Windows en horizontal
-    Cuando abro Astro-beat y elijo la pista KALIMBA de oxygen-iv.jmj-jarre.mid
+    Cuando abro Astro-beat y elijo Primer vuelo en Mis temas
     Entonces puedo reproducir, pausar, reiniciar y silenciar por tacto
     Y puedo seguir la melodía completa en mi teclado físico
 
@@ -27,7 +27,7 @@ Característica: Validar el paquete portátil en Surface
     Cuando ejecuto "bun run release" en la raíz del proyecto
     Entonces obtengo un ZIP verificado tras superar las pruebas y compilar
     Y contiene el ejecutable, la guía y la licencia de Audiowide
-    Y el único tema incluido inicialmente es midi/oxygen-iv.jmj-jarre.mid
+    Y el único tema incluido en la beta es midi/primer-vuelo.astro-beat.mid
     Y la suma del ZIP coincide con SHA256SUMS.txt
 
   @SC0020 @S0008R2

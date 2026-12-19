@@ -30,6 +30,6 @@ La [barra lateral](docs/programming/specs/archive/S0004.barra.spec.md) permite s
 
 En Surface, el usuario confirmó que los controles táctiles funcionan bien y que pudo seguir la melodía con el teclado físico. Queda registrar la sincronía y la cadencia al 70 % y al 100 % según la [guía de prueba](docs/process/PRUEBA.txt) de [S0003](docs/programming/specs/S0003.surface.spec.md).
 
-El ZIP de [S0008](docs/programming/specs/S0008.release.spec.md) se verificó localmente. Antes de publicar quedan por confirmar los permisos de redistribución de Oxygen IV, validar el paquete en Surface y revisar el borrador que genere GitHub Actions cuando se autorice enviar el tag.
+El ZIP de [S0008](docs/programming/specs/S0008.release.spec.md) se verificó localmente. Antes de publicar quedan por validar la versión estable en Surface. La beta incluye solo el ejercicio original Primer vuelo. Oxygen IV queda fuera mientras no se confirme el permiso de redistribución.
 
 El [Brief](docs/product/product.brief.md#alcance) define los límites del MVP.
