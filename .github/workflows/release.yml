@@ -1,7 +1,14 @@
 name: Release portátil
 on:
+  workflow_dispatch:
   push:
+    branches: [main]
     tags: ['v*']
+    paths:
+      - src-tauri/Cargo.toml
+      - src-tauri/Cargo.lock
+      - scripts/cargo-cache.ts
+      - .github/workflows/release.yml
 
 permissions:
   contents: read
@@ -9,6 +16,14 @@ permissions:
 jobs:
   build:
     runs-on: windows-2022
+    env:
+      PUBLISH: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
+      RUST_PATHS: |
+        ~/.cargo/registry/index
+        ~/.cargo/registry/cache
+        src-tauri/target/release/deps
+        src-tauri/target/release/build
+        src-tauri/target/release/.fingerprint
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,10 +31,34 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: 1.4.5
-      - run: bun scripts/version.ts --check "$env:GITHUB_REF_NAME"
-      - run: bun install --frozen-lockfile
-      - run: bun run release
+      - if: env.PUBLISH == 'true'
+        run: bun scripts/version.ts --check "$env:GITHUB_REF_NAME"
+      - id: cargo
+        run: bun scripts/cargo-cache.ts >> $env:GITHUB_OUTPUT
+      - name: Recuperar dependencias de Rust
+        id: cache
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          key: ${{ steps.cargo.outputs.key }}
+          path: ${{ env.RUST_PATHS }}
+      - if: env.PUBLISH == 'true' || github.event_name == 'workflow_dispatch' || steps.cache.outputs.cache-hit != 'true'
+        run: bun install --frozen-lockfile
+      - name: Compilar sin publicar
+        if: env.PUBLISH != 'true' && (github.event_name == 'workflow_dispatch' || steps.cache.outputs.cache-hit != 'true')
+        run: bun run build:desktop
+      - name: Excluir Astro-beat de la caché
+        if: github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true'
+        run: cargo clean --manifest-path src-tauri/Cargo.toml --release -p astro-beat
+      - name: Guardar dependencias desde main
+        if: github.ref == 'refs/heads/main' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          key: ${{ steps.cargo.outputs.key }}
+          path: ${{ env.RUST_PATHS }}
+      - if: env.PUBLISH == 'true'
+        run: bun run release
       - name: Firmar la actualización si hay clave configurada
+        if: env.PUBLISH == 'true'
         shell: pwsh
         env:
           ASTRO_SIGNING_KEY: ${{ secrets.ASTRO_SIGNING_KEY }}
@@ -31,7 +70,8 @@ jobs:
           } elseif ((Get-Content -Raw src-tauri/update-public.xml).Trim().StartsWith('<RSAKeyValue>')) {
             throw 'Falta ASTRO_SIGNING_KEY'
           }
-      - uses: actions/upload-artifact@v4
+      - if: env.PUBLISH == 'true'
+        uses: actions/upload-artifact@v4
         with:
           name: windows-x64
           if-no-files-found: error
@@ -41,6 +81,7 @@ jobs:
             src-tauri/target/release/SHA256SUMS.txt
 
   draft:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     permissions:
