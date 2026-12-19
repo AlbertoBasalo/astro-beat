@@ -26,7 +26,7 @@ Consulta el [Roadmap del MVP](../../ROADMAP.md) para ver el orden de los hitos.
 
 ### Incluido
 
-- Abrir un archivo `.mid` desde disco y elegir una sola pista de melodía con una nota cada vez.
+- Abrir un archivo `.mid` desde disco o recuperar uno de los ocho temas recientes. Elegir una sola pista entre las compatibles, con una nota cada vez.
 - Teclado dibujado en la parte inferior y notas que caen hacia la tecla correspondiente.
 - Controles para reproducir, pausar, reiniciar y ajustar la velocidad entre el 25 % y el 100 % del tempo original.
 - Piano con opción de silencio para escuchar la melodía antes de tocarla.

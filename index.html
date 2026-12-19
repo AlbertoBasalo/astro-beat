@@ -11,12 +11,18 @@
     <main>
       <header>
         <h1>Astro-beat</h1>
-        <button type="button">Abrir MIDI</button>
-        <input type="file" accept=".mid" hidden />
       </header>
+      <section aria-labelledby="topics">
+        <header>
+          <h2 id="topics">Temas recientes</h2>
+          <button type="button" disabled>Abrir MIDI</button>
+        </header>
+        <div id="recent"></div>
+        <input type="file" accept=".mid" hidden />
+      </section>
       <p role="alert"></p>
       <section>
-        <h2>Elige una melodía</h2>
+        <h2 id="tracks">Pistas</h2>
         <p role="status">Abre un archivo .mid y elige una pista para tocar una nota a la vez.</p>
         <button id="practice" hidden>Practicar</button>
         <div role="radiogroup" aria-label="Pistas"></div>

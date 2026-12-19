@@ -6,6 +6,10 @@
 
 El [diagrama de arquitectura](architecture.diagram.md) muestra cómo se relacionan Tauri y la interfaz.
 
+### Temas recientes
+
+[Temas recientes](specs/archive/S0005.temas.spec.md) usa [recents.ts](../../src/recents.ts) para guardar hasta ocho copias MIDI en Base64 con su nombre en temas.json, dentro del sistema de archivos privado del origen (OPFS). Reabrir una copia conserva el contenido de la última importación. Para incorporar cambios del original hay que abrirlo desde disco. Si falla el almacenamiento se puede seguir practicando.
+
 ### Lectura de archivos MIDI
 
 - Responsabilidad. Leer el archivo `.mid` local, identificar sus pistas y convertir las notas de la pista elegida a una línea de tiempo que respete el tempo del archivo.

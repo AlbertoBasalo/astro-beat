@@ -1,6 +1,6 @@
 # language: es
 # Alcance: ../product.brief.md#alcance
-@F0001 @S0001
+@F0001 @S0001 @S0005
 Característica: Abrir un MIDI local y elegir una pista
   Como persona que practica piano a una mano
   Quiero abrir un MIDI local y elegir una pista de una nota a la vez
@@ -14,11 +14,11 @@ Característica: Abrir un MIDI local y elegir una pista
     Cuando selecciono "Melodía" y luego selecciono la pista sin nombre
     Entonces queda seleccionada únicamente la pista sin nombre
 
-  @SC0002 @S0001R3
+  @SC0002 @S0005R2
   Escenario: Identificar pistas no disponibles
     Dado un archivo con una pista con notas solapadas y una pista vacía
     Cuando abro el archivo
-    Entonces ambas pistas están deshabilitadas y cada una indica el motivo
+    Entonces el selector de pistas está vacío
     Y la aplicación indica que puedo abrir otro archivo
 
   @SC0003 @S0001R4
@@ -41,9 +41,16 @@ Característica: Abrir un MIDI local y elegir una pista
     Entonces se muestran las pistas de "otra-melodia.mid"
     Y ninguna pista queda seleccionada
 
-  @SC0006 @S0001R3
-  Escenario: Deshabilitar una pista con duración inválida
+  @SC0006 @S0005R2
+  Escenario: Ocultar una pista con duración inválida
     Dado un archivo con una pista con una nota de duración cero y otra pista compatible
     Cuando abro el archivo
-    Entonces la primera pista está deshabilitada e indica "Datos inválidos"
+    Entonces solo veo la segunda pista con su número original
     Y puedo seleccionar la segunda pista
+
+  @S0005R1
+  Escenario: Retomar un tema
+    Dado que abrí "uno.mid" y después "dos.mid"
+    Cuando reinicio la aplicación y elijo "uno.mid" en recientes
+    Entonces veo sus pistas compatibles sin buscar el archivo
+    Y "uno.mid" aparece una sola vez al principio del historial
