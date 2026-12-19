@@ -1,7 +1,10 @@
 import type { Note } from "./midi";
 import type { Player } from "./player";
+import { MidiSynth } from "./synth";
 
-export class Piano {
+export class Playback {
+  useMidi = true;
+  private synth?: MidiSynth;
   private context?: AudioContext;
   private output?: DynamicsCompressorNode;
   private notes: Note[] = [];
@@ -10,7 +13,8 @@ export class Piano {
 
   async enable() {
     if (!this.context) {
-      this.context = new AudioContext();
+      this.synth = new MidiSynth();
+      this.context = this.synth.context;
       this.output = this.context.createDynamicsCompressor();
       this.output.threshold.value = -10;
       this.output.connect(this.context.destination);
@@ -19,12 +23,12 @@ export class Piano {
   }
 
   stop() {
+    this.synth?.stop();
     for (const voice of this.voices) voice.stop();
     this.voices.clear();
   }
 
   sync(player: Player, notes: Note[]) {
-    this.stop();
     this.notes = notes;
     // Con acordes, una nota anterior puede durar más que varias posteriores.
     this.next = notes.findIndex(n => n.start + n.duration > player.position);
@@ -45,6 +49,10 @@ export class Piano {
       const end = now + offset + note.duration / player.rate;
       if (end <= now) continue;
       const start = now + Math.max(0, offset);
+      if (this.useMidi) {
+        this.synth!.play(note, start, end);
+        continue;
+      }
       const frequency = 440 * 2 ** ((note.midi - 69) / 12);
       for (const [multiple, volume, decay] of [[1,.22,1.3],[2,.095,.55],[3,.05,.28],[4,.025,.13]]) {
         if (frequency * multiple >= ctx.sampleRate / 2) continue;

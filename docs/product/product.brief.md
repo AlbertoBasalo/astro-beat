@@ -29,7 +29,7 @@ Consulta el [Roadmap del MVP](../../ROADMAP.md) para ver el orden de los hitos.
 - Abrir un archivo `.mid` desde disco o recuperar uno de los ocho temas recientes. Elegir una sola pista entre las compatibles, con una nota cada vez.
 - Teclado dibujado en la parte inferior y notas que caen hacia la tecla correspondiente.
 - Controles para reproducir, pausar, reiniciar y ajustar la velocidad entre el 25 % y el 100 % del tempo original.
-- Escuchar al piano la pista elegida, las demás o todas, o silenciar el audio. La guía muestra solo la elegida.
+- Escuchar la pista elegida, las demás o todas con los instrumentos MIDI o con piano. Permitir silenciar el audio. La guía muestra solo la elegida.
 
 ### Fuera del alcance del MVP
 
@@ -51,4 +51,4 @@ La interfaz sigue el [sistema de diseño](DESIGN.md), con fondo espacial azul no
 
 ## Comportamiento
 
-Al reproducir la pista elegida, cada nota alcanza su tecla cuando toca pulsarla. La pausa conserva la posición y reiniciar vuelve al principio de la pista. El ajuste de velocidad cambia el ritmo de caída. El piano seguirá la posición y la velocidad de la reproducción. Consulta los escenarios de [apertura](features/F0001.abrir-midi.feature), [práctica](features/F0002.practica.feature) y [Surface](features/F0003.surface.feature). La prueba al 25 % está pendiente por [I0001](../../ISSUELOG.md). Para nuevos escenarios usa la [plantilla Feature de AIDDbook](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.5/examples/templates/docs/product/features/id.slug.feature).
+Al reproducir la pista elegida, cada nota alcanza su tecla cuando toca pulsarla. La pausa conserva la posición y reiniciar vuelve al principio de la pista. El ajuste de velocidad cambia el ritmo de caída. El audio seguirá la posición y la velocidad de la reproducción. Consulta los escenarios de [apertura](features/F0001.abrir-midi.feature), [práctica](features/F0002.practica.feature) y [Surface](features/F0003.surface.feature). La prueba al 25 % está pendiente por [I0001](../../ISSUELOG.md). Para nuevos escenarios usa la [plantilla Feature de AIDDbook](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.5/examples/templates/docs/product/features/id.slug.feature).

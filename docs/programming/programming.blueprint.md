@@ -37,10 +37,11 @@ El [motor](../../src/player.ts) admite el 25 %, pero el [selector](../../src/ses
 - Responsabilidad. Abrir la interfaz en una ventana y gestionar su ciclo de vida.
 - Entorno. Tauri 2 con WebView2 en Windows. El MVP conserva el arranque en Rust generado por la plantilla, sin lógica de aplicación ni comandos Rust propios. [Creación de proyectos Tauri](https://v2.tauri.app/start/create-project/) · [Tauri con Vite](https://v2.tauri.app/start/frontend/vite/).
 
-### Piano y silencio
+### Instrumentos MIDI, piano y silencio
 
 - Responsabilidad. La [mezcla](../../src/mix.ts) permite escuchar la pista elegida, las demás o todas, y admite silencio. La guía usa únicamente la elegida. Todas las modalidades comparten el reloj hasta el final de la última nota válida del tema.
-- Síntesis local con Web Audio, envolventes y armónicos. Programar las notas con antelación y resincronizar al cambiar la velocidad o cambiar el modo de escucha. La [escucha multipista](specs/archive/S0006.escucha.spec.md) incluye acordes en el acompañamiento y usa el mismo piano para todos los canales, incluida la percusión.
+- Síntesis local con Web Audio, envolventes y armónicos. Programar las notas con antelación y resincronizar al cambiar la velocidad o cambiar el modo de escucha. La [escucha multipista](specs/archive/S0006.escucha.spec.md) incluye acordes en el acompañamiento y conserva el piano como opción.
+- El [sintetizador](../../src/synth.ts) usa WebAudio TinySynth 1.1.3 sin red. El [lector](../../src/midi.ts) conserva el canal, el programa al inicio de cada nota y la intensidad. El canal 10 dispara percusión. El [reproductor](../../src/playback.ts) comparte el reloj y la mezcla entre ambos sonidos. Véase [S0007](specs/archive/S0007.sintetizador.spec.md).
 
 ## Integridad de los datos
 

@@ -1,14 +1,14 @@
 import { Cadence } from "./cadence";
 import { modes, type Mode, type createMix } from "./mix";
 import { Player } from "./player";
-import { Piano } from "./piano";
+import { Playback } from "./playback";
 import { guide } from "./guide";
 
 const screen = document.querySelector<HTMLElement>("#session")!;
 const library = document.querySelector("main")!;
 const play = document.querySelector<HTMLButtonElement>("#play")!;
 const speed = document.querySelector<HTMLButtonElement>("#cycle")!;
-const piano = new Piano();
+const audio = new Playback();
 let muted = false;
 
 export function startSession(song: ReturnType<typeof createMix>, title: string, back: HTMLButtonElement) {
@@ -36,8 +36,10 @@ export function startSession(song: ReturnType<typeof createMix>, title: string, 
 
   function tick(timestamp?: number) {
     if (timestamp !== undefined) meter.sample(timestamp);
+    const running = player.running;
     player.update(performance.now());
-    if (!muted) piano.schedule(player);
+    if (running && !player.running) audio.stop();
+    else if (!muted) audio.schedule(player);
     render();
     if (player.running) frame = requestAnimationFrame(tick);
   }
@@ -45,14 +47,14 @@ export function startSession(song: ReturnType<typeof createMix>, title: string, 
   function refresh() {
     cancelAnimationFrame(frame);
     if (!player.running) meter.pause();
-    piano.stop();
-    if (!muted && player.running) piano.sync(player, song.audio[mode]);
+    audio.stop();
+    if (!muted && player.running) audio.sync(player, song.audio[mode]);
     tick();
   }
 
   async function enable() {
     try {
-      await piano.enable();
+      await audio.enable();
       screen.querySelector("p")!.textContent = "";
     } catch {
       if (closed) return;
@@ -60,6 +62,14 @@ export function startSession(song: ReturnType<typeof createMix>, title: string, 
       screen.querySelector("p")!.textContent = "Audio no disponible. Puedes seguir la guía visual.";
     }
   }
+
+  const sound = screen.querySelector<HTMLSelectElement>("#instrument select")!;
+  audio.useMidi = sound.value === "midi";
+  sound.onchange = () => {
+    player.update(performance.now());
+    audio.useMidi = sound.value === "midi";
+    refresh();
+  };
 
   play.onclick = async () => {
     if (player.running) player.pause(performance.now());
@@ -110,7 +120,7 @@ export function startSession(song: ReturnType<typeof createMix>, title: string, 
   screen.querySelector<HTMLButtonElement>("#back")!.onclick = () => {
     closed = true;
     cancelAnimationFrame(frame);
-    piano.stop();
+    audio.stop();
     window.removeEventListener("resize", draw);
     screen.hidden = true;
     library.hidden = false;

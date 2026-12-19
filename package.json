@@ -23,5 +23,8 @@
     "@tauri-apps/cli": "^2.0.0",
     "bun-types": "1.4.5",
     "vite": "8.4.2"
+  },
+  "dependencies": {
+    "webaudio-tinysynth": "1.1.3"
   }
 }

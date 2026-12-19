@@ -18,8 +18,8 @@ test("selección única, notas contiguas y cambio de tempo dentro de una nota", 
   expect(practice.tracks.map(t => t.name)).toEqual(["","AB",""]);
   practice.select(1);
   expect(practice.melody).toEqual([
-    { midi: 60, start: 0, duration: 0.75 },
-    { midi: 64, start: 0.75, duration: 1 }
+    { midi: 60, channel: 0, velocity: 90, program: 0, start: 0, duration: 0.75 },
+    { midi: 64, channel: 0, velocity: 90, program: 0, start: 0.75, duration: 1 }
   ]);
   practice.select(2);
   expect(practice.selected).toBe(2);
@@ -50,4 +50,26 @@ test("cancelar y fallar conservan la selección, otro MIDI la limpia", async () 
   expect(practice.tracks.length).toBe(2);
   expect(practice.selected).toBeNull();
   expect(practice.melody).toEqual([]);
+});
+
+test("el programa se aplica por canal al atacar cada nota, incluso en el mismo tick", () => {
+  const [track] = readMidi(midi([
+    0,192,35, 0,144,60,70, 0,192,108, 0,144,64,100,
+    0,153,38,95, 10,137,38,0, 10,128,60,0, 0,128,64,0
+  ]));
+  expect(track.notes.map(n => [n.channel, n.program, n.velocity])).toEqual([
+    [0,35,70], [0,108,100], [9,0,95]
+  ]);
+});
+
+test("los cambios de programa se comparten entre pistas del mismo canal", () => {
+  const tracks = readMidi(midi([10,192,48], melody));
+  expect(tracks[1].notes.map(n => n.program)).toEqual([0,48]);
+});
+
+test("Oxygene conserva bajo, kalimba y canal de percusión", async () => {
+  const tracks = readMidi(await Bun.file("midi/oxygene-4.mid").arrayBuffer());
+  expect(tracks[1].notes[0].program).toBe(35);
+  expect(tracks[2].notes[0].program).toBe(108);
+  expect(tracks[9].notes.every(note => note.channel === 9)).toBe(true);
 });

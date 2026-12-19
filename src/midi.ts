@@ -1,4 +1,4 @@
-export type Note = { midi: number; start: number; duration: number };
+export type Note = { midi: number; start: number; duration: number; channel?: number; velocity?: number; program?: number };
 export type Track = { name: string; notes: Note[]; reason: string };
 
 export function validate(notes: Note[]) {
@@ -38,10 +38,23 @@ class Reader {
 
 type Tempo = { tick: number; micros: number };
 
-function readTrack(input: Reader, tempos: Tempo[]) {
+type Program = { tick: number; order: number; value: number };
+
+function programAt(changes: Program[], tick: number, order: number) {
+  let lo = 0, hi = changes.length;
+  while (lo < hi) {
+    const mid = (lo + hi) >>> 1;
+    const change = changes[mid];
+    if (change.tick < tick || (change.tick === tick && change.order < order)) lo = mid + 1;
+    else hi = mid;
+  }
+  return changes[lo - 1]?.value ?? 0;
+}
+
+function readTrack(input: Reader, tempos: Tempo[], programs: Program[][]) {
   let tick = 0, status = 0, name = "", reason = "";
-  const active = new Map<number, number>();
-  const events: { midi: number; begin: number; end: number }[] = [];
+  const active = new Map<number, { begin: number; order: number; velocity: number }>();
+  const events: { midi: number; channel: number; velocity: number; begin: number; order: number; end: number }[] = [];
   while (input.remaining) {
     tick += input.variable();
     const first = input.number();
@@ -77,14 +90,17 @@ function readTrack(input: Reader, tempos: Tempo[]) {
     const midi = input.number();
     const velocity = kind === 12 || kind === 13 ? 0 : input.number();
     if (midi > 127 || velocity > 127) reason = "Datos inválidos";
+    const order = input.bytes.byteOffset + input.pos;
+    const channel = status & 15;
+    if (kind === 12 && midi < 128) programs[channel].push({ tick, order, value: midi });
     if (kind !== 8 && kind !== 9) continue;
-    const key = (status & 15) * 128 + midi;
+    const key = channel * 128 + midi;
     if (kind === 9 && velocity) {
-      if (active.has(key)) reason = "Notas solapadas";
-      active.set(key, tick);
+      if (active.has(key)) reason ||= "Notas solapadas";
+      active.set(key, { begin: tick, order, velocity });
     } else {
-      const begin = active.get(key);
-      if (begin !== undefined) events.push({ midi, begin, end: tick });
+      const attack = active.get(key);
+      if (attack) events.push({ midi, channel, ...attack, end: tick });
       active.delete(key);
     }
   }
@@ -115,12 +131,16 @@ export function readMidi(buffer: ArrayBuffer): Track[] {
   if (format > 1 || !count || (!format && count !== 1) || !division || division >= 32768)
     throw Error("Formato MIDI no compatible");
   const tempos: Tempo[] = [];
-  const tracks = Array.from({ length: count }, () => readTrack(file.chunk("MTrk"), tempos));
+  const programs = Array.from({ length: 16 }, (): Program[] => []);
+  const tracks = Array.from({ length: count }, () => readTrack(file.chunk("MTrk"), tempos, programs));
+  for (const changes of programs) changes.sort((a, b) => a.tick - b.tick);
   const seconds = timeline(tempos, division);
   return tracks.map(({ name, events, reason }) => {
-    events.sort((a,b) => a.begin - b.begin);
-    const notes = events.map(({ midi, begin, end }) => ({
-      midi, start: seconds(begin), duration: seconds(end) - seconds(begin)
+    events.sort((a,b) => a.begin - b.begin || a.order - b.order);
+    const notes = events.map(({ midi, channel, velocity, begin, order, end }) => ({
+      midi, channel, velocity,
+      program: programAt(programs[channel], begin, order),
+      start: seconds(begin), duration: seconds(end) - seconds(begin)
     }));
     reason ||= validate(notes);
     // Comparar ticks evita falsos solapamientos por redondeo en segundos.

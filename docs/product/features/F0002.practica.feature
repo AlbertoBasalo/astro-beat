@@ -1,17 +1,17 @@
 # language: es
 @F0002 @S0002
-Característica: Practicar con guía visual y piano
+Característica: Practicar con guía visual y sonido MIDI o piano
   Antecedentes:
     Dado que he elegido una pista compatible y abierto la práctica
 
   @S0002R1 @S0002R4
   Escenario: Seguir una melodía
     Cuando pulso Reproducir
-    Entonces cada nota llega a su tecla al sonar el piano
+    Entonces cada nota llega a su tecla al sonar la melodía
     Y la tecla permanece iluminada mientras dura la nota
-    Cuando silencio el piano
+    Cuando silencio el audio
     Entonces la guía continúa sin sonido
-    Cuando activo el piano
+    Cuando activo el audio
     Entonces escucho la melodía desde la posición actual
 
   @S0002R2 @S0002R3
@@ -30,7 +30,7 @@ Característica: Practicar con guía visual y piano
     Cuando termina la última nota del tema y vuelvo a reproducir
     Entonces la melodía comienza de nuevo
     Cuando vuelvo a las pistas
-    Entonces el piano deja de sonar y puedo elegir otra pista
+    Entonces el audio deja de sonar y puedo elegir otra pista
 
   @S0004
   Escenario: Controlar la sesión desde la izquierda
@@ -49,8 +49,14 @@ Característica: Practicar con guía visual y piano
     Y el nombre de la pista permanece visible en el mismo botón
     Y escucho sucesivamente los acordes solos, la mezcla completa, silencio y la melodía sola
     Y la guía sigue mostrando únicamente la elegida sin saltos de posición
-    Y el piano se silencia al tercer toque y vuelve a sonar al cuarto durante la reproducción
+    Y el audio se silencia al tercer toque y vuelve a sonar al cuarto durante la reproducción
 
-  Escenario: Consultar el sonido del teclado
-    Cuando abro el selector Sonido de la barra lateral
-    Entonces Piano es la única opción disponible y está seleccionada
+  @S0007R1 @S0007R2
+  Escenario: Comparar los instrumentos del archivo con el piano
+    Dado un tema con melodía y percusión en el canal 10
+    Cuando reproduzco todas las pistas
+    Entonces Sonido muestra MIDI y escucho la percusión y el instrumento de la melodía
+    Cuando elijo Piano y después MIDI
+    Entonces cambia el timbre sin reiniciar la guía ni cambiar la mezcla
+    Cuando pauso o vuelvo a las pistas
+    Entonces dejan de sonar también los golpes de percusión
