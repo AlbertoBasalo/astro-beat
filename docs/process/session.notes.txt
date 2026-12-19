@@ -3,8 +3,8 @@ Notas de sesión
 
 NEXT
 ----
+- Preparar el buscador de Mis temas a partir del repertorio local y comprobar la descarga de MIDI.
 - Comprobar la restauración de la caché en el próximo tag de publicación.
-- Evitar que el actualizador dependa de la ruta de módulos heredada de PowerShell 7.
 - Configurar la clave de firma antes de distribuir la edición firmada.
 - Valorar en Surface la facilidad de Melody 2 de Modell y Strings de The Unknown Man.
 - Completar repertorio.json con los temas MIDI existentes y las URL de descarga de BitMidi.
@@ -17,6 +17,7 @@ BLOCK
 
 LAST
 ----
+- Insignias verificadas en GitHub. Corregida I0002 en el código para la próxima versión de Windows.
 - El usuario confirma que la actualización a beta 3 funciona en Surface. Insignias de versión, licencia y Windows x64 verificadas en el README.
 - Caché precargada en main. El paso de compilación bajó de 253 s a 110 s, con 5 s de restauración. Sin nueva publicación.
 - Beta 3 publicada. Comprobados título y artista, cancelación, actualización desde beta 2 y conservación de los dos JSON y los MIDI en Windows. El usuario instaló beta 2 en Surface.

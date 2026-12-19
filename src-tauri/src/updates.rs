@@ -37,21 +37,25 @@ pub async fn install_update(app: tauri::AppHandle, version: String) -> Result<()
     Ok(())
 }
 
+fn windows_powershell() -> Command {
+    let shell = std::path::PathBuf::from(std::env::var_os("SystemRoot").unwrap_or_default())
+        .join(r"System32\WindowsPowerShell\v1.0\powershell.exe");
+    let mut command = Command::new(shell);
+    // Windows PowerShell debe resolver sus módulos aunque la aplicación se abra desde pwsh 7.
+    command
+        .env_remove("PSModulePath")
+        .creation_flags(0x08000000)
+        .args(["-NoProfile", "-NonInteractive", "-Command"]);
+    command
+}
+
 fn prepare(version: String) -> std::io::Result<()> {
     let exe = std::env::current_exe()?;
     if exe.file_name().and_then(|n| n.to_str()) != Some("astro-beat.exe") {
         return Err(std::io::Error::other("Nombre de ejecutable inesperado"));
     }
-    let shell = std::path::PathBuf::from(std::env::var_os("SystemRoot").unwrap_or_default())
-        .join(r"System32\WindowsPowerShell\v1.0\powershell.exe");
-    let mut child = Command::new(shell)
-        .creation_flags(0x08000000) // CREATE_NO_WINDOW
-        .args([
-            "-NoProfile",
-            "-NonInteractive",
-            "-Command",
-            include_str!("../../scripts/update.ps1"),
-        ])
+    let mut child = windows_powershell()
+        .arg(include_str!("../../scripts/update.ps1"))
         .env("ASTRO_PUBLIC", KEY.trim())
         .env("ASTRO_TARGET", version)
         .env("ASTRO_PARENT", std::process::id().to_string())
@@ -72,6 +76,16 @@ fn prepare(version: String) -> std::io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn i0002_windows_hash_module() {
+        let output = windows_powershell()
+            .arg("(Get-FileHash -LiteralPath Cargo.toml -Algorithm SHA256 -ErrorAction Stop).Hash")
+            .output()
+            .unwrap();
+        assert!(output.status.success());
+        assert_eq!(String::from_utf8_lossy(&output.stdout).trim().len(), 64);
+    }
+
     #[test]
     fn channels() {
         assert!(allowed("1.0.0-beta.2", "1.0.0-beta.10"));
