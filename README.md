@@ -2,6 +2,10 @@
 
 > Practica melodías con una mano en tu teclado. Sigue las notas que caen en la pantalla y toca cada tecla cuando la nota llegue a ella.
 
+[![Versión publicada](https://img.shields.io/github/v/release/AlbertoBasalo/astro-beat?include_prereleases&sort=semver&label=versi%C3%B3n)](https://github.com/AlbertoBasalo/astro-beat/releases)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
+[![Windows x64](https://img.shields.io/badge/Windows-x64-60A5FA)](#toca-tu-primera-melodía)
+
 ## [Descargar Astro-beat 0.1.0-beta.3 para Windows x64 (ZIP)](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.3/Astro-beat-0.1.0-beta.3-windows-x64.zip)
 
 [Novedades e instrucciones de instalación](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0-beta.3) · [Historial de cambios](CHANGELOG.md)
