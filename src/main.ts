@@ -1,11 +1,12 @@
 import { decode, encode, loadSongs, remember, saveSongs, type Song } from "./recents";
+import { createMix } from "./mix";
 import { startSession } from "./session";
 import "./style.css";
 import { Practice } from "./midi";
 
 const practice = new Practice();
 const launch = document.querySelector<HTMLButtonElement>("#practice")!;
-launch.onclick = () => startSession(practice.melody, message.textContent!, launch);
+launch.onclick = () => startSession(createMix(practice.tracks, practice.selected!), message.textContent!, launch);
 const button = document.querySelector("button")!;
 const picker = document.querySelector("input")!;
 const error = document.querySelector('[role="alert"]')!;

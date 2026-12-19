@@ -39,8 +39,8 @@ El [motor](../../src/player.ts) admite el 25 %, pero el [selector](../../src/ses
 
 ### Piano y silencio
 
-- Responsabilidad. Ofrecer una escucha previa de la pista seleccionada. La salida de audio compartirá la posición, el estado y la velocidad del motor de práctica.
-- Síntesis local con Web Audio, envolventes y armónicos. Programar las notas con antelación y resincronizar al cambiar la velocidad o activar el piano.
+- Responsabilidad. La [mezcla](../../src/mix.ts) permite escuchar la pista elegida, las demás o todas, y admite silencio. La guía usa únicamente la elegida. Todas las modalidades comparten el reloj hasta el final de la última nota válida del tema.
+- Síntesis local con Web Audio, envolventes y armónicos. Programar las notas con antelación y resincronizar al cambiar la velocidad o cambiar el modo de escucha. La [escucha multipista](specs/archive/S0006.escucha.spec.md) incluye acordes en el acompañamiento y usa el mismo piano para todos los canales, incluida la percusión.
 
 ## Integridad de los datos
 

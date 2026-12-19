@@ -27,7 +27,7 @@ Característica: Practicar con guía visual y piano
 
   @S0002R2 @S0002R4
   Escenario: Repetir y cambiar de pista
-    Cuando termina la última nota y vuelvo a reproducir
+    Cuando termina la última nota del tema y vuelvo a reproducir
     Entonces la melodía comienza de nuevo
     Cuando vuelvo a las pistas
     Entonces el piano deja de sonar y puedo elegir otra pista
@@ -40,12 +40,15 @@ Característica: Practicar con guía visual y piano
     Cuando adelanto o retrocedo cinco segundos
     Entonces la posición queda dentro de la pista y se conserva la pausa
 
-  Escenario: Previsualizar el modo de escucha
-    Dado que veo «Solo la elegida» y la velocidad sin deslizador
+  @S0006R1 @S0006R2
+  Escenario: Cambiar de modo durante la reproducción
+    Dado que suenan las notas de la elegida y hay otra pista con acordes
+    Y veo «Solo la elegida» y la velocidad sin deslizador
     Cuando pulso cuatro veces el rótulo de la pista
     Entonces muestra sucesivamente «Todas las demás», «Todas las pistas», «Silenciado» y «Solo la elegida»
     Y el nombre de la pista permanece visible en el mismo botón
-    Y solo los dos modos multipista indican «Solo visual»
+    Y escucho sucesivamente los acordes solos, la mezcla completa, silencio y la melodía sola
+    Y la guía sigue mostrando únicamente la elegida sin saltos de posición
     Y el piano se silencia al tercer toque y vuelve a sonar al cuarto durante la reproducción
 
   Escenario: Consultar el sonido del teclado

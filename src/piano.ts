@@ -1,12 +1,20 @@
+import type { Note } from "./midi";
 import type { Player } from "./player";
 
 export class Piano {
   private context?: AudioContext;
+  private output?: DynamicsCompressorNode;
+  private notes: Note[] = [];
   private next = 0;
   private voices = new Set<OscillatorNode>();
 
   async enable() {
-    this.context ??= new AudioContext();
+    if (!this.context) {
+      this.context = new AudioContext();
+      this.output = this.context.createDynamicsCompressor();
+      this.output.threshold.value = -10;
+      this.output.connect(this.context.destination);
+    }
     await this.context.resume();
   }
 
@@ -15,9 +23,12 @@ export class Piano {
     this.voices.clear();
   }
 
-  sync(player: Player) {
+  sync(player: Player, notes: Note[]) {
     this.stop();
-    this.next = player.first();
+    this.notes = notes;
+    // Con acordes, una nota anterior puede durar más que varias posteriores.
+    this.next = notes.findIndex(n => n.start + n.duration > player.position);
+    if (this.next < 0) this.next = notes.length;
     this.schedule(player);
   }
 
@@ -26,8 +37,8 @@ export class Piano {
     const ctx = this.context;
     if (!ctx || !player.running) return;
     const now = ctx.currentTime;
-    while (this.next < player.notes.length) {
-      const note = player.notes[this.next];
+    while (this.next < this.notes.length) {
+      const note = this.notes[this.next];
       const offset = (note.start - player.position) / player.rate;
       if (offset > .15) break;
       this.next++;
@@ -44,7 +55,7 @@ export class Piano {
         amp.gain.linearRampToValueAtTime(volume, Math.min(start + .004, end));
         amp.gain.setTargetAtTime(.0001, Math.min(start + .004, end), decay);
         amp.gain.setTargetAtTime(0, end, .012);
-        voice.connect(amp).connect(ctx.destination);
+        voice.connect(amp).connect(this.output!);
         this.voices.add(voice);
         voice.onended = () => this.voices.delete(voice);
         voice.start(start);

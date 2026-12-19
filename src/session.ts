@@ -1,5 +1,5 @@
 import { Cadence } from "./cadence";
-import type { Note } from "./midi";
+import { modes, type Mode, type createMix } from "./mix";
 import { Player } from "./player";
 import { Piano } from "./piano";
 import { guide } from "./guide";
@@ -11,10 +11,10 @@ const speed = document.querySelector<HTMLButtonElement>("#cycle")!;
 const piano = new Piano();
 let muted = false;
 
-export function startSession(notes: Note[], title: string, back: HTMLButtonElement) {
+export function startSession(song: ReturnType<typeof createMix>, title: string, back: HTMLButtonElement) {
   library.hidden = true;
   screen.hidden = false;
-  const player = new Player(notes);
+  const player = new Player(song.melody, song.duration);
   player.rate = Number(speed.value) / 100;
   const draw = guide(screen.querySelector("canvas")!, player);
   const counter = screen.querySelector("#cadence")!;
@@ -46,7 +46,7 @@ export function startSession(notes: Note[], title: string, back: HTMLButtonEleme
     cancelAnimationFrame(frame);
     if (!player.running) meter.pause();
     piano.stop();
-    if (!muted && player.running) piano.sync(player);
+    if (!muted && player.running) piano.sync(player, song.audio[mode]);
     tick();
   }
 
@@ -86,20 +86,18 @@ export function startSession(notes: Note[], title: string, back: HTMLButtonEleme
   };
   const mix = screen.querySelector<HTMLButtonElement>("#mix")!;
   mix.querySelector("strong")!.textContent = title.replace(/^Pista seleccionada · /, "");
-  const modes = ["Solo la elegida", "Todas las demás", "Todas las pistas", "Silenciado"] as const;
-  let mode: typeof modes[number];
+  let mode: Mode;
   function setMode(next: typeof modes[number]) {
     mode = next;
     muted = mode === "Silenciado";
     mix.querySelector("span")!.textContent = mode;
-    mix.querySelector("small")!.hidden = muted || mode === "Solo la elegida";
+    mix.querySelector("small")!.hidden = mode !== "Todas las demás" || song.audio[mode].length > 0;
   }
   setMode(muted ? "Silenciado" : "Solo la elegida");
   mix.onclick = async () => {
     const wasMuted = muted;
     setMode(modes[(modes.indexOf(mode) + 1) % modes.length]!);
-    if (muted === wasMuted) return;
-    if (!muted) await enable();
+    if (wasMuted && !muted && player.running) await enable();
     if (closed) return;
     player.update(performance.now());
     refresh();

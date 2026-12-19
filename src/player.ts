@@ -7,9 +7,9 @@ export class Player {
   private previous = 0;
   readonly duration: number;
 
-  constructor(readonly notes: Note[]) {
+  constructor(readonly notes: Note[], duration?: number) {
     const last = notes.at(-1)!;
-    this.duration = last.start + last.duration;
+    this.duration = duration ?? last.start + last.duration;
   }
 
   play(now: number) {

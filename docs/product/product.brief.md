@@ -29,12 +29,12 @@ Consulta el [Roadmap del MVP](../../ROADMAP.md) para ver el orden de los hitos.
 - Abrir un archivo `.mid` desde disco o recuperar uno de los ocho temas recientes. Elegir una sola pista entre las compatibles, con una nota cada vez.
 - Teclado dibujado en la parte inferior y notas que caen hacia la tecla correspondiente.
 - Controles para reproducir, pausar, reiniciar y ajustar la velocidad entre el 25 % y el 100 % del tempo original.
-- Piano con opción de silencio para escuchar la melodía antes de tocarla.
+- Escuchar al piano la pista elegida, las demás o todas, o silenciar el audio. La guía muestra solo la elegida.
 
 ### Fuera del alcance del MVP
 
 - Conexión al teclado MIDI.
-- Acordes, práctica con la mano izquierda y partitura.
+- Práctica de acordes, práctica con la mano izquierda y partitura.
 - Puntuación, cuentas y catálogo online.
 
 ## Dominio
