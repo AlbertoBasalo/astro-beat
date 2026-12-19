@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "temas": [
+    {
+      "titulo": "Primer vuelo",
+      "artista": "Astro-beat",
+      "url": "",
+      "paginaFuente": ""
+    },
+    {
+      "titulo": "Oxygène Part 4",
+      "artista": "Jean-Michel Jarre",
+      "url": "https://bitmidi.com/uploads/83298.mid",
+      "paginaFuente": "https://bitmidi.com/oxygene-part-4-2-mid"
+    },
+    {
+      "titulo": "The Unknown Man",
+      "artista": "The Unknown Man",
+      "url": "https://bitmidi.com/uploads/102732.mid",
+      "paginaFuente": "https://bitmidi.com/the-unknown-man-1-mid"
+    },
+    {
+      "titulo": "The Model",
+      "artista": "Kraftwerk",
+      "url": "https://bitmidi.com/uploads/66734.mid",
+      "paginaFuente": "https://bitmidi.com/kraftwerk-modell-mid"
+    },
+    {
+      "titulo": "Enola Gay",
+      "artista": "Orchestral Manoeuvres in the Dark",
+      "url": "https://bitmidi.com/uploads/81602.mid",
+      "paginaFuente": "https://bitmidi.com/o-m-d-enola-gay-k-mid"
+    },
+    {
+      "titulo": "Theme from Chariots of Fire",
+      "artista": "Vangelis",
+      "url": "https://bitmidi.com/uploads/102966.mid",
+      "paginaFuente": "https://bitmidi.com/theme-from-chariots-of-fire-1-mid"
+    }
+  ]
+}

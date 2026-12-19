@@ -3,6 +3,8 @@ Notas de sesión
 
 NEXT
 ----
+- Completar repertorio.json con los temas MIDI existentes y las URL de descarga de BitMidi.
+- Añadir al roadmap el catálogo curado de MIDI remotos consumido por la app y editable en local.
 - Registrar en Surface la sincronía, los fps y la racha máxima bajo 55 fps al 70 % y al 100 % para completar S0003R3.
 
 BLOCK

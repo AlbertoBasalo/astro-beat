@@ -27,3 +27,4 @@
 12:05 INFO Spec-less. Revisión de documentos fundacionales y AGENTS.md. Glosario según AIDDbook v0.9.7. Recuento de frases sin títulos ni URL en Brief, Blueprint y Playbook de 28, 52 y 86. Comprobados 82 enlaces locales y 20 ID de escenario.
 12:08 WARN Cierre de sesión. Publicados 4f69d0d, 8352ff3 y 2f2f831 en origin/main tras git diff --check. Pendiente S0003R3 en Surface.
 12:43 INFO Spec-less. Añadida al roadmap la actualización portátil tras el MVP. Revisados los destinos locales, los ID existentes y el alcance de la distribución en Windows.
+13:03 INFO Creado repertorio.json con cinco MIDI remotos y sus páginas fuente. Primer vuelo queda como entrada local sin descarga. Se excluye temp/ del commit.
