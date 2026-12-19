@@ -51,5 +51,6 @@ Los escenarios definen lo que el usuario puede hacer y observar.
 - [Surface](features/F0003.surface.feature) para practicar por tacto y consultar la cadencia.
 - [Actualización](features/F0004.actualizacion.feature) para buscar e instalar versiones desde Mis temas.
 - [Publicación](features/F0005.publicacion.feature) para preparar el borrador de una versión portátil.
+- [Título de la ventana](features/F0006.titulo.feature) para identificar el tema durante la práctica.
 
 Las restricciones comunes están en el [Blueprint](../programming/programming.blueprint.md#requisitos).

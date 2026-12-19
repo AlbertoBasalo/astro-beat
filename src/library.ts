@@ -67,6 +67,12 @@ export function describe(path: string) {
   return { title: format(title), author: format(author) };
 }
 
+export function windowTitle(path?: string) {
+  if (!path) return "Astro-beat";
+  const { title, author } = describe(path);
+  return "Astro-beat · " + (title || path.slice(5, -4)) + (author ? " — " + author : "");
+}
+
 type Candidate = { reason: string; difficulty?: number; notes?: unknown[] };
 
 export function playableOrder(tracks: Candidate[]) {

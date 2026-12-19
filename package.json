@@ -1,6 +1,6 @@
 {
   "name": "astro-beat",
-  "version": "0.1.0-beta.2",
+  "version": "0.1.0-beta.3",
   "description": "Aplicación de escritorio para practicar melodías MIDI con una guía visual y piano.",
   "author": {
     "name": "Alberto Basalo",

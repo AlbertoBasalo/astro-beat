@@ -1,6 +1,12 @@
 import { expect, test } from "bun:test";
-import { describe, firstPlayable, importMidi, Library, parseHistory, preferences } from "../src/library";
+import { describe, firstPlayable, importMidi, Library, parseHistory, preferences, windowTitle } from "../src/library";
 import { parseSongs } from "../src/recents";
+
+test("SC0030 muestra tema y artista y recupera el título de la biblioteca", () => {
+  expect(windowTitle("midi/modell.kraftwerk.mid")).toBe("Astro-beat · Modell — Kraftwerk");
+  expect(windowTitle("midi/tema.mid")).toBe("Astro-beat · Tema");
+  expect(windowTitle()).toBe("Astro-beat");
+});
 
 function memory() {
   const data = new Map<string, Uint8Array>();

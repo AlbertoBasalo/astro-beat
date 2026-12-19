@@ -1,6 +1,8 @@
 import { loadSongs } from "./recents";
 import { files } from "./files";
-import { describe, firstPlayable, importMidi, Library, type Recent } from "./library";
+import { describe, firstPlayable, importMidi, Library, windowTitle, type Recent } from "./library";
+import { isTauri } from "@tauri-apps/api/core";
+import { getCurrentWindow } from "@tauri-apps/api/window";
 import { startSession } from "./session";
 import { Practice } from "./midi";
 import "./style.css";
@@ -13,6 +15,11 @@ const error = main.querySelector('[role="alert"]')!;
 const list = document.querySelector<HTMLElement>("#songs")!;
 const library = new Library(files, warn);
 let busy = true;
+
+function showTitle(path?: string) {
+  document.title = windowTitle(path);
+  if (isTauri()) void getCurrentWindow().setTitle(document.title).catch(console.warn);
+}
 
 function warn() {
   const text = "No se pudo leer o guardar la biblioteca o la configuración. Comprueba los permisos de la carpeta.";
@@ -106,9 +113,11 @@ async function openSong(source: File | Recent) {
       }
       saveSelection();
     }, () => {
+      showTitle();
       void render(active?.archivo);
       if (!active) button.focus();
     });
+    showTitle(active?.archivo ?? "midi/" + name);
     document.querySelector("#session p")!.textContent = error.textContent;
   } catch {
     error.textContent = "No se pudo leer el MIDI. Prueba con otro archivo .mid.";
