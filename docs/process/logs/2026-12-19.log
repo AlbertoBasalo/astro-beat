@@ -10,3 +10,4 @@
 09:51 INFO Adaptada la documentación a AIDDbook v0.9.5. Revisados Brief, Blueprint y Playbook. Verificados 64 enlaces locales y git diff --check.
 10:29 INFO Aplicados los cambios locales de AIDDbook hasta 3cf66d2. NEXT encabeza las notas y el registro conserva solo incidencias abiertas. I0001 mantiene la hora de detección del log.
 10:29 INFO Verificados 77 enlaces locales, el orden de las notas y git diff --check.
+10:31 INFO I0001 resuelta por decisión del usuario. Retirado el requisito del 25 %. El selector conserva 100 %, 90 % y 70 %. Actualizados los escenarios y la guía de Surface. Pasaron los tipos y 18 pruebas. Orbita.mid dura 23,5 s al 70 % y 16,4 s al 100 %.

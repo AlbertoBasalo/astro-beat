@@ -18,7 +18,7 @@ Característica: Validar el paquete portátil en Surface
 
     Ejemplos:
       | ritmo |
-      | 25    |
+      | 70    |
       | 100   |
 
   @S0003R4

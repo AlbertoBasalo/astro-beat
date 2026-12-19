@@ -20,9 +20,9 @@ El [diagrama de arquitectura](architecture.diagram.md) muestra cómo se relacion
 
 - Responsabilidad. Calcular el estado de cada nota a partir de la melodía y el tiempo transcurrido.
 - Entorno. TypeScript ejecutable con Bun para las pruebas, sin dependencias de la ventana.
-- Interfaz. Recibe la melodía de una sola pista y la posición de reproducción. Calcula qué notas deben mostrarse y su distancia temporal al instante de pulsación. La posición avanza al ritmo seleccionado, entre 0,25 y 1 veces la velocidad original, se conserva en pausa y vuelve al inicio al reiniciar.
+- Interfaz. Recibe la melodía de una sola pista y la posición de reproducción. Calcula qué notas deben mostrarse y su distancia temporal al instante de pulsación. La posición avanza al ritmo seleccionado, se conserva en pausa y vuelve al inicio al reiniciar.
 
-El [motor](../../src/player.ts) admite el 25 %, pero el [selector](../../src/session.ts) solo ofrece 100 %, 90 % y 70 %. Véase [I0001](../../ISSUELOG.md).
+El [selector](../../src/session.ts) alterna entre 100 %, 90 % y 70 %. El [motor](../../src/player.ts) aplica el ritmo sin alterar la afinación.
 
 ### Interfaz de práctica
 

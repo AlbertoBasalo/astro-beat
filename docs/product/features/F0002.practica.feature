@@ -16,8 +16,8 @@ Característica: Practicar con guía visual y sonido MIDI o piano
 
   @S0002R2 @S0002R3
   Escenario: Ensayar lentamente
-    Cuando reproduzco al 25 % durante cuatro segundos
-    Entonces la melodía avanza un segundo
+    Cuando reproduzco al 70 % durante dos segundos
+    Entonces la melodía avanza 1,4 segundos
     Cuando pauso y ajusto la velocidad al 100 %
     Entonces la posición se conserva en silencio
     Cuando continúo

@@ -9,18 +9,18 @@ const notes = [
 
 test("velocidad, pausa y reinicio conservan la referencia temporal", () => {
   const p = new Player(notes);
-  p.speed(.25, 0);
+  p.speed(.7, 0);
   p.play(100);
-  p.pause(4100);
-  expect(p.position).toBe(1);
+  p.pause(2100);
+  expect(p.position).toBeCloseTo(1.4);
   expect(p.first()).toBe(1);
   p.update(6000);
-  expect(p.position).toBe(1);
+  expect(p.position).toBeCloseTo(1.4);
   p.play(6100);
-  p.speed(1, 8100);
-  expect(p.position).toBe(1.5);
-  p.update(9100);
-  expect(p.position).toBe(2.5);
+  p.speed(1, 7100);
+  expect(p.position).toBeCloseTo(2.1);
+  p.update(8100);
+  expect(p.position).toBeCloseTo(3.1);
   expect(p.first()).toBe(2);
   p.reset();
   expect(p.position).toBe(0);

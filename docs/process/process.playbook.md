@@ -30,9 +30,9 @@ Guardar cada avance coherente en un commit local con un mensaje descriptivo en e
 
 1. En cambios de documentación, comprobar que los enlaces locales resuelven y que el Brief, el Blueprint y este Playbook son coherentes entre sí.
 2. Cuando haya código, ejecutar `bun run verify` (`bun check` y `bun test`). Para cambios en la ventana, verificar el comportamiento visible en escritorio.
-3. Para una versión distribuible, probar el arranque en una Surface con Windows en horizontal. Abrir un `.mid` local con varias pistas, elegir la melodía y comprobar por tacto la reproducción, la pausa, el reinicio y la velocidad al 25 % y al 100 %. Seguir las notas en un teclado físico. Si se incluye audio, comprobar su sincronía con la guía visual.
-4. Medir la cadencia de la animación durante una sesión en la Surface a 25 % y 100 %. En una pantalla configurada a 60 Hz, comprobar si se mantiene cerca de 60 fps (unos 16,7 ms por fotograma) y registrar las caídas sostenidas.
-5. Registrar resultados y pendientes. Mientras siga abierto [I0001](../../ISSUELOG.md), marcar las pruebas al 25 % como bloqueadas. Registrar por separado las mediciones a otras velocidades.
+3. Para una versión distribuible, probar el arranque en una Surface con Windows en horizontal. Abrir un `.mid` local con varias pistas, elegir la melodía y comprobar por tacto la reproducción, la pausa, el reinicio y la velocidad al 70 % y al 100 %. Seguir las notas en un teclado físico. Si se incluye audio, comprobar su sincronía con la guía visual.
+4. Medir la cadencia de la animación durante una sesión en la Surface a 70 % y 100 %. En una pantalla configurada a 60 Hz, comprobar si se mantiene cerca de 60 fps (unos 16,7 ms por fotograma) y registrar las caídas sostenidas.
+5. Registrar resultados y pendientes por separado para cada velocidad.
 
 ## Release portátil en Windows
 
