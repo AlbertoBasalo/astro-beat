@@ -15,7 +15,7 @@
 - Usa Tauri 2 con Vite y TypeScript sin framework de UI. Mantén la lógica del MVP en TypeScript, sin código Rust propio.
 - Para cambios de interfaz, sigue el [sistema de diseño](docs/product/DESIGN.md).
 - Usa las herramientas nativas de Bun para la comprobación de tipos y las pruebas siempre que cubran el caso.
-- Antes de añadir un documento, consulta el [catálogo de AIDDbook](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) y las [plantillas](https://github.com/AIDDlabs/AIDDbook/tree/v0.9.5/examples/templates). Crea solo lo necesario y enlázalo desde el documento fundacional correspondiente.
+- Antes de añadir un documento, consulta el [catálogo de AIDDbook](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) y las [plantillas](https://github.com/AIDDlabs/AIDDbook/tree/v0.9.7/examples/templates). Crea solo lo necesario y enlázalo desde el documento fundacional correspondiente.
 
 ## Verificación
 

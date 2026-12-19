@@ -3,8 +3,8 @@ Notas de sesión
 
 NEXT
 ----
-- Confirmar los permisos del arreglo de Oxygene y comprobar el borrador cuando se autorice enviar el tag.
-- Registrar en Surface la sincronía, los fps y la racha máxima bajo 55 fps al 70 % y al 100 % para completar S0003 R3.
+- Confirmar los permisos del arreglo de Oxygen IV y comprobar el borrador cuando se autorice enviar el tag.
+- Registrar en Surface la sincronía, los fps y la racha máxima bajo 55 fps al 70 % y al 100 % para completar S0003R3.
 
 BLOCK
 -----
@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- El usuario aceptó «Mis temas» y se cerró S0011.
+- Documentación actualizada a AIDDbook v0.9.7. Verificados 92 enlaces locales, 20 identificadores de escenario y 23 pruebas de Bun.
 
 QUESTION
 --------

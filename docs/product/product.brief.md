@@ -29,7 +29,7 @@ Consulta el [Roadmap del MVP](../../ROADMAP.md) para ver el orden de los hitos.
 - Mostrar los archivos `.mid` de la biblioteca por último uso y después los nuevos por título. Al elegir o importar un tema, abrir en pausa con la pista recordada o la primera compatible. Cambiar de pista durante la práctica sin perder la posición.
 - Recordar la pista y la velocidad de cada tema. Conservar las preferencias de sonido, escucha y velocidad para temas nuevos al trasladar la carpeta portátil.
 - Teclado dibujado en la parte inferior y notas que caen hacia la tecla correspondiente.
-- Controles para reproducir, pausar, reiniciar y ajustar la velocidad al 70 %, 90 % o 100 % del tempo original.
+- Controles para reproducir, pausar, reiniciar en pausa, saltar cinco segundos hacia delante o atrás y ajustar la velocidad al 70 %, 90 % o 100 % del tempo original.
 - Escuchar la pista elegida, las demás o todas con los instrumentos MIDI o con piano. Permitir silenciar el audio. La guía muestra solo la elegida.
 
 ### Fuera del alcance del MVP
@@ -52,4 +52,4 @@ La interfaz sigue el [sistema de diseño](DESIGN.md), con fondo espacial azul no
 
 ## Comportamiento
 
-Al reproducir la pista elegida, cada nota alcanza su tecla cuando toca pulsarla. La pausa conserva la posición y reiniciar vuelve al principio de la pista. El ajuste de velocidad cambia el ritmo de caída. El audio seguirá la posición y la velocidad de la reproducción. Consulta los escenarios de [apertura](features/F0001.abrir-midi.feature), [práctica](features/F0002.practica.feature) y [Surface](features/F0003.surface.feature). Para nuevos escenarios usa la [plantilla Feature de AIDDbook](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.5/examples/templates/docs/product/features/id.slug.feature).
+Al reproducir la pista elegida, cada nota alcanza su tecla cuando toca pulsarla. La pausa conserva la posición y reiniciar vuelve al principio del tema. El ajuste de velocidad cambia el ritmo de caída. La sesión termina con la última nota válida del conjunto de pistas, aunque la melodía elegida acabe antes. El audio sigue la posición y la velocidad de la reproducción. Consulta los escenarios de [apertura](features/F0001.abrir-midi.feature), [práctica](features/F0002.practica.feature) y [Surface](features/F0003.surface.feature). Para nuevos escenarios usa la [plantilla Feature de AIDDbook](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/examples/templates/docs/product/features/id.slug.feature).

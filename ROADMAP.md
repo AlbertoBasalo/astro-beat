@@ -16,10 +16,20 @@ El usuario ya puede abrir un archivo `.mid` local, elegir una pista de un archiv
 
 La guía muestra las notas sobre sus teclas. Permite reproducir, pausar, reiniciar, ajustar la velocidad al 70 %, 90 % o 100 % y silenciar el piano. [Spec S0002](docs/programming/specs/archive/S0002.practica.spec.md).
 
+### Controlar la práctica y comparar pistas
+
+La [barra lateral](docs/programming/specs/archive/S0004.barra.spec.md) permite saltar cinco segundos y ajustar la velocidad. Se puede [cambiar de pista](docs/programming/specs/archive/S0009.cambio-pista.spec.md) sin perder el punto de ensayo, [escuchar el acompañamiento](docs/programming/specs/archive/S0006.escucha.spec.md) y alternar entre [instrumentos MIDI y piano](docs/programming/specs/archive/S0007.sintetizador.spec.md).
+
+### Retomar un tema en otro equipo
+
+[Mis temas](docs/programming/specs/archive/S0011.biblioteca.spec.md) amplía el [historial inicial](docs/programming/specs/archive/S0005.temas.spec.md) a todos los MIDI de la carpeta. La [configuración portátil](docs/programming/specs/archive/S0010.configuracion.spec.md) conserva la pista y la velocidad de cada tema al copiar la carpeta completa.
+
 ## Ahora
 
 ### Validar y empaquetar el MVP
 
 En Surface, el usuario confirmó que los controles táctiles funcionan bien y que pudo seguir la melodía con el teclado físico. Queda registrar la sincronía y la cadencia al 70 % y al 100 % según la [guía de prueba](docs/process/PRUEBA.txt) de [S0003](docs/programming/specs/S0003.surface.spec.md).
+
+El ZIP de [S0008](docs/programming/specs/S0008.release.spec.md) se verificó localmente. Antes de publicar quedan por confirmar los permisos de redistribución de Oxygen IV, validar el paquete en Surface y revisar el borrador que genere GitHub Actions cuando se autorice enviar el tag.
 
 El [Brief](docs/product/product.brief.md#alcance) define los límites del MVP.

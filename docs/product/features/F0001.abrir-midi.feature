@@ -2,23 +2,34 @@
 @F0001 @S0011
 Característica: Elegir un tema desde la biblioteca
 
-  @S0011R1
+  @SC0007 @S0011R1
   Escenario: Descubrir temas
     Dado que hay más de ocho MIDI en midi/
     Cuando abro la biblioteca
     Entonces veo los temas practicados por último uso y después los nuevos en orden alfabético
     Y cada tema aparece una sola vez con su título y autor si consta en el nombre
 
-  @SC0001 @SC0006 @S0011R2
+  @SC0001 @S0011R2
   Escenario: Abrir un tema nuevo
     Dado un MIDI con una pista inválida seguida de dos compatibles
     Cuando pulso el tema
     Entonces entro en práctica en pausa con la pista 2
     Y solo puedo elegir las pistas 2 y 3 en la barra lateral
 
-  @SC0002 @SC0004 @S0011R2
-  Escenario: Intentar abrir un MIDI ilegible o sin pistas compatibles
-    Cuando intento abrir un archivo ilegible o sin melodías compatibles
+  @SC0006 @S0011R2
+  Escenario: Ocultar una pista con duración inválida
+    Dado un tema con una pista de duración inválida y otra compatible
+    Cuando abro el tema
+    Entonces la pista compatible queda seleccionada y el selector está desactivado
+
+  @SC0002 @S0011R2
+  Escenario: Abrir un tema sin pistas compatibles
+    Cuando abro un tema con notas solapadas en todas las pistas
+    Entonces veo un aviso en la biblioteca y puedo elegir otro tema
+
+  @SC0004 @S0011R2
+  Escenario: Intentar abrir un MIDI ilegible
+    Cuando intento abrir un archivo ilegible
     Entonces veo un aviso en la biblioteca y puedo elegir otro tema
 
   @SC0003 @S0011R1
@@ -34,7 +45,13 @@ Característica: Elegir un tema desde la biblioteca
     Y al volver veo ese tema primero con su pista y velocidad
     Y si la pista guardada deja de ser compatible se usa la primera disponible
 
-  @S0010R3
+  @SC0008 @S0010R1 @S0010R2
+  Escenario: Trasladar la biblioteca
+    Dado que he practicado un tema al 70 % con piano
+    Cuando cierro la aplicación y copio la carpeta completa a otra ubicación
+    Entonces al abrir allí el mismo tema recupero la pista, el 70 % y el piano
+
+  @SC0009 @S0010R3
   Escenario: Practicar sin permiso de escritura
     Cuando abro un MIDI compatible en una carpeta portátil de solo lectura
     Entonces puedo practicar y veo que los cambios no se han guardado

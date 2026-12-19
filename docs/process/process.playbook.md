@@ -2,9 +2,13 @@
 
 > Flujo de trabajo para definir, implementar y verificar cambios en Astro-beat.
 
+## Objetivos
+
+Dejar constancia del motivo de cada cambio, de su resultado y de cómo comprobarlo. La sesión siguiente debe poder continuar desde NEXT sin reconstruir el trabajo a partir de los commits.
+
 ## Documentación
 
-Consultar el [catálogo de AIDDbook](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) para elegir el tipo y la ruta. Adaptar las [plantillas v0.9.5](https://github.com/AIDDlabs/AIDDbook/tree/v0.9.5/examples/templates) al español. En proyectos existentes, presentar el plan y acordar la integración antes de fusionar plantillas. Conservar las decisiones locales.
+Consultar el [catálogo de AIDDbook](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) para elegir el tipo y la ruta. Adaptar las [plantillas v0.9.7](https://github.com/AIDDlabs/AIDDbook/tree/v0.9.7/examples/templates) al español. En proyectos existentes, presentar el plan y acordar la integración antes de fusionar plantillas. Conservar las decisiones locales.
 
 Usar un título principal y una frase de propósito en cita. Si un documento supera las 100 líneas, dividirlo por temas y enlazar las partes. Los logs diarios y el historial de versiones pueden ser más largos.
 
@@ -14,13 +18,20 @@ Leer las [notas de sesión](session.notes.txt), consultar el [Brief](../product/
 
 ## Rutas de cambio
 
-Usar **Spec-first** como ruta habitual. Usar **Spec-less** para cambios pequeños o arreglos por vibe coding. Seguir la ruta que indique el usuario cuando la especifique para un cambio.
+Aplicar el [modelo de cambios](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/docs/aiddbot/change-model.md) con las preferencias de [Astro-beat](../../AGENTS.md). Usar **Spec-first** como ruta habitual. Usar **Spec-less** para cambios pequeños o arreglos por vibe coding. Seguir la ruta que indique el usuario cuando la especifique para un cambio.
 
-- **Spec-first**. Antes de implementar, redactar una Spec temporal con el problema, la solución y la verificación. Archivar la Spec en `docs/programming/specs/archive/` al cerrar el cambio. Guardar los escenarios de aceptación en archivos `.feature` bajo `docs/product/features/` y actualizarlos cuando evolucione el comportamiento que describen.
+- **Spec-first**. Antes de implementar, redactar una Spec temporal con el problema, la solución y la verificación. Tras verificar el resultado, archivar la Spec en `docs/programming/specs/archive/` al cerrar el cambio. Para una ampliación posterior, crear otra Spec y conservar la archivada como evidencia histórica. Guardar los escenarios de aceptación en archivos `.feature` bajo `docs/product/features/` y actualizarlos cuando evolucione el comportamiento que describen.
 - **Spec-less**. Acordar el resultado y verificarlo directamente. Registrar los avances tanto en las notas de sesión como en el log diario. Actualizar los archivos `.feature` afectados si el cambio modifica un comportamiento que ya describen.
-- **Spec-anchored**. Cuando el usuario elija esta ruta, abrir una [Request](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.5/examples/templates/docs/process/requests/id.slug.request.md) en `docs/process/requests/`. Crear o actualizar las Specs vivas necesarias. Registrar el resultado y archivar la Request al cierre en `requests/archive/`. Mantener las Specs vigentes en su ubicación.
+- **Spec-anchored**. Cuando el usuario elija esta ruta, abrir una [Request](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/examples/templates/docs/process/requests/id.slug.request.md) en `docs/process/requests/`. Actualizar las Specs vivas afectadas antes del código. Crear una nueva por función independiente. Si solo cambia la implementación, comprobar que sigue cumpliendo las vigentes. Registrar el resultado y archivar la Request al cierre en `requests/archive/`. Mantener las Specs vigentes en su ubicación.
 
 En todas las rutas, conservar las [Features](../product/features/) aplicables. Antes de asignar el siguiente ID de cada tipo, consultar también los archivos históricos. Relacionar Requests y [Specs](../programming/specs/) mediante `related` y usar etiquetas en Gherkin. Comprobar los IDs y enlaces afectados antes del commit.
+
+### Trazabilidad y cierre
+
+- Asignar un ID estable a cada escenario, incluso si cambia de archivo. Usar como máximo una Spec principal por Feature. Buscar `rg '@S0003R3\b' docs/product/features` para localizar los escenarios de ese requisito. Dentro de S0003 basta con R3.
+- Numerar los requisitos de R1 a R9 por Spec. Antes del décimo, dividir la Spec por función.
+- En Requests y Specs, usar `draft` durante la definición, `active` durante el trabajo y la verificación, `done` tras comprobar el resultado o `failed` si se abandona sin conseguirlo. Una comprobación pendiente mantiene el cambio activo.
+- Registrar en el log diario las comprobaciones aplicables y su resultado. Conservar los escenarios y las pruebas al archivar. Si una prueba falla, revisar primero el comportamiento acordado y el historial antes de modificarla.
 
 ## Flujo de Git
 
@@ -62,4 +73,4 @@ Mantener solo incidencias abiertas en el [registro de incidencias](../../ISSUELO
 
 Tras verificar la corrección, anotar el ID, la solución y las comprobaciones en el log diario. Después, retirar la fila y la sección de la incidencia.
 
-Al publicar una versión, resumir los cambios para el usuario en el [historial](../../CHANGELOG.md) según la [plantilla](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.5/examples/templates/CHANGELOG.md).
+Al publicar una versión, resumir los cambios para el usuario en el [historial](../../CHANGELOG.md) según la [plantilla](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/examples/templates/CHANGELOG.md).

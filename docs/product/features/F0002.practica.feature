@@ -4,7 +4,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
   Antecedentes:
     Dado que he elegido una pista compatible y abierto la práctica
 
-  @S0002R1 @S0002R4
+  @SC0010 @S0002R1 @S0002R4
   Escenario: Seguir una melodía
     Cuando pulso Reproducir
     Entonces cada nota llega a su tecla al sonar la melodía
@@ -14,7 +14,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Cuando activo el audio
     Entonces escucho la melodía desde la posición actual
 
-  @S0002R2 @S0002R3
+  @SC0011 @S0002R2 @S0002R3
   Escenario: Ensayar lentamente
     Cuando reproduzco al 70 % durante dos segundos
     Entonces la melodía avanza 1,4 segundos
@@ -25,14 +25,14 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Cuando reinicio
     Entonces vuelvo al inicio en pausa
 
-  @S0002R2 @S0002R4
+  @SC0012 @S0002R2 @S0002R4
   Escenario: Repetir y cambiar de pista
     Cuando termina la última nota del tema y vuelvo a reproducir
     Entonces la melodía comienza de nuevo
     Cuando vuelvo a Mis temas
     Entonces el audio deja de sonar y puedo elegir otro tema
 
-  @S0004
+  @SC0013 @S0004
   Escenario: Controlar la sesión desde la izquierda
     Entonces la barra queda a la izquierda y la guía ocupa la altura disponible
     Cuando pulso tres veces la velocidad desde el 100 %
@@ -40,7 +40,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Cuando adelanto o retrocedo cinco segundos
     Entonces la posición queda dentro de la pista y se conserva la pausa
 
-  @S0006R1 @S0006R2
+  @SC0014 @S0006R1 @S0006R2
   Escenario: Cambiar de modo durante la reproducción
     Dado que suenan las notas de la elegida y hay otra pista con acordes
     Y veo «Solo la elegida» y la velocidad sin deslizador
@@ -51,7 +51,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Y la guía sigue mostrando únicamente la elegida sin saltos de posición
     Y el audio se silencia al tercer toque y vuelve a sonar al cuarto durante la reproducción
 
-  @S0007R1 @S0007R2
+  @SC0015 @S0007R1 @S0007R2
   Escenario: Comparar los instrumentos del archivo con el piano
     Dado un tema con melodía y percusión en el canal 10
     Cuando reproduzco todas las pistas
@@ -61,7 +61,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Cuando pauso o vuelvo a Mis temas
     Entonces dejan de sonar también los golpes de percusión
 
-  @S0009R1 @S0009R2
+  @SC0016 @S0009R1 @S0009R2
   Escenario: Comparar pistas durante el mismo pasaje
     Dado que reproduzco solo la elegida al 90 %
     Cuando elijo otra pista compatible desde la barra lateral

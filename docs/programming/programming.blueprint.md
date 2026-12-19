@@ -49,7 +49,7 @@ El [selector](../../src/session.ts) alterna entre 100 %, 90 % y 70 %. El [motor]
 
 ## Integridad de los datos
 
-Validar el archivo y la pista antes de iniciar la sesión. La pista elegida debe contener notas sin solapamientos, con instantes de inicio finitos y no negativos, duraciones positivas y alturas representables en el teclado. Si un archivo no se puede leer o la pista contiene notas simultáneas, mostrar el motivo y permitir elegir otro archivo o pista.
+Validar el archivo y la pista antes de iniciar la sesión. La [mezcla](../../src/mix.ts) admite acordes en el acompañamiento. La pista elegida debe contener notas sin solapamientos, con instantes de inicio finitos y no negativos, duraciones positivas y alturas representables en el teclado. Si hay pistas con notas simultáneas, ofrecer solo las pistas compatibles en el selector. Si el archivo es ilegible o ninguna pista sirve, mostrar un aviso en la biblioteca y permitir elegir otro tema.
 
 ## Desarrollo local
 
@@ -57,7 +57,7 @@ Comprobar el entorno con `bun --version`. La referencia inicial es Bun 1.4.5. Pa
 
 ## Requisitos
 
-Consultar las [Specs](specs/) y su [archivo](specs/archive/). Usar la [plantilla Spec](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.5/examples/templates/docs/programming/specs/id.slug.spec.md) cuando la ruta de cambio requiera una especificación.
+Consultar las [Specs](specs/) y su [archivo](specs/archive/). Usar la [plantilla Spec](https://github.com/AIDDlabs/AIDDbook/blob/v0.9.7/examples/templates/docs/programming/specs/id.slug.spec.md) cuando la ruta de cambio requiera una especificación.
 
 ## Verificación
 

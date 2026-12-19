@@ -6,11 +6,18 @@
 
 Las versiones portátiles para Windows x64 estarán en [GitHub Releases](https://github.com/AlbertoBasalo/astro-beat/releases). Descarga el ZIP de Windows, extráelo y abre `astro-beat.exe`. Requiere WebView2. Consulta el [historial de cambios](CHANGELOG.md).
 
+## Practicar una melodía
+
+1. Pulsa un tema en **Mis temas** o usa **Abrir MIDI**. La práctica empieza en pausa. Elige en **Pista** una melodía sin notas solapadas.
+2. Selecciona **Solo la elegida** y pulsa la velocidad hasta ver el 70 %. Pulsa **Reproducir** y toca cada tecla cuando la nota llegue al teclado de la pantalla.
+3. Para repetir un pasaje, pausa y retrocede cinco segundos. Puedes cambiar de pista sin perder la posición. Reiniciar vuelve al principio en pausa.
+4. Prueba **Todas las demás** para tocar con el acompañamiento. La guía sigue mostrando la pista elegida. Vuelve a **Mis temas** para cambiar de archivo.
+
 ## Temas MIDI
 
 Guarda los ejemplos en `midi/` con el formato `tema.autor.mid`. Usa minúsculas sin tildes, números y guiones entre palabras. Mantén el mismo identificador para cada autor. Por ejemplo, `oxygen-iv.jmj-jarre.mid`. Anota la procedencia y las condiciones de distribución de cada arreglo antes de incluirlo en una descarga. La aplicación puede abrir archivos con otros nombres.
 
-Los cuatro archivos MIDI incluidos en el repositorio se descargaron de [BitMidi](https://bitmidi.com/).
+El ZIP de prueba incluye solo Oxygen IV. Los cuatro archivos MIDI incluidos en el repositorio se descargaron de [BitMidi](https://bitmidi.com/).
 
 - [Equinox V](midi/equinox-v.jmj-jarre.mid) · Jean-Michel Jarre
 - [Modell](midi/modell.kraftwerk.mid) · Kraftwerk
@@ -28,7 +35,7 @@ Al abrir un MIDI externo se copia en `midi/`. Si ya existe con otro contenido se
 
 ## Primeros pasos
 
-Pulsa un tema o usa Abrir MIDI para entrar en pausa. El selector Pista permite cambiar la melodía. Para ejecutarla en Windows, instala [Bun](https://bun.com/docs/installation) y los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) (Rust con Cargo, Microsoft C++ Build Tools y WebView2).
+Para desarrollar en Windows, instala [Bun](https://bun.com/docs/installation) y los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) (Rust con Cargo, Microsoft C++ Build Tools y WebView2).
 
 1. Ejecuta `bun install --frozen-lockfile` para instalar las dependencias de `bun.lock`.
 2. Ejecuta `bun start` para iniciar Vite y abrir Astro-beat en una ventana de Tauri. En desarrollo se copian los MIDI nuevos del proyecto junto al ejecutable de depuración sin sobrescribir los existentes.
@@ -55,9 +62,9 @@ Pulsa un tema o usa Abrir MIDI para entrar en pausa. El selector Pista permite c
 - [Playbook](docs/process/process.playbook.md) para el flujo de trabajo y la verificación.
 - [AGENTS.md](AGENTS.md) para las instrucciones de los agentes.
 
-La estructura sigue la [fundación de AIDDbook](https://aiddlabs.github.io/AIDDbook/), el [catálogo de AIDDbook](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) y las [plantillas v0.9.5](https://github.com/AIDDlabs/AIDDbook/tree/v0.9.5/examples/templates).
+La estructura sigue la [fundación de AIDDbook](https://aiddlabs.github.io/AIDDbook/), el [catálogo de AIDDbook](https://aiddlabs.github.io/AIDDbook/AIDD-Catalog.html) y las [plantillas v0.9.7](https://github.com/AIDDlabs/AIDDbook/tree/v0.9.7/examples/templates).
 
-## Links
+## Enlaces
 
 [AIDDbook on GitHub](https://github.com/AIDDlabs/AIDDbook) · [AIDDlabs](https://github.com/AIDDlabs) · [AIDDbot](https://aiddbot.com)
 

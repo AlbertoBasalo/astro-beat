@@ -20,7 +20,7 @@ flowchart TD
 
 ## Por qué hay dos carpetas de código
 
-- En `src/` está la aplicación. TypeScript lee el MIDI y calcula cuándo toca cada nota. Canvas dibuja la guía y Web Audio sintetiza el piano.
+- En `src/` está la aplicación. TypeScript lee el MIDI y calcula cuándo toca cada nota. Canvas dibuja la guía y Web Audio reproduce la mezcla con instrumentos MIDI o piano. La guía y el audio comparten la posición del tema.
 - En `src-tauri/` está el proyecto nativo. `tauri.conf.json` define la ventana y cómo cargar la interfaz. `Cargo.toml` declara las dependencias de Rust. `main.rs` y `lib.rs` arrancan Tauri. Para cambiar el sonido o la caída de las notas basta con editar TypeScript.
 - Git conserva ambos proyectos y sus archivos de bloqueo. `dist/` y `src-tauri/target/` se regeneran al compilar. El ZIP se entrega por separado.
 
