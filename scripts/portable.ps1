@@ -14,7 +14,7 @@ try {
     $env:Path = "$HOME\.cargo\bin;$env:Path"
     bun test
     if ($LASTEXITCODE -ne 0) { throw 'Han fallado las pruebas.' }
-    bun run tauri build --no-bundle
+    bun run tauri build --bundles nsis --config src-tauri/installer.json
     if ($LASTEXITCODE -ne 0) { throw 'Ha fallado la compilacion. Comprueba si el ejecutable sigue abierto.' }
 
     $files = [ordered]@{
@@ -63,6 +63,16 @@ try {
     [IO.File]::WriteAllText($sumFile, "$digest  $([IO.Path]::GetFileName($zip))" + [char]10)
     Write-Output $sumFile
     Write-Output "SHA256 $digest"
+
+    # Las betas anteriores requieren una sola linea en SHA256SUMS.txt.
+    $release = Split-Path $zip
+    $setupName = "Astro-beat-$version-windows-x64-Setup.exe"
+    $setup = Join-Path $release $setupName
+    Copy-Item -LiteralPath "$release/bundle/nsis/Astro-beat_${version}_x64-setup.exe" -Destination $setup -Force
+    $setupDigest = Get-ReleaseDigest ([IO.File]::OpenRead($setup))
+    [IO.File]::WriteAllText("$setup.sha256", "$setupDigest  $setupName" + [char]10)
+    Write-Output $setup
+    Write-Output "SHA256 $setupDigest"
 } finally {
     Pop-Location
 }

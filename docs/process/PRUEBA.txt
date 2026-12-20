@@ -1,6 +1,6 @@
 Astro-beat · Primeros pasos en Windows x64
 
-1. Extrae todo el ZIP en una carpeta con permiso de escritura. Abre astro-beat.exe. Requiere WebView2.
+1. Ejecuta el instalador Setup.exe y abre Astro-beat desde Inicio. Si usas el ZIP portátil, extráelo en una carpeta con permiso de escritura y abre astro-beat.exe. Ambas opciones requieren WebView2.
 2. En Mis temas pulsa Canon 3 y elige una de sus pistas compatibles.
 3. Elige Solo la elegida. Pulsa Velocidad hasta ver el 70 % y pulsa Reproducir.
 4. Toca cada tecla cuando la nota llegue al teclado. Reiniciar vuelve al principio en pausa.

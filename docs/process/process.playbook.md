@@ -62,7 +62,7 @@ Comprueba el estado final. Publica en remoto solo a petición del usuario.
 
 El [flujo de GitHub Actions](../../.github/workflows/release.yml) precarga las dependencias de Rust desde `main` al cambiar los manifiestos de Cargo, el cálculo de la clave o el propio flujo. Si cambian las dependencias, espera a que termine la precarga antes de enviar el tag para aprovecharla. Sin caché, la publicación compila desde cero.
 
-Para comprobar la caché sin publicar, ejecuta «Release portátil» manualmente sobre `main`. Revisa «Recuperar dependencias de Rust» y «Compilar sin publicar». Solo el envío de un tag `v*` prepara el ZIP y el borrador.
+Para comprobar la caché sin publicar, ejecuta «Release portátil» manualmente sobre `main`. Revisa «Recuperar dependencias de Rust» y «Compilar sin publicar». Solo el envío de un tag `v*` prepara el instalador, el ZIP y el borrador.
 
 El [escenario de publicación](../product/features/F0005.publicacion.feature) define el resultado del envío del tag. Comprueba las restricciones de la [distribución](../programming/specs/S0008.release.spec.md#verificación) antes de publicar.
 
@@ -73,9 +73,9 @@ La edición personal usa el SHA-256 de GitHub. Para exigir firma, sustituye el m
 1. Prepara el [entorno](../../README.md#desarrollo). Cierra la aplicación si se ejecuta desde la carpeta de compilación.
 2. Sustituye la versión de ejemplo en `bun run version 0.1.0`. Usa un sufijo como `-beta.1` para una versión preliminar.
 3. Resume las novedades para el usuario en el [historial](../../CHANGELOG.md). Revisa las licencias y los permisos de cada MIDI incluido en `$samples`.
-4. Ejecuta `bun run release` desde la raíz. El [script](../../scripts/portable.ps1) verifica el ZIP y genera `SHA256SUMS.txt` en `src-tauri/target/release/`.
+4. Ejecuta `bun run release` desde la raíz. El [script](../../scripts/portable.ps1) genera en `src-tauri/target/release/` el ZIP verificado, `SHA256SUMS.txt`, el instalador `-Setup.exe` y su `.sha256`. Mantén separadas las sumas para que las betas anteriores puedan verificar el ZIP. Prueba [la instalación](../product/features/F0008.instalacion.feature) y la conservación de datos con una cuenta de prueba.
 5. Confirma los cambios. Con autorización, sube `main` y el tag anotado de la versión, por ejemplo `v0.1.0`.
-6. Descarga el ZIP del borrador que genera [GitHub Actions](../../.github/workflows/release.yml). Compara su SHA-256 con la suma adjunta.
+6. Descarga el instalador y el ZIP del borrador que genera [GitHub Actions](../../.github/workflows/release.yml). Compara cada SHA-256 con su suma adjunta.
 7. Valida el paquete en Surface. Registra la versión, la arquitectura, la suma y los resultados.
 8. Revisa las notas del borrador. Publica manualmente tras la validación y la autorización.
 

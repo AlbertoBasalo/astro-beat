@@ -8,10 +8,12 @@
 
 ## Toca tu primera melodía
 
-1. Descarga el ZIP portátil para Windows x64 de la [página de versiones](https://github.com/AlbertoBasalo/astro-beat/releases).
-2. Extrae el ZIP en una carpeta donde puedas guardar archivos y abre `astro-beat.exe`.
+1. En la [página de versiones](https://github.com/AlbertoBasalo/astro-beat/releases), descarga el instalador para Windows x64 que termina en `-Setup.exe` (desde la beta 5).
+2. Ejecuta el instalador en español, elige si quieres un acceso directo en el escritorio y abre **Astro-beat** desde Inicio.
 3. En **Mis temas**, abre un tema y elige una pista compatible.
 4. Ajusta la velocidad al **70 %** y pulsa **Reproducir**. Para repetir un pasaje, pausa y retrocede cinco segundos.
+
+Si prefieres la versión portátil o la descarga solo ofrece un ZIP, extráelo en una carpeta donde puedas guardar archivos y abre `astro-beat.exe`.
 
 > [!IMPORTANT]
 > La beta aún no lleva una firma de código que identifique a Alberto Basalo como editor. Windows puede mostrar un aviso de seguridad al abrir `astro-beat.exe`.
@@ -29,9 +31,11 @@
 | [Chariots of Fire](https://bitmidi.com/uploads/102966.mid) | Vangelis |
 | [The Song of the Sun](https://bitmidi.com/uploads/70863.mid) | Mike Oldfield |
 
-## Configuración portátil
+## Tus temas y ajustes
 
-Astro-beat guarda tus temas en `midi/` y recuerda la pista y la velocidad de cada uno. Para llevarte la biblioteca y los ajustes a otro equipo, copia la carpeta completa.
+El instalador usa de forma predeterminada `%LOCALAPPDATA%\Astro-beat`. Al desinstalar desde Windows se conservan los temas y ajustes en esa carpeta. Vuelve a instalar en la misma ubicación para recuperarlos. Si ya usas el ZIP, puedes seguir actualizando tu copia desde **Mis temas**. El instalador no importa automáticamente esos datos.
+
+Astro-beat guarda tus temas en `midi/` y recuerda la pista y la velocidad de cada uno. En la edición portátil, para llevarte la biblioteca y los ajustes a otro equipo, copia la carpeta completa.
 
 ## Desarrollo
 
@@ -47,6 +51,7 @@ Instala [Bun](https://bun.com/docs/installation) y ejecuta estos comandos desde 
 | `bun install --frozen-lockfile` | Instala las dependencias. |
 | `bun run dev` | Sirve la interfaz para probarla en el navegador. |
 | `bun start` | Abre la aplicación de escritorio en modo desarrollo. |
+| `bun run release` | Genera el instalador, el ZIP y sus sumas SHA-256 en Windows x64. |
 | `bun run verify` | Comprueba los tipos y ejecuta las pruebas. |
 
 > [!NOTE]

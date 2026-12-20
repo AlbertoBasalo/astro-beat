@@ -15,6 +15,10 @@
 - **Sonido.** Puedes [escuchar el acompañamiento](docs/programming/specs/archive/S0006.escucha.spec.md), silenciar el audio y alternar entre [los instrumentos MIDI y el piano](docs/programming/specs/archive/S0007.sintetizador.spec.md).
 - **Configuración portátil.** Al copiar la carpeta completa, puedes [llevarte los temas, la pista elegida y la velocidad](docs/programming/specs/archive/S0010.configuracion.spec.md).
 
+### Instalación en Windows · beta 5 en preparación
+
+El instalador en español añade Astro-beat a Inicio y permite crear un acceso directo en el escritorio. El ZIP portátil sigue disponible como alternativa. Queda probar el asistente en Surface.
+
 ### Validar y empaquetar el MVP
 
 Las pruebas confirmaron que los controles táctiles funcionan y que la guía permite seguir la melodía con el teclado físico. Queda registrar la sincronía y la cadencia al 70 % y al 100 % según la [guía de prueba](docs/process/PRUEBA.txt) de [S0003](docs/programming/specs/S0003.surface.spec.md).
@@ -36,13 +40,6 @@ El buscador de Mis temas ya consulta la biblioteca y el [repertorio](repertorio.
 ### Incorporar la firma a las actualizaciones
 
 La edición personal ya permite buscar versiones en GitHub, verificar la descarga con SHA-256 y actualizar Astro-beat conservando los temas y las preferencias. Queda configurar la firma de publicación.
-
-### Facilitar la instalación en Windows
-
-Ofrecer un instalador que copie los archivos sin que el usuario tenga que extraer el ZIP. Astro-beat quedará en el menú Inicio y en la lista de aplicaciones instaladas de Windows. El usuario podrá crear un acceso directo en el escritorio durante la instalación.
-
-> [!TIP]
-> Como primer paso, la edición portátil podría ofrecer la opción de crear el acceso directo al abrirla por primera vez.
 
 ## A futuro
 

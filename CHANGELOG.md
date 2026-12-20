@@ -2,6 +2,12 @@
 
 > Novedades para quienes practican con Astro-beat.
 
+## 0.1.0-beta.5 · En preparación
+
+- Instalador en español para tu cuenta de Windows, con acceso desde Inicio y acceso directo opcional en el escritorio. También puedes seguir usando el ZIP portátil.
+- Los MIDI de formato 0 se separan por canal para practicar con acompañamiento. Ya puedes tocar Enola Gay, The Song of the Sun y el nuevo arreglo de Chariots of Fire.
+- El buscador ofrece un arreglo por tema y conserva los archivos de tu biblioteca.
+
 ## 0.1.0-beta.4 · 2026-12-19
 
 - Canon 3, de BitMidi, sustituye a Primer vuelo como tema incluido por defecto.

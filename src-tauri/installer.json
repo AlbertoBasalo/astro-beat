@@ -1,0 +1,19 @@
+{
+  "bundle": {
+    "targets": ["nsis"],
+    "resources": {
+      "../LICENSE": "LICENSE",
+      "../src/audiowide-LICENSE.txt": "licenses/audiowide-LICENSE.txt",
+      "../dist/licenses.md": "licenses/dependencies.md",
+      "../docs/process/PRUEBA.txt": "PRUEBA.txt",
+      "../midi/canon-3.astro-beat.mid": "samples/canon-3.astro-beat.mid"
+    },
+    "windows": {
+      "nsis": {
+        "languages": ["Spanish"],
+        "installMode": "currentUser",
+        "installerHooks": "installer.nsh"
+      }
+    }
+  }
+}

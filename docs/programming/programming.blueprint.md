@@ -33,7 +33,7 @@ Actualiza la lista al abrir la ventana, recuperar el foco o volver de la prácti
 Al importar, copia el archivo. Si el mismo nombre identifica otro contenido, añade un sufijo numérico.
 
 En Windows, [files.ts](../../src/files.ts) usa el plugin oficial de Tauri con [permisos limitados](../../src-tauri/capabilities/portable.json).
-La aplicación guarda los datos junto al ejecutable. En el navegador usa la carpeta `portable` de OPFS.
+La aplicación guarda los datos junto al ejecutable. El [instalador NSIS](../../src-tauri/installer.json) usa la cuenta actual. El [paso posterior a la instalación](../../src-tauri/installer.nsh) copia el canon a `midi/` solo si falta. El desinstalador gestiona la copia de `samples/` y deja intactos `midi/`, `temas.json` y `config.json`. Ambas ediciones se actualizan con el ZIP. En el navegador usa la carpeta `portable` de OPFS.
 
 - `config.json` guarda la velocidad inicial, el sonido y el modo de escucha.
 - `temas.json` guarda la ruta relativa, el último uso, la pista y la velocidad de cada tema.

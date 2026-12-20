@@ -3,6 +3,7 @@ Notas de sesión
 
 NEXT
 ----
+- Probar el asistente de la beta 5 en Surface y revisar los permisos del canon antes de publicar.
 - Valorar la publicación del ZIP local sin recompilar en Actions.
 - Comprobar la restauración de la caché en el próximo tag de publicación.
 - Valorar la edición del repertorio portátil sin recompilar.
@@ -16,6 +17,7 @@ BLOCK
 
 LAST
 ----
+- Beta 5 preparada en local. Instalador por usuario y ZIP verificados. Comprobados Inicio, reinstalación y conservación de MIDI y JSON. Sin publicación.
 - Tabla de temas del README simplificada a tema y autor con ocho enlaces.
 - README y repertorio con Canon en re mayor y siete descargas activas. Se conserva el arreglo de cuatro pistas de Chariots of Fire.
 - S0017 cerrada. Separación de canales de formato 0 y ocho descargas activas en desarrollo. Verificados los dos originales de temp y la mezcla completa.
