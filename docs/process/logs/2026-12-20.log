@@ -25,3 +25,4 @@
 12:37 INFO SC0035. El usuario confirma que ninguna pista seleccionable de Carros de fuego ofrece la melodía principal. Descartado el arreglo 102966. Seis descargas activas, 40 pruebas superadas.
 12:39 INFO SC0035. Descartado Blade Runner 107687 porque el usuario confirma que falta la melodía principal entre las pistas seleccionables. Verificadas la búsqueda local y las 40 pruebas.
 12:41 INFO S0019 y SC0039. Esperas por pista verificadas con el canon en Edge, cambio de velocidad y salto de cinco segundos. Pasaron 41 pruebas, tipos y compilación web.
+12:42 INFO SC0035. El usuario confirma que las dos pistas seleccionables de Enola Gay carecen del motivo principal. Descartado el arreglo 81602. Verificadas 41 pruebas y la conservación de resultados locales.

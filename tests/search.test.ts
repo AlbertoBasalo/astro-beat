@@ -30,7 +30,8 @@ test("SC0032 busca con y sin acentos y permite reabrir el tema sin red", async (
   expect(readMidi(copy!.slice().buffer).some(t => !t.reason)).toBe(true);
 });
 
-test("SC0035 oculta los arreglos de Vangelis sin melodía principal practicable", () => {
+test("SC0035 oculta los arreglos sin melodía principal practicable", () => {
+  expect(searchSongs([], "Enola Gay").remote).toEqual([]);
   const { remote } = searchSongs([], "chariots vangelis");
   expect(remote).toEqual([]);
   expect(searchSongs([], "Blade Runner").remote).toEqual([]);

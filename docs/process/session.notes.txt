@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- Selector con segundos hasta la próxima nota de cada pista, verificado en Edge para la próxima versión.
+- Enola Gay retirado del repertorio activo porque sus dos pistas no ofrecen el motivo principal.
 
 QUESTION
 --------
