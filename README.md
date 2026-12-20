@@ -56,6 +56,12 @@ Instala [Bun](https://bun.com/docs/installation) y ejecuta estos comandos desde 
 > [!NOTE]
 > Para desarrollar la interfaz en el navegador basta Bun. Tauri usa Rust y Cargo para compilar la aplicación de escritorio, también al ejecutar `bun start`. Para esa modalidad, instala los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/).
 
+## Más información
+
 [Producto](docs/product/product.brief.md) · [Diseño](docs/product/DESIGN.md) · [Arquitectura](docs/programming/programming.blueprint.md) · [Desarrollo y publicación](docs/process/process.playbook.md) · [Historial de cambios](CHANGELOG.md)
+
+---
+
+**Autoría y licencias**
 
 [Alberto Basalo](https://albertobasalo.dev) · [Licencia MIT](LICENSE) para el código. [Audiowide](src/audiowide-LICENSE.txt) y los MIDI de terceros conservan sus propias condiciones de uso.

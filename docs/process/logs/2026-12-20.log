@@ -4,3 +4,4 @@
 10:11 INFO Añadida al Roadmap la práctica futura con un teclado MIDI por cable, con modos de espera y corrección. Retiradas las menciones al modelo del equipo personal. Comprobados dieciséis enlaces locales, el alcance del Brief y git diff --check.
 10:13 INFO Añadida al Roadmap la práctica futura con ratón y teclado del ordenador. El README destaca las opciones futuras con una nota de GitHub que enlaza al apartado A futuro. Verificados veintisiete enlaces locales y git diff --check.
 10:14 INFO Ajustados los avisos del README. El aviso de firma usa IMPORTANT y el del Roadmap usa TIP. Verificados los cuatro tipos presentes, el enlace al Roadmap y git diff --check.
+10:17 INFO Separados los enlaces de documentación y la información legal al pie del README. Verificados once enlaces locales, el separador y git diff --check.

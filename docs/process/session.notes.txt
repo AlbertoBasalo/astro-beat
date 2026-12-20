@@ -16,6 +16,7 @@ BLOCK
 
 LAST
 ----
+- El pie del README agrupa la documentación en Más información y separa Autoría y licencias con una línea horizontal. Verificados los enlaces locales.
 - README con aviso importante para la firma del ejecutable y consejo para consultar el Roadmap. Verificados los cuatro tipos de aviso y el enlace a A futuro.
 - El Roadmap recoge la práctica futura desde el ordenador con ratón y con una asignación de teclas visible. El README enlaza ese apartado desde una nota destacada. Verificados los enlaces locales.
 - El apartado A futuro del Roadmap recoge la práctica con un teclado MIDI conectado por cable en los modos de espera y corrección. Revisados los enlaces locales.
