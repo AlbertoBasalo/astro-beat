@@ -16,6 +16,7 @@ BLOCK
 
 LAST
 ----
+- README centrado en la primera instalación y la práctica, con el estado de la beta y los comandos de desarrollo. Comprobados los enlaces locales, las anclas y los scripts documentados.
 - Beta 4 preparada con Canon 3 como único MIDI incluido. Verificados 36 tests, 2 pruebas Rust, 2 pruebas PowerShell, seis archivos del ZIP y SHA-256 local. Publicación de GitHub pendiente.
 - Canon 3 de BitMidi sustituye a Primer vuelo como tema predeterminado del próximo paquete. Seis pistas compatibles en la prueba local. Licencia de repositorio verificada; licencia del arreglo del archivo no verificable independientemente.
 - La fuente de BitMidi presenta Canon 3 como utilizable sin restricciones. La página no incluye una licencia verificable del arreglo musical.
