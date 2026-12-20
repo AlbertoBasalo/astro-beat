@@ -20,7 +20,7 @@ Si prefieres la versión portátil o la descarga solo ofrece un ZIP, extráelo e
 
 ## Temas MIDI
 
-En desarrollo, **Mis temas** muestra la biblioteca y las descargas disponibles sin escribir en el buscador. Filtra por título o artista y borra el filtro para recuperar la lista completa. Puedes guardar un arreglo sin pistas compatibles para editarlo más adelante. Que haya pistas compatibles no garantiza que incluyan la melodía principal.
+En la beta 7, **Mis temas** muestra la biblioteca y las descargas disponibles sin escribir en el buscador. Filtra por título o artista y borra el filtro para recuperar la lista completa. Puedes guardar un arreglo sin pistas compatibles para editarlo más adelante. Que haya pistas compatibles no garantiza que incluyan la melodía principal.
 
 | Tema | Autor |
 | --- | --- |
@@ -39,7 +39,7 @@ En desarrollo, **Mis temas** muestra la biblioteca y las descargas disponibles s
 | [Hymne](https://www.midi-karaoke.info/213c27e5.mid) | Vangelis |
 | [Chariots of Fire (versión alternativa)](https://bitmidi.com/uploads/107688.mid) | Vangelis |
 
-### Editor de pistas en desarrollo
+### Editor de pistas
 
 En **Mis temas**, pulsa **Pistas** junto a un archivo local. **Solo** reproduce la pista desde su primera nota. **Mezcla** permite escuchar el conjunto. Ajusta el volumen y usa **Silenciar** para quitar un sonido de la escucha. **Guardar mezcla** conserva esos ajustes para el tema. **Practicar** también guarda la mezcla y abre la guía con el acompañamiento.
 

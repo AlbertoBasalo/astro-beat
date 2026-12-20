@@ -27,7 +27,7 @@ Tras la validación, se preparará el [paquete estable para Windows x64](docs/pr
 
 El [Brief](docs/product/product.brief.md#alcance) define los límites del MVP.
 
-### Disponible en desarrollo
+### Repertorio y editor · beta 7
 
 El [visor del repertorio](docs/programming/specs/archive/S0020.repertorio.spec.md) muestra los temas antes de buscar. El [editor de pistas](docs/programming/specs/archive/S0021.editor.spec.md) permite escuchar cada pista, guardar la mezcla, practicar con acompañamiento y exportar una copia MIDI.
 

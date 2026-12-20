@@ -2,6 +2,12 @@
 
 > Novedades para quienes practican con Astro-beat.
 
+## 0.1.0-beta.7 · 2026-12-20
+
+- «Mis temas» muestra los 14 arreglos del repertorio antes de buscar. Filtra por título o artista y distingue los archivos locales de los que puedes descargar. También puedes conservar temas sin pistas compatibles.
+- Abre «Pistas» junto a un tema local para escuchar cada pista desde su entrada y ver por qué algunas no admiten práctica. Ajusta el volumen, silencia pistas y guarda la mezcla para ese tema.
+- Pulsa «Practicar» para seguir la guía con el acompañamiento. Usa «Excluir» y «Exportar MIDI» para crear una copia con los volúmenes ajustados y sin las pistas marcadas. El original se conserva.
+
 ## 0.1.0-beta.6 · 2026-12-20
 
 - El selector muestra cuánto falta para la próxima nota de cada pista a la velocidad elegida. Indica «Ahora» si ya suena una nota y «Fin» si no quedan más.
