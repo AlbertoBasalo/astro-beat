@@ -1,6 +1,6 @@
 # Astro-beat — Roadmap
 
-> Prioridades para completar el MVP en Surface y ampliar las formas de encontrar y preparar melodías para practicar.
+> Prioridades para completar el MVP y ampliar las formas de encontrar, preparar y practicar melodías.
 
 ## Completado
 
@@ -28,9 +28,9 @@ La [barra lateral](docs/programming/specs/archive/S0004.barra.spec.md) permite s
 
 ### Validar y empaquetar el MVP
 
-En Surface, el usuario confirmó que los controles táctiles funcionan bien y que pudo seguir la melodía con el teclado físico. Queda registrar la sincronía y la cadencia al 70 % y al 100 % según la [guía de prueba](docs/process/PRUEBA.txt) de [S0003](docs/programming/specs/S0003.surface.spec.md).
+Las pruebas confirmaron que los controles táctiles funcionan y que la guía permite seguir la melodía con el teclado físico. Queda registrar la sincronía y la cadencia al 70 % y al 100 % según la [guía de prueba](docs/process/PRUEBA.txt) de [S0003](docs/programming/specs/S0003.surface.spec.md).
 
-La [beta para Windows x64](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0-beta.1) ya está publicada según [S0008](docs/programming/specs/S0008.release.spec.md). Falta la validación en Surface antes de publicar la versión estable. La beta incluye solo el ejercicio original Primer vuelo. Los [temas de BitMidi](README.md#temas-midi) se descargan por separado desde GitHub.
+La [beta para Windows x64](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0-beta.1) ya está publicada según [S0008](docs/programming/specs/S0008.release.spec.md). Falta completar la validación antes de publicar la versión estable. La beta incluye solo el ejercicio original Primer vuelo. Los [temas de BitMidi](README.md#temas-midi) se descargan por separado desde GitHub.
 
 El [Brief](docs/product/product.brief.md#alcance) define los límites del MVP.
 
@@ -42,9 +42,16 @@ En desarrollo, el buscador de Mis temas consulta la biblioteca y un [repertorio 
 
 ### Actualizar Astro-beat sin perder temas ni preferencias
 
-La edición personal permite buscar versiones en GitHub desde Mis temas y verificar la descarga con SHA-256. La actualización entre las betas 2 y 3 se probó en Surface. Queda configurar la firma de publicación.
+La edición personal permite buscar versiones en GitHub desde Mis temas y verificar la descarga con SHA-256. La actualización entre las betas 2 y 3 ya se probó. Queda configurar la firma de publicación.
 
 ## A futuro
+
+### Practicar con un teclado MIDI conectado por cable
+
+Astro-beat comparará las notas que toques en el teclado físico con las de la pista elegida. Podrás elegir entre dos modos de práctica.
+
+- **Espera.** La guía visual se detiene en cada nota hasta que pulses la tecla correcta.
+- **Corrección.** La guía visual sigue a la velocidad elegida e indica qué notas tocaste mal, omitiste o tocaste fuera de tiempo.
 
 ### Generar un MIDI a partir de una partitura o una grabación
 
