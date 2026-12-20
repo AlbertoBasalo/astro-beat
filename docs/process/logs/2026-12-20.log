@@ -30,3 +30,11 @@
 12:50 INFO Añadida a A futuro la herramienta de administración para buscar y evaluar MIDI y estudiar su edición.
 12:51 INFO El usuario confirma que la actualización de la beta 5 a la beta 6 funcionó en su instalación. Sesión cerrada con las pruebas de Surface pendientes.
 12:52 INFO Revisados los dos commits pendientes y los 61 archivos locales de temp/. Verificada su exclusión mediante .gitignore sin borrar archivos.
+19:08 INFO Descargado 212df909.mid de midi-karaoke.info en temp/ (HTTP 200, 71694 bytes). readMidi acepta 5 de 23 pistas de Equinoxe Part 4. La ficha web exige verificación.
+19:11 INFO Descargado 213c27e5.mid de midi-karaoke.info en temp/ (HTTP 200). readMidi descarta 10 pistas por solapamientos y una sin notas. La ficha exige verificación.
+19:13 INFO Descargas HTTP 200 en temp/. readMidi acepta 6 de 16 pistas de 213c2209.mid y 5 de 26 de 21b804e1.mid (Bladerunner). La ficha exige verificación.
+19:23 INFO Verificados los tempos y el acceso HTTP local a los dos MIDI y al importador temporal. Pendiente probar el sonido.
+19:27 INFO Revisados los filtros de práctica y preparado el visor temporal de pistas para las dos versiones. Verificado el acceso HTTP local.
+19:31 INFO Añadida a ROADMAP.md la propuesta de exploración, mezcla y exportación de pistas. Revisado el alcance y verificado el diff.
+19:33 INFO Revisado searchSongs y añadido el visor del repertorio a ROADMAP.md. El usuario identificó la melodía de Blade Runner a 110 BPM en la pista 10 (SynString1).
+19:42 INFO S0020 y F0007. Verificadas las 14 descargas, 12 con pistas compatibles. Recuperado Chariots of Fire 107688. Corregido el rechazo HTTP 403 en MIDI-Karaoke. Filtro, conservación de Hymne y reapertura de Équinoxe y Oxygène verificados en Edge y Windows. Pasaron 42 pruebas, tipos y compilaciones web y de escritorio.

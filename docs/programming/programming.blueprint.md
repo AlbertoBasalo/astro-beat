@@ -15,7 +15,7 @@ Comprueba B1 sin red, B2 con tacto y Tab en ambas pantallas y B3 con copias dañ
 ## Arquitectura
 
 Tauri 2 abre la interfaz en WebView2 para Windows. Vite compila el HTML, el CSS y el TypeScript.
-Mantén la lógica del MVP en TypeScript sin framework de interfaz. La actualización portátil añade un puente nativo limitado al reinicio y la preparación del proceso externo.
+Mantén la lógica del MVP en TypeScript sin framework de interfaz. El puente nativo prepara la actualización portátil y permite descargar MIDI de las fuentes autorizadas.
 El [diagrama de arquitectura](architecture.diagram.md) muestra el arranque y la distribución.
 
 ### Actualización de Windows
@@ -26,7 +26,9 @@ Consulta la [especificación](specs/S0014.actualizacion.spec.md).
 
 ### Biblioteca de temas
 
-El [buscador](../../src/search.ts) combina los nombres locales con el [repertorio](../../repertorio.json) incluido al compilar. Cada entrada identifica su archivo, título, artista, estado (`status`), URL de descarga y página de origen. El estado es `draft` para un borrador, `active` para un tema disponible y `failed` para un tema descartado. El buscador ofrece descargas solo para entradas `active` con URL. Al descargar se aplica el mismo lector y filtro de compatibilidad que al abrir un MIDI.
+El [buscador](../../src/search.ts) combina los nombres locales con el [repertorio](../../repertorio.json) incluido al compilar. Cada entrada identifica su archivo, título, artista, estado (`status`), URL de descarga y página de origen. El filtro local muestra todos los estados. Distingue los borradores (`draft`), los temas activos (`active`), los pendientes de revisión (`failed`) y los que carecen de pistas compatibles (`incompatible`). Reconoce los nombres de archivo del catálogo, de origen y alternativos. El lector valida el MIDI antes de guardarlo. Solo una pista compatible permite iniciar la práctica.
+
+Para MIDI-Karaoke, el servidor de desarrollo y el puente de Windows aceptan únicamente las URL del catálogo integrado y rechazan redirecciones. BitMidi admite descargas directas.
 
 La [biblioteca](../../src/library.ts) lee los archivos `.mid` del primer nivel de `midi/`.
 Actualiza la lista al abrir la ventana, recuperar el foco o volver de la práctica.

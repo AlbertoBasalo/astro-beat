@@ -18,7 +18,7 @@ colors:
 
 ## Visión general
 
-Interfaz limpia y moderna con fondo espacial azul noche. En horizontal, la caída de notas ocupa el área principal y el teclado virtual permanece debajo. Cada fila de Mis temas abre la práctica en pausa. Mostrar título, autor, pista y velocidad o «Sin practicar». Reservar la selección de pista para la barra de práctica. Durante la sesión, los controles se agrupan en una barra a la izquierda. La guía y el teclado ocupan toda la altura disponible bajo el indicador de progreso. Usar Blades CSS como base para los controles HTML. [Blades CSS](https://blades.dev/).
+Interfaz limpia y moderna con fondo espacial azul noche. En horizontal, la caída de notas ocupa el área principal y el teclado virtual permanece debajo. Cada tema compatible de la biblioteca abre la práctica en pausa. Mostrar título, autor, pista y velocidad o «Sin practicar». Reservar la selección de pista para la barra de práctica. Durante la sesión, los controles se agrupan en una barra a la izquierda. La guía y el teclado ocupan toda la altura disponible bajo el indicador de progreso. Usar Blades CSS como base para los controles HTML. [Blades CSS](https://blades.dev/).
 
 ## Colores
 
@@ -38,7 +38,7 @@ Mantener cada nota centrada sobre la tecla correspondiente. Reducir los elemento
 
 ### Controles
 
-En Mis temas, colocar el buscador antes de la lista. Separar las coincidencias locales de los resultados de BitMidi. Mostrar la fuente y el botón «Descargar y abrir» junto a cada resultado remoto.
+En Mis temas, colocar el buscador antes de la lista. Mostrar desde el inicio la biblioteca y las descargas pendientes en grupos separados. Indicar la fuente y el estado de cada arreglo. Usar «Descargar y abrir» para iniciar la práctica y «Descargar» para conservar un tema sin pistas compatibles.
 
 Durante la práctica, mantener visible el nombre de la pista elegida. Mostrar la velocidad en un botón sin deslizador.
 

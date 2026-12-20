@@ -7,7 +7,7 @@ import { startSession } from "./session";
 import { Practice } from "./midi";
 import "./style.css";
 import { setupUpdates } from "./updates";
-import { downloadSong, searchSongs, type Entry } from "./search";
+import { downloadSong, entryFor, reviewLabel, searchSongs, type Entry } from "./search";
 
 const main = document.querySelector("main")!;
 const button = document.querySelector<HTMLButtonElement>("#open")!;
@@ -34,15 +34,16 @@ function warn() {
 
 function songButton(song: Recent) {
   const item = document.createElement("button");
+  const entry = entryFor(song.archivo);
   const { title, author } = describe(song.archivo);
   item.title = song.archivo.slice(5);
   item.innerHTML = '<span class="arrow" aria-hidden="true">▶</span><span><strong></strong><small></small></span><span class="artist"></span><span class="rate"></span>';
-  item.querySelector("strong")!.textContent = title;
-  item.querySelector(".artist")!.textContent = author;
+  item.querySelector("strong")!.textContent = entry?.titulo ?? title;
+  item.querySelector(".artist")!.textContent = entry?.artista ?? author;
   item.querySelector("small")!.textContent = song.pista
     ? ["Pista " + song.pista, song.nombrePista].filter(Boolean).join(" · ")
-    : "Sin practicar";
-  item.querySelector(".rate")!.textContent = song.velocidad ? song.velocidad + " %" : "";
+    : reviewLabel(entry) || "Sin practicar";
+  item.querySelector(".rate")!.textContent = song.velocidad ? song.velocidad + " %" : "Abrir";
   item.onclick = () => openSong(song);
   return item;
 }
@@ -53,16 +54,19 @@ function resultRow(entry: Entry) {
   source.href = entry.paginaFuente;
   source.target = "_blank";
   source.rel = "noopener noreferrer";
-  source.textContent = "BitMidi ↗";
+  source.textContent = new URL(entry.paginaFuente).hostname === "bitmidi.com" ? "BitMidi ↗" : "MIDI-Karaoke ↗";
   const label = document.createElement("span");
   label.textContent = entry.titulo + " · " + entry.artista;
   label.append(document.createElement("br"), source);
+  const status = reviewLabel(entry);
+  if (status) label.append(" · " + status);
+  const action = entry.status === "incompatible" ? "Descargar" : "Descargar y abrir";
   const download = document.createElement("button");
-  download.textContent = "Descargar y abrir";
+  download.textContent = action;
   download.onclick = async () => {
     download.textContent = "Descargando…";
     await openSong(entry);
-    download.textContent = "Descargar y abrir";
+    download.textContent = action;
   };
   row.append(label, download);
   return row;
@@ -72,9 +76,7 @@ function display(focus?: string) {
   const { local, remote } = searchSongs(catalog, search.value);
   const rows = local.map(songButton);
   list.replaceChildren(...rows);
-  if (!rows.length) list.textContent = search.value.trim()
-    ? remote.length ? "No está en tu biblioteca." : "Sin resultados en la biblioteca ni en el repertorio."
-    : "Abre un MIDI o busca un tema para empezar.";
+  if (!rows.length && !remote.length) list.textContent = "Sin resultados en la biblioteca ni en el repertorio.";
   results.replaceChildren(...remote.map(resultRow));
   repertoire.hidden = !remote.length;
   if (focus) (rows[local.findIndex(s => s.archivo === focus)] ?? search).focus();
@@ -121,8 +123,9 @@ async function openSong(source: File | Recent | Entry) {
   try {
     if ("url" in source) {
       try { source = await downloadSong(source); }
-      catch {
-        error.textContent = "No se pudo descargar el tema de BitMidi. Comprueba la conexión o prueba otro tema.";
+      catch (cause) {
+        console.error(cause);
+        error.textContent = "No se pudo descargar el tema. Comprueba la conexión o prueba otro tema.";
         return;
       }
     }
@@ -132,7 +135,16 @@ async function openSong(source: File | Recent | Entry) {
     const practice = new Practice();
     await practice.open({ name, arrayBuffer: async () => data });
     if (!practice.tracks.some(track => !track.reason)) {
-      error.textContent = name + " no tiene pistas compatibles. Elige otro tema.";
+      if (source instanceof File) {
+        try {
+          await importMidi(files, name, new Uint8Array(data));
+          await render();
+        } catch {
+          warn();
+          return;
+        }
+      }
+      error.textContent = name + " está en tu biblioteca, pero no tiene pistas compatibles.";
       return;
     }
     let active: Recent | undefined;
@@ -170,6 +182,7 @@ async function openSong(source: File | Recent | Entry) {
     error.textContent = "No se pudo leer el MIDI. Prueba con otro archivo .mid.";
     await render();
   } finally {
+    if (error.textContent && !main.hidden) error.scrollIntoView({ block: "nearest" });
     button.disabled = search.disabled = false;
     list.inert = repertoire.inert = false;
     busy = false;

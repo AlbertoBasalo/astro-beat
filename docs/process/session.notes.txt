@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- Git ignora los archivos de prueba de temp/ y los conserva en el equipo.
+- S0020 verificada en Edge y Windows. Mis temas permite explorar 14 arreglos y conservar los MIDI sin pistas compatibles.
 
 QUESTION
 --------

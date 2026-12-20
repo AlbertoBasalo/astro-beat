@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import catalog from "../repertorio.json";
-import { downloadSong, searchSongs } from "../src/search";
+import { downloadSong, reviewLabel, searchSongs } from "../src/search";
 import { importMidi, Library } from "../src/library";
 import { readMidi } from "../src/midi";
 
@@ -8,7 +8,7 @@ test("SC0031 conserva el orden y evita descargas duplicadas", () => {
   const songs = ["canon-3.astro-beat.mid","modell.kraftwerk.mid"].map(name =>
     ({archivo: "midi/" + name, ultimoUso: ""}));
   expect(searchSongs(songs,"KRAFTWERK")).toEqual({local: [songs[1]], remote: []});
-  expect(searchSongs(songs,"")).toEqual({local: songs, remote: []});
+  expect(searchSongs(songs,"").local).toEqual(songs);
   expect(searchSongs(songs, "Pachelbel")).toEqual({local: [songs[0]], remote: []});
 });
 
@@ -30,12 +30,23 @@ test("SC0032 busca con y sin acentos y permite reabrir el tema sin red", async (
   expect(readMidi(copy!.slice().buffer).some(t => !t.reason)).toBe(true);
 });
 
-test("SC0035 oculta los arreglos sin melodía principal practicable", () => {
-  expect(searchSongs([], "Enola Gay").remote).toEqual([]);
-  const { remote } = searchSongs([], "chariots vangelis");
-  expect(remote).toEqual([]);
-  expect(searchSongs([], "Blade Runner").remote).toEqual([]);
-  expect(catalog.temas.find(t => t.titulo === "Blade Runner")?.paginaFuente).toBe("https://bitmidi.com/vangelis-blade-runner-mid");
+test("SC0035 muestra todo el repertorio y distingue las versiones al filtrar", () => {
+  const all = searchSongs([], "").remote;
+  expect(new Set(all.map(t => t.archivo)).size).toBe(catalog.temas.length);
+  expect(searchSongs([], "  ").remote).toEqual(all);
+  expect(searchSongs([], "blade runner").remote.map(t => t.titulo)).toEqual([
+    "Blade Runner", "Blade Runner (110 BPM)", "Blade Runner (119 BPM)"
+  ]);
+  expect(searchSongs([], "equinoxe").remote[0].url).toBe("https://www.midi-karaoke.info/212df909.mid");
+  expect(reviewLabel(searchSongs([], "Enola Gay").remote[0])).toBe("Pendiente de revisión");
+  expect(reviewLabel(searchSongs([], "Hymne").remote[0])).toBe("Sin pistas compatibles");
+});
+
+test("SC0035 reconoce los nombres de las descargas manuales", () => {
+  const songs = ["213c2209.mid", "enola.gay.omd.mid"].map(name => ({archivo: "midi/" + name, ultimoUso: ""}));
+  expect(searchSongs(songs, "119 bpm")).toEqual({local: [songs[0]], remote: []});
+  expect(searchSongs(songs, "enola")).toEqual({local: [songs[1]], remote: []});
+  expect(searchSongs(songs, "chariots").remote).toHaveLength(2);
 });
 
 test("SC0034 un error de descarga no se interpreta como MIDI", async () => {
@@ -43,13 +54,12 @@ test("SC0034 un error de descarga no se interpreta como MIDI", async () => {
   await expect(downloadSong({...entry, url:"invalid://offline"})).rejects.toThrow();
 });
 
-test("SC0035 oculta descargas en borrador o descartadas y conserva los archivos locales", () => {
-  const hidden = catalog.temas.filter(theme => theme.status !== "active");
-  expect(hidden.map(theme => theme.status)).toContain("draft");
-  expect(hidden.map(theme => theme.status)).toContain("failed");
-  for (const entry of hidden) {
-    expect(searchSongs([], entry.titulo).remote).toEqual([]);
-    const local = { archivo: "midi/" + entry.archivo, ultimoUso: "" };
-    expect(searchSongs([local], entry.titulo)).toEqual({ local: [local], remote: [] });
+test("SC0035 un archivo local sustituye solo su versión en todos los estados", () => {
+  for (const entry of catalog.temas) {
+    const song = { archivo: "midi/" + entry.archivo.toUpperCase(), ultimoUso: "" };
+    const { local, remote } = searchSongs([song], entry.titulo);
+    expect(local).toEqual([song]);
+    expect(remote).not.toContain(entry);
+    expect(searchSongs([song], "").remote).toHaveLength(catalog.temas.length - 1);
   }
 });

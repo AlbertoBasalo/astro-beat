@@ -35,7 +35,7 @@ Preparar y verificar el ZIP de Windows en el equipo local. Subir el paquete y su
 
 ### Ampliar el buscador de temas
 
-El buscador de Mis temas ya consulta la biblioteca y el [repertorio](repertorio.json) por título o artista. Cada descarga conserva su fuente y se valida antes de importarla. Queda editar el repertorio de la carpeta portátil sin recompilar. Puedes consultar los [MIDI disponibles](README.md#temas-midi).
+Mis temas muestra la biblioteca y el [repertorio](repertorio.json) completo. El buscador filtra ambas listas por título o artista. Cada descarga conserva su fuente y se valida antes de importarla. Queda editar el repertorio de la carpeta portátil sin recompilar. Puedes consultar los [MIDI disponibles](README.md#temas-midi).
 
 ### Incorporar la firma a las actualizaciones
 
@@ -65,6 +65,15 @@ Astro-beat comparará las notas que toques en el teclado físico con las de la p
 ### Administrar el repertorio MIDI
 
 Crear una herramienta de administración para buscar archivos MIDI por título o artista, comparar arreglos y escuchar cada pista por separado. Antes de incorporar un tema al repertorio, comprobar que una pista contiene la melodía principal y se puede tocar con una mano. Valorar si es viable editar las pistas y las notas en una copia del archivo original.
+
+### Explorar y mezclar las pistas de un tema
+
+Ver todas las pistas, con su número de notas, duración y momento de entrada. Escuchar cada una desde su primera nota e identificar cuáles son compatibles con la práctica y por qué se descartan las demás.
+
+- Escuchar una pista en solitario, silenciarla o ajustar su volumen del 0 al 100 %.
+- Elegir una pista compatible para practicar y poder silenciarla mientras suena el acompañamiento y la guía visual sigue activa.
+- Guardar la mezcla en el JSON del tema y recuperarla al volver a abrirlo.
+- Exportar una copia MIDI sin las pistas que se decida excluir. Conservar intacto el archivo original.
 
 ### Generar un MIDI a partir de una partitura o una grabación
 

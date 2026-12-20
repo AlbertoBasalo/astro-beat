@@ -1,5 +1,5 @@
 # language: es
-@F0007 @S0016
+@F0007 @S0020
 Característica: Buscar un tema por título o artista
 
   @SC0031
@@ -20,9 +20,9 @@ Característica: Buscar un tema por título o artista
     Y puedo volver a abrir el tema sin conexión
 
   @SC0033
-  Escenario: Descartar una descarga sin pistas compatibles
+  Escenario: Conservar una descarga sin pistas compatibles
     Cuando descargo un tema sin pistas para una mano
-    Entonces veo un aviso y puedo elegir otro resultado
+    Entonces el MIDI queda en mi biblioteca y veo un aviso sin iniciar la práctica
 
   @SC0034
   Escenario: Intentar descargar sin conexión
@@ -30,8 +30,12 @@ Característica: Buscar un tema por título o artista
     Entonces veo un aviso y puedo seguir buscando en la biblioteca
 
   @SC0035
-  Escenario: Mostrar solo descargas activas del repertorio
-    Dado que el repertorio contiene temas activos, en borrador y descartados
-    Cuando busco esos temas por título
-    Entonces solo veo ofertas de descarga para los temas activos
-    Y sigo viendo los archivos que ya tengo en mi biblioteca
+  Escenario: Explorar todo el repertorio antes de buscar
+    Dado que hay temas activos, en borrador y descartados
+    Cuando entro en Mis temas con el filtro vacío
+    Entonces veo los temas locales y las descargas pendientes de todos los estados con su fuente
+    Y puedo distinguir los arreglos pendientes de revisión
+    Cuando filtro por «Blade Runner»
+    Entonces veo las versiones disponibles de ese tema
+    Cuando borro el filtro
+    Entonces recupero la lista completa sin duplicar archivos locales

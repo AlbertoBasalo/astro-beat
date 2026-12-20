@@ -20,13 +20,24 @@ Si prefieres la versión portátil o la descarga solo ofrece un ZIP, extráelo e
 
 ## Temas MIDI
 
+En desarrollo, **Mis temas** muestra la biblioteca y las descargas disponibles sin escribir en el buscador. Filtra por título o artista y borra el filtro para recuperar la lista completa. Puedes guardar un arreglo sin pistas compatibles para editarlo más adelante. Que haya pistas compatibles no garantiza que incluyan la melodía principal.
+
 | Tema | Autor |
 | --- | --- |
 | [Canon en re mayor](https://bitmidi.com/uploads/21743.mid) | Johann Pachelbel |
 | [Oxygène Part 4](https://bitmidi.com/uploads/83298.mid) | Jean-Michel Jarre |
 | [The Unknown Man](https://bitmidi.com/uploads/102732.mid) | Vangelis |
 | [The Model](https://bitmidi.com/uploads/66734.mid) | Kraftwerk |
+| [Enola Gay](https://bitmidi.com/uploads/81602.mid) | Orchestral Manoeuvres in the Dark |
+| [Blade Runner](https://bitmidi.com/uploads/107687.mid) | Vangelis |
+| [Chariots of Fire](https://bitmidi.com/uploads/102966.mid) | Vangelis |
+| [Now We Are Free (Gladiator, v2)](https://bitmidi.com/uploads/54916.mid) | Hans Zimmer y Lisa Gerrard |
 | [The Song of the Sun](https://bitmidi.com/uploads/70863.mid) | Mike Oldfield |
+| [Équinoxe Part 4](https://www.midi-karaoke.info/212df909.mid) | Jean-Michel Jarre |
+| [Blade Runner (119 BPM)](https://www.midi-karaoke.info/213c2209.mid) | Vangelis |
+| [Blade Runner (110 BPM)](https://www.midi-karaoke.info/21b804e1.mid) | Vangelis |
+| [Hymne](https://www.midi-karaoke.info/213c27e5.mid) | Vangelis |
+| [Chariots of Fire (versión alternativa)](https://bitmidi.com/uploads/107688.mid) | Vangelis |
 
 ## Tus temas y ajustes
 

@@ -39,7 +39,10 @@
       "artista": "Orchestral Manoeuvres in the Dark",
       "status": "failed",
       "url": "https://bitmidi.com/uploads/81602.mid",
-      "paginaFuente": "https://bitmidi.com/o-m-d-enola-gay-k-mid"
+      "paginaFuente": "https://bitmidi.com/o-m-d-enola-gay-k-mid",
+      "alias": [
+        "enola.gay.omd.mid"
+      ]
     },
     {
       "titulo": "Blade Runner",
@@ -61,7 +64,7 @@
       "titulo": "Now We Are Free (Gladiator, v2)",
       "archivo": "now-we-are-free-gladiator-v2.hans-zimmer-lisa-gerrard.mid",
       "artista": "Hans Zimmer y Lisa Gerrard",
-      "status": "failed",
+      "status": "incompatible",
       "url": "https://bitmidi.com/uploads/54916.mid",
       "paginaFuente": "https://bitmidi.com/hans-zimmer-lisa-gerrard-now-we-are-free-from-the-film-gladiator-v2-mid"
     },
@@ -72,6 +75,46 @@
       "status": "active",
       "url": "https://bitmidi.com/uploads/70863.mid",
       "paginaFuente": "https://bitmidi.com/m-oldfield-the-song-of-the-sun-mid"
+    },
+    {
+      "titulo": "Équinoxe Part 4",
+      "archivo": "equinoxe-part-4.jmj-jarre.mid",
+      "artista": "Jean-Michel Jarre",
+      "status": "active",
+      "url": "https://www.midi-karaoke.info/212df909.mid",
+      "paginaFuente": "https://www.midi-karaoke.info/212df909.html"
+    },
+    {
+      "titulo": "Blade Runner (119 BPM)",
+      "archivo": "blade-runner-119-bpm.vangelis.mid",
+      "artista": "Vangelis",
+      "status": "active",
+      "url": "https://www.midi-karaoke.info/213c2209.mid",
+      "paginaFuente": "https://www.midi-karaoke.info/213c2209.html"
+    },
+    {
+      "titulo": "Blade Runner (110 BPM)",
+      "archivo": "blade-runner-110-bpm.vangelis.mid",
+      "artista": "Vangelis",
+      "status": "active",
+      "url": "https://www.midi-karaoke.info/21b804e1.mid",
+      "paginaFuente": "https://www.midi-karaoke.info/21b804e1.html"
+    },
+    {
+      "titulo": "Hymne",
+      "archivo": "hymne.vangelis.mid",
+      "artista": "Vangelis",
+      "status": "incompatible",
+      "url": "https://www.midi-karaoke.info/213c27e5.mid",
+      "paginaFuente": "https://www.midi-karaoke.info/213c27e5.html"
+    },
+    {
+      "titulo": "Chariots of Fire (versión alternativa)",
+      "archivo": "chariots-of-fire.vangelis.mid",
+      "artista": "Vangelis",
+      "status": "failed",
+      "url": "https://bitmidi.com/uploads/107688.mid",
+      "paginaFuente": "https://bitmidi.com/vangelis-chariots-of-fire-mid"
     }
   ]
 }
