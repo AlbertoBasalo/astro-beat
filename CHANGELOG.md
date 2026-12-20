@@ -2,6 +2,11 @@
 
 > Novedades para quienes practican con Astro-beat.
 
+## 0.1.0-beta.6 · 2026-12-20
+
+- El selector muestra cuánto falta para la próxima nota de cada pista a la velocidad elegida. Indica «Ahora» si ya suena una nota y «Fin» si no quedan más.
+- El buscador ofrece Oxygène Part 4, The Unknown Man, The Model y The Song of the Sun. Se retiran tres arreglos sin melodía principal practicable. Los MIDI que ya tienes se conservan.
+
 ## 0.1.0-beta.5 · 2026-12-20
 
 - Instalador en español para tu cuenta de Windows, con acceso desde Inicio y acceso directo opcional en el escritorio. También puedes seguir usando el ZIP portátil.
