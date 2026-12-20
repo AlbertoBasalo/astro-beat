@@ -2,6 +2,13 @@
 @F0001 @S0011
 Característica: Elegir un tema desde la biblioteca
 
+  @SC0036 @S0017
+  Escenario: Practicar una melodía mezclada con percusión en una sola pista
+    Dado un MIDI de formato 0 con melodía y percusión en canales distintos
+    Cuando abro el tema
+    Entonces puedo elegir el canal de la melodía para practicar
+    Y la percusión solo suena como acompañamiento
+
   @SC0007
   Escenario: Descubrir temas
     Dado que hay más de ocho MIDI en midi/

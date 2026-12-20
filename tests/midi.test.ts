@@ -76,11 +76,11 @@ test("cancelar y fallar conservan la selección, otro MIDI la limpia", async () 
 });
 
 test("el programa se aplica por canal al atacar cada nota, incluso en el mismo tick", () => {
-  const [track] = readMidi(midi([
+  const tracks = readMidi(midi([
     0,192,35, 0,144,60,70, 0,192,108, 0,144,64,100,
     0,153,38,95, 10,137,38,0, 10,128,60,0, 0,128,64,0
   ]));
-  expect(track.notes.map(n => [n.channel, n.program, n.velocity])).toEqual([
+  expect(tracks.flatMap(track => track.notes).map(n => [n.channel, n.program, n.velocity])).toEqual([
     [0,35,70], [0,108,100], [9,0,95]
   ]);
 });
@@ -95,4 +95,30 @@ test("Oxygene conserva bajo, kalimba y canal de percusión", async () => {
   expect(tracks[1].notes[0].program).toBe(35);
   expect(tracks[2].notes[0].program).toBe(108);
   expect(tracks[9].notes.every(note => note.channel === 9)).toBe(true);
+});
+
+test("SC0036 S0017R1 separa canales y conserva el audio y el tempo del formato 0", () => {
+  const tracks = readMidi(midi([
+    0,255,81,3,15,66,64, 0,153,36,95, 0,193,48, 0,145,60,80,
+    20,137,36,0, 75,145,62,70, 5,129,60,0, 95,129,62,0
+  ]));
+  expect(tracks.map(t => t.name)).toEqual(["Canal 2", "Canal 10"]);
+  expect(playableOrder(tracks)).toEqual([0]);
+  const mix = createMix(tracks, 0);
+  expect(mix.melody[0].duration).toBeCloseTo(0.95);
+  expect(mix.audio["Solo la elegida"][0]).toMatchObject({duration: 1, program: 48, velocity: 80});
+  expect(mix.audio["Todas las demás"]).toEqual(tracks[1].notes);
+  expect(mix.audio["Todas las pistas"]).toHaveLength(3);
+});
+
+test("S0017R2 conserva la pista original de un canal y las de formato 1", () => {
+  const named = [0,255,3,1,65, ...melody];
+  expect(readMidi(midi(named)).map(t => t.name)).toEqual(["A"]);
+  const mixed = [0,153,36,80,10,36,0,...named];
+  expect(readMidi(midi(mixed, melody)).map(t => t.name)).toEqual(["A",""]);
+});
+
+test("SC0036 un reataque ambiguo solo excluye su propio canal", () => {
+  const tracks = readMidi(midi([0,145,65,90,5,65,90,5,65,0,...melody]));
+  expect(tracks.map(t => t.reason)).toEqual(["", "Notas solapadas"]);
 });

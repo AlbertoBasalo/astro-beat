@@ -45,7 +45,7 @@ Consulta las decisiones de [configuración](specs/archive/S0010.configuracion.sp
 
 ### Lectura de archivos MIDI
 
-El [lector](../../src/midi.ts) admite los formatos SMF 0 y 1 con división por pulsos por negra.
+El [lector](../../src/midi.ts) admite los formatos SMF 0 y 1 con división por pulsos por negra. En formato 0 con varios canales de notas, presenta una pista por canal en orden numérico. El archivo original se conserva intacto.
 Convierte los pulsos en tiempos según los cambios de tempo.
 Conserva la altura, el inicio, la duración, el canal, el programa y la intensidad de cada nota.
 

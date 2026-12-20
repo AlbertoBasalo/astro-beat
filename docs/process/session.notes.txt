@@ -16,6 +16,7 @@ BLOCK
 
 LAST
 ----
+- S0017 cerrada. Separación de canales de formato 0 y ocho descargas activas en desarrollo. Verificados los dos originales de temp y la mezcla completa.
 - Canon de Pachelbel sustituye a Primer vuelo en el README. The Unknown Man coincide con BitMidi. Copias locales por canales en temp/por-canales con dos y cinco pistas compatibles.
 - README actualizado con Canon 3 y Primer vuelo. Verificadas las cinco descargas activas y el ejercicio de 30 notas.
 - Integrados los cambios locales y remotos del roadmap y del buscador. Pasaron 37 pruebas.

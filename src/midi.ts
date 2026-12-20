@@ -52,7 +52,8 @@ function programAt(changes: Program[], tick: number, order: number) {
 }
 
 function readTrack(input: Reader, tempos: Tempo[], programs: Program[][]) {
-  let tick = 0, status = 0, name = "", reason = "";
+  let tick = 0, status = 0, name = "";
+  const errors = Array<string>(16).fill("");
   const active = new Map<number, { begin: number; order: number; velocity: number }>();
   const events: { midi: number; channel: number; velocity: number; begin: number; order: number; end: number }[] = [];
   while (input.remaining) {
@@ -75,8 +76,8 @@ function readTrack(input: Reader, tempos: Tempo[], programs: Program[][]) {
       }
       if (type === 47) {
         if (data.length || input.remaining) throw Error("Fin de pista inválido");
-        if (active.size) reason = "Datos inválidos";
-        return { name, events, reason };
+        for (const key of active.keys()) errors[key >> 7] = "Datos inválidos";
+        return { name, events, errors };
       }
       continue;
     }
@@ -89,14 +90,14 @@ function readTrack(input: Reader, tempos: Tempo[], programs: Program[][]) {
     if (kind === 15) throw Error("Evento inválido");
     const midi = input.number();
     const velocity = kind === 12 || kind === 13 ? 0 : input.number();
-    if (midi > 127 || velocity > 127) reason = "Datos inválidos";
+    if (midi > 127 || velocity > 127) errors[status & 15] = "Datos inválidos";
     const order = input.bytes.byteOffset + input.pos;
     const channel = status & 15;
     if (kind === 12 && midi < 128) programs[channel].push({ tick, order, value: midi });
     if (kind !== 8 && kind !== 9) continue;
     const key = channel * 128 + midi;
     if (kind === 9 && velocity) {
-      if (active.has(key)) reason ||= "Notas solapadas";
+      if (active.has(key)) errors[channel] ||= "Notas solapadas";
       active.set(key, { begin: tick, order, velocity });
     } else {
       const attack = active.get(key);
@@ -135,7 +136,17 @@ export function readMidi(buffer: ArrayBuffer): Track[] {
   const tracks = Array.from({ length: count }, () => readTrack(file.chunk("MTrk"), tempos, programs));
   for (const changes of programs) changes.sort((a, b) => a.tick - b.tick);
   const seconds = timeline(tempos, division);
-  return tracks.map(({ name, events, reason }) => {
+  const parts = tracks.flatMap(({ name, events, errors }) => {
+    const channels = [...new Set(events.map(e => e.channel))].sort((a, b) => a - b);
+    if (format !== 0 || channels.length < 2)
+      return [{ name, events, reason: errors.find(Boolean) ?? "" }];
+    return channels.map(channel => ({
+      name: (name ? name + " · " : "") + "Canal " + (channel + 1),
+      events: events.filter(e => e.channel === channel),
+      reason: errors[channel]
+    }));
+  });
+  return parts.map(({ name, events, reason }) => {
     events.sort((a,b) => a.begin - b.begin || a.order - b.order);
     const notes = events.map(({ midi, channel, velocity, begin, order, end }) => ({
       midi, channel, velocity,

@@ -30,9 +30,9 @@ test("SC0032 busca con y sin acentos y permite reabrir el tema sin red", async (
   expect(readMidi(copy!.slice().buffer).some(t => !t.reason)).toBe(true);
 });
 
-test("SC0035 distingue los estados de los arreglos de Vangelis y conserva las fuentes", () => {
+test("SC0035 encuentra los dos arreglos de Vangelis y conserva las fuentes", () => {
   const { remote } = searchSongs([], "chariots vangelis");
-  expect(remote.map(t => t.url)).toEqual(["https://bitmidi.com/uploads/107688.mid"]);
+  expect(remote.map(t => t.url)).toEqual(["https://bitmidi.com/uploads/107688.mid", "https://bitmidi.com/uploads/102966.mid"]);
   expect(searchSongs([], "Blade Runner").remote[0].paginaFuente).toBe("https://bitmidi.com/vangelis-blade-runner-mid");
 });
 

@@ -22,7 +22,7 @@ Para empezar, abre **Canon 3** en **Mis temas**. Es el canon de Johann Pachelbel
 
 Descarga un MIDI y añádelo a **Mis temas** con **Abrir MIDI**. Elige una pista compatible y activa **Todas las demás** si quieres tocar con el acompañamiento.
 
-En la versión de desarrollo, puedes buscar los cinco temas de la tabla por título o artista en **Mis temas** y pulsar **Descargar y abrir**. El [fichero de repertorio](repertorio.json) recoge los enlaces de descarga y las páginas de origen en BitMidi.
+En la versión de desarrollo, puedes buscar los temas de la tabla por título o artista en **Mis temas** y pulsar **Descargar y abrir**. El [fichero de repertorio](repertorio.json) recoge los enlaces de descarga y las páginas de origen en BitMidi.
 
 | Descargar MIDI | Artista |
 | --- | --- |
@@ -31,6 +31,14 @@ En la versión de desarrollo, puedes buscar los cinco temas de la tabla por tít
 | [The Unknown Man](https://bitmidi.com/uploads/102732.mid) | Vangelis |
 | [Blade Runner](https://bitmidi.com/uploads/107687.mid) | Vangelis |
 | [Chariots of Fire](https://bitmidi.com/uploads/107688.mid) | Vangelis |
+
+En la **versión de desarrollo**, Astro-beat separa los canales al abrir un MIDI de formato 0. Así puedes practicar la melodía y escuchar la percusión como acompañamiento. Estos tres arreglos requieren esa mejora.
+
+| Descargar MIDI | Artista | Pistas compatibles |
+| --- | --- | ---: |
+| [Enola Gay](https://bitmidi.com/uploads/81602.mid) | Orchestral Manoeuvres in the Dark | 2 |
+| [The Song of the Sun](https://bitmidi.com/uploads/70863.mid) | Mike Oldfield | 5 |
+| [Theme from Chariots of Fire](https://bitmidi.com/uploads/102966.mid) | Vangelis | 4 |
 
 > [!WARNING]
 > Los MIDI de terceros conservan sus propias condiciones de uso. Consulta la página de origen de cada archivo y comprueba los permisos antes de redistribuirlo.

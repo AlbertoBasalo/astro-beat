@@ -37,7 +37,7 @@
       "titulo": "Enola Gay",
       "archivo": "enola-gay.omd.mid",
       "artista": "Orchestral Manoeuvres in the Dark",
-      "status": "failed",
+      "status": "active",
       "url": "https://bitmidi.com/uploads/81602.mid",
       "paginaFuente": "https://bitmidi.com/o-m-d-enola-gay-k-mid"
     },
@@ -61,7 +61,7 @@
       "titulo": "Theme from Chariots of Fire",
       "archivo": "theme-from-chariots-of-fire.vangelis.mid",
       "artista": "Vangelis",
-      "status": "failed",
+      "status": "active",
       "url": "https://bitmidi.com/uploads/102966.mid",
       "paginaFuente": "https://bitmidi.com/theme-from-chariots-of-fire-1-mid"
     },
@@ -72,6 +72,14 @@
       "status": "failed",
       "url": "https://bitmidi.com/uploads/54916.mid",
       "paginaFuente": "https://bitmidi.com/hans-zimmer-lisa-gerrard-now-we-are-free-from-the-film-gladiator-v2-mid"
+    },
+    {
+      "titulo": "The Song of the Sun",
+      "archivo": "the-song-of-the-sun.m-oldfield.mid",
+      "artista": "Mike Oldfield",
+      "status": "active",
+      "url": "https://bitmidi.com/uploads/70863.mid",
+      "paginaFuente": "https://bitmidi.com/m-oldfield-the-song-of-the-sun-mid"
     }
   ]
 }
