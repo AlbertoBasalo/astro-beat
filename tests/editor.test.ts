@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
-import { parseHistory } from "../src/library";
+import { firstPlayable, parseHistory, playableOrder } from "../src/library";
 import { exportMidi, readMidi } from "../src/midi";
-import { audible, createMix } from "../src/mix";
+import { audible, createMix, previewNotes } from "../src/mix";
 
 function midi(...parts: number[][]) {
   return new Uint8Array([
@@ -56,4 +56,36 @@ test("SC0042 excluye un canal de formato 0 sin desplazar las notas siguientes", 
   expect(copy[0].notes).toEqual(tracks[0].notes);
   expect(copy[0].notes[0].program).toBe(42);
   expect(() => exportMidi(source, tracks, [0,0], new Set())).toThrow("al menos una pista");
+});
+
+test("SC0043 excluir retira el sonido de la mezcla y permite recuperar el volumen", () => {
+  const tracks = readMidi(midi(solo, chord));
+  const levels = [{ volume: 100, muted: false }, { volume: 45, muted: false }];
+  const excluded = new Set([1]);
+  expect(previewNotes(tracks, levels, excluded, -1)).toEqual(tracks[0].notes);
+  expect(previewNotes(tracks, levels, excluded, 1).map(n => n.gain)).toEqual([.45, .45]);
+  excluded.clear();
+  expect(previewNotes(tracks, levels, excluded, -1)).toHaveLength(4);
+  expect(levels[1].volume).toBe(45);
+});
+
+test("SC0044 el selector respeta la selección guardada sin cambiar el acompañamiento", () => {
+  const tracks = readMidi(midi(solo, chord, solo));
+  const [song] = parseHistory([{ archivo: "midi/a.mid", pista: 1, mezcla: [
+    { practice: false }, { practice: true }, { volume: 100, muted: false }
+  ] }]);
+  expect(playableOrder(tracks, song.mezcla)).toEqual([2]);
+  expect(firstPlayable(tracks, song.pista, song.mezcla)).toBe(2);
+  expect(createMix(tracks, 2, song.mezcla)).toEqual(createMix(tracks, 2));
+  expect(previewNotes(tracks, song.mezcla!, new Set(), -1)).toHaveLength(6);
+  song.mezcla![0].practice = true;
+  expect(playableOrder(tracks, song.mezcla)).toEqual([0,2]);
+});
+
+test("SC0045 no se recupera la última pista si todas están desmarcadas", () => {
+  const tracks = readMidi(midi(solo, chord));
+  const levels = [{ volume: 100, muted: false, practice: false }];
+  expect(firstPlayable(tracks, 1, levels)).toBe(-1);
+  levels[0].practice = true;
+  expect(firstPlayable(tracks, 1, levels)).toBe(0);
 });

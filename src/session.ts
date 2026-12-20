@@ -32,7 +32,7 @@ export function startSession(
   const select = picker.querySelector("select")!;
   const hint = picker.querySelector("small")!;
   select.replaceChildren();
-  const choices = playableOrder(practice.tracks).map(index => {
+  const choices = playableOrder(practice.tracks, levels).map(index => {
     const option = new Option("", String(index));
     select.add(option);
     return { option, track: practice.tracks[index], ...trackLabel(practice.tracks, index) };

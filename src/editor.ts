@@ -1,8 +1,8 @@
 import { isTauri } from "@tauri-apps/api/core";
 import { files } from "./files";
-import { describe, importMidi, type Library, type Recent } from "./library";
+import { describe, firstPlayable, importMidi, playableOrder, type Library, type Recent } from "./library";
 import { exportMidi, type Track } from "./midi";
-import { adjusted, audible } from "./mix";
+import { audible, previewNotes } from "./mix";
 import { Playback } from "./playback";
 import { Player } from "./player";
 import { entryFor } from "./search";
@@ -21,14 +21,15 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   const message = dialog.querySelector<HTMLElement>('[role="status"]')!;
   const seek = dialog.querySelector<HTMLInputElement>(".transport input")!;
   const time = dialog.querySelector("output")!;
-  const levels = tracks.map((_, i) => ({ volume: 100, muted: false, ...song.mezcla?.[i] }));
+  const levels = tracks.map((_, i) => ({ volume: 100, muted: false, practice: true, ...song.mezcla?.[i] }));
   const excluded = new Set<number>();
   const valid = tracks.map(audible);
   const duration = tracks.reduce((end, t) => Math.max(end, endOf(t)), 0);
   const player = new Player([], duration);
   let solo = -1, timer = 0, request = 0, dirty = false;
   list.replaceChildren();
-  message.textContent = tracks.length + " pistas · " + tracks.filter(t => !t.reason).length + " para practicar";
+  const count = () => playableOrder(tracks, levels).length;
+  message.textContent = tracks.length + " pistas · " + count() + " para practicar";
   seek.max = String(duration);
   button("listen").disabled = !valid.some(Boolean);
   function paint() {
@@ -53,11 +54,7 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     if (!player.running) return;
     player.update(performance.now());
     audio.stop();
-    const notes = tracks.flatMap((t, i) => {
-      if (!valid[i] || (solo >= 0 && solo !== i)) return [];
-      return adjusted(t.notes, solo === i ? { ...levels[i], muted: false } : levels[i]);
-    }).sort((a,b) => a.start - b.start);
-    audio.sync(player, notes);
+    audio.sync(player, previewNotes(tracks, levels, excluded, solo));
   }
   async function listen(index: number) {
     stop();
@@ -97,23 +94,28 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   }
   function leave() {
     if (dialog.inert) return;
-    if (!dirty || confirm("¿Salir sin guardar los cambios de volumen y silencio?")) close();
+    if (!dirty || confirm("¿Salir sin guardar los cambios de mezcla y práctica?")) close();
   }
   dialog.oncancel = event => { event.preventDefault(); leave(); };
   button("leave").onclick = leave;
   async function save() {
-    const previous = song.mezcla;
+    const previous = { mezcla: song.mezcla, pista: song.pista, nombrePista: song.nombrePista };
+    if (song.pista && levels[song.pista - 1]?.practice === false) {
+      const replacement = firstPlayable(tracks, undefined, levels);
+      song.pista = replacement < 0 ? undefined : replacement + 1;
+      song.nombrePista = tracks[replacement]?.name;
+    }
     song.mezcla = levels.map(l => ({ ...l }));
     const fresh = !library.songs.includes(song);
     if (fresh) library.songs.push(song);
     if (!await library.saveHistory()) {
       if (fresh) library.songs.splice(library.songs.indexOf(song), 1);
-      song.mezcla = previous;
+      Object.assign(song, previous);
       message.textContent = "No se pudo guardar la mezcla.";
       return false;
     }
     dirty = false;
-    message.textContent = "Mezcla guardada";
+    message.textContent = "Mezcla guardada · " + count() + " para practicar";
     return true;
   }
   async function commit(index?: number) {
@@ -193,10 +195,34 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     row.append(slider, value);
     const omit = action("Excluir", () => {
       if (!excluded.delete(i)) excluded.add(i);
-      omit.setAttribute("aria-pressed", String(excluded.has(i)));
+      const removed = excluded.has(i);
+      row.classList.toggle("excluded", removed);
+      omit.textContent = removed ? "Incluir" : "Excluir";
+      omit.setAttribute("aria-pressed", String(removed));
+      if (removed && solo === i) stop();
+      else if (solo < 0) sync();
     });
+    omit.className = "omit";
     omit.setAttribute("aria-pressed", "false");
-    if (!track.reason) action("Practicar", () => void commit(i)).className = "practice";
+    if (!track.reason) {
+      const label = document.createElement("label");
+      label.className = "practice-option";
+      const choice = document.createElement("input");
+      choice.type = "checkbox";
+      choice.checked = level.practice;
+      choice.setAttribute("aria-label", "Incluir en práctica la pista " + name);
+      label.append(choice, "En práctica");
+      row.append(label);
+      const start = action("Practicar", () => void commit(i));
+      start.className = "practice";
+      start.disabled = !choice.checked;
+      choice.onchange = () => {
+        level.practice = choice.checked;
+        start.disabled = !choice.checked;
+        dirty = true;
+        message.textContent = count() + " para practicar · Cambios sin guardar";
+      };
+    }
   });
   paint();
   dialog.showModal();

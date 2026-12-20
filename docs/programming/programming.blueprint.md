@@ -38,7 +38,7 @@ En Windows, [files.ts](../../src/files.ts) usa el plugin oficial de Tauri con [p
 La aplicación guarda los datos junto al ejecutable. El [instalador NSIS](../../src-tauri/installer.json) usa la cuenta actual. El [paso posterior a la instalación](../../src-tauri/installer.nsh) copia el canon a `midi/` solo si falta. El desinstalador gestiona la copia de `samples/` y deja intactos `midi/`, `temas.json` y `config.json`. Ambas ediciones se actualizan con el ZIP. En el navegador usa la carpeta `portable` de OPFS.
 
 - `config.json` guarda la velocidad inicial, el sonido y el modo de escucha.
-- `temas.json` guarda la ruta relativa, el último uso, la pista, la velocidad y la mezcla opcional de cada tema. Cada posición de la mezcla conserva el volumen y el silencio de la pista correspondiente.
+- `temas.json` guarda la ruta relativa, el último uso, la pista, la velocidad y la mezcla opcional de cada tema. Cada posición de la mezcla conserva el volumen, el silencio y la inclusión en el selector de práctica. Si falta esta preferencia, se incluyen todas las pistas compatibles.
 - La velocidad del tema tiene prioridad sobre la general. Si falta el historial, [recents.ts](../../src/recents.ts) intenta recuperar el anterior.
 
 Serializa las escrituras. Sustituye cada JSON mediante un archivo temporal.
@@ -54,7 +54,7 @@ Conserva la altura, el inicio, la duración, el canal, el programa y la intensid
 ### Motor de práctica
 
 El [motor](../../src/player.ts) calcula la posición según el tiempo transcurrido y la velocidad. La afinación permanece constante.
-El [editor](../../src/editor.ts) comparte el lector y el motor de audio con la práctica. La escucha individual y las exclusiones son temporales. La exportación aplica el volumen a la intensidad de las notas y conserva los eventos de tempo. Para el formato 0 excluye canales y para el formato 1 excluye pistas. Guarda la copia con otro nombre mediante la importación de la biblioteca.
+El [editor](../../src/editor.ts) comparte el lector y el motor de audio con la práctica. La escucha individual y las exclusiones son temporales. Las exclusiones afectan a la previsualización y a la copia. El selector filtra las pistas sin cambiar el acompañamiento. La exportación aplica el volumen a la intensidad de las notas y conserva los eventos de tempo. Para el formato 0 excluye canales y para el formato 1 excluye pistas. Guarda la copia con otro nombre mediante la importación de la biblioteca.
 
 La [sesión](../../src/session.ts) conserva la posición al cambiar de pista y actualiza el teclado y la mezcla.
 La duración del tema incluye la última nota válida de todas las pistas.

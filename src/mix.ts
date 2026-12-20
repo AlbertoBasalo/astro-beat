@@ -3,13 +3,14 @@ import { validate, type Track, type Note } from "./midi";
 export const modes = ["Solo la elegida", "Todas las demás", "Todas las pistas", "Silenciado"] as const;
 export type Mode = typeof modes[number];
 
-export type Level = { volume: number; muted: boolean };
+export type Level = { volume: number; muted: boolean; practice?: boolean };
 
 export function parseLevels(raw: unknown): Level[] | undefined {
   if (!Array.isArray(raw)) return;
   return raw.map(item => ({
     volume: Number.isInteger(item?.volume) && item.volume >= 0 && item.volume <= 100 ? item.volume : 100,
-    muted: item?.muted === true
+    muted: item?.muted === true,
+    practice: item?.practice !== false
   }));
 }
 
@@ -22,6 +23,13 @@ export function adjusted(notes: Note[], level?: Level) {
   if (!level) return notes;
   if (level.muted || !level.volume) return [];
   return level.volume === 100 ? notes : notes.map(n => ({ ...n, gain: level.volume / 100 }));
+}
+
+export function previewNotes(tracks: Track[], levels: Level[], excluded: Set<number>, solo: number) {
+  return tracks.flatMap((track, i) => {
+    if ((solo >= 0 ? solo !== i : excluded.has(i)) || !audible(track)) return [];
+    return adjusted(track.notes, solo === i ? { ...levels[i], muted: false } : levels[i]);
+  }).sort((a, b) => a.start - b.start);
 }
 
 export function createMix(tracks: Track[], selected: number, levels?: Level[]) {

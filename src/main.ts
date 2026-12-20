@@ -142,14 +142,13 @@ async function openSong(source: File | Recent | Entry, edit = false, picked?: nu
     if (!data) throw Error("Falta el MIDI");
     const practice = new Practice();
     await practice.open({ name, arrayBuffer: async () => data });
-    if (edit && "ultimoUso" in source) {
-      const song = source;
+    const editor = (song: Recent) => {
       editTracks(song, practice.tracks, data, library, index => {
         if (index !== undefined) void openSong(song, false, index);
         else void render(song.archivo);
       });
-      return;
-    }
+    };
+    if (edit && "ultimoUso" in source) return editor(source);
     if (!practice.tracks.some(track => !track.reason)) {
       if (source instanceof File) {
         try {
@@ -170,8 +169,9 @@ async function openSong(source: File | Recent | Entry, edit = false, picked?: nu
     } catch {
       warn();
     }
-    practice.select(picked !== undefined && practice.tracks[picked]?.reason === ""
-      ? picked : firstPlayable(practice.tracks, active?.pista));
+    const selected = firstPlayable(practice.tracks, picked === undefined ? active?.pista : picked + 1, active?.mezcla);
+    if (selected < 0 && active) return editor(active);
+    practice.select(selected);
     function saveSelection() {
       if (!active || practice.selected === null) return;
       active.pista = practice.selected + 1;

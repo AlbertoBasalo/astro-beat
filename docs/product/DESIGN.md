@@ -40,7 +40,7 @@ Mantener cada nota centrada sobre la tecla correspondiente. Reducir los elemento
 
 En Mis temas, colocar el buscador antes de la lista. Mostrar desde el inicio la biblioteca y las descargas pendientes en grupos separados. Indicar la fuente y el estado de cada arreglo. Usar «Descargar y abrir» para iniciar la práctica y «Descargar» para conservar un tema sin pistas compatibles.
 
-Abrir «Pistas» desde cada tema local. Mantener los controles de reproducción y exportación visibles al desplazar las pistas. Destacar la escucha individual en verde y los botones de silencio y exclusión activos en naranja. Mostrar «Practicar» solo en pistas compatibles.
+Abrir «Pistas» desde cada tema local. Mantener los controles de reproducción y exportación visibles al desplazar las pistas. Destacar la escucha individual en verde y los botones de silencio y exclusión activos en naranja. Atenuar la fila excluida y mantener «Incluir» visible. Mostrar «En práctica» y «Practicar» solo en pistas compatibles. Desactivar «Practicar» al desmarcar la casilla.
 
 Durante la práctica, mantener visible el nombre de la pista elegida. Mostrar la velocidad en un botón sin deslizador.
 

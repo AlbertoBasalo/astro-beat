@@ -76,15 +76,15 @@ export function windowTitle(path?: string) {
 
 type Candidate = { reason: string; difficulty?: number; notes?: unknown[] };
 
-export function playableOrder(tracks: Candidate[]) {
+export function playableOrder(tracks: Candidate[], levels?: Level[]) {
   const fragment = (i: number) => Number((tracks[i].notes?.length ?? 4) < 4);
-  return tracks.map((_, i) => i).filter(i => !tracks[i].reason)
+  return tracks.map((_, i) => i).filter(i => !tracks[i].reason && levels?.[i]?.practice !== false)
     .sort((a, b) => fragment(a) - fragment(b) || (tracks[a].difficulty ?? 0) - (tracks[b].difficulty ?? 0));
 }
 
-export function firstPlayable(tracks: Candidate[], saved?: number) {
-  if (saved && tracks[saved - 1]?.reason === "") return saved - 1;
-  return playableOrder(tracks)[0] ?? -1;
+export function firstPlayable(tracks: Candidate[], saved?: number, levels?: Level[]) {
+  const available = playableOrder(tracks, levels);
+  return saved && available.includes(saved - 1) ? saved - 1 : available[0] ?? -1;
 }
 
 export class Library {
