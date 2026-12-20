@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- S0021 verificada en Edge y Windows. El editor permite escuchar y mezclar las pistas y exportar una copia MIDI. SynString1 sigue sin ser compatible con la práctica.
+- Publicada la beta 7 para Windows x64. La beta 6 la detecta. Verificados los archivos públicos y la actualización en una copia temporal.
 
 QUESTION
 --------
