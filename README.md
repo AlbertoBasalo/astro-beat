@@ -1,47 +1,67 @@
 # Astro-beat
 
-> Practica melodías con una mano en tu teclado. Sigue las notas que caen en la pantalla y toca cada tecla cuando la nota llegue a ella.
+> Practica melodías con una mano en tu teclado físico. Las notas caen hacia un teclado en pantalla y te indican qué tecla pulsar y cuándo.
 
 [![Versión publicada](https://img.shields.io/github/v/release/AlbertoBasalo/astro-beat?include_prereleases&sort=semver&label=versi%C3%B3n)](https://github.com/AlbertoBasalo/astro-beat/releases)
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 [![Windows x64](https://img.shields.io/badge/Windows-x64-60A5FA)](#toca-tu-primera-melodía)
 
-## [Descargar Astro-beat 0.1.0-beta.4 para Windows x64 (ZIP)](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.4/Astro-beat-0.1.0-beta.4-windows-x64.zip)
+## Toca tu primera melodía
 
-[Novedades e instrucciones de instalación](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0-beta.4) · [Historial de cambios](CHANGELOG.md)
+1. Descarga el ZIP portátil para Windows x64 de la [página de versiones](https://github.com/AlbertoBasalo/astro-beat/releases).
+2. Extrae el ZIP en una carpeta donde puedas guardar archivos y abre `astro-beat.exe`.
+3. En **Mis temas**, abre un tema y elige una pista compatible.
+4. Ajusta la velocidad al **70 %** y pulsa **Reproducir**. Para repetir un pasaje, pausa y retrocede cinco segundos.
 
-Si tienes la beta 2, guarda una copia de la carpeta con la aplicación cerrada. Abre `astro-beat.exe` desde el Explorador de Windows y pulsa **Mis temas → Buscar actualizaciones → Actualizar y reiniciar**.
-
-Si vienes de la beta 1, cierra Astro-beat y extrae el ZIP en una carpeta nueva. Copia tus MIDI a la nueva carpeta `midi/` y los archivos `config.json` y `temas.json` junto al nuevo ejecutable. Conserva la carpeta anterior como respaldo.
-
-## Toca Canon 3
-
-1. Extrae el ZIP en una carpeta donde puedas guardar archivos y abre `astro-beat.exe`. Requiere WebView2.
-2. En **Mis temas**, elige **Canon 3** y una de sus pistas compatibles.
-3. Ajusta la velocidad al **70 %** y pulsa **Reproducir**. Para repetir un pasaje, pausa y retrocede cinco segundos.
+> [!IMPORTANT]
+> La beta aún no lleva una firma de código que identifique a Alberto Basalo como editor. Windows puede mostrar un aviso de seguridad al abrir `astro-beat.exe`.
 
 ## Temas MIDI
 
-El ZIP incluye solo **Canon 3**. Estos temas opcionales se descargaron de [BitMidi](https://bitmidi.com/) y se renombraron para Astro-beat.
+Descarga un MIDI y añádelo a **Mis temas** con **Abrir MIDI**. Elige una pista compatible y activa **Todas las demás** si quieres tocar con el acompañamiento.
+
+En la versión de desarrollo, puedes buscar por título o artista en **Mis temas** y pulsar **Descargar y abrir**. El [fichero de repertorio](repertorio.json) recoge los enlaces de descarga y las páginas de origen en BitMidi.
 
 | Descargar MIDI | Artista |
 | --- | --- |
-| [Oxygen IV](https://github.com/AlbertoBasalo/astro-beat/raw/refs/heads/main/midi/oxygen-iv.jmj-jarre.mid) | Jean-Michel Jarre |
-| [Modell](https://github.com/AlbertoBasalo/astro-beat/raw/refs/heads/main/midi/modell.kraftwerk.mid) | Kraftwerk |
-| [The Unknown Man](https://github.com/AlbertoBasalo/astro-beat/raw/refs/heads/main/midi/the-unknown-man.vangelis.mid) | Vangelis |
+| [Oxygène Part 4](https://bitmidi.com/uploads/83298.mid) | Jean-Michel Jarre |
+| [The Model](https://bitmidi.com/uploads/66734.mid) | Kraftwerk |
+| [The Unknown Man](https://bitmidi.com/uploads/102732.mid) | Vangelis |
+| [Blade Runner](https://bitmidi.com/uploads/107687.mid) | Vangelis |
+| [Chariots of Fire](https://bitmidi.com/uploads/107688.mid) | Vangelis |
 
-Pulsa **Abrir MIDI** y elige un archivo `.mid` de **Descargas**. Si hay varias pistas, elige una melodía sin notas solapadas. Para practicar con el acompañamiento, selecciona **Todas las demás**.
+> [!WARNING]
+> Los MIDI de terceros conservan sus propias condiciones de uso. Consulta la página de origen de cada archivo y comprueba los permisos antes de redistribuirlo.
 
 ## Configuración portátil
 
-Astro-beat guarda tus canciones en `midi/` y recuerda la pista y la velocidad de cada tema. Para llevarte la biblioteca y los ajustes a otro equipo, copia la carpeta completa.
+Astro-beat guarda tus temas en `midi/` y recuerda la pista y la velocidad de cada uno. Para llevarte la biblioteca y los ajustes a otro equipo, copia la carpeta completa.
 
 ## Desarrollo
 
-En la versión de desarrollo, **Buscar actualizaciones** consulta GitHub al pulsarlo. El navegador permite consultar versiones. El ejecutable portátil de Windows x64 permite instalarlas tras confirmar. La edición personal comprueba la suma SHA-256 publicada junto al ZIP. Esta comprobación detecta daños, pero no identifica al editor. La primera instalación del actualizador requiere sustituir manualmente la versión anterior.
+Astro-beat está en beta y, por ahora, es un proyecto de uso personal. Antes de publicar una versión estable, queda validar la sincronía y la cadencia de la guía al 70 % y al 100 %.
 
-Para desarrollar en Windows, instala [Bun](https://bun.com/docs/installation) y los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/). Ejecuta `bun install --frozen-lockfile`, luego `bun start`. Comprueba los tipos y las pruebas con `bun run verify`.
+> [!TIP]
+> Si quieres practicar con un teclado MIDI por cable o tocar desde el ordenador con el ratón o el teclado, consulta las opciones previstas en el [Roadmap](ROADMAP.md#a-futuro).
 
-[Producto](docs/product/product.brief.md) · [Roadmap](ROADMAP.md) · [Diseño](docs/product/DESIGN.md) · [Arquitectura](docs/programming/programming.blueprint.md) · [Desarrollo y publicación](docs/process/process.playbook.md)
+Instala [Bun](https://bun.com/docs/installation) y ejecuta estos comandos desde la raíz del repositorio.
 
-[Alberto Basalo](https://albertobasalo.dev) · [Licencia MIT](LICENSE) para el código y [Canon 3](midi/canon-3.astro-beat.mid). [Audiowide](src/audiowide-LICENSE.txt) y los MIDI de terceros conservan sus propias condiciones de uso.
+| Comando | Resultado |
+| --- | --- |
+| `bun install --frozen-lockfile` | Instala las dependencias. |
+| `bun run dev` | Sirve la interfaz para probarla en el navegador. |
+| `bun start` | Abre la aplicación de escritorio en modo desarrollo. |
+| `bun run verify` | Comprueba los tipos y ejecuta las pruebas. |
+
+> [!NOTE]
+> Para desarrollar la interfaz en el navegador basta Bun. Tauri usa Rust y Cargo para compilar la aplicación de escritorio, también al ejecutar `bun start`. Para esa modalidad, instala los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/).
+
+## Más información
+
+[Producto](docs/product/product.brief.md) · [Diseño](docs/product/DESIGN.md) · [Arquitectura](docs/programming/programming.blueprint.md) · [Desarrollo y publicación](docs/process/process.playbook.md) · [Historial de cambios](CHANGELOG.md)
+
+---
+
+**Autoría y licencias**
+
+[Alberto Basalo](https://albertobasalo.dev) · [Licencia MIT](LICENSE) para el código. [Audiowide](src/audiowide-LICENSE.txt) y los MIDI de terceros conservan sus propias condiciones de uso.

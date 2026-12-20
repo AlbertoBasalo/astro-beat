@@ -1,4 +1,5 @@
 import { expect, test } from "bun:test";
+import catalog from "../repertorio.json";
 import { downloadSong, searchSongs } from "../src/search";
 import { importMidi, Library } from "../src/library";
 import { readMidi } from "../src/midi";
@@ -29,14 +30,24 @@ test("SC0032 busca con y sin acentos y permite reabrir el tema sin red", async (
   expect(readMidi(copy!.slice().buffer).some(t => !t.reason)).toBe(true);
 });
 
-test("SC0031 distingue los arreglos de Vangelis y conserva las fuentes", () => {
+test("SC0035 distingue los estados de los arreglos de Vangelis y conserva las fuentes", () => {
   const { remote } = searchSongs([], "chariots vangelis");
-  expect(new Set(remote.map(t => t.archivo)).size).toBe(2);
-  expect(remote.find(t => t.titulo === "Chariots of Fire")?.url).toBe("https://bitmidi.com/uploads/107688.mid");
+  expect(remote.map(t => t.url)).toEqual(["https://bitmidi.com/uploads/107688.mid"]);
   expect(searchSongs([], "Blade Runner").remote[0].paginaFuente).toBe("https://bitmidi.com/vangelis-blade-runner-mid");
 });
 
 test("SC0034 un error de descarga no se interpreta como MIDI", async () => {
-  const [entry] = searchSongs([], "enola").remote;
+  const [entry] = searchSongs([], "oxygene").remote;
   await expect(downloadSong({...entry, url:"invalid://offline"})).rejects.toThrow();
+});
+
+test("SC0035 oculta descargas en borrador o descartadas y conserva los archivos locales", () => {
+  const hidden = catalog.temas.filter(theme => theme.status !== "active");
+  expect(hidden.map(theme => theme.status)).toContain("draft");
+  expect(hidden.map(theme => theme.status)).toContain("failed");
+  for (const entry of hidden) {
+    expect(searchSongs([], entry.titulo).remote).toEqual([]);
+    const local = { archivo: "midi/" + entry.archivo, ultimoUso: "" };
+    expect(searchSongs([local], entry.titulo)).toEqual({ local: [local], remote: [] });
+  }
 });

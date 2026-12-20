@@ -28,3 +28,10 @@ Característica: Buscar un tema por título o artista
   Escenario: Intentar descargar sin conexión
     Cuando intento descargar un tema sin red
     Entonces veo un aviso y puedo seguir buscando en la biblioteca
+
+  @SC0035
+  Escenario: Mostrar solo descargas activas del repertorio
+    Dado que el repertorio contiene temas activos, en borrador y descartados
+    Cuando busco esos temas por título
+    Entonces solo veo ofertas de descarga para los temas activos
+    Y sigo viendo los archivos que ya tengo en mi biblioteca
