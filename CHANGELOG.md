@@ -2,7 +2,7 @@
 
 > Novedades para quienes practican con Astro-beat.
 
-## 0.1.0-beta.5 · En preparación
+## 0.1.0-beta.5 · 2026-12-20
 
 - Instalador en español para tu cuenta de Windows, con acceso desde Inicio y acceso directo opcional en el escritorio. También puedes seguir usando el ZIP portátil.
 - Los MIDI de formato 0 se separan por canal para practicar con acompañamiento. Ya puedes tocar Enola Gay, The Song of the Sun y el nuevo arreglo de Chariots of Fire.

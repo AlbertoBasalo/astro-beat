@@ -15,7 +15,7 @@
 - **Sonido.** Puedes [escuchar el acompañamiento](docs/programming/specs/archive/S0006.escucha.spec.md), silenciar el audio y alternar entre [los instrumentos MIDI y el piano](docs/programming/specs/archive/S0007.sintetizador.spec.md).
 - **Configuración portátil.** Al copiar la carpeta completa, puedes [llevarte los temas, la pista elegida y la velocidad](docs/programming/specs/archive/S0010.configuracion.spec.md).
 
-### Instalación en Windows · beta 5 en preparación
+### Instalación en Windows · beta 5
 
 El instalador en español añade Astro-beat a Inicio y permite crear un acceso directo en el escritorio. El ZIP portátil sigue disponible como alternativa. Queda probar el asistente en Surface.
 
