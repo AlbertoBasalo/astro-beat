@@ -44,6 +44,12 @@ En desarrollo, el buscador de Mis temas consulta la biblioteca y un [repertorio 
 
 La edición personal permite buscar versiones en GitHub desde Mis temas y verificar la descarga con SHA-256. La actualización entre las betas 2 y 3 ya se probó. Queda configurar la firma de publicación.
 
+### Facilitar la instalación en Windows
+
+Ofrecer un instalador que copie los archivos sin que el usuario tenga que extraer el ZIP. Astro-beat quedará en el menú Inicio y en la lista de aplicaciones instaladas de Windows. El usuario podrá crear un acceso directo en el escritorio durante la instalación.
+
+Como primer paso, la edición portátil podría ofrecer la opción de crear ese acceso directo al abrirla por primera vez.
+
 ## A futuro
 
 ### Practicar con un teclado MIDI conectado por cable
