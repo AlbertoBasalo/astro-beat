@@ -16,6 +16,7 @@ BLOCK
 
 LAST
 ----
+- Los diez commits locales hasta 3bfad7c se subieron a origin/main con autorización del usuario.
 - Roadmap reorganizado en MVP, Próximamente y A futuro. Tres avisos de GitHub destacan la prioridad actual, el acceso directo portátil y las propuestas por evaluar. Verificados los enlaces locales y las referencias al Roadmap.
 - El apartado A futuro del Roadmap recoge la evaluación de versiones para macOS, Android e iOS. Verificados los enlaces locales.
 - El Roadmap incluye, después del MVP, un instalador para Windows y la opción de crear un acceso directo desde la edición portátil. Verificados los enlaces locales.
