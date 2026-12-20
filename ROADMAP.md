@@ -52,6 +52,10 @@ Como primer paso, la edición portátil podría ofrecer la opción de crear ese 
 
 ## A futuro
 
+### Valorar versiones para macOS, Android e iOS
+
+Evaluar la compilación y la instalación de Astro-beat en cada sistema. Comprobar la guía visual, el audio y los controles táctiles en móviles antes de decidir qué versiones publicar.
+
 ### Practicar con un teclado MIDI conectado por cable
 
 Astro-beat comparará las notas que toques en el teclado físico con las de la pista elegida. Podrás elegir entre dos modos de práctica.
