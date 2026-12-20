@@ -19,3 +19,4 @@
 12:04 INFO Simplificadas las notas de sesión y actualizada la pauta del Playbook. Verificados un avance en LAST y tres pasos en NEXT.
 12:07 INFO Restablecidas BLOCK y QUESTION como secciones fijas. Verificadas las cuatro secciones de las notas y la pauta del Playbook.
 12:08 INFO Verificado el orden NEXT, BLOCK, LAST y QUESTION en las notas y el Playbook.
+12:10 WARN Subidos 13 commits a main y verificado 5ed9e4e en GitHub. Sin tag ni publicación de la beta.
