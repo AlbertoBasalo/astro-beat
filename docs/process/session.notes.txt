@@ -16,6 +16,7 @@ BLOCK
 
 LAST
 ----
+- README con aviso importante para la firma del ejecutable y consejo para consultar el Roadmap. Verificados los cuatro tipos de aviso y el enlace a A futuro.
 - El Roadmap recoge la práctica futura desde el ordenador con ratón y con una asignación de teclas visible. El README enlaza ese apartado desde una nota destacada. Verificados los enlaces locales.
 - El apartado A futuro del Roadmap recoge la práctica con un teclado MIDI conectado por cable en los modos de espera y corrección. Revisados los enlaces locales.
 - El repertorio usa `draft`, `active` y `failed`. El buscador y el README muestran como descargas los cinco temas activos. El lector comprobó cinco MIDI compatibles y tres incompatibles. Pasaron 37 pruebas y la compilación web.

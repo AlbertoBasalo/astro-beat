@@ -13,7 +13,7 @@
 3. En **Mis temas**, abre un tema y elige una pista compatible.
 4. Ajusta la velocidad al **70 %** y pulsa **Reproducir**. Para repetir un pasaje, pausa y retrocede cinco segundos.
 
-> [!NOTE]
+> [!IMPORTANT]
 > La beta aún no lleva una firma de código que identifique a Alberto Basalo como editor. Windows puede mostrar un aviso de seguridad al abrir `astro-beat.exe`.
 
 ## Temas MIDI
@@ -41,8 +41,8 @@ Astro-beat guarda tus temas en `midi/` y recuerda la pista y la velocidad de cad
 
 Astro-beat está en beta y, por ahora, es un proyecto de uso personal. Antes de publicar una versión estable, queda validar la sincronía y la cadencia de la guía al 70 % y al 100 %.
 
-> [!NOTE]
-> El [Roadmap](ROADMAP.md#a-futuro) recoge las opciones de práctica previstas. Podrás tocar con un teclado MIDI conectado por cable o desde el ordenador, con el ratón o con las teclas del teclado habitual.
+> [!TIP]
+> Si quieres practicar con un teclado MIDI por cable o tocar desde el ordenador con el ratón o el teclado, consulta las opciones previstas en el [Roadmap](ROADMAP.md#a-futuro).
 
 Instala [Bun](https://bun.com/docs/installation) y ejecuta estos comandos desde la raíz del repositorio.
 
