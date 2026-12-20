@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- Beta 5 publicada en GitHub. Verificados el instalador, el ZIP y las descargas públicas.
+- El usuario confirma que la beta 5 se instaló correctamente en el equipo de desarrollo.
 
 QUESTION
 --------
