@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- S0022 verificada en Edge y Windows. El editor atenúa y omite las pistas excluidas de la previsualización y guarda la selección de práctica por tema.
+- Publicada la beta 8 de Windows x64. La beta 7 la detecta. Verificados los archivos públicos y la actualización en una copia temporal.
 
 QUESTION
 --------
