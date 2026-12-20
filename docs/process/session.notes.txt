@@ -3,6 +3,7 @@ Notas de sesión
 
 NEXT
 ----
+- Comprobar la actualización de la beta 5 a la beta 6 en la instalación del usuario.
 - Probar el asistente de instalación en Surface.
 - Medir en Surface la sincronía, los fps y la racha máxima bajo 55 fps al 70 % y al 100 % para S0003R3.
 
@@ -12,7 +13,7 @@ BLOCK
 
 LAST
 ----
-- Enola Gay retirado del repertorio activo porque sus dos pistas no ofrecen el motivo principal.
+- Beta 6 publicada y detectada desde la beta 5. Actualización verificada en una copia temporal.
 
 QUESTION
 --------
