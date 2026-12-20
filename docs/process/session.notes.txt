@@ -16,6 +16,7 @@ BLOCK
 
 LAST
 ----
+- Roadmap reorganizado en MVP, Próximamente y A futuro. Tres avisos de GitHub destacan la prioridad actual, el acceso directo portátil y las propuestas por evaluar. Verificados los enlaces locales y las referencias al Roadmap.
 - El apartado A futuro del Roadmap recoge la evaluación de versiones para macOS, Android e iOS. Verificados los enlaces locales.
 - El Roadmap incluye, después del MVP, un instalador para Windows y la opción de crear un acceso directo desde la edición portátil. Verificados los enlaces locales.
 - El pie del README agrupa la documentación en Más información y separa Autoría y licencias con una línea horizontal. Verificados los enlaces locales.

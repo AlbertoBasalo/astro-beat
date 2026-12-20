@@ -9,7 +9,7 @@ Si el usuario no indica la tarea, sigue este orden de prioridad.
 
 1. Retoma el trabajo pendiente.
 2. Busca una Request o una incidencia abierta.
-3. Elige el primer objetivo de [Ahora](../../ROADMAP.md#ahora).
+3. Retoma la prioridad actual indicada en el [Roadmap](../../ROADMAP.md).
 
 ## Documentación
 
