@@ -18,27 +18,21 @@
 
 ## Temas MIDI
 
-Para empezar, abre **Canon 3** en **Mis temas**. Es el canon de Johann Pachelbel incluido en la beta 4. También puedes [descargar el MIDI del canon](https://bitmidi.com/uploads/21743.mid).
+Para empezar, abre el [**Canon en re mayor**](https://bitmidi.com/uploads/21743.mid) de Johann Pachelbel en **Mis temas**. Viene incluido en la beta 4 y ofrece seis pistas compatibles.
 
-Descarga un MIDI y añádelo a **Mis temas** con **Abrir MIDI**. Elige una pista compatible y activa **Todas las demás** si quieres tocar con el acompañamiento.
+Para practicar otro tema, descarga el MIDI y pulsa **Abrir MIDI** en **Mis temas**. Elige una pista y activa **Todas las demás** para escuchar el acompañamiento.
 
-En la versión de desarrollo, puedes buscar los temas de la tabla por título o artista en **Mis temas** y pulsar **Descargar y abrir**. El [fichero de repertorio](repertorio.json) recoge los enlaces de descarga y las páginas de origen en BitMidi.
+| Descargar MIDI | Artista | Pistas compatibles | Versión compatible |
+| --- | --- | ---: | --- |
+| [Oxygène Part 4](https://bitmidi.com/uploads/83298.mid) | Jean-Michel Jarre | 2 | Beta 4 y desarrollo |
+| [The Model](https://bitmidi.com/uploads/66734.mid) | Kraftwerk | 5 | Beta 4 y desarrollo |
+| [Blade Runner](https://bitmidi.com/uploads/107687.mid) | Vangelis | 6 | Beta 4 y desarrollo |
+| [The Unknown Man](https://bitmidi.com/uploads/102732.mid) | Vangelis | 4 | Beta 4 y desarrollo |
+| [Enola Gay](https://bitmidi.com/uploads/81602.mid) | Orchestral Manoeuvres in the Dark | 2 | Desarrollo |
+| [The Song of the Sun](https://bitmidi.com/uploads/70863.mid) | Mike Oldfield | 5 | Desarrollo |
+| [Chariots of Fire](https://bitmidi.com/uploads/102966.mid) | Vangelis | 4 | Desarrollo |
 
-| Descargar MIDI | Artista |
-| --- | --- |
-| [Oxygène Part 4](https://bitmidi.com/uploads/83298.mid) | Jean-Michel Jarre |
-| [The Model](https://bitmidi.com/uploads/66734.mid) | Kraftwerk |
-| [The Unknown Man](https://bitmidi.com/uploads/102732.mid) | Vangelis |
-| [Blade Runner](https://bitmidi.com/uploads/107687.mid) | Vangelis |
-| [Chariots of Fire](https://bitmidi.com/uploads/107688.mid) | Vangelis |
-
-En la **versión de desarrollo**, Astro-beat separa los canales al abrir un MIDI de formato 0. Así puedes practicar la melodía y escuchar la percusión como acompañamiento. Estos tres arreglos requieren esa mejora.
-
-| Descargar MIDI | Artista | Pistas compatibles |
-| --- | --- | ---: |
-| [Enola Gay](https://bitmidi.com/uploads/81602.mid) | Orchestral Manoeuvres in the Dark | 2 |
-| [The Song of the Sun](https://bitmidi.com/uploads/70863.mid) | Mike Oldfield | 5 |
-| [Theme from Chariots of Fire](https://bitmidi.com/uploads/102966.mid) | Vangelis | 4 |
+La **versión de desarrollo** separa los canales de los MIDI de formato 0 para que puedas practicar los tres últimos temas. También permite buscar los siete temas por título o artista en **Mis temas** y pulsar **Descargar y abrir**. El [repertorio](repertorio.json) incluye las páginas de origen en BitMidi.
 
 > [!WARNING]
 > Los MIDI de terceros conservan sus propias condiciones de uso. Consulta la página de origen de cada archivo y comprueba los permisos antes de redistribuirlo.

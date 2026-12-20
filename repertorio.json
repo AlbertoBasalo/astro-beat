@@ -2,7 +2,7 @@
   "version": 1,
   "temas": [
     {
-      "titulo": "Canon 3",
+      "titulo": "Canon en re mayor",
       "archivo": "canon-3.astro-beat.mid",
       "artista": "Johann Pachelbel",
       "status": "draft",
@@ -51,14 +51,6 @@
     },
     {
       "titulo": "Chariots of Fire",
-      "archivo": "chariots-of-fire.vangelis.mid",
-      "artista": "Vangelis",
-      "status": "active",
-      "url": "https://bitmidi.com/uploads/107688.mid",
-      "paginaFuente": "https://bitmidi.com/vangelis-chariots-of-fire-mid"
-    },
-    {
-      "titulo": "Theme from Chariots of Fire",
       "archivo": "theme-from-chariots-of-fire.vangelis.mid",
       "artista": "Vangelis",
       "status": "active",
