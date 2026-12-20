@@ -16,6 +16,7 @@ BLOCK
 
 LAST
 ----
+- README actualizado con Canon 3 y Primer vuelo. Verificadas las cinco descargas activas y el ejercicio de 30 notas.
 - Integrados los cambios locales y remotos del roadmap y del buscador. Pasaron 37 pruebas.
 - Beta 4 publicada en GitHub. Verificados los seis archivos, Canon 3 y el SHA-256 remoto. Commit 9d639a9.
 - Los diez commits locales hasta 3bfad7c se subieron a origin/main con autorización del usuario.

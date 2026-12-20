@@ -18,9 +18,11 @@
 
 ## Temas MIDI
 
+La beta 4 incluye **Canon 3**. Para empezar con cinco teclas blancas, prueba [Primer vuelo](https://raw.githubusercontent.com/AlbertoBasalo/astro-beat/main/midi/primer-vuelo.astro-beat.mid), una melodía de 30 notas en una sola pista.
+
 Descarga un MIDI y añádelo a **Mis temas** con **Abrir MIDI**. Elige una pista compatible y activa **Todas las demás** si quieres tocar con el acompañamiento.
 
-En la versión de desarrollo, puedes buscar por título o artista en **Mis temas** y pulsar **Descargar y abrir**. El [fichero de repertorio](repertorio.json) recoge los enlaces de descarga y las páginas de origen en BitMidi.
+En la versión de desarrollo, puedes buscar los cinco temas de la tabla por título o artista en **Mis temas** y pulsar **Descargar y abrir**. El [fichero de repertorio](repertorio.json) recoge los enlaces de descarga y las páginas de origen en BitMidi.
 
 | Descargar MIDI | Artista |
 | --- | --- |
