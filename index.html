@@ -36,6 +36,29 @@
         </dialog>
       </footer>
     </main>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <div class="desk">
+        <header>
+          <button id="leave">‹ Temas</button>
+          <h2 id="editor-title"></h2>
+          <button id="save-levels">Guardar mezcla</button>
+        </header>
+        <div class="transport">
+          <button id="listen">▶ Mezcla</button>
+          <button id="halt">Detener</button>
+          <input type="range" min="0" step="0.1" value="0" aria-label="Posición de escucha" />
+          <output></output>
+        </div>
+        <div id="strips"></div>
+        <footer>
+          <div>
+            <div role="status"></div>
+            <small>La copia aplica el volumen y omite las pistas marcadas con «Excluir». El silencio solo afecta a la escucha.</small>
+          </div>
+          <button id="export">Exportar MIDI</button>
+        </footer>
+      </div>
+    </dialog>
     <article id="session" hidden>
       <aside aria-label="Controles de práctica">
         <button id="back">‹ Temas</button>

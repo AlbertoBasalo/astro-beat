@@ -38,3 +38,4 @@
 19:31 INFO Añadida a ROADMAP.md la propuesta de exploración, mezcla y exportación de pistas. Revisado el alcance y verificado el diff.
 19:33 INFO Revisado searchSongs y añadido el visor del repertorio a ROADMAP.md. El usuario identificó la melodía de Blade Runner a 110 BPM en la pista 10 (SynString1).
 19:42 INFO S0020 y F0007. Verificadas las 14 descargas, 12 con pistas compatibles. Recuperado Chariots of Fire 107688. Corregido el rechazo HTTP 403 en MIDI-Karaoke. Filtro, conservación de Hymne y reapertura de Équinoxe y Oxygène verificados en Edge y Windows. Pasaron 42 pruebas, tipos y compilaciones web y de escritorio.
+20:09 INFO Cierre de S0020 en 8b7dab5. S0021 y F0009 verificadas en Edge y Windows con Hymne y Blade Runner. Guardado al 45 %, silencio, práctica y exportación de 25 pistas. Los 14 arreglos conservaron sus notas al exportar sin ajustes. Pasaron 46 pruebas, tipos y compilación web. Pendiente valoración musical de oído.

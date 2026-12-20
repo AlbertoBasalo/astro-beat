@@ -39,6 +39,12 @@ En desarrollo, **Mis temas** muestra la biblioteca y las descargas disponibles s
 | [Hymne](https://www.midi-karaoke.info/213c27e5.mid) | Vangelis |
 | [Chariots of Fire (versión alternativa)](https://bitmidi.com/uploads/107688.mid) | Vangelis |
 
+### Editor de pistas en desarrollo
+
+En **Mis temas**, pulsa **Pistas** junto a un archivo local. **Solo** reproduce la pista desde su primera nota. **Mezcla** permite escuchar el conjunto. Ajusta el volumen y usa **Silenciar** para quitar un sonido de la escucha. **Guardar mezcla** conserva esos ajustes para el tema. **Practicar** también guarda la mezcla y abre la guía con el acompañamiento.
+
+Marca **Excluir** en las pistas que quieras quitar de la copia y pulsa **Exportar MIDI**. La copia aparece en la biblioteca con el volumen aplicado a cada nota. En el navegador también se descarga. El archivo original permanece intacto.
+
 ## Tus temas y ajustes
 
 El instalador usa de forma predeterminada `%LOCALAPPDATA%\Astro-beat`. Al desinstalar desde Windows se conservan los temas y ajustes en esa carpeta. Vuelve a instalar en la misma ubicación para recuperarlos. Si ya usas el ZIP, puedes seguir actualizando tu copia desde **Mis temas**. El instalador no importa automáticamente esos datos.

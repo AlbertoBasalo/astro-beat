@@ -158,3 +158,45 @@ main [role=alert]:empty { display: none; }
 #updates dialog::backdrop { background: #040911cc; }
 #updates dialog h2 { margin: 0; }
 #updates dialog button { margin: .2rem; }
+
+#songs > div { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .5rem; }
+#songs .edit { display: block; color: #93c5fd; }
+#editor {
+  background: #080f1d; color: inherit; border: 1px solid #344964; border-radius: 18px;
+  padding: 0; width: min(1120px, 97vw); height: min(900px, 96dvh);
+  max-width: 98vw; max-height: 98dvh; font-size: 16px;
+}
+#editor::backdrop { background: #030813df; }
+.desk { display: grid; grid-template-rows: auto auto minmax(0,1fr) auto; height: 100%; }
+#editor header, #editor footer, .transport { display: flex; padding: 10px 16px; align-items: center; gap: 10px; }
+#editor h2 { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
+#editor button { min-height: 44px; padding: 8px 12px; }
+#editor button:not(#save-levels,.practice) { background: #193353; color: #c9e2ff; }
+#editor button:disabled { opacity: .5; }
+#editor button:hover { outline: 1px solid #93c5fd; }
+#editor button[aria-pressed=true]:not(.practice) { background: #723524; color: #ffe2cc; }
+#editor .practice { background: #76e4ae; }
+#editor #listen { min-width: 105px; }
+#editor input { width: 100%; height: 44px; margin: 0; min-width: 0; }
+#editor output { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+.transport, #editor footer { background: #12223a; }
+#editor .transport input { flex: 1; }
+#editor footer { justify-content: space-between; }
+#editor footer button { flex: none; }
+#editor small { display: block; text-align: left; margin: 3px 0 0; }
+#strips { overflow-y: auto; }
+#strips > div {
+  padding: 10px 14px; display: grid; align-items: center; gap: 8px;
+  grid-template-columns: minmax(180px, 2fr) auto auto minmax(90px, 1fr) 46px auto 100px;
+  border-bottom: 1px solid #253754; overflow-wrap: anywhere;
+}
+#strips > .inactive > div { grid-column: 1 / -1; color: #bfd2eb; }
+#strips > .playing { background: #113b3a; box-shadow: inset 4px 0 #4ade80; }
+#strips > div:has([aria-pressed=true]) strong { color: #ffbe98; }
+@media (max-width: 830px) {
+  #strips > div { grid-template-columns: auto auto minmax(60px,1fr) 45px; }
+  #strips > div > div { grid-column: 1 / -1; }
+  #editor header, #editor footer, .transport { flex-wrap: wrap; padding: 6px; gap: 6px; }
+  #editor h2 { font-size: 16px; }
+  #editor footer small { font-size: 12px; }
+}

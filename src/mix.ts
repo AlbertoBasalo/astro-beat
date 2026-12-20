@@ -3,18 +3,41 @@ import { validate, type Track, type Note } from "./midi";
 export const modes = ["Solo la elegida", "Todas las demás", "Todas las pistas", "Silenciado"] as const;
 export type Mode = typeof modes[number];
 
-export function createMix(tracks: Track[], selected: number) {
+export type Level = { volume: number; muted: boolean };
+
+export function parseLevels(raw: unknown): Level[] | undefined {
+  if (!Array.isArray(raw)) return;
+  return raw.map(item => ({
+    volume: Number.isInteger(item?.volume) && item.volume >= 0 && item.volume <= 100 ? item.volume : 100,
+    muted: item?.muted === true
+  }));
+}
+
+export function audible(track: Track) {
+  return (!track.reason || track.reason === "Notas solapadas" || track.reason === "Percusión o efectos")
+    && !validate(track.notes);
+}
+
+export function adjusted(notes: Note[], level?: Level) {
+  if (!level) return notes;
+  if (level.muted || !level.volume) return [];
+  return level.volume === 100 ? notes : notes.map(n => ({ ...n, gain: level.volume / 100 }));
+}
+
+export function createMix(tracks: Track[], selected: number, levels?: Level[]) {
   const original = tracks[selected].notes;
   const melody = tracks[selected].guide ?? original;
   const byTime = (a: Note, b: Note) => a.start - b.start;
+  const chosen = adjusted(original, levels?.[selected]);
+  let duration = 0;
   const others = tracks.flatMap((track, i) => {
-    if (i === selected || (track.reason && track.reason !== "Notas solapadas" && track.reason !== "Percusión o efectos")) return [];
-    return validate(track.notes) ? [] : track.notes;
+    if (!audible(track)) return [];
+    for (const n of track.notes) duration = Math.max(duration, n.start + n.duration);
+    return i === selected ? [] : adjusted(track.notes, levels?.[i]);
   }).sort(byTime);
-  const all = [...original, ...others].sort(byTime);
-  const duration = all.reduce((end, n) => Math.max(end, n.start + n.duration), 0);
+  const all = [...chosen, ...others].sort(byTime);
   const audio: Record<Mode, Note[]> = {
-    "Solo la elegida": original,
+    "Solo la elegida": chosen,
     "Todas las demás": others,
     "Todas las pistas": all,
     "Silenciado": [],

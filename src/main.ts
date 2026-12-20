@@ -1,3 +1,4 @@
+import { editTracks } from "./editor";
 import { loadSongs } from "./recents";
 import { files } from "./files";
 import { describe, firstPlayable, importMidi, Library, windowTitle, type Recent } from "./library";
@@ -45,7 +46,14 @@ function songButton(song: Recent) {
     : reviewLabel(entry) || "Sin practicar";
   item.querySelector(".rate")!.textContent = song.velocidad ? song.velocidad + " %" : "Abrir";
   item.onclick = () => openSong(song);
-  return item;
+  const row = document.createElement("div");
+  const editor = document.createElement("button");
+  editor.className = "edit";
+  editor.textContent = "Pistas";
+  editor.setAttribute("aria-label", "Editar pistas de " + (entry?.titulo ?? title));
+  editor.onclick = () => openSong(song, true);
+  row.append(item, editor);
+  return row;
 }
 
 function resultRow(entry: Entry) {
@@ -79,7 +87,7 @@ function display(focus?: string) {
   if (!rows.length && !remote.length) list.textContent = "Sin resultados en la biblioteca ni en el repertorio.";
   results.replaceChildren(...remote.map(resultRow));
   repertoire.hidden = !remote.length;
-  if (focus) (rows[local.findIndex(s => s.archivo === focus)] ?? search).focus();
+  if (focus) (rows[local.findIndex(s => s.archivo === focus)]?.querySelector("button") ?? search).focus();
 }
 
 search.oninput = () => {
@@ -97,14 +105,14 @@ async function render(focus?: string) {
   display(focus);
 }
 
-setupUpdates(() => library.flush(), () => !busy && !main.hidden);
+setupUpdates(() => library.flush(), () => !busy && !main.hidden && !document.querySelector("#editor[open]"));
 library.init(loadSongs).then(() => render()).finally(() => {
   busy = false;
   button.disabled = search.disabled = false;
 });
 
 window.addEventListener("focus", () => {
-  if (!busy && !main.hidden) void render();
+  if (!busy && !main.hidden && !document.querySelector("#editor[open]")) void render();
 });
 
 button.onclick = () => picker.click();
@@ -114,7 +122,7 @@ picker.onchange = () => {
   if (file) void openSong(file);
 };
 
-async function openSong(source: File | Recent | Entry) {
+async function openSong(source: File | Recent | Entry, edit = false, picked?: number) {
   if (busy) return;
   busy = true;
   button.disabled = search.disabled = true;
@@ -134,6 +142,14 @@ async function openSong(source: File | Recent | Entry) {
     if (!data) throw Error("Falta el MIDI");
     const practice = new Practice();
     await practice.open({ name, arrayBuffer: async () => data });
+    if (edit && "ultimoUso" in source) {
+      const song = source;
+      editTracks(song, practice.tracks, data, library, index => {
+        if (index !== undefined) void openSong(song, false, index);
+        else void render(song.archivo);
+      });
+      return;
+    }
     if (!practice.tracks.some(track => !track.reason)) {
       if (source instanceof File) {
         try {
@@ -154,7 +170,8 @@ async function openSong(source: File | Recent | Entry) {
     } catch {
       warn();
     }
-    practice.select(firstPlayable(practice.tracks, active?.pista));
+    practice.select(picked !== undefined && practice.tracks[picked]?.reason === ""
+      ? picked : firstPlayable(practice.tracks, active?.pista));
     function saveSelection() {
       if (!active || practice.selected === null) return;
       active.pista = practice.selected + 1;
@@ -163,7 +180,8 @@ async function openSong(source: File | Recent | Entry) {
       void library.saveHistory();
     }
     saveSelection();
-    startSession(practice, library.config, active?.velocidad, change => {
+    const config = picked === undefined ? library.config : { ...library.config, escucha: "todas" as const };
+    startSession(practice, config, active?.velocidad, change => {
       if (change) {
         Object.assign(library.config, change);
         void library.saveConfig();
@@ -175,7 +193,7 @@ async function openSong(source: File | Recent | Entry) {
       showTitle();
       void render(active?.archivo);
       if (!active) button.focus();
-    });
+    }, active?.mezcla);
     showTitle(active?.archivo ?? "midi/" + name);
     document.querySelector("#session p")!.textContent = error.textContent;
   } catch {

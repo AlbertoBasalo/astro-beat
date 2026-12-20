@@ -1,5 +1,5 @@
 import type { Files } from "./files";
-import type { Mode } from "./mix";
+import { parseLevels, type Level, type Mode } from "./mix";
 import { decode, type Song } from "./recents";
 
 export const listening = {
@@ -14,7 +14,7 @@ export type Preferences = {
   sonido: "midi" | "piano";
   escucha: keyof typeof listening;
 };
-export type Recent = { archivo: string; pista?: number; nombrePista?: string; velocidad?: number; ultimoUso: string };
+export type Recent = { mezcla?: Level[]; archivo: string; pista?: number; nombrePista?: string; velocidad?: number; ultimoUso: string };
 
 export function preferences(value: Partial<Preferences> = {}): Preferences {
   return {
@@ -34,6 +34,7 @@ export function parseHistory(value: unknown): Recent[] {
     if (typeof item?.archivo !== "string" || !validPath(item.archivo)) throw Error("Ruta inválida");
     return {
       archivo: item.archivo,
+      mezcla: parseLevels(item.mezcla),
       nombrePista: typeof item.nombrePista === "string" ? item.nombrePista : undefined,
       pista: Number.isSafeInteger(item.pista) && item.pista > 0 ? item.pista : undefined,
       velocidad: [70,90,100].includes(item.velocidad) ? item.velocidad : undefined,
@@ -95,7 +96,7 @@ export class Library {
 
   constructor(private files: Files, private warn: () => void) {}
 
-  private async load(path: string, apply: (data: unknown) => void, init: () => Promise<void>) {
+  private async load(path: string, apply: (data: unknown) => void, init: () => Promise<unknown>) {
     try {
       const bytes = await this.files.read(path);
       if (bytes) apply(JSON.parse(new TextDecoder().decode(bytes)));
@@ -141,11 +142,12 @@ export class Library {
   private save(path: string, value: unknown) {
     if (this.blocked.has(path)) {
       this.warn();
-      return Promise.resolve();
+      return Promise.resolve(false);
     }
     const bytes = new TextEncoder().encode(JSON.stringify(value, null, 2) + "\n");
-    this.pending = this.pending.then(() => this.files.write(path, bytes)).catch(this.warn);
-    return this.pending;
+    const saved = this.pending.then(() => this.files.write(path, bytes));
+    this.pending = saved.catch(this.warn);
+    return saved.then(() => true, () => false);
   }
 
   saveConfig() { return this.save("config.json", this.config); }

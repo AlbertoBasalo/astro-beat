@@ -1,4 +1,4 @@
-export type Note = { midi: number; start: number; duration: number; channel?: number; velocity?: number; program?: number };
+export type Note = { midi: number; start: number; duration: number; channel?: number; velocity?: number; gain?: number; program?: number };
 export type Track = { name: string; notes: Note[]; reason: string; guide?: Note[]; difficulty?: number };
 
 export function validate(notes: Note[]) {
@@ -51,13 +51,16 @@ function programAt(changes: Program[], tick: number, order: number) {
   return changes[lo - 1]?.value ?? 0;
 }
 
-function readTrack(input: Reader, tempos: Tempo[], programs: Program[][]) {
+type EventVisitor = (start: number, status: number, data: number, end: number) => void;
+
+function readTrack(input: Reader, tempos: Tempo[], programs: Program[][], visit?: EventVisitor) {
   let tick = 0, status = 0, name = "";
   const errors = Array<string>(16).fill("");
   const active = new Map<number, { begin: number; order: number; velocity: number }>();
   const events: { midi: number; channel: number; velocity: number; begin: number; order: number; end: number }[] = [];
   while (input.remaining) {
     tick += input.variable();
+    const start = input.pos;
     const first = input.number();
     if (first >= 128) status = first;
     else {
@@ -68,6 +71,7 @@ function readTrack(input: Reader, tempos: Tempo[], programs: Program[][]) {
       status = 0;
       const type = input.number();
       const data = input.take(input.variable());
+      visit?.(start, 255, start + 1, input.pos);
       if (type === 3) name = new TextDecoder().decode(data).trim();
       if (type === 81) {
         const micros = new Reader(data).number(3);
@@ -83,6 +87,7 @@ function readTrack(input: Reader, tempos: Tempo[], programs: Program[][]) {
     }
     if (status === 240 || status === 247) {
       input.take(input.variable());
+      visit?.(start, status, start + 1, input.pos);
       status = 0;
       continue;
     }
@@ -90,6 +95,7 @@ function readTrack(input: Reader, tempos: Tempo[], programs: Program[][]) {
     if (kind === 15) throw Error("Evento inválido");
     const midi = input.number();
     const velocity = kind === 12 || kind === 13 ? 0 : input.number();
+    visit?.(start, status, first >= 128 ? start + 1 : start, input.pos);
     if (midi > 127 || velocity > 127) errors[status & 15] = "Datos inválidos";
     const order = input.bytes.byteOffset + input.pos;
     const channel = status & 15;
@@ -205,4 +211,62 @@ export class Practice {
   select(index: number) {
     if (this.tracks[index]?.reason === "") this.selected = index;
   }
+}
+
+// Reutilizar el lector para que el estado MIDI implícito y los canales coincidan con el visor.
+export function exportMidi(buffer: ArrayBuffer, tracks: Track[], volumes: number[], excluded: Set<number>) {
+  const file = new Reader(new Uint8Array(buffer));
+  const header = file.chunk("MThd");
+  const format = header.number(2), count = header.number(2);
+  const prefix = file.bytes.slice(0, file.pos);
+  const chunks: Uint8Array[] = [];
+  const programs = Array.from({ length: 16 }, (): Program[] => []);
+  const channels = new Map(tracks.map((t, i) => [t.notes[0]?.channel, i]));
+  for (let i = 0; i < count; i++) {
+    const input = file.chunk("MTrk");
+    const bytes = input.bytes;
+    const body: number[] = [];
+    let cursor = 0, conductor = false;
+    const omit = format === 1 && excluded.has(i);
+    const copy = (a: number, b: number) => {
+      for (let j = a; j < b; j++) body.push(bytes[j]);
+    };
+    readTrack(input, [], programs, (start, status, data, end) => {
+      copy(cursor, start);
+      cursor = end;
+      const meta = status === 255 ? bytes[data] : -1;
+      const timing = [81, 84, 88, 89].includes(meta);
+      conductor ||= timing;
+      const index = format === 0 ? channels.get(status & 15) : i;
+      const skipChannel = status < 240 && index !== undefined && excluded.has(index);
+      if ((omit && !timing && meta !== 47) || skipChannel) {
+        // Un evento de texto vacío mantiene el delta sin emitir notas ni cambiar el canal.
+        body.push(255, 1, 0);
+        return;
+      }
+      body.push(status);
+      copy(data, end);
+      if ((status >> 4) === 9 && bytes[data + 1] && index !== undefined) {
+        const volume = volumes[index] ?? 100;
+        body[body.length - 1] = volume ? Math.max(1, Math.round(bytes[data + 1] * volume / 100)) : 0;
+      }
+    });
+    if (omit && !conductor) continue;
+    const chunk = new Uint8Array(body.length + 8);
+    chunk.set([77, 84, 114, 107]);
+    new DataView(chunk.buffer).setUint32(4, body.length);
+    chunk.set(body, 8);
+    chunks.push(chunk);
+  }
+  new DataView(prefix.buffer).setUint16(10, chunks.length);
+  const result = new Uint8Array(prefix.length + chunks.reduce((n, c) => n + c.length, 0));
+  result.set(prefix);
+  let offset = prefix.length;
+  for (const chunk of chunks) {
+    result.set(chunk, offset);
+    offset += chunk.length;
+  }
+  if (!chunks.length || !readMidi(result.buffer).some(t => t.notes.length))
+    throw Error("La copia necesita al menos una pista con notas.");
+  return result;
 }

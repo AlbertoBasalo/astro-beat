@@ -60,7 +60,7 @@ export class Playback {
         const amp = ctx.createGain();
         voice.frequency.value = frequency * multiple;
         amp.gain.setValueAtTime(0, start);
-        amp.gain.linearRampToValueAtTime(volume, Math.min(start + .004, end));
+        amp.gain.linearRampToValueAtTime(volume * (note.gain ?? 1), Math.min(start + .004, end));
         amp.gain.setTargetAtTime(.0001, Math.min(start + .004, end), decay);
         amp.gain.setTargetAtTime(0, end, .012);
         voice.connect(amp).connect(this.output!);

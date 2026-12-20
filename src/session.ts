@@ -1,6 +1,6 @@
 import { listening, playableOrder, type Preferences } from "./library";
 import { Cadence } from "./cadence";
-import { modes, type Mode, createMix } from "./mix";
+import { modes, type Mode, type Level, createMix } from "./mix";
 import type { Practice } from "./midi";
 import { Player } from "./player";
 import { Playback } from "./playback";
@@ -15,12 +15,12 @@ const audio = new Playback();
 
 export function startSession(
   practice: Practice, config: Preferences, rate: number | undefined,
-  save: (change?: Partial<Preferences>) => void, back: () => void
+  save: (change?: Partial<Preferences>) => void, back: () => void, levels?: Level[]
 ) {
   let muted = false;
   speed.value = String(rate ?? config.velocidad);
   speed.querySelector("output")!.textContent = speed.value + " %";
-  let song = createMix(practice.tracks, practice.selected!);
+  let song = createMix(practice.tracks, practice.selected!, levels);
   library.hidden = true;
   screen.hidden = false;
   const player = new Player(song.melody, song.duration);
@@ -157,11 +157,12 @@ export function startSession(
     mix.querySelector("span")!.textContent = mode;
     mix.querySelector("small")!.hidden = mode !== "Todas las demás" || song.audio[mode].length > 0;
   }
-  setMode(listening[config.escucha]);
+  setMode(levels && listening[config.escucha] === "Solo la elegida" && !song.audio["Solo la elegida"].length
+    ? "Todas las pistas" : listening[config.escucha]);
   select.onchange = () => {
     practice.select(Number(select.value));
     save();
-    song = createMix(practice.tracks, practice.selected!);
+    song = createMix(practice.tracks, practice.selected!, levels);
     player.notes = song.melody;
     draw = guide(canvas, player);
     showTrack();
