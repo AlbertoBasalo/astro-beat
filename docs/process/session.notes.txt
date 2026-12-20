@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- Carros de fuego retirado del README y del repertorio activo para la próxima versión.
+- Blade Runner retirado del README y del repertorio activo para la próxima versión.
 
 QUESTION
 --------

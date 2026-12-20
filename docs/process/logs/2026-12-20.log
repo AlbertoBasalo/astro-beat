@@ -23,3 +23,4 @@
 12:30 WARN Publicada v0.1.0-beta.5 para Windows x64, commit 20dbc4e. Actions 50619089472 correcto. Dos ciclos de instalación conservaron los MIDI y JSON. Descargas públicas verificadas. SHA-256 ZIP 38651D1AC38A2E3479292C62C77803EFD965FD1719DCB49C84FC60D60DEAEE93 e instalador 36836FB3F68A4A83BD75A15878137D599AD353B85283DE9115AE053728A6D7FA. Pendientes la prueba en Surface y verificar la licencia del arreglo del canon.
 12:34 INFO S0018. El usuario confirma la instalación de la beta 5 en el equipo de desarrollo. Pendiente la prueba en Surface.
 12:37 INFO SC0035. El usuario confirma que ninguna pista seleccionable de Carros de fuego ofrece la melodía principal. Descartado el arreglo 102966. Seis descargas activas, 40 pruebas superadas.
+12:39 INFO SC0035. Descartado Blade Runner 107687 porque el usuario confirma que falta la melodía principal entre las pistas seleccionables. Verificadas la búsqueda local y las 40 pruebas.

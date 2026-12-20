@@ -30,10 +30,11 @@ test("SC0032 busca con y sin acentos y permite reabrir el tema sin red", async (
   expect(readMidi(copy!.slice().buffer).some(t => !t.reason)).toBe(true);
 });
 
-test("SC0035 oculta Chariots of Fire sin melodía principal practicable y conserva las fuentes", () => {
+test("SC0035 oculta los arreglos de Vangelis sin melodía principal practicable", () => {
   const { remote } = searchSongs([], "chariots vangelis");
   expect(remote).toEqual([]);
-  expect(searchSongs([], "Blade Runner").remote[0].paginaFuente).toBe("https://bitmidi.com/vangelis-blade-runner-mid");
+  expect(searchSongs([], "Blade Runner").remote).toEqual([]);
+  expect(catalog.temas.find(t => t.titulo === "Blade Runner")?.paginaFuente).toBe("https://bitmidi.com/vangelis-blade-runner-mid");
 });
 
 test("SC0034 un error de descarga no se interpreta como MIDI", async () => {
