@@ -2,6 +2,12 @@
 
 > Novedades para quienes practican con Astro-beat.
 
+## 0.1.0-beta.8 · 2026-12-20
+
+- Al pulsar **Excluir**, la fila se atenúa y la pista deja de sonar en la previsualización de la mezcla. Pulsa **Incluir** para recuperarla al volumen anterior.
+- La casilla **En práctica** permite elegir qué pistas compatibles aparecen en el selector sin cambiar el acompañamiento. Pulsa **Guardar mezcla** para recordar la selección por tema.
+- Si desmarcas todas las pistas, al abrir el tema vuelves al editor para elegir cuáles practicar.
+
 ## 0.1.0-beta.7 · 2026-12-20
 
 - «Mis temas» muestra los 14 arreglos del repertorio antes de buscar. Filtra por título o artista y distingue los archivos locales de los que puedes descargar. También puedes conservar temas sin pistas compatibles.

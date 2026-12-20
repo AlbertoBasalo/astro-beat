@@ -31,6 +31,10 @@ El [Brief](docs/product/product.brief.md#alcance) define los límites del MVP.
 
 El [visor del repertorio](docs/programming/specs/archive/S0020.repertorio.spec.md) muestra los temas antes de buscar. El [editor de pistas](docs/programming/specs/archive/S0021.editor.spec.md) permite escuchar cada pista, guardar la mezcla, practicar con acompañamiento y exportar una copia MIDI.
 
+### Selección de pistas · beta 8
+
+El [editor](docs/programming/specs/archive/S0022.pistas-practica.spec.md) permite guardar qué pistas practicar y previsualizar la mezcla sin las pistas excluidas.
+
 ## Próximamente
 
 ### Publicar desde un paquete local
