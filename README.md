@@ -39,7 +39,10 @@ Astro-beat guarda tus temas en `midi/` y recuerda la pista y la velocidad de cad
 
 ## Desarrollo
 
-Astro-beat está en beta y, por ahora, es un proyecto de uso personal. Antes de publicar una versión estable, queda validar la sincronía y la cadencia de la guía al 70 % y al 100 %. [Roadmap](ROADMAP.md).
+Astro-beat está en beta y, por ahora, es un proyecto de uso personal. Antes de publicar una versión estable, queda validar la sincronía y la cadencia de la guía al 70 % y al 100 %.
+
+> [!NOTE]
+> El [Roadmap](ROADMAP.md#a-futuro) recoge las opciones de práctica previstas. Podrás tocar con un teclado MIDI conectado por cable o desde el ordenador, con el ratón o con las teclas del teclado habitual.
 
 Instala [Bun](https://bun.com/docs/installation) y ejecuta estos comandos desde la raíz del repositorio.
 

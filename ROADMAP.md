@@ -53,6 +53,11 @@ Astro-beat comparará las notas que toques en el teclado físico con las de la p
 - **Espera.** La guía visual se detiene en cada nota hasta que pulses la tecla correcta.
 - **Corrección.** La guía visual sigue a la velocidad elegida e indica qué notas tocaste mal, omitiste o tocaste fuera de tiempo.
 
+### Tocar desde el ordenador
+
+- **Ratón.** Haz clic en las teclas del piano en pantalla para tocar las notas.
+- **Teclado del ordenador.** Usa las teclas habituales para tocar notas. La pantalla indicará qué tecla corresponde a cada nota.
+
 ### Generar un MIDI a partir de una partitura o una grabación
 
 Si el usuario no encuentra un MIDI adecuado, podrá aportar una partitura o un archivo de audio. La IA transcribirá la melodía a una pista que se pueda tocar con una mano. Antes de guardarla en «Mis temas», el usuario podrá escuchar el resultado y comprobarlo en la guía visual.
