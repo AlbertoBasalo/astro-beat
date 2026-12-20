@@ -8,11 +8,11 @@ NEXT
 
 BLOCK
 -----
-- Falta confirmar los permisos para redistribuir el arreglo del canon de Pachelbel antes de publicar la beta 5.
+- La licencia del arreglo del canon de Pachelbel sigue sin verificarse.
 
 LAST
 ----
-- Cambios de la beta 5 subidos a main. El instalador y el ZIP siguen pendientes de publicación.
+- Beta 5 publicada en GitHub. Verificados el instalador, el ZIP y las descargas públicas.
 
 QUESTION
 --------
