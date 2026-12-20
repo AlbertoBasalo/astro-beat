@@ -5,6 +5,7 @@
       "titulo": "Canon 3",
       "archivo": "canon-3.astro-beat.mid",
       "artista": "Astro-beat",
+      "status": "draft",
       "url": "https://bitmidi.com/uploads/21743.mid",
       "paginaFuente": "https://bitmidi.com/canon-3-mid"
     },
@@ -12,6 +13,7 @@
       "titulo": "Oxygène Part 4",
       "archivo": "oxygen-iv.jmj-jarre.mid",
       "artista": "Jean-Michel Jarre",
+      "status": "active",
       "url": "https://bitmidi.com/uploads/83298.mid",
       "paginaFuente": "https://bitmidi.com/oxygene-part-4-2-mid"
     },
@@ -19,6 +21,7 @@
       "titulo": "The Unknown Man",
       "archivo": "the-unknown-man.vangelis.mid",
       "artista": "Vangelis",
+      "status": "active",
       "url": "https://bitmidi.com/uploads/102732.mid",
       "paginaFuente": "https://bitmidi.com/the-unknown-man-1-mid"
     },
@@ -26,6 +29,7 @@
       "titulo": "The Model",
       "archivo": "modell.kraftwerk.mid",
       "artista": "Kraftwerk",
+      "status": "active",
       "url": "https://bitmidi.com/uploads/66734.mid",
       "paginaFuente": "https://bitmidi.com/kraftwerk-modell-mid"
     },
@@ -33,6 +37,7 @@
       "titulo": "Enola Gay",
       "archivo": "enola-gay.omd.mid",
       "artista": "Orchestral Manoeuvres in the Dark",
+      "status": "failed",
       "url": "https://bitmidi.com/uploads/81602.mid",
       "paginaFuente": "https://bitmidi.com/o-m-d-enola-gay-k-mid"
     },
@@ -40,6 +45,7 @@
       "titulo": "Blade Runner",
       "archivo": "blade-runner.vangelis.mid",
       "artista": "Vangelis",
+      "status": "active",
       "url": "https://bitmidi.com/uploads/107687.mid",
       "paginaFuente": "https://bitmidi.com/vangelis-blade-runner-mid"
     },
@@ -47,6 +53,7 @@
       "titulo": "Chariots of Fire",
       "archivo": "chariots-of-fire.vangelis.mid",
       "artista": "Vangelis",
+      "status": "active",
       "url": "https://bitmidi.com/uploads/107688.mid",
       "paginaFuente": "https://bitmidi.com/vangelis-chariots-of-fire-mid"
     },
@@ -54,6 +61,7 @@
       "titulo": "Theme from Chariots of Fire",
       "archivo": "theme-from-chariots-of-fire.vangelis.mid",
       "artista": "Vangelis",
+      "status": "failed",
       "url": "https://bitmidi.com/uploads/102966.mid",
       "paginaFuente": "https://bitmidi.com/theme-from-chariots-of-fire-1-mid"
     },
@@ -61,6 +69,7 @@
       "titulo": "Now We Are Free (Gladiator, v2)",
       "archivo": "now-we-are-free-gladiator-v2.hans-zimmer-lisa-gerrard.mid",
       "artista": "Hans Zimmer y Lisa Gerrard",
+      "status": "failed",
       "url": "https://bitmidi.com/uploads/54916.mid",
       "paginaFuente": "https://bitmidi.com/hans-zimmer-lisa-gerrard-now-we-are-free-from-the-film-gladiator-v2-mid"
     }

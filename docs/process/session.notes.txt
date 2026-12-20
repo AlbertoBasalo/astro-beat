@@ -16,6 +16,8 @@ BLOCK
 
 LAST
 ----
+- El repertorio usa `draft`, `active` y `failed`. El buscador y el README muestran como descargas los cinco temas activos. El lector comprobó cinco MIDI compatibles y tres incompatibles. Pasaron 37 pruebas y la compilación web.
+- README actualizado con avisos sobre derechos de los MIDI, requisitos de Rust y Cargo, y firma del ejecutable. Retiradas las referencias a WebView2 y al equipo personal de pruebas.
 - README actualizado con ocho temas del catálogo, el acceso al buscador y un aviso de GitHub sobre los dos archivos sin pistas compatibles. Verificados títulos, artistas, URL y enlaces locales.
 - README centrado en la primera instalación y la práctica, con el estado de la beta y los comandos de desarrollo. Comprobados los enlaces locales, las anclas y los scripts documentados.
 - Beta 4 preparada con Canon 3 como único MIDI incluido. Verificados 36 tests, 2 pruebas Rust, 2 pruebas PowerShell, seis archivos del ZIP y SHA-256 local. Publicación de GitHub pendiente.

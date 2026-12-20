@@ -20,7 +20,7 @@ export function searchSongs(songs: Recent[], query: string) {
   }
   const local = songs.filter(s => matches(s.archivo,
     catalog.temas.find(t => "midi/" + t.archivo === s.archivo.toLowerCase())));
-  const remote = catalog.temas.filter(t => t.url && !paths.has("midi/" + t.archivo) &&
+  const remote = catalog.temas.filter(t => t.status === "active" && t.url && !paths.has("midi/" + t.archivo) &&
     matches("midi/" + t.archivo, t));
   return { local, remote };
 }
