@@ -1,10 +1,6 @@
 Notas de sesión
 ================
 
-LAST
-----
-- Beta 5 preparada y verificada en local con instalador y ZIP portátil. Pendiente de publicación.
-
 NEXT
 ----
 - Probar el asistente de instalación en Surface.
@@ -13,6 +9,10 @@ NEXT
 BLOCK
 -----
 - Falta confirmar los permisos para redistribuir el arreglo del canon de Pachelbel antes de publicar la beta 5.
+
+LAST
+----
+- Beta 5 preparada y verificada en local con instalador y ZIP portátil. Pendiente de publicación.
 
 QUESTION
 --------

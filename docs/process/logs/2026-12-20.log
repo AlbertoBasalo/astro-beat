@@ -18,3 +18,4 @@
 11:58 INFO S0018 beta 5 local. 40 pruebas Bun, 2 Rust y pruebas del actualizador PowerShell correctas. SC0037 y SC0038 en modo silencioso, arranque desde Inicio y conservación de MIDI y JSON. ZIP 2D1A330604CD51BD7A0D441AFCFEA5A9A4E3602317EEB2A8CBFF671C1497409F. Instalador A728729B46DF1C73ECE3A57F28948594A90C0B5A91F13B77E038C9CA051EB621. Sin tag ni publicación.
 12:04 INFO Simplificadas las notas de sesión y actualizada la pauta del Playbook. Verificados un avance en LAST y tres pasos en NEXT.
 12:07 INFO Restablecidas BLOCK y QUESTION como secciones fijas. Verificadas las cuatro secciones de las notas y la pauta del Playbook.
+12:08 INFO Verificado el orden NEXT, BLOCK, LAST y QUESTION en las notas y el Playbook.
