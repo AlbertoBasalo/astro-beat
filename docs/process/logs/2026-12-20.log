@@ -29,3 +29,4 @@
 12:50 WARN Publicada v0.1.0-beta.6 en d6252e5. Actions 50620944024 correcto. 41 pruebas. Detección desde beta 5 y actualización en copia temporal con MIDI y JSON intactos. SHA-256 público ZIP 08E83B5581A15C498C1FEC0B8671827A236F6F7C8C08CBD21094CC213A048570 e instalador 1FD5122A3FAD7B29342E449C137179F634E381B8941315908853355B61656E6F.
 12:50 INFO Añadida a A futuro la herramienta de administración para buscar y evaluar MIDI y estudiar su edición.
 12:51 INFO El usuario confirma que la actualización de la beta 5 a la beta 6 funcionó en su instalación. Sesión cerrada con las pruebas de Surface pendientes.
+12:52 INFO Revisados los dos commits pendientes y los 61 archivos locales de temp/. Verificada su exclusión mediante .gitignore sin borrar archivos.

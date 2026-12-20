@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- El usuario confirma que la actualización de la beta 5 a la beta 6 funcionó en este equipo.
+- Git ignora los archivos de prueba de temp/ y los conserva en el equipo.
 
 QUESTION
 --------
