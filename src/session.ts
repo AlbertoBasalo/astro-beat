@@ -5,7 +5,7 @@ import type { Practice } from "./midi";
 import { Player } from "./player";
 import { Playback } from "./playback";
 import { guide } from "./guide";
-import { entryCue, trackLabel } from "./indicators";
+import { entryCue, trackLabel, trackWait } from "./indicators";
 
 const screen = document.querySelector<HTMLElement>("#session")!;
 const library = document.querySelector("main")!;
@@ -32,12 +32,23 @@ export function startSession(
   const select = picker.querySelector("select")!;
   const hint = picker.querySelector("small")!;
   select.replaceChildren();
-  playableOrder(practice.tracks).forEach(index => {
-    const { dot, level, title, count } = trackLabel(practice.tracks, index);
-    const option = new Option(dot + " " + title + " · " + count, String(index));
-    option.setAttribute("aria-label", [title, level, count].join(", "));
+  const choices = playableOrder(practice.tracks).map(index => {
+    const option = new Option("", String(index));
     select.add(option);
+    return { option, track: practice.tracks[index], ...trackLabel(practice.tracks, index) };
   });
+  let nextWaitUpdate = 0;
+  function updateWaits() {
+    nextWaitUpdate = player.position + 0.1 * player.rate;
+    for (const { option, track, dot, title, level, count } of choices) {
+      const wait = trackWait(track, player);
+      const text = [dot + " " + title, wait, count].join(" · ");
+      if (option.text === text) continue;
+      option.text = text;
+      option.setAttribute("aria-label", [title, level, wait, count].join(", "));
+    }
+  }
+  select.onpointerdown = select.onfocus = select.onkeydown = updateWaits;
   select.disabled = select.length < 2;
   picker.querySelector("span")!.textContent = select.disabled ? "Pista" : "Pista ▾";
   function showTrack() {
@@ -54,6 +65,8 @@ export function startSession(
   let closed = false;
 
   function render() {
+    if (!player.running || (document.activeElement === select && player.position >= nextWaitUpdate))
+      updateWaits();
     const { text, light } = entryCue(player);
     draw(light);
     if (hint.textContent !== text) {
@@ -83,6 +96,7 @@ export function startSession(
   }
 
   function refresh() {
+    nextWaitUpdate = 0;
     cancelAnimationFrame(frame);
     if (!player.running) meter.pause();
     audio.stop();

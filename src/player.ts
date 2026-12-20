@@ -47,11 +47,11 @@ export class Player {
   }
 
   // Las notas no se solapan. Buscar la primera que todavía no ha terminado.
-  first() {
-    let lo = 0, hi = this.notes.length;
+  first(notes = this.notes) {
+    let lo = 0, hi = notes.length;
     while (lo < hi) {
       const mid = (lo + hi) >>> 1;
-      const n = this.notes[mid];
+      const n = notes[mid];
       if (n.start + n.duration <= this.position) lo = mid + 1;
       else hi = mid;
     }

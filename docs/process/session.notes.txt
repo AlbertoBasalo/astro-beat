@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- Blade Runner retirado del README y del repertorio activo para la próxima versión.
+- Selector con segundos hasta la próxima nota de cada pista, verificado en Edge para la próxima versión.
 
 QUESTION
 --------

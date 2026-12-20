@@ -42,6 +42,6 @@ En Mis temas, colocar el buscador antes de la lista. Separar las coincidencias l
 
 Durante la práctica, mantener visible el nombre de la pista elegida. Mostrar la velocidad en un botón sin deslizador.
 
-En el selector, indicar dificultad con círculos verdes, amarillos y naranjas. Incluir el nivel en el nombre accesible de cada opción. Durante la espera, mostrar solo los segundos en gris. En los tres últimos segundos, destacar la cifra y el borde superior del teclado con un pulso azul que se congela al pausar.
+En el selector, indicar dificultad con círculos verdes, amarillos y naranjas. Mostrar la espera junto al nombre de cada pista antes de la cantidad de notas. Incluir el nivel y la espera en el nombre accesible de cada opción. Durante la espera, mostrar solo los segundos en gris. En los tres últimos segundos, destacar la cifra y el borde superior del teclado con un pulso azul que se congela al pausar.
 
 Usar controles HTML con nombres accesibles, foco visible y espacio suficiente para pulsarlos con el dedo. Permitir el recorrido con Tab y la activación con teclado.

@@ -84,3 +84,11 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Cuando quedan tres segundos
     Entonces veo la cuenta atrás y un pulso azul sobre el teclado
     Y al pausar se congelan ambos hasta continuar
+
+  @SC0039 @S0019
+  Escenario: Comparar la espera antes de elegir una pista
+    Dado que estoy en pausa al 70 % y una pista entra dentro de 7 segundos del tema
+    Cuando despliego el selector de pistas
+    Entonces veo «En 10 s» junto a esa pista
+    Y veo «Ahora» si hay una nota en curso o «Fin» si ya no quedan notas
+    Y al cambiar la velocidad o saltar y volver a abrir el selector veo la espera actualizada

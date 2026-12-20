@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { entryCue, trackLabel } from "../src/indicators";
+import { entryCue, trackLabel, trackWait } from "../src/indicators";
 import { Player } from "../src/player";
 
 const note = (start: number) => ({ start, duration: 1, midi: 60 });
@@ -48,4 +48,23 @@ test("cuenta segundos reales a velocidad reducida", () => {
   expect(entryCue(player).text).toBe("3");
   player.position = 1.4;
   expect(entryCue(player).text).toBe("1");
+});
+
+test("SC0039 S0019R1 calcula la espera por pista sin alterar la reproducción", () => {
+  const player = new Player([note(0), note(20)]);
+  const track = { name: "Voz", reason: "", notes: [note(2), note(9)] };
+  player.position = 2;
+  player.rate = .7;
+  expect(trackWait(track, player)).toBe("Ahora");
+  expect(trackWait({...track, notes: [note(9)]}, player)).toBe("En 10 s");
+  expect(player.position).toBe(2);
+  expect(player.notes[0].start).toBe(0);
+  player.seek(5, 0);
+  expect(trackWait(track, player)).toBe("En 3 s");
+  player.speed(1, 0);
+  expect(trackWait(track, player)).toBe("En 2 s");
+  player.position = 9.5;
+  expect(trackWait(track, player)).toBe("Ahora");
+  player.position = 10;
+  expect(trackWait(track, player)).toBe("Fin");
 });

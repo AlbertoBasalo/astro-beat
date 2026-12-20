@@ -11,6 +11,15 @@ export function trackLabel(tracks: Track[], index: number) {
   return { title, dot, level, count };
 }
 
+export function trackWait(track: Track, player: Player) {
+  const notes = track.guide ?? track.notes;
+  const next = notes[player.first(notes)];
+  if (!next) return "Fin";
+  const remaining = (next.start - player.position) / player.rate;
+  if (remaining <= 1e-9) return "Ahora";
+  return "En " + Math.ceil(remaining - 1e-9) + " s";
+}
+
 export function entryCue(player: Player) {
   const i = player.first();
   const next = player.notes[i];
