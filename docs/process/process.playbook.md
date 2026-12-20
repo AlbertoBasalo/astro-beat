@@ -81,7 +81,7 @@ La edición personal usa el SHA-256 de GitHub. Para exigir firma, sustituye el m
 
 ## Registros de sesión
 
-Mantén en las [notas de sesión](session.notes.txt) solo el último avance en LAST y hasta tres próximos pasos en NEXT, sin acumular historial.
+Mantén en las [notas de sesión](session.notes.txt) solo el último avance en LAST y hasta tres próximos pasos en NEXT, sin acumular historial. Incluye siempre BLOCK para los bloqueos y QUESTION para las preguntas abiertas. Si no hay bloqueos, escribe «- Ninguno» y, si no hay preguntas, «- Ninguna».
 
 Registra las acciones y comprobaciones en el [log diario](logs/) por orden cronológico.
 Usa la fecha local para `YYYY-MM-DD.log` y empieza cada entrada con la hora local.
