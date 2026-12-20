@@ -15,15 +15,23 @@
 
 ## Temas MIDI
 
-Pulsa **Abrir MIDI** para añadir un archivo `.mid` a **Mis temas**. Elige una pista compatible para seguirla en la guía visual. Con **Todas las demás** suena el acompañamiento mientras tocas la melodía.
+Descarga un MIDI y añádelo a **Mis temas** con **Abrir MIDI**. Elige una pista compatible y activa **Todas las demás** si quieres tocar con el acompañamiento.
 
-Estos archivos proceden de [BitMidi](https://bitmidi.com/).
+En la versión de desarrollo, puedes buscar por título o artista en **Mis temas** y pulsar **Descargar y abrir**. El [fichero de repertorio](repertorio.json) recoge los enlaces de descarga y las páginas de origen en BitMidi.
 
 | Descargar MIDI | Artista |
 | --- | --- |
-| [Oxygen IV](https://github.com/AlbertoBasalo/astro-beat/raw/refs/heads/main/midi/oxygen-iv.jmj-jarre.mid) | Jean-Michel Jarre |
-| [Modell](https://github.com/AlbertoBasalo/astro-beat/raw/refs/heads/main/midi/modell.kraftwerk.mid) | Kraftwerk |
-| [The Unknown Man](https://github.com/AlbertoBasalo/astro-beat/raw/refs/heads/main/midi/the-unknown-man.vangelis.mid) | Vangelis |
+| [Oxygène Part 4](https://bitmidi.com/uploads/83298.mid) | Jean-Michel Jarre |
+| [The Model](https://bitmidi.com/uploads/66734.mid) | Kraftwerk |
+| [The Unknown Man](https://bitmidi.com/uploads/102732.mid) | Vangelis |
+| [Blade Runner](https://bitmidi.com/uploads/107687.mid) | Vangelis |
+| [Chariots of Fire](https://bitmidi.com/uploads/107688.mid) | Vangelis |
+| [Theme from Chariots of Fire](https://bitmidi.com/uploads/102966.mid) | Vangelis |
+| [Enola Gay](https://bitmidi.com/uploads/81602.mid) | Orchestral Manoeuvres in the Dark |
+| [Now We Are Free (Gladiator, v2)](https://bitmidi.com/uploads/54916.mid) | Hans Zimmer y Lisa Gerrard |
+
+> [!NOTE]
+> Los archivos de **Enola Gay** y **Now We Are Free (Gladiator, v2)** carecen de pistas compatibles. Para empezar, prueba **Oxygène Part 4**.
 
 ## Configuración portátil
 
