@@ -16,6 +16,7 @@ BLOCK
 
 LAST
 ----
+- Tabla de temas del README simplificada a tema y autor con ocho enlaces.
 - README y repertorio con Canon en re mayor y siete descargas activas. Se conserva el arreglo de cuatro pistas de Chariots of Fire.
 - S0017 cerrada. Separación de canales de formato 0 y ocho descargas activas en desarrollo. Verificados los dos originales de temp y la mezcla completa.
 - Canon de Pachelbel sustituye a Primer vuelo en el README. The Unknown Man coincide con BitMidi. Copias locales por canales en temp/por-canales con dos y cinco pistas compatibles.
