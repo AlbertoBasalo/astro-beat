@@ -18,7 +18,7 @@
 
 ## Temas MIDI
 
-La beta 4 incluye **Canon 3**. Para empezar con cinco teclas blancas, prueba [Primer vuelo](https://raw.githubusercontent.com/AlbertoBasalo/astro-beat/main/midi/primer-vuelo.astro-beat.mid), una melodía de 30 notas en una sola pista.
+Para empezar, abre **Canon 3** en **Mis temas**. Es el canon de Johann Pachelbel incluido en la beta 4. También puedes [descargar el MIDI del canon](https://bitmidi.com/uploads/21743.mid).
 
 Descarga un MIDI y añádelo a **Mis temas** con **Abrir MIDI**. Elige una pista compatible y activa **Todas las demás** si quieres tocar con el acompañamiento.
 

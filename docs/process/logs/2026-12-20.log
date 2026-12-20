@@ -11,3 +11,4 @@
 10:24 WARN Subidos a origin/main los diez commits locales hasta 3bfad7c con autorización del usuario. Git confirmó el avance de 9d639a9 a 3bfad7c.
 11:36 INFO Integrados 11 commits remotos y 2 locales. Resueltos conflictos del roadmap y las notas. Verificados enlaces locales, SC0035, tipos y 37 pruebas.
 11:40 INFO README revisado con el lector MIDI. Cinco descargas activas compatibles. The Unknown Man difiere de la copia local, ambas con cuatro pistas compatibles. Primer vuelo idéntico al local. El lector clasifica los dos MIDI de temp como percusión o efectos.
+11:42 INFO Retirado Primer vuelo. Canon 3 y The Unknown Man idénticos a las descargas, con seis y cuatro pistas compatibles. SC0031 busca Pachelbel. Pasaron 37 pruebas. Enola Gay y The Song of the Sun mezclan percusión y melodía en formato 0. Copias locales en formato 1 conservan 7058 y 6260 notas y ofrecen dos y cinco pistas compatibles respectivamente.

@@ -5,11 +5,11 @@ import { importMidi, Library } from "../src/library";
 import { readMidi } from "../src/midi";
 
 test("SC0031 conserva el orden y evita descargas duplicadas", () => {
-  const songs = ["primer-vuelo.astro-beat.mid","modell.kraftwerk.mid"].map(name =>
+  const songs = ["canon-3.astro-beat.mid","modell.kraftwerk.mid"].map(name =>
     ({archivo: "midi/" + name, ultimoUso: ""}));
   expect(searchSongs(songs,"KRAFTWERK")).toEqual({local: [songs[1]], remote: []});
   expect(searchSongs(songs,"")).toEqual({local: songs, remote: []});
-  expect(searchSongs([], "primer vuelo").remote).toHaveLength(0);
+  expect(searchSongs(songs, "Pachelbel")).toEqual({local: [songs[0]], remote: []});
 });
 
 test("SC0032 busca con y sin acentos y permite reabrir el tema sin red", async () => {
