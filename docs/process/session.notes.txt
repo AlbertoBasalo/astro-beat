@@ -1,61 +1,12 @@
 Notas de sesión
 ================
 
-NEXT
-----
-- Probar el asistente de la beta 5 en Surface y revisar los permisos del canon antes de publicar.
-- Valorar la publicación del ZIP local sin recompilar en Actions.
-- Comprobar la restauración de la caché en el próximo tag de publicación.
-- Valorar la edición del repertorio portátil sin recompilar.
-- Configurar la clave de firma antes de distribuir la edición firmada.
-- Valorar en Surface la facilidad de Melody 2 de Modell y Strings de The Unknown Man.
-- Registrar en Surface la sincronía, los fps y la racha máxima bajo 55 fps al 70 % y al 100 % para completar S0003R3.
-
-BLOCK
------
-- Versión estable pendiente de validar en Surface. La beta 4 incluye Canon 3 de BitMidi. La licencia del arreglo sigue sin verificarse.
-
 LAST
 ----
-- Beta 5 preparada en local. Instalador por usuario y ZIP verificados. Comprobados Inicio, reinstalación y conservación de MIDI y JSON. Sin publicación.
-- Tabla de temas del README simplificada a tema y autor con ocho enlaces.
-- README y repertorio con Canon en re mayor y siete descargas activas. Se conserva el arreglo de cuatro pistas de Chariots of Fire.
-- S0017 cerrada. Separación de canales de formato 0 y ocho descargas activas en desarrollo. Verificados los dos originales de temp y la mezcla completa.
-- Canon de Pachelbel sustituye a Primer vuelo en el README. The Unknown Man coincide con BitMidi. Copias locales por canales en temp/por-canales con dos y cinco pistas compatibles.
-- README actualizado con Canon 3 y Primer vuelo. Verificadas las cinco descargas activas y el ejercicio de 30 notas.
-- Integrados los cambios locales y remotos del roadmap y del buscador. Pasaron 37 pruebas.
-- Beta 4 publicada en GitHub. Verificados los seis archivos, Canon 3 y el SHA-256 remoto. Commit 9d639a9.
-- Los diez commits locales hasta 3bfad7c se subieron a origin/main con autorización del usuario.
-- Roadmap reorganizado en MVP, Próximamente y A futuro. Tres avisos de GitHub destacan la prioridad actual, el acceso directo portátil y las propuestas por evaluar. Verificados los enlaces locales y las referencias al Roadmap.
-- El apartado A futuro del Roadmap recoge la evaluación de versiones para macOS, Android e iOS. Verificados los enlaces locales.
-- El Roadmap incluye, después del MVP, un instalador para Windows y la opción de crear un acceso directo desde la edición portátil. Verificados los enlaces locales.
-- El pie del README agrupa la documentación en Más información y separa Autoría y licencias con una línea horizontal. Verificados los enlaces locales.
-- README con aviso importante para la firma del ejecutable y consejo para consultar el Roadmap. Verificados los cuatro tipos de aviso y el enlace a A futuro.
-- El Roadmap recoge la práctica futura desde el ordenador con ratón y con una asignación de teclas visible. El README enlaza ese apartado desde una nota destacada. Verificados los enlaces locales.
-- El apartado A futuro del Roadmap recoge la práctica con un teclado MIDI conectado por cable en los modos de espera y corrección. Revisados los enlaces locales.
-- El repertorio usa `draft`, `active` y `failed`. El buscador y el README muestran como descargas los cinco temas activos. El lector comprobó cinco MIDI compatibles y tres incompatibles. Pasaron 37 pruebas y la compilación web.
-- README actualizado con avisos sobre derechos de los MIDI, requisitos de Rust y Cargo, y firma del ejecutable. Retiradas las referencias a WebView2 y al equipo personal de pruebas.
-- README actualizado con ocho temas del catálogo, el acceso al buscador y un aviso de GitHub sobre los dos archivos sin pistas compatibles. Verificados títulos, artistas, URL y enlaces locales.
-- README centrado en la primera instalación y la práctica, con el estado de la beta y los comandos de desarrollo. Comprobados los enlaces locales, las anclas y los scripts documentados.
-- Beta 4 preparada con Canon 3 como único MIDI incluido. Verificados 36 tests, 2 pruebas Rust, 2 pruebas PowerShell, seis archivos del ZIP y SHA-256 local.
-- Canon 3 de BitMidi sustituye a Primer vuelo como tema predeterminado del próximo paquete. Seis pistas compatibles en la prueba local. Licencia de repositorio verificada; licencia del arreglo del archivo no verificable independientemente.
-- La fuente de BitMidi presenta Canon 3 como utilizable sin restricciones. La página no incluye una licencia verificable del arreglo musical.
-- Now We Are Free (Gladiator, v2) añadido al repertorio. La única pista con notas contiene solapamientos y no es compatible.
-- Buscador local y repertorio de siete MIDI remotos. Probados Blade Runner y Chariots of Fire de Vangelis. Sin nueva publicación.
-- Insignias verificadas en GitHub. Corregida I0002 en el código para la próxima versión de Windows.
-- El usuario confirma que la actualización a beta 3 funciona en Surface. Insignias de versión, licencia y Windows x64 verificadas en el README.
-- Caché precargada en main. El paso de compilación bajó de 253 s a 110 s, con 5 s de restauración. Sin nueva publicación.
-- Beta 3 publicada. Comprobados título y artista, cancelación, actualización desde beta 2 y conservación de los dos JSON y los MIDI en Windows. El usuario instaló beta 2 en Surface.
-- R0001 cerrada. Modelo de AIDDbook 0.10.0 aplicado a las Features, las Specs activas y los documentos fundacionales. Los ID retirados se conservan en la Request.
-- Beta 2 publicada en GitHub. Verificados ZIP público, SHA-256, versión y arranque en Windows. Enlace directo actualizado en README.
-- Preparada 0.1.0-beta.2 en los manifiestos y el historial. Plan de publicación en S0014 y prueba en PRUEBA.txt. Sin paquete, tag ni publicación.
-- S0014 implementada y compilada sin ZIP. Comprobados canales, SHA-256, firma temporal, conservación de datos y recuperación. GitHub solo ofrece 0.1.0-beta.1.
-- S0012 y S0013 cerradas y archivadas. Selección para una mano, dificultad por colores y aviso de entrada. Verificados cuatro MIDI, Edge, 28 pruebas y compilación web. El ZIP de prueba anterior no incluye el nuevo selector ni la cuenta atrás.
-- Actualización portátil añadida al roadmap después del buscador MIDI.
-- README y AGENTS.md simplificados. Cambios de documentación publicados en GitHub.
-- Roadmap ampliado con el buscador después del MVP y la generación de MIDI con IA a futuro.
-- Brief, Blueprint y Playbook revisados en español técnico simple. Glosario de producto enlazado desde el Brief y AGENTS.md.
+- Beta 5 preparada y verificada en local con instalador y ZIP portátil. Pendiente de publicación.
 
-QUESTION
---------
-- Ninguna.
+NEXT
+----
+- Probar el asistente de instalación en Surface.
+- Confirmar los permisos para redistribuir el arreglo del canon de Pachelbel.
+- Medir en Surface la sincronía, los fps y la racha máxima bajo 55 fps al 70 % y al 100 % para S0003R3.
