@@ -12,7 +12,7 @@ BLOCK
 
 LAST
 ----
-- El usuario confirma que la beta 5 se instaló correctamente en el equipo de desarrollo.
+- Carros de fuego retirado del README y del repertorio activo para la próxima versión.
 
 QUESTION
 --------

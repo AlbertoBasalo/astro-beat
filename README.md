@@ -28,7 +28,6 @@ Si prefieres la versión portátil o la descarga solo ofrece un ZIP, extráelo e
 | [The Model](https://bitmidi.com/uploads/66734.mid) | Kraftwerk |
 | [Enola Gay](https://bitmidi.com/uploads/81602.mid) | Orchestral Manoeuvres in the Dark |
 | [Blade Runner](https://bitmidi.com/uploads/107687.mid) | Vangelis |
-| [Chariots of Fire](https://bitmidi.com/uploads/102966.mid) | Vangelis |
 | [The Song of the Sun](https://bitmidi.com/uploads/70863.mid) | Mike Oldfield |
 
 ## Tus temas y ajustes
