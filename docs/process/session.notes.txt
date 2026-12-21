@@ -3,7 +3,7 @@ Notas de sesión
 
 NEXT
 ----
-- Verificar y publicar la beta 9 de Windows x64.
+- Probar la beta 9 en Surface con acordes y percusión.
 - Medir en Surface la sincronía, los fps y la racha máxima bajo 55 fps al 70 % y al 100 % para S0003R3.
 - Preparar el paquete estable de Windows x64 tras documentar S0003R3.
 
@@ -13,7 +13,7 @@ BLOCK
 
 LAST
 ----
-- S0024 verificada en Windows. El mezclador permite practicar cualquier pista con notas válidas y señala las pistas que suenan.
+- Publicada la beta 9 de Windows x64. La beta 8 la detecta. Verificados los archivos públicos y la conservación de los datos en una copia temporal.
 
 QUESTION
 --------
