@@ -51,6 +51,11 @@ La edición personal ya permite buscar versiones en GitHub, verificar la descarg
 
 ## A futuro
 
+### Simplificar la instalación en Windows
+
+- Crear una página de descarga con un botón que apunte al instalador de la última versión disponible para Windows x64.
+- Evaluar Microsoft Artifact Signing en GitHub Actions para firmar automáticamente el ejecutable y el instalador con Authenticode.
+
 > [!NOTE]
 > Estas propuestas se valorarán antes de decidir cuáles incorporar.
 
