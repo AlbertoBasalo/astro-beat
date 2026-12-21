@@ -17,7 +17,7 @@
 
 ### Instalación en Windows · beta 5
 
-El instalador en español añade Astro-beat a Inicio y permite crear un acceso directo en el escritorio. El ZIP portátil sigue disponible como alternativa. Queda probar el asistente en Surface.
+El instalador en español añade Astro-beat a Inicio y permite crear un acceso directo en el escritorio. El ZIP portátil sigue disponible como alternativa. El usuario ha dado el visto bueno a la instalación y la actualización en Surface con la beta 8.
 
 ### Validar y empaquetar el MVP
 
