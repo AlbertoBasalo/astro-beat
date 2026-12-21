@@ -1,8 +1,36 @@
 import { expect, test } from "bun:test";
 import catalog from "../repertorio.json";
-import { downloadSong, reviewLabel, searchSongs } from "../src/search";
+import { downloadSong, loadCatalog, reviewLabel, searchSongs } from "../src/search";
 import { importMidi, Library } from "../src/library";
 import { readMidi } from "../src/midi";
+
+const custom = { ...catalog.temas[0], titulo: "Luna", artista: "Órbita", archivo: "luna.mid",
+  alias: ["moon.mid"], url: "https://bitmidi.com/uploads/123456.mid", paginaFuente: "https://bitmidi.com/luna-mid" };
+
+test("SC0046 carga la copia portátil, reconoce alias y recupera el catálogo al retirarla", async () => {
+  try {
+    expect(await loadCatalog(async () => "\uFEFF" + JSON.stringify({version: 1, temas: [custom]}))).toBe(true);
+    expect(searchSongs([], "").remote).toEqual([custom]);
+    expect(searchSongs([], "orbita").remote).toEqual([custom]);
+    const song = { archivo: "midi/MOON.mid", ultimoUso: "" };
+    expect(searchSongs([song], "orbita")).toEqual({local: [song], remote: []});
+  } finally {
+    expect(await loadCatalog(async () => null)).toBe(true);
+  }
+  expect(searchSongs([], "").remote).toHaveLength(catalog.temas.length);
+});
+
+test("SC0047 S0023R1 descarta la copia completa si hay errores o colisiones", async () => {
+  const invalid = [{archivo: "../otro.mid"}, {alias: ["LUNA.mid"]}, {url: "https://otro.test/a.mid"},
+    {paginaFuente: "javascript:alert(1)"}, {titulo: 42}, {status: "otro"}];
+  for (const text of ["{", "{}", ...invalid.map(change => JSON.stringify({
+    version: 1, temas: [custom, {...catalog.temas[0], ...change}]
+  }))]) {
+    expect(await loadCatalog(async () => text)).toBe(false);
+    expect(searchSongs([], "").remote).toHaveLength(catalog.temas.length);
+    expect(searchSongs([], "orbita").remote).toEqual([]);
+  }
+});
 
 test("SC0031 conserva el orden y evita descargas duplicadas", () => {
   const songs = ["canon-3.astro-beat.mid","modell.kraftwerk.mid"].map(name =>

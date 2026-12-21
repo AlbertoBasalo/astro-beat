@@ -1,14 +1,51 @@
 mod updates;
 
-// El WebView no puede leer esta fuente por CORS. Solo admitir URL del catálogo incluido.
+#[tauri::command]
+fn portable_catalog() -> Result<Option<String>, String> {
+    let path = std::env::current_exe()
+        .map_err(|e| e.to_string())?
+        .with_file_name("repertorio.json");
+    match std::fs::read_to_string(path) {
+        Ok(text) => Ok(Some(text)),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(e.to_string()),
+    }
+}
+
+fn allows_midi(url: &str, text: &str) -> bool {
+    let Some(id) = url
+        .strip_prefix("https://www.midi-karaoke.info/")
+        .and_then(|path| path.strip_suffix(".mid"))
+    else {
+        return false;
+    };
+    if id.len() != 8 || !id.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return false;
+    }
+    serde_json::from_str::<serde_json::Value>(text.trim_start_matches('\u{feff}'))
+        .ok()
+        .is_some_and(|catalog| {
+            catalog["temas"]
+                .as_array()
+                .is_some_and(|songs| songs.iter().any(|song| song["url"] == url))
+        })
+}
+
+#[test]
+fn s0023_r1_only_listed_karaoke_files() {
+    let url = "https://www.midi-karaoke.info/12345678.mid";
+    let text = format!(r#"{{"temas":[{{"url":"{url}"}}]}}"#);
+    assert!(allows_midi(url, &text));
+    assert!(!allows_midi(url, "{}"));
+    let bad = text.replace("12345678", "../12345678");
+    assert!(!allows_midi(&url.replace("12345678", "../12345678"), &bad));
+}
+
+// El WebView no puede leer esta fuente por CORS.
 #[tauri::command]
 async fn download_midi(url: String) -> Result<tauri::ipc::Response, String> {
-    let catalog: serde_json::Value =
-        serde_json::from_str(include_str!("../../repertorio.json")).map_err(|e| e.to_string())?;
-    if !url.starts_with("https://www.midi-karaoke.info/")
-        || !catalog["temas"]
-            .as_array()
-            .is_some_and(|songs| songs.iter().any(|song| song["url"] == url))
+    if !allows_midi(&url, include_str!("../../repertorio.json"))
+        && !portable_catalog()?.is_some_and(|text| allows_midi(&url, &text))
     {
         return Err("Fuente desconocida".into());
     }
@@ -34,6 +71,7 @@ pub fn run() {
         .plugin(tauri_plugin_fs::init())
         .invoke_handler(tauri::generate_handler![
             download_midi,
+            portable_catalog,
             updates::updates_enabled,
             updates::install_update
         ])

@@ -4,17 +4,45 @@ import { describe, type Recent } from "./library";
 
 export type Entry = typeof catalog.temas[number];
 
-const byFile = new Map<string, Entry>();
-for (const entry of catalog.temas) {
-  // También reconocer descargas manuales con el nombre original del servidor.
-  const original = new URL(entry.url).pathname.split("/").pop()!;
-  for (const name of [entry.archivo, original, ...("alias" in entry ? entry.alias ?? [] : [])]) {
-    byFile.set("midi/" + name.toLowerCase(), entry);
+function indexCatalog(data: typeof catalog) {
+  if (data.version !== 1 || !Array.isArray(data.temas)) throw Error("Formato desconocido");
+  const byFile = new Map<string, Entry>();
+  for (const entry of data.temas) {
+    const { titulo, artista, archivo, url, paginaFuente, status, alias = [] } = entry;
+    if (![titulo, artista, url, paginaFuente].every(s => typeof s === "string" && s.trim()) ||
+        !["active", "draft", "failed", "incompatible"].includes(status) || !Array.isArray(alias)) {
+      throw Error("Datos incompletos");
+    }
+    if (!/^https:\/\/(?:bitmidi\.com\/uploads\/\d+|www\.midi-karaoke\.info\/[a-fA-F0-9]{8})\.mid$/.test(url) ||
+        !paginaFuente.startsWith(new URL(url).origin + "/")) throw Error("Fuente desconocida");
+    const original = url.split("/").pop()!;
+    for (const name of [archivo, original, ...alias]) {
+      if (typeof name !== "string" || !/^[^\\/:*?"<>|\x00-\x1f]+\.mid$/i.test(name) ||
+          /^(con|prn|aux|nul|com\d|lpt\d)\./i.test(name)) throw Error("Nombre MIDI inválido");
+      const key = "midi/" + name.toLowerCase();
+      if (byFile.has(key) && byFile.get(key) !== entry) throw Error("Nombre repetido");
+      byFile.set(key, entry);
+    }
+  }
+  return { byFile, songs: data.temas };
+}
+
+const included = indexCatalog(catalog);
+let current = included;
+
+export async function loadCatalog(read = () => invoke<string | null>("portable_catalog")) {
+  try {
+    const text = await read();
+    current = text === null ? included : indexCatalog(JSON.parse(text.replace(/^\uFEFF/, "")));
+    return true;
+  } catch {
+    current = included;
+    return false;
   }
 }
 
 export function entryFor(path: string) {
-  return byFile.get(path.toLowerCase());
+  return current.byFile.get(path.toLowerCase());
 }
 
 export function reviewLabel(entry?: Entry) {
@@ -41,7 +69,7 @@ export function searchSongs(songs: Recent[], query: string) {
     return words.every(word => text.includes(word));
   }
   const local = songs.filter(s => matches(s.archivo, entryFor(s.archivo)));
-  const remote = catalog.temas.filter(t => t.url && !downloaded.has(t) &&
+  const remote = current.songs.filter(t => t.url && !downloaded.has(t) &&
     matches(t.archivo, t)).sort((a, b) => a.titulo.localeCompare(b.titulo, "es"));
   return { local, remote };
 }
@@ -54,7 +82,7 @@ export async function downloadSong(entry: Entry) {
   }
   const url = karaoke && import.meta.env?.DEV && typeof window !== "undefined"
     ? "/midi-karaoke" + new URL(entry.url).pathname : entry.url;
-  const response = await fetch(url, { signal: AbortSignal.timeout(20000), credentials: "omit" });
+  const response = await fetch(url, { signal: AbortSignal.timeout(20000), credentials: "omit", redirect: "error" });
   if (!response.ok) throw Error("Descarga fallida");
   return new File([await response.blob()], entry.archivo, { type: "audio/midi" });
 }

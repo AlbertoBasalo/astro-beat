@@ -18,6 +18,17 @@ Si prefieres la versión portátil o la descarga solo ofrece un ZIP, extráelo e
 > [!IMPORTANT]
 > La beta aún no lleva una firma de código que identifique a Alberto Basalo como editor. Windows puede mostrar un aviso de seguridad al abrir `astro-beat.exe`.
 
+## Personalizar el repertorio en Windows
+
+Disponible en la rama de desarrollo a partir de S0023. La beta 8 publicada aún usa el catálogo integrado.
+
+1. Guarda una copia de [repertorio.json](repertorio.json) junto a `astro-beat.exe`. Conserva `version` en 1.
+2. Edita la lista `temas`. Cada entrada necesita `titulo`, `artista`, `archivo`, `status`, `url` y `paginaFuente`. Usa un nombre único terminado en `.mid` sin carpetas. Puedes añadir una lista `alias` con otros nombres de archivo.
+3. Usa el formato de las direcciones HTTPS del ejemplo de BitMidi o MIDI-Karaoke. La página de origen debe pertenecer al mismo sitio que la descarga. Los estados válidos son `active`, `draft`, `failed` e `incompatible`.
+4. Guarda el archivo en UTF-8 y reinicia Astro-beat. La lista sustituye las descargas disponibles y conserva los MIDI locales.
+
+Si hay errores, verás un aviso y se usará el repertorio incluido. Para volver a él, cambia el nombre de la copia y reinicia.
+
 ## Temas MIDI
 
 Desde la beta 7, **Mis temas** muestra la biblioteca y las descargas disponibles sin escribir en el buscador. Filtra por título o artista y borra el filtro para recuperar la lista completa. Puedes guardar un arreglo sin pistas compatibles para editarlo más adelante. Que haya pistas compatibles no garantiza que incluyan la melodía principal.

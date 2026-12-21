@@ -35,15 +35,15 @@ El [visor del repertorio](docs/programming/specs/archive/S0020.repertorio.spec.m
 
 El [editor](docs/programming/specs/archive/S0022.pistas-practica.spec.md) permite guardar qué pistas practicar y previsualizar la mezcla sin las pistas excluidas.
 
+### Repertorio portátil · en desarrollo
+
+Puedes [editar el repertorio de Windows](README.md#personalizar-el-repertorio-en-windows) sin recompilar. La aplicación conserva el catálogo incluido como respaldo.
+
 ## Próximamente
 
 ### Publicar desde un paquete local
 
 Preparar y verificar el ZIP de Windows en el equipo local. Subir el paquete y su SHA-256 a GitHub sin recompilar en Actions. Mantener Actions para comprobar el tag y crear el borrador. Documentar el proceso para repetir la instalación en Surface.
-
-### Ampliar el buscador de temas
-
-Mis temas muestra la biblioteca y el [repertorio](repertorio.json) completo. El buscador filtra ambas listas por título o artista. Cada descarga conserva su fuente y se valida antes de importarla. Queda editar el repertorio de la carpeta portátil sin recompilar. Puedes consultar los [MIDI disponibles](README.md#temas-midi).
 
 ### Incorporar la firma a las actualizaciones
 

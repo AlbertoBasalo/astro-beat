@@ -2,6 +2,18 @@
 @F0007 @S0020
 Característica: Buscar un tema por título o artista
 
+  @SC0046 @S0023
+  Escenario: Personalizar las descargas disponibles
+    Dado que guardé junto al ejecutable un repertorio.json válido con un único tema nuevo
+    Cuando reinicio Astro-beat sin temas locales
+    Entonces solo veo el tema nuevo y puedo buscarlo por artista
+
+  @SC0047 @S0023
+  Escenario: Recuperar el repertorio incluido
+    Dado que repertorio.json contiene una entrada inválida
+    Cuando inicio Astro-beat
+    Entonces veo un aviso y el repertorio incluido completo
+
   @SC0031
   Escenario: Encontrar un tema local
     Dado que tengo Modell de Kraftwerk en Mis temas

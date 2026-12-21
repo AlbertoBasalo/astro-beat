@@ -8,7 +8,7 @@ import { startSession } from "./session";
 import { Practice } from "./midi";
 import "./style.css";
 import { setupUpdates } from "./updates";
-import { downloadSong, entryFor, reviewLabel, searchSongs, type Entry } from "./search";
+import { downloadSong, entryFor, loadCatalog, reviewLabel, searchSongs, type Entry } from "./search";
 
 const main = document.querySelector("main")!;
 const button = document.querySelector<HTMLButtonElement>("#open")!;
@@ -106,7 +106,12 @@ async function render(focus?: string) {
 }
 
 setupUpdates(() => library.flush(), () => !busy && !main.hidden && !document.querySelector("#editor[open]"));
-library.init(loadSongs).then(() => render()).finally(() => {
+library.init(loadSongs).then(async () => {
+  if (isTauri() && !await loadCatalog()) {
+    error.textContent = "No se pudo leer repertorio.json. Se usa el repertorio incluido.";
+  }
+  await render();
+}).finally(() => {
   busy = false;
   button.disabled = search.disabled = false;
 });

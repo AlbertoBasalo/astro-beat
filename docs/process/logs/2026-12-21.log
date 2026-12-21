@@ -1,3 +1,5 @@
 15:17 INFO El usuario confirma la actualización a la beta 8 en Surface y el funcionamiento del MIDI del canon de Pachelbel. Pendientes la instalación en una cuenta nueva y las mediciones de S0003R3.
 15:18 INFO El usuario percibe buen rendimiento en Surface. Quedan pendientes los datos de sincronía y fps de S0003R3.
 15:19 INFO Se interpreta el visto bueno general del usuario como conformidad con la instalación y la licencia del arreglo de Pachelbel. Sin revisión independiente de la licencia. Pasaron los tipos y las 49 pruebas de Bun. S0003R3 sigue abierta por falta de lecturas.
+15:25 INFO Definidos S0023 y los escenarios SC0046 y SC0047 de F0007 para editar el repertorio portátil.
+15:28 INFO Pasaron los tipos, 51 pruebas de Bun, tres de Rust y las compilaciones web y de Windows. En una copia aislada se comprobó el tema personalizado y la recuperación con aviso ante JSON truncado. Sin descargas reales.

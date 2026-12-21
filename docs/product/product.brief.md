@@ -21,7 +21,7 @@ Sigue la melodía hasta el final en su teclado físico sin ayuda externa.
 
 ### Incluido en el MVP
 
-- **Biblioteca** — Mis temas permite importar archivos `.mid` y filtrar la biblioteca y las descargas disponibles por título o artista. Los arreglos sin pistas compatibles se pueden guardar para más adelante. Muestra primero los temas por último uso y después los nuevos por título.
+- **Biblioteca** — Mis temas permite importar archivos `.mid` y filtrar la biblioteca y las descargas disponibles por título o artista. En Windows se puede personalizar el repertorio con un archivo junto al ejecutable. Los arreglos sin pistas compatibles se pueden guardar para más adelante. Muestra primero los temas por último uso y después los nuevos por título.
 - **Editor de pistas** — El usuario puede escuchar cada pista, elegir qué pistas compatibles aparecen en el selector, ajustar la mezcla y exportar una copia MIDI sin las pistas excluidas.
 - **Práctica** — Cada tema se abre en pausa con la última pista elegida si sigue siendo compatible. En otro caso se propone la más fácil para una mano.
 - **Controles** — El usuario puede reproducir, pausar, reiniciar y saltar cinco segundos en ambos sentidos. Puede practicar al 70 %, 90 % o 100 % del tempo original.

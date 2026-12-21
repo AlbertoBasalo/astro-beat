@@ -26,9 +26,9 @@ Consulta la [especificación](specs/S0014.actualizacion.spec.md).
 
 ### Biblioteca de temas
 
-El [buscador](../../src/search.ts) combina los nombres locales con el [repertorio](../../repertorio.json) incluido al compilar. Cada entrada identifica su archivo, título, artista, estado (`status`), URL de descarga y página de origen. El filtro local muestra todos los estados. Distingue los borradores (`draft`), los temas activos (`active`), los pendientes de revisión (`failed`) y los que carecen de pistas compatibles (`incompatible`). Reconoce los nombres de archivo del catálogo, de origen y alternativos. El lector valida el MIDI antes de guardarlo. Solo una pista compatible permite iniciar la práctica.
+El [buscador](../../src/search.ts) combina los nombres locales con el [repertorio](../../repertorio.json) incluido al compilar o con el [repertorio portátil](specs/archive/S0023.repertorio-portatil.spec.md) validado al abrir Astro-beat en Windows. Cada entrada identifica su archivo, título, artista, estado (`status`), URL de descarga y página de origen. El filtro local muestra todos los estados. Distingue los borradores (`draft`), los temas activos (`active`), los pendientes de revisión (`failed`) y los que carecen de pistas compatibles (`incompatible`). Reconoce los nombres de archivo del catálogo, de origen y alternativos. El lector valida el MIDI antes de guardarlo. Solo una pista compatible permite iniciar la práctica.
 
-Para MIDI-Karaoke, el servidor de desarrollo y el puente de Windows aceptan únicamente las URL del catálogo integrado y rechazan redirecciones. BitMidi admite descargas directas.
+Para MIDI-Karaoke, el servidor de desarrollo admite las URL del catálogo integrado. El puente de Windows admite también los archivos MIDI del catálogo portátil con identificador hexadecimal de ocho cifras. BitMidi admite descargas directas. Se rechazan las redirecciones.
 
 La [biblioteca](../../src/library.ts) lee los archivos `.mid` del primer nivel de `midi/`.
 Actualiza la lista al abrir la ventana, recuperar el foco o volver de la práctica.
