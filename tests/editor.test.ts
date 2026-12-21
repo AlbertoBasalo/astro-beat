@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { firstPlayable, parseHistory, playableOrder } from "../src/library";
 import { exportMidi, Practice, readMidi } from "../src/midi";
-import { audible, createMix, inPreview, previewNotes } from "../src/mix";
+import { audible, createMix, cycleVolume, inPreview, previewNotes, volumeOf } from "../src/mix";
 import { Player } from "../src/player";
 
 function midi(...parts: number[][]) {
@@ -13,6 +13,30 @@ function midi(...parts: number[][]) {
 
 const solo = [0,144,60,90, 100,60,0, 0,64,90, 100,64,0];
 const chord = [20,145,60,80, 0,64,60, 100,60,0, 100,64,0];
+
+test("SC0053 el volumen recorre cinco niveles sin modificar la práctica", () => {
+  const tracks = readMidi(midi(solo));
+  const level = { volume: 100, muted: false, practice: true };
+  for (const percent of [0, 25, 50, 75, 100]) {
+    cycleVolume(level);
+    expect(volumeOf(level)).toBe(percent);
+    expect(level.practice).toBe(true);
+    const notes = previewNotes(tracks, [level], new Set(), -1);
+    expect(notes).toHaveLength(percent ? 2 : 0);
+    if (percent) expect(notes[0].gain ?? 1).toBe(percent / 100);
+  }
+});
+
+test("SC0051 conserva niveles anteriores y el primer toque avanza al siguiente tramo", () => {
+  const [song] = parseHistory([{ archivo: "midi/a.mid", mezcla: [
+    {volume: 45, muted: false}, {volume: 80, muted: true}
+  ] }]);
+  const levels = song.mezcla!;
+  expect(levels.map(volumeOf)).toEqual([45, 0]);
+  levels.forEach(cycleVolume);
+  expect(levels.map(volumeOf)).toEqual([50, 25]);
+  expect(levels[1].muted).toBe(false);
+});
 
 test("SC0048 S0024R1 la elección manual habilita acordes y percusión sin alterar mezclas antiguas", () => {
   const practice = new Practice();

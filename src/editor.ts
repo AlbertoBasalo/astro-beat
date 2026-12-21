@@ -2,7 +2,7 @@ import { isTauri } from "@tauri-apps/api/core";
 import { files } from "./files";
 import { describe, firstPlayable, includedInPractice, importMidi, playableOrder, type Library, type Recent } from "./library";
 import { exportMidi, type Track } from "./midi";
-import { audible, inPreview, previewNotes } from "./mix";
+import { audible, cycleVolume, inPreview, previewNotes, volumeOf } from "./mix";
 import { drawActivity, positionAt } from "./timeline";
 import { Playback } from "./playback";
 import { Player } from "./player";
@@ -77,7 +77,7 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     const current = list.querySelector(".playing");
     if (current) {
       current.classList.remove("playing");
-      current.querySelector("button")!.textContent = "▶ Solo";
+      current.querySelector("button")!.setAttribute("aria-pressed", "false");
     }
     solo = -1;
     button("listen").textContent = "▶ Mezcla";
@@ -101,7 +101,7 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     if (solo >= 0) {
       player.position = tracks[solo].notes[0].start;
       list.children[solo].classList.add("playing");
-      list.children[solo].querySelector("button")!.textContent = "■ Parar";
+      list.children[solo].querySelector("button")!.setAttribute("aria-pressed", "true");
     } else button("listen").textContent = "Ⅱ Pausar";
     player.play(performance.now());
     sync();
@@ -169,7 +169,7 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   button("export").onclick = async () => {
     mixer.inert = true;
     try {
-      const copy = exportMidi(data, tracks, levels.map(l => l.volume), excluded);
+      const copy = exportMidi(data, tracks, levels.map(volumeOf), excluded);
       const base = song.archivo.slice(5, -4);
       const split = base.lastIndexOf(".");
       const name = split > 0 ? base.slice(0, split) + "-mezcla" + base.slice(split) : base + "-mezcla";
@@ -215,47 +215,25 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
       row.append(b);
       return b;
     };
-    action("▶ Solo", () => solo === i ? stop() : void listen(i));
-    function change() {
+    const listenOnly = action("Solo", () => solo === i ? stop() : void listen(i));
+    listenOnly.setAttribute("aria-pressed", "false");
+    const volume = action("", () => {
+      cycleVolume(level);
+      showVolume();
+      if (solo === i && !level.volume) stop();
       dirty = true;
       message.textContent = "Mezcla sin guardar";
       sync();
-    }
-    const mute = action("Silenciar", () => {
-      level.muted = !level.muted;
-      mute.setAttribute("aria-pressed", String(level.muted));
-      if (solo === i && level.muted) stop();
-      change();
     });
-    mute.setAttribute("aria-pressed", String(level.muted));
-    const slider = document.createElement("input");
-    slider.type = "range";
-    slider.setAttribute("aria-label", "Volumen de " + name);
-    slider.value = String(level.volume);
-    const volume = document.createElement("div");
     volume.className = "track-volume";
-    const value = document.createElement("span");
-    value.setAttribute("aria-hidden", "true");
     function showVolume() {
-      value.textContent = level.volume + "%";
-      slider.setAttribute("aria-valuetext", value.textContent);
+      const percent = volumeOf(level);
+      volume.textContent = percent + "%";
+      volume.setAttribute("aria-label", "Volumen " + percent + "% de " + name);
+      row.classList.toggle("silent", percent === 0);
+      listenOnly.disabled = percent === 0;
     }
     showVolume();
-    volume.append(slider, value);
-    let hideValue = 0;
-    function revealValue() {
-      clearTimeout(hideValue);
-      volume.classList.add("adjusting");
-      hideValue = window.setTimeout(() => volume.classList.remove("adjusting"), 1200);
-    }
-    slider.onpointerdown = slider.onpointerup = revealValue;
-    slider.oninput = () => {
-      level.volume = slider.valueAsNumber;
-      showVolume();
-      revealValue();
-      change();
-    };
-    row.append(volume);
     const omit = action("Excluir", () => {
       if (!excluded.delete(i)) excluded.add(i);
       const removed = excluded.has(i);
@@ -267,20 +245,15 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     });
     omit.className = "omit";
     omit.setAttribute("aria-pressed", "false");
-    const label = document.createElement("label");
-    label.className = "practice-option";
-    const choice = document.createElement("input");
-    choice.type = "checkbox";
-    choice.checked = level.practice;
-    choice.setAttribute("aria-label", "Incluir en práctica la pista " + name);
-    label.append(choice, "En práctica");
-    row.append(label);
-    choice.onchange = () => {
-      level.practice = choice.checked;
-      if (track.reason) level.manual = choice.checked;
+    const practice = action("En práctica", () => {
+      level.practice = !level.practice;
+      if (track.reason) level.manual = level.practice;
+      practice.setAttribute("aria-pressed", String(level.practice));
       dirty = true;
       message.textContent = count() + " para practicar · Cambios sin guardar";
-    };
+    });
+    practice.className = "practice-option";
+    practice.setAttribute("aria-pressed", String(level.practice));
   });
   paint();
   libraryScreen.hidden = true;

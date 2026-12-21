@@ -77,11 +77,20 @@ Característica: Editar las pistas de un tema
     Cuando pulso Detener
     Entonces la barra vuelve al inicio
 
-  @SC0051 @S0025
+  @SC0051 @S0028
   Escenario: Ajustar una pista sin abrir la práctica
     Cuando ajusto el volumen y marco En práctica en la última columna
     Entonces puedo guardar ambos cambios sin salir de la mesa
-    Y no hay un botón Practicar ni un porcentaje fijo en la fila
+    Y el botón En práctica muestra la selección sin abrir la guía
+
+  @SC0053 @S0028
+  Escenario: Ajustar el volumen por pulsaciones
+    Dado que una pista está al 100 %
+    Cuando pulso su botón de volumen
+    Entonces muestra 0 % y la pista se silencia sin cambiar su selección de práctica
+    Cuando vuelvo a pulsarlo cuatro veces
+    Entonces pasa por 25 %, 50 %, 75 % y 100 %
+    Y la fila solo tiene los botones Solo, volumen, Excluir y En práctica
 
   @SC0052 @S0026
   Escenario: Usar el mezclador como pantalla de la aplicación

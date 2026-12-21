@@ -5,6 +5,16 @@ export type Mode = typeof modes[number];
 
 export type Level = { volume: number; muted: boolean; practice?: boolean; manual?: boolean };
 
+export function volumeOf(level: Level) {
+  return level.muted ? 0 : level.volume;
+}
+
+export function cycleVolume(level: Level) {
+  const current = volumeOf(level);
+  level.volume = current >= 100 ? 0 : (Math.floor(current / 25) + 1) * 25;
+  level.muted = false;
+}
+
 export function parseLevels(raw: unknown): Level[] | undefined {
   if (!Array.isArray(raw)) return;
   return raw.map(item => ({
