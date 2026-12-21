@@ -79,3 +79,13 @@ Característica: Editar las pistas de un tema
     Cuando ajusto el volumen y marco En práctica en la última columna
     Entonces puedo guardar ambos cambios sin salir de la mesa
     Y no hay un botón Practicar ni un porcentaje fijo en la fila
+
+  @SC0052 @S0026
+  Escenario: Usar el mezclador como pantalla de la aplicación
+    Cuando pulso Pistas desde Mis temas
+    Entonces la mesa ocupa toda la ventana en lugar de la biblioteca
+    Y al desplazar las pistas siguen visibles la reproducción, el guardado y la exportación
+    Cuando pulso Escape con cambios pendientes
+    Entonces puedo cancelar la salida y seguir editando
+    Cuando guardo y pulso Temas
+    Entonces vuelve la biblioteca con el filtro anterior y se detiene la escucha

@@ -162,11 +162,13 @@ main [role=alert]:empty { display: none; }
 #songs > div { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: .5rem; }
 #songs .edit { display: block; color: #93c5fd; }
 #editor {
-  background: #080f1d; color: inherit; border: 1px solid #344964; border-radius: 18px;
-  padding: 0; width: min(1120px, 97vw); height: min(900px, 96dvh);
-  max-width: 98vw; max-height: 98dvh; font-size: 16px;
+  height: 100dvh;
+  font-size: clamp(16px, 1.25vw, 18px);
+  background: #080f1d;
 }
-#editor::backdrop { background: #030813df; }
+#editor header { background: linear-gradient(110deg, #102641, #0b182c); }
+#editor header button { flex: none; }
+#editor header h2 { flex: 1; min-width: 0; text-align: center; }
 .desk { display: grid; grid-template-rows: auto auto minmax(0,1fr) auto; height: 100%; }
 #editor header, #editor footer, .transport { display: flex; padding: 10px 16px; align-items: center; gap: 10px; }
 #editor h2 { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
@@ -186,7 +188,7 @@ main [role=alert]:empty { display: none; }
 #strips { overflow-y: auto; }
 #strips > div {
   padding: 10px 14px; display: grid; align-items: center; gap: 8px;
-  grid-template-columns: minmax(180px, 1fr) 82px 78px 92px 116px 78px 114px;
+  grid-template-columns: minmax(180px, 1fr) 5.2em 5.2em 6.1em 116px 5.2em 7.2em;
   border-bottom: 1px solid #253754; overflow-wrap: anywhere;
 }
 #strips > .inactive > div { grid-column: 1 / -1; color: #bfd2eb; }
@@ -213,6 +215,12 @@ main [role=alert]:empty { display: none; }
   min-height: 44px; margin: 0; padding: 0; font-size: 14px;
 }
 #editor .practice-option input { width: 19px; height: 19px; }
+@media (min-width: 1200px) {
+  #strips > div { gap: clamp(12px, 1.2vw, 24px); padding-inline: 24px; }
+  #editor header, #editor footer, .transport { padding-inline: 24px; }
+  #editor button, #editor .practice-option { min-height: 48px; }
+  #strips .track-wait, #editor .practice-option { font-size: 16px; }
+}
 @media (max-width: 900px) {
   #strips > div { grid-template-columns: 78px 92px minmax(84px, 1fr) 78px 114px; }
   #strips > div > div:first-child { grid-column: 1 / 5; }
@@ -222,6 +230,7 @@ main [role=alert]:empty { display: none; }
   #editor footer small { font-size: 12px; }
 }
 @media (max-width: 555px) {
+  #editor header h2 { flex-basis: 100%; order: -1; }
   #strips > div { grid-template-columns: minmax(66px,1fr) minmax(84px,1fr) minmax(90px,1.3fr); gap: 6px; padding: 10px; }
   #strips > div > div:first-child { grid-column: 1 / 3; }
   #strips .practice-option { grid-column: 2 / -1; }

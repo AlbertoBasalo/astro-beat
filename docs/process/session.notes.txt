@@ -13,7 +13,7 @@ BLOCK
 
 LAST
 ----
-- S0025 comprobada en Windows. La mesa indica la próxima entrada y reserva el margen izquierdo para la actividad. La práctica se abre desde Mis temas.
+- S0026 comprobada en Windows. La mesa ocupa la ventana completa y conserva el filtro de Mis temas al volver.
 
 QUESTION
 --------

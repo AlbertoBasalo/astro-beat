@@ -8,8 +8,9 @@ import { Playback } from "./playback";
 import { Player } from "./player";
 import { entryFor } from "./search";
 
-const dialog = document.querySelector<HTMLDialogElement>("#editor")!;
-const button = (id: string) => dialog.querySelector<HTMLButtonElement>("#" + id)!;
+const libraryScreen = document.querySelector("main")!;
+const mixer = document.querySelector<HTMLElement>("#editor")!;
+const button = (id: string) => mixer.querySelector<HTMLButtonElement>("#" + id)!;
 const audio = new Playback();
 const clock = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 const endOf = (track: Track) => track.notes.reduce((end, n) => Math.max(end, n.start + n.duration), 0);
@@ -17,11 +18,11 @@ const endOf = (track: Track) => track.notes.reduce((end, n) => Math.max(end, n.s
 export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, library: Library,
   finish: () => void) {
   const title = entryFor(song.archivo)?.titulo ?? describe(song.archivo).title;
-  dialog.querySelector("h2")!.textContent = title;
-  const list = dialog.querySelector<HTMLElement>("#strips")!;
-  const message = dialog.querySelector<HTMLElement>('[role="status"]')!;
-  const seek = dialog.querySelector<HTMLInputElement>(".transport input")!;
-  const time = dialog.querySelector("output")!;
+  mixer.querySelector("h2")!.textContent = title;
+  const list = mixer.querySelector<HTMLElement>("#strips")!;
+  const message = mixer.querySelector<HTMLElement>('[role="status"]')!;
+  const seek = mixer.querySelector<HTMLInputElement>(".transport input")!;
+  const time = mixer.querySelector("output")!;
   const levels = tracks.map((track, i) => ({
     volume: 100, muted: false, ...song.mezcla?.[i],
     practice: includedInPractice(track, song.mezcla?.[i])
@@ -105,14 +106,20 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
 
   function close() {
     stop();
-    dialog.close();
+    document.removeEventListener("keydown", onKey);
+    mixer.hidden = true;
+    libraryScreen.hidden = false;
     finish();
   }
   function leave() {
-    if (dialog.inert) return;
+    if (mixer.inert) return;
     if (!dirty || confirm("¿Salir sin guardar los cambios de mezcla y práctica?")) close();
   }
-  dialog.oncancel = event => { event.preventDefault(); leave(); };
+  function onKey(event: KeyboardEvent) {
+    if (event.key !== "Escape" || event.repeat || event.defaultPrevented) return;
+    event.preventDefault();
+    leave();
+  }
   button("leave").onclick = leave;
   async function save() {
     const previous = { mezcla: song.mezcla, pista: song.pista, nombrePista: song.nombrePista };
@@ -134,12 +141,12 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     message.textContent = "Mezcla guardada · " + count() + " para practicar";
   }
   button("save-levels").onclick = async () => {
-    dialog.inert = true;
+    mixer.inert = true;
     try { await save(); }
-    finally { dialog.inert = false; }
+    finally { mixer.inert = false; }
   };
   button("export").onclick = async () => {
-    dialog.inert = true;
+    mixer.inert = true;
     try {
       const copy = exportMidi(data, tracks, levels.map(l => l.volume), excluded);
       const base = song.archivo.slice(5, -4);
@@ -156,7 +163,7 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
       }
     } catch (e) {
       message.textContent = e instanceof Error ? e.message : "No se pudo exportar la copia.";
-    } finally { dialog.inert = false; }
+    } finally { mixer.inert = false; }
   };
 
   tracks.forEach((track, i) => {
@@ -253,6 +260,9 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     };
   });
   paint();
-  dialog.showModal();
+  libraryScreen.hidden = true;
+  mixer.hidden = false;
+  document.addEventListener("keydown", onKey);
+  button("leave").focus();
   list.scrollTop = 0;
 }

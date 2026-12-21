@@ -10,3 +10,5 @@
 15:57 INFO Se aplazan la página de descarga y la evaluación de la firma Authenticode automática. Ambas propuestas quedan en el Roadmap.
 16:02 INFO S0025 y escenarios SC0050 y SC0051 para simplificar la mesa y mostrar la próxima entrada.
 16:06 INFO Pasaron los tipos, 54 pruebas de Bun y las compilaciones web y de Windows. En la copia temporal se comprobaron dos casillas, dos pistas simultáneas, volumen al 45 %, guardado y apertura desde Mis temas. Pendiente valoración táctil en Surface. Línea de tiempo anotada en el Roadmap.
+16:15 INFO S0026 y SC0052 para abrir la mesa como pantalla propia.
+16:17 INFO Pasaron los tipos, 54 pruebas de Bun y las compilaciones web y de Windows. La mesa ocupó 960 × 600 y 1424 × 961. Verificados el guardado al 45 %, el filtro al volver y la apertura de la práctica.

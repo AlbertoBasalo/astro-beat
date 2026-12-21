@@ -30,7 +30,8 @@ function showTitle(path?: string) {
 function warn() {
   const text = "No se pudo leer o guardar la biblioteca o la configuración. Comprueba los permisos de la carpeta.";
   error.textContent = text;
-  if (main.hidden) document.querySelector("#session p")!.textContent = text;
+  const target = document.querySelector("#session:not([hidden]) p, #editor:not([hidden]) [role=status]");
+  if (target) target.textContent = text;
 }
 
 function songButton(song: Recent) {
@@ -105,7 +106,7 @@ async function render(focus?: string) {
   display(focus);
 }
 
-setupUpdates(() => library.flush(), () => !busy && !main.hidden && !document.querySelector("#editor[open]"));
+setupUpdates(() => library.flush(), () => !busy && !main.hidden);
 library.init(loadSongs).then(async () => {
   if (isTauri() && !await loadCatalog()) {
     error.textContent = "No se pudo leer repertorio.json. Se usa el repertorio incluido.";
@@ -117,7 +118,7 @@ library.init(loadSongs).then(async () => {
 });
 
 window.addEventListener("focus", () => {
-  if (!busy && !main.hidden && !document.querySelector("#editor[open]")) void render();
+  if (!busy && !main.hidden) void render();
 });
 
 button.onclick = () => picker.click();
@@ -148,7 +149,11 @@ async function openSong(source: File | Recent | Entry, edit = false) {
     const practice = new Practice();
     await practice.open({ name, arrayBuffer: async () => data });
     const editor = (song: Recent) => {
-      editTracks(song, practice.tracks, data, library, () => void render(song.archivo));
+      editTracks(song, practice.tracks, data, library, () => {
+        showTitle();
+        void render(song.archivo);
+      });
+      showTitle(song.archivo);
     };
     if (edit && "ultimoUso" in source) return editor(source);
     if (!practice.tracks.some(track => !track.reason) &&
