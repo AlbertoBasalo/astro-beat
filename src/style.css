@@ -171,11 +171,10 @@ main [role=alert]:empty { display: none; }
 #editor header, #editor footer, .transport { display: flex; padding: 10px 16px; align-items: center; gap: 10px; }
 #editor h2 { margin: 0; font-size: 1.15rem; overflow-wrap: anywhere; }
 #editor button { min-height: 44px; padding: 8px 12px; }
-#editor button:where(:not(#save-levels,.practice)) { background: #193353; color: #c9e2ff; }
+#editor button:where(:not(#save-levels)) { background: #193353; color: #c9e2ff; }
 #editor button:disabled { opacity: .5; }
 #editor button:hover { outline: 1px solid #93c5fd; }
-#editor button[aria-pressed=true]:not(.practice) { background: #723524; color: #ffe2cc; }
-#editor .practice { background: #76e4ae; }
+#editor button[aria-pressed=true] { background: #723524; color: #ffe2cc; }
 #editor #listen { min-width: 105px; }
 #editor input { width: 100%; height: 44px; margin: 0; min-width: 0; }
 #editor output { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
@@ -187,21 +186,25 @@ main [role=alert]:empty { display: none; }
 #strips { overflow-y: auto; }
 #strips > div {
   padding: 10px 14px; display: grid; align-items: center; gap: 8px;
-  grid-template-columns: minmax(162px, 2fr) 78px 92px minmax(76px, 1fr) 46px 78px 100px 114px;
+  grid-template-columns: minmax(180px, 1fr) 82px 78px 92px 116px 78px 114px;
   border-bottom: 1px solid #253754; overflow-wrap: anywhere;
 }
 #strips > .inactive > div { grid-column: 1 / -1; color: #bfd2eb; }
 #editor #strips .playing > button:first-of-type { background: #76e4ae; color: #071724; }
-#strips > div.sounding {
-  background: #103634;
-  box-shadow: inset 4px 0 #4ade80;
+#strips > div.sounding { box-shadow: inset 4px 0 #4ade80; }
+#strips .track-wait {
+  color: #bfcee4; font-size: 14px; font-variant-numeric: tabular-nums;
+  text-align: center; white-space: nowrap;
 }
-#strips .sounding strong { color: #98f5ca; }
-#strips > div > div { position: relative; }
-#strips .sounding > div::before {
-  content: ""; position: absolute; width: 6px; height: 6px; border-radius: 50%;
-  left: -9px; top: .55em; background: #98f5ca;
+.track-volume { position: relative; min-width: 0; }
+.track-volume input { display: block; touch-action: pan-y; }
+.track-volume span {
+  position: absolute; top: -8px; left: 0; right: 0; pointer-events: none;
+  text-align: center; font-size: 13px; font-variant-numeric: tabular-nums;
+  color: #c9e2ff; visibility: hidden;
 }
+.track-volume.adjusting span, .track-volume:active span,
+.track-volume input:focus-visible + span { visibility: visible; }
 #strips > div:has([aria-pressed=true]) strong { color: #ffbe98; }
 #strips .excluded { background: #070e18; }
 #strips .excluded > :not(.omit):not(:focus-within) { opacity: .48; }
@@ -210,12 +213,17 @@ main [role=alert]:empty { display: none; }
   min-height: 44px; margin: 0; padding: 0; font-size: 14px;
 }
 #editor .practice-option input { width: 19px; height: 19px; }
-#editor .practice:disabled { background: #33475e; color: #eaf4ff; cursor: default; }
 @media (max-width: 900px) {
-  #strips > div { grid-template-columns: auto auto minmax(60px,1fr) 45px; }
-  #strips > div > div { grid-column: 1 / -1; }
-  #strips .practice-option { grid-column: 3 / -1; }
+  #strips > div { grid-template-columns: 78px 92px minmax(84px, 1fr) 78px 114px; }
+  #strips > div > div:first-child { grid-column: 1 / 5; }
+  #strips .track-volume { width: min(116px,100%); justify-self: center; }
   #editor header, #editor footer, .transport { flex-wrap: wrap; padding: 6px; gap: 6px; }
   #editor h2 { font-size: 16px; }
   #editor footer small { font-size: 12px; }
+}
+@media (max-width: 555px) {
+  #strips > div { grid-template-columns: minmax(66px,1fr) minmax(84px,1fr) minmax(90px,1.3fr); gap: 6px; padding: 10px; }
+  #strips > div > div:first-child { grid-column: 1 / 3; }
+  #strips .practice-option { grid-column: 2 / -1; }
+  #editor #strips button { padding-inline: 4px; }
 }

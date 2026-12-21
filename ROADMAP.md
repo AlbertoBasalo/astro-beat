@@ -51,6 +51,10 @@ La edición personal ya permite buscar versiones en GitHub, verificar la descarg
 
 ## A futuro
 
+### Ver la actividad de las pistas
+
+Valorar una línea de tiempo por pista con entradas y silencios alineados con la duración del tema. Probarla junto al control de volumen y comprobar su uso táctil.
+
 ### Simplificar la instalación en Windows
 
 - Crear una página de descarga con un botón que apunte al instalador de la última versión disponible para Windows x64.

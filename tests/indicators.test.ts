@@ -4,6 +4,22 @@ import { Player } from "../src/player";
 
 const note = (start: number) => ({ start, duration: 1, midi: 60 });
 
+test("SC0050 la espera de la mesa sigue la pausa y los saltos en ambos sentidos", () => {
+  const track = { name: "Voz", reason: "", notes: [{ ...note(2), duration: 2 }, note(9)] };
+  const player = new Player([], 12);
+  player.play(0);
+  expect(trackWait(track, player)).toBe("En 2 s");
+  player.update(2500);
+  expect(trackWait(track, player)).toBe("Ahora");
+  player.pause(5000);
+  player.update(8000);
+  expect(trackWait(track, player)).toBe("En 4 s");
+  player.seek(6, 8000);
+  expect(trackWait(track, player)).toBe("Fin");
+  player.seek(-8, 8000);
+  expect(trackWait(track, player)).toBe("Ahora");
+});
+
 test("distingue duplicados y pistas anónimas sin numerar nombres únicos", () => {
   const tracks = ["Vox","Bass","Bass","","Vox"].map((name, i) =>
     ({ name, notes: [note(0)], reason: i === 4 ? "Inválida" : "", difficulty: i * 4 }));

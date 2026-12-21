@@ -127,7 +127,7 @@ picker.onchange = () => {
   if (file) void openSong(file);
 };
 
-async function openSong(source: File | Recent | Entry, edit = false, picked?: number) {
+async function openSong(source: File | Recent | Entry, edit = false) {
   if (busy) return;
   busy = true;
   button.disabled = search.disabled = true;
@@ -148,10 +148,7 @@ async function openSong(source: File | Recent | Entry, edit = false, picked?: nu
     const practice = new Practice();
     await practice.open({ name, arrayBuffer: async () => data });
     const editor = (song: Recent) => {
-      editTracks(song, practice.tracks, data, library, index => {
-        if (index !== undefined) void openSong(song, false, index);
-        else void render(song.archivo);
-      });
+      editTracks(song, practice.tracks, data, library, () => void render(song.archivo));
     };
     if (edit && "ultimoUso" in source) return editor(source);
     if (!practice.tracks.some(track => !track.reason) &&
@@ -177,7 +174,7 @@ async function openSong(source: File | Recent | Entry, edit = false, picked?: nu
     } catch {
       warn();
     }
-    const selected = firstPlayable(practice.tracks, picked === undefined ? active?.pista : picked + 1, active?.mezcla);
+    const selected = firstPlayable(practice.tracks, active?.pista, active?.mezcla);
     if (selected < 0) {
       if (active) return editor(active);
       warn();
@@ -192,8 +189,7 @@ async function openSong(source: File | Recent | Entry, edit = false, picked?: nu
       void library.saveHistory();
     }
     saveSelection();
-    const config = picked === undefined ? library.config : { ...library.config, escucha: "todas" as const };
-    startSession(practice, config, active?.velocidad, change => {
+    startSession(practice, library.config, active?.velocidad, change => {
       if (change) {
         Object.assign(library.config, change);
         void library.saveConfig();

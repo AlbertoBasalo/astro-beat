@@ -54,7 +54,7 @@ Conserva la altura, el inicio, la duración, el canal, el programa y la intensid
 ### Motor de práctica
 
 El [motor](../../src/player.ts) calcula la posición según el tiempo transcurrido y la velocidad. La afinación permanece constante.
-El [editor](../../src/editor.ts) comparte el lector y el motor de audio con la práctica. La escucha individual y las exclusiones son temporales. Las exclusiones afectan a la previsualización y a la copia. El selector filtra las pistas sin cambiar el acompañamiento. La exportación aplica el volumen a la intensidad de las notas y conserva los eventos de tempo. Para el formato 0 excluye canales y para el formato 1 excluye pistas. Guarda la copia con otro nombre mediante la importación de la biblioteca.
+El [editor](../../src/editor.ts) comparte el lector y el motor de audio con la práctica. La [mesa](specs/archive/S0025.mesa.spec.md) comparte el cálculo de espera con el selector de práctica. La escucha individual y las exclusiones son temporales. Las exclusiones afectan a la previsualización y a la copia. El selector filtra las pistas sin cambiar el acompañamiento. La exportación aplica el volumen a la intensidad de las notas y conserva los eventos de tempo. Para el formato 0 excluye canales y para el formato 1 excluye pistas. Guarda la copia con otro nombre mediante la importación de la biblioteca.
 
 La [sesión](../../src/session.ts) conserva la posición al cambiar de pista y actualiza el teclado y la mezcla.
 La duración del tema incluye la última nota válida de todas las pistas.

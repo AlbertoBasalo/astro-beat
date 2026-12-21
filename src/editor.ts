@@ -3,6 +3,7 @@ import { files } from "./files";
 import { describe, firstPlayable, includedInPractice, importMidi, playableOrder, type Library, type Recent } from "./library";
 import { exportMidi, type Track } from "./midi";
 import { audible, inPreview, previewNotes } from "./mix";
+import { trackWait } from "./indicators";
 import { Playback } from "./playback";
 import { Player } from "./player";
 import { entryFor } from "./search";
@@ -14,7 +15,7 @@ const clock = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60
 const endOf = (track: Track) => track.notes.reduce((end, n) => Math.max(end, n.start + n.duration), 0);
 
 export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, library: Library,
-  finish: (index?: number) => void) {
+  finish: () => void) {
   const title = entryFor(song.archivo)?.titulo ?? describe(song.archivo).title;
   dialog.querySelector("h2")!.textContent = title;
   const list = dialog.querySelector<HTMLElement>("#strips")!;
@@ -35,9 +36,13 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   message.textContent = tracks.length + " pistas · " + count() + " para practicar";
   seek.max = String(duration);
   button("listen").disabled = !valid.some(Boolean);
+  const waits: HTMLElement[] = [];
   function paint() {
     tracks.forEach((track, i) => {
-      const active = valid[i] && inPreview(levels[i], i, excluded, solo) && player.sounding(track.notes);
+      if (!valid[i]) return;
+      const wait = trackWait(track, player);
+      if (waits[i].textContent !== wait) waits[i].textContent = wait;
+      const active = inPreview(levels[i], i, excluded, solo) && player.sounding(track.notes);
       const row = list.children[i];
       if (row.classList.contains("sounding") === active) return;
       row.classList.toggle("sounding", active);
@@ -98,10 +103,10 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     paint();
   };
 
-  function close(index?: number) {
+  function close() {
     stop();
     dialog.close();
-    finish(index);
+    finish();
   }
   function leave() {
     if (dialog.inert) return;
@@ -123,19 +128,16 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
       if (fresh) library.songs.splice(library.songs.indexOf(song), 1);
       Object.assign(song, previous);
       message.textContent = "No se pudo guardar la mezcla.";
-      return false;
+      return;
     }
     dirty = false;
     message.textContent = "Mezcla guardada · " + count() + " para practicar";
-    return true;
   }
-  async function commit(index?: number) {
+  button("save-levels").onclick = async () => {
     dialog.inert = true;
-    const saved = await save();
-    dialog.inert = false;
-    if (saved && index !== undefined) close(index);
-  }
-  button("save-levels").onclick = () => void commit();
+    try { await save(); }
+    finally { dialog.inert = false; }
+  };
   button("export").onclick = async () => {
     dialog.inert = true;
     try {
@@ -166,11 +168,15 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     row.querySelector("strong")!.textContent = name;
     const first = track.notes[0]?.start ?? 0;
     row.querySelector("small")!.textContent = [
-      track.notes.length && track.notes.length + (track.notes.length === 1 ? " nota" : " notas") + " · entra " + clock(first) + " · dura " + clock(endOf(track) - first),
+      track.notes.length && track.notes.length + (track.notes.length === 1 ? " nota" : " notas") + " · dura " + clock(endOf(track) - first),
       track.reason
     ].filter(Boolean).join(" · ");
     list.append(row);
     if (!valid[i]) { row.className = "inactive"; return; }
+    const wait = document.createElement("span");
+    wait.className = "track-wait";
+    waits[i] = wait;
+    row.append(wait);
     const level = levels[i];
     const action = (label: string, click: () => void) => {
       const b = document.createElement("button");
@@ -196,14 +202,30 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     slider.type = "range";
     slider.setAttribute("aria-label", "Volumen de " + name);
     slider.value = String(level.volume);
-    const value = document.createElement("output");
-    value.textContent = level.volume + "%";
+    const volume = document.createElement("div");
+    volume.className = "track-volume";
+    const value = document.createElement("span");
+    value.setAttribute("aria-hidden", "true");
+    function showVolume() {
+      value.textContent = level.volume + "%";
+      slider.setAttribute("aria-valuetext", value.textContent);
+    }
+    showVolume();
+    volume.append(slider, value);
+    let hideValue = 0;
+    function revealValue() {
+      clearTimeout(hideValue);
+      volume.classList.add("adjusting");
+      hideValue = window.setTimeout(() => volume.classList.remove("adjusting"), 1200);
+    }
+    slider.onpointerdown = slider.onpointerup = revealValue;
     slider.oninput = () => {
       level.volume = slider.valueAsNumber;
-      value.textContent = level.volume + "%";
+      showVolume();
+      revealValue();
       change();
     };
-    row.append(slider, value);
+    row.append(volume);
     const omit = action("Excluir", () => {
       if (!excluded.delete(i)) excluded.add(i);
       const removed = excluded.has(i);
@@ -222,14 +244,10 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     choice.checked = level.practice;
     choice.setAttribute("aria-label", "Incluir en práctica la pista " + name);
     label.append(choice, "En práctica");
-    const start = action("Practicar", () => void commit(i));
-    start.className = "practice";
     row.append(label);
-    start.disabled = !choice.checked;
     choice.onchange = () => {
       level.practice = choice.checked;
       if (track.reason) level.manual = choice.checked;
-      start.disabled = !choice.checked;
       dirty = true;
       message.textContent = count() + " para practicar · Cambios sin guardar";
     };

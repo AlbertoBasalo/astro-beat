@@ -6,7 +6,7 @@ Característica: Editar las pistas de un tema
   Escenario: Reconocer la melodía
     Dado un tema local con pistas incompatibles
     Cuando abro el editor
-    Entonces veo todas las pistas, su entrada, duración, número de notas y compatibilidad
+    Entonces veo todas las pistas, su próxima entrada, duración, número de notas y compatibilidad
     Y puedo escuchar por separado cada pista con notas válidas desde su entrada
 
   @SC0041
@@ -52,7 +52,7 @@ Característica: Editar las pistas de un tema
     Cuando abro Pistas
     Entonces puedo marcar En práctica en la última columna de las dos primeras pistas
     Y la pista vacía sigue inactiva
-    Cuando marco ambas y pulso Practicar en la pista de acordes
+    Cuando marco ambas, guardo la mezcla y abro el tema desde Mis temas
     Entonces la guía muestra todas las teclas simultáneas y puedo cambiar a percusión
     Y al volver a abrir el tema se conservan las dos opciones
 
@@ -63,3 +63,19 @@ Característica: Editar las pistas de un tema
     Y el resaltado sigue los saltos y desaparece en los silencios y al pausar
     Cuando escucho una pista en Solo
     Entonces solo se resalta esa pista mientras suenan sus notas
+
+  @SC0050 @S0025
+  Escenario: Anticipar cada entrada desde la mesa
+    Dado que una pista tiene notas entre los segundos 2 y 4 y entre los segundos 9 y 10
+    Cuando reproduzco la mezcla desde el principio
+    Entonces la espera baja hasta mostrar Ahora y solo el margen izquierdo se ilumina
+    Cuando pauso en el segundo 5
+    Entonces la espera queda fija en 4 segundos
+    Cuando salto al segundo 11
+    Entonces veo Fin
+
+  @SC0051 @S0025
+  Escenario: Ajustar una pista sin abrir la práctica
+    Cuando ajusto el volumen y marco En práctica en la última columna
+    Entonces puedo guardar ambos cambios sin salir de la mesa
+    Y no hay un botón Practicar ni un porcentaje fijo en la fila
