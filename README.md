@@ -2,7 +2,7 @@
 
 Practica melodías MIDI en tu teclado físico siguiendo las notas que caen en pantalla. No necesitas conectar el teclado al ordenador.
 
-**[Descargar Astro-beat para Windows x64 · Beta 10](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.10/Astro-beat-0.1.0-beta.10-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.10/Astro-beat-0.1.0-beta.10-windows-x64.zip)
+**[Descargar Astro-beat para Windows x64 · Beta 11](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.11/Astro-beat-0.1.0-beta.11-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.11/Astro-beat-0.1.0-beta.11-windows-x64.zip)
 
 El instalador aún no está firmado y Windows puede mostrar un aviso de editor desconocido. Si ya tienes Astro-beat, abre **Mis temas → Buscar actualizaciones**.
 
@@ -10,7 +10,7 @@ El instalador aún no está firmado y Windows puede mostrar un aviso de editor d
 
 1. Instala Astro-beat y abre el canon de Pachelbel en **Mis temas** o importa un archivo con **Abrir MIDI**.
 2. Elige una pista, empieza al **70 %** y pulsa **Reproducir**.
-3. Para preparar el acompañamiento, vuelve a **Mis temas → Pistas**. Toca la línea de tiempo para escuchar un pasaje, ajusta el volumen y marca las pistas que quieras practicar. Pulsa **Guardar mezcla**.
+3. Para preparar el acompañamiento, vuelve a **Mis temas → Pistas**. Toca la línea de tiempo para escuchar un pasaje, pulsa el porcentaje para cambiar el volumen (0 % silencia la pista) y activa **En práctica** en las pistas que quieras tocar. Pulsa **Guardar mezcla**.
 
 ## Desarrollo
 
