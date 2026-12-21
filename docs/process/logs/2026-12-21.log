@@ -15,3 +15,4 @@
 16:22 INFO S0027 y SC0050 para comparar la actividad de las pistas con una barra común.
 16:27 INFO Alineación verificada en cinco anchos. Tras sincronizar la lectura accesible se comprobaron pausa a 3 s, reinicio a 0 s y reanudación a 1 s. Guardado al 45 % y regreso a Mis temas.
 16:29 INFO Preparada la beta 10 con README básico. Pasaron 56 pruebas de Bun, tipos, tres pruebas de Rust y las del actualizador. Tag incorrecto rechazado y seis archivos del ZIP local verificados.
+16:34 WARN Publicada v0.1.0-beta.10 en dd74dea. Actions 50834509081 y 50834669461 correctas. Comprobados el ZIP local en Windows, la detección en beta 9, la actualización temporal con tres MIDI y tres JSON intactos y los enlaces del README. SHA-256 público ZIP C53FA4467CEC7425EB833FFF05C8147F118310428D7C87A286DB322A35C97D32 e instalador 66C86BD9EAD485C11893A796E8AC96482079BFDF7BE2AAD395103BF2CE9840AF. Pendiente prueba táctil en Surface.
