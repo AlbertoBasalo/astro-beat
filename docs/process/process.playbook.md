@@ -77,7 +77,7 @@ La edición personal usa el SHA-256 de GitHub. Para exigir firma, sustituye el m
 5. Confirma los cambios. Con autorización, sube `main` y el tag anotado de la versión, por ejemplo `v0.1.0`.
 6. Descarga el instalador y el ZIP del borrador que genera [GitHub Actions](../../.github/workflows/release.yml). Compara cada SHA-256 con su suma adjunta.
 7. Valida el paquete en Surface. Registra la versión, la arquitectura, la suma y los resultados.
-8. Revisa las notas del borrador. Publica manualmente tras la validación y la autorización.
+8. Encabeza las notas del borrador con el enlace directo al instalador para Windows x64. Ofrece el ZIP como alternativa. Publica manualmente tras la validación y la autorización. Comprueba los enlaces públicos y actualiza las descargas del README.
 
 ## Registros de sesión
 

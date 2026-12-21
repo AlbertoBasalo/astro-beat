@@ -6,17 +6,21 @@
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-green)](LICENSE)
 [![Windows x64](https://img.shields.io/badge/Windows-x64-60A5FA)](#toca-tu-primera-melodía)
 
+## [Descargar Astro-beat para Windows x64 · Beta 9](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.9/Astro-beat-0.1.0-beta.9-windows-x64-Setup.exe)
+
+**¿Ya lo tienes instalado?** Abre **Mis temas** y pulsa **Buscar actualizaciones**.
+
+> [!IMPORTANT]
+> El instalador y la aplicación aún no llevan firma de código. Windows puede mostrar un aviso de editor desconocido.
+
 ## Toca tu primera melodía
 
-1. En la [página de versiones](https://github.com/AlbertoBasalo/astro-beat/releases), descarga el instalador para Windows x64 que termina en `-Setup.exe` (desde la beta 5).
+1. [Descarga el instalador](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.9/Astro-beat-0.1.0-beta.9-windows-x64-Setup.exe).
 2. Ejecuta el instalador en español, elige si quieres un acceso directo en el escritorio y abre **Astro-beat** desde Inicio.
 3. En **Mis temas**, abre un tema y elige una pista compatible.
 4. Ajusta la velocidad al **70 %** y pulsa **Reproducir**. Para repetir un pasaje, pausa y retrocede cinco segundos.
 
-Si prefieres la versión portátil o la descarga solo ofrece un ZIP, extráelo en una carpeta donde puedas guardar archivos y abre `astro-beat.exe`.
-
-> [!IMPORTANT]
-> La beta aún no lleva una firma de código que identifique a Alberto Basalo como editor. Windows puede mostrar un aviso de seguridad al abrir `astro-beat.exe`.
+Si prefieres la [versión portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.9/Astro-beat-0.1.0-beta.9-windows-x64.zip), extrae el ZIP en una carpeta donde puedas guardar archivos y abre `astro-beat.exe`.
 
 ## Personalizar el repertorio en Windows
 
