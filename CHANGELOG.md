@@ -2,6 +2,12 @@
 
 > Novedades para quienes practican con Astro-beat.
 
+## 0.1.0-beta.9 · 2026-12-21
+
+- En **Pistas**, marca **En práctica** en la última columna para practicar cualquier pista con notas válidas, incluidos acordes, percusión y efectos. La guía ilumina las teclas simultáneas. Se conservan las selecciones anteriores.
+- Durante **Mezcla** y **Solo**, una barra verde y un punto indican qué pistas están sonando. El resaltado sigue los silencios, los saltos y la pausa.
+- Puedes personalizar las descargas sin recompilar. Guarda una copia de [repertorio.json](https://github.com/AlbertoBasalo/astro-beat/blob/v0.1.0-beta.9/repertorio.json) junto a `astro-beat.exe`, edítala y reinicia. Si hay errores, se recupera el catálogo incluido.
+
 ## 0.1.0-beta.8 · 2026-12-20
 
 - Al pulsar **Excluir**, la fila se atenúa y la pista deja de sonar en la previsualización de la mezcla. Pulsa **Incluir** para recuperarla al volumen anterior.

@@ -35,9 +35,9 @@ El [visor del repertorio](docs/programming/specs/archive/S0020.repertorio.spec.m
 
 El [editor](docs/programming/specs/archive/S0022.pistas-practica.spec.md) permite guardar qué pistas practicar y previsualizar la mezcla sin las pistas excluidas.
 
-### Repertorio portátil · en desarrollo
+### Repertorio portátil y mezclador · beta 9
 
-Puedes [editar el repertorio de Windows](README.md#personalizar-el-repertorio-en-windows) sin recompilar. La aplicación conserva el catálogo incluido como respaldo.
+Puedes [editar el repertorio de Windows](README.md#personalizar-el-repertorio-en-windows) sin recompilar. La aplicación conserva el catálogo incluido como respaldo. El mezclador señala las pistas que suenan y permite [practicar cualquier pista con notas válidas](docs/programming/specs/archive/S0024.mezclador.spec.md).
 
 ## Próximamente
 

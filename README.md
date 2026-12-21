@@ -20,7 +20,7 @@ Si prefieres la versión portátil o la descarga solo ofrece un ZIP, extráelo e
 
 ## Personalizar el repertorio en Windows
 
-Disponible en la rama de desarrollo a partir de S0023. La beta 8 publicada aún usa el catálogo integrado.
+Disponible desde la beta 9.
 
 1. Guarda una copia de [repertorio.json](repertorio.json) junto a `astro-beat.exe`. Conserva `version` en 1.
 2. Edita la lista `temas`. Cada entrada necesita `titulo`, `artista`, `archivo`, `status`, `url` y `paginaFuente`. Usa un nombre único terminado en `.mid` sin carpetas. Puedes añadir una lista `alias` con otros nombres de archivo.
@@ -54,7 +54,7 @@ Desde la beta 7, **Mis temas** muestra la biblioteca y las descargas disponibles
 
 En **Mis temas**, pulsa **Pistas** junto a un archivo local. **Solo** reproduce la pista desde su primera nota. **Mezcla** permite escuchar el conjunto. Ajusta el volumen y usa **Silenciar** para quitar un sonido de la escucha. **Guardar mezcla** conserva esos ajustes para el tema. **Practicar** también guarda la mezcla y abre la guía con el acompañamiento.
 
-En la versión de desarrollo, marca **En práctica** al final de cualquier fila con notas válidas. Las pistas de acordes, percusión y efectos empiezan desmarcadas y se distinguen en azul en el selector. La guía ilumina todas las teclas simultáneas. Durante **Mezcla** y **Solo**, una barra verde y un punto señalan las pistas con notas activas.
+Desde la beta 9, marca **En práctica** al final de cualquier fila con notas válidas. Las pistas de acordes, percusión y efectos empiezan desmarcadas y se distinguen en azul en el selector. La guía ilumina todas las teclas simultáneas. Durante **Mezcla** y **Solo**, una barra verde y un punto señalan las pistas con notas activas.
 
 Desde la beta 8, desmarca **En práctica** para quitar una pista del selector y conservarla en el acompañamiento. Pulsa **Guardar mezcla** para recordar la selección. Si desmarcas todas, al abrir el tema volverás al editor.
 
