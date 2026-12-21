@@ -3,7 +3,7 @@ import { files } from "./files";
 import { describe, firstPlayable, includedInPractice, importMidi, playableOrder, type Library, type Recent } from "./library";
 import { exportMidi, type Track } from "./midi";
 import { audible, inPreview, previewNotes } from "./mix";
-import { trackWait } from "./indicators";
+import { drawActivity, positionAt } from "./timeline";
 import { Playback } from "./playback";
 import { Player } from "./player";
 import { entryFor } from "./search";
@@ -37,12 +37,25 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   message.textContent = tracks.length + " pistas · " + count() + " para practicar";
   seek.max = String(duration);
   button("listen").disabled = !valid.some(Boolean);
-  const waits: HTMLElement[] = [];
+  const sweep = mixer.querySelector<HTMLElement>(".sweep")!;
+  const lanes: HTMLCanvasElement[] = [];
+  let laneWidth = 0;
+  function moveSweep() {
+    const x = duration ? player.position / duration * laneWidth : 0;
+    sweep.style.transform = "translateX(" + x + "px)";
+  }
+  const resize = new ResizeObserver(() => {
+    const first = lanes[0];
+    if (!first?.clientWidth) return;
+    laneWidth = first.clientWidth;
+    sweep.style.left = first.offsetLeft + "px";
+    lanes.forEach((lane, i) => drawActivity(lane, valid[i] ? tracks[i].notes : [], duration));
+    moveSweep();
+  });
   function paint() {
+    moveSweep();
     tracks.forEach((track, i) => {
       if (!valid[i]) return;
-      const wait = trackWait(track, player);
-      if (waits[i].textContent !== wait) waits[i].textContent = wait;
       const active = inPreview(levels[i], i, excluded, solo) && player.sounding(track.notes);
       const row = list.children[i];
       if (row.classList.contains("sounding") === active) return;
@@ -50,7 +63,11 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
       row.setAttribute("aria-label", row.querySelector("strong")!.textContent + (active ? " · Sonando" : ""));
     });
     seek.value = String(player.position);
-    time.textContent = clock(player.position) + " / " + clock(duration);
+    const text = clock(player.position) + " / " + clock(duration);
+    if (time.textContent !== text) {
+      time.textContent = text;
+      seek.setAttribute("aria-valuetext", text);
+    }
   }
   function stop() {
     request++;
@@ -97,15 +114,19 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   }
   button("listen").onclick = () => player.running && solo < 0 ? stop() : void listen(-1);
   button("halt").onclick = () => { stop(); player.reset(); paint(); };
-  seek.oninput = () => {
-    player.seek(seek.valueAsNumber - player.position, performance.now());
+  function jump(position: number) {
+    const now = performance.now();
+    player.update(now);
+    player.seek(position - player.position, now);
     if (!player.running) stop();
     sync();
     paint();
-  };
+  }
+  seek.oninput = () => jump(seek.valueAsNumber);
 
   function close() {
     stop();
+    resize.disconnect();
     document.removeEventListener("keydown", onKey);
     mixer.hidden = true;
     libraryScreen.hidden = false;
@@ -173,17 +194,19 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     row.setAttribute("aria-label", name);
     row.innerHTML = '<div><strong></strong><small></small></div>';
     row.querySelector("strong")!.textContent = name;
-    const first = track.notes[0]?.start ?? 0;
-    row.querySelector("small")!.textContent = [
-      track.notes.length && track.notes.length + (track.notes.length === 1 ? " nota" : " notas") + " · dura " + clock(endOf(track) - first),
-      track.reason
-    ].filter(Boolean).join(" · ");
+    row.querySelector("small")!.textContent = valid[i] ? "" : track.reason;
+    const lane = document.createElement("canvas");
+    lane.className = "lane";
+    lane.setAttribute("role", "img");
+    lane.setAttribute("aria-label", "Actividad de " + name);
+    lane.onclick = event => {
+      const bounds = lane.getBoundingClientRect();
+      jump(positionAt((event.clientX - bounds.left) / bounds.width, duration));
+    };
+    lanes.push(lane);
+    row.append(lane);
     list.append(row);
     if (!valid[i]) { row.className = "inactive"; return; }
-    const wait = document.createElement("span");
-    wait.className = "track-wait";
-    waits[i] = wait;
-    row.append(wait);
     const level = levels[i];
     const action = (label: string, click: () => void) => {
       const b = document.createElement("button");
@@ -264,5 +287,10 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   mixer.hidden = false;
   document.addEventListener("keydown", onKey);
   button("leave").focus();
-  list.scrollTop = 0;
+  mixer.querySelector(".track-scroll")!.scrollTop = 0;
+  sweep.hidden = !duration;
+  if (lanes.length) {
+    resize.observe(list);
+    resize.observe(lanes[0]);
+  }
 }

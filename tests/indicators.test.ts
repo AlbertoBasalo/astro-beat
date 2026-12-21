@@ -4,7 +4,7 @@ import { Player } from "../src/player";
 
 const note = (start: number) => ({ start, duration: 1, midi: 60 });
 
-test("SC0050 la espera de la mesa sigue la pausa y los saltos en ambos sentidos", () => {
+test("La espera del selector de práctica sigue la pausa y los saltos en ambos sentidos", () => {
   const track = { name: "Voz", reason: "", notes: [{ ...note(2), duration: 2 }, note(9)] };
   const player = new Player([], 12);
   player.play(0);

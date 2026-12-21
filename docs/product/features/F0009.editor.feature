@@ -6,7 +6,7 @@ Característica: Editar las pistas de un tema
   Escenario: Reconocer la melodía
     Dado un tema local con pistas incompatibles
     Cuando abro el editor
-    Entonces veo todas las pistas, su próxima entrada, duración, número de notas y compatibilidad
+    Entonces veo todas las pistas y sus tramos de actividad en una escala común
     Y puedo escuchar por separado cada pista con notas válidas desde su entrada
 
   @SC0041
@@ -64,15 +64,18 @@ Característica: Editar las pistas de un tema
     Cuando escucho una pista en Solo
     Entonces solo se resalta esa pista mientras suenan sus notas
 
-  @SC0050 @S0025
+  @SC0050 @S0027
   Escenario: Anticipar cada entrada desde la mesa
     Dado que una pista tiene notas entre los segundos 2 y 4 y entre los segundos 9 y 10
     Cuando reproduzco la mezcla desde el principio
-    Entonces la espera baja hasta mostrar Ahora y solo el margen izquierdo se ilumina
+    Entonces veo dos tramos separados por un silencio sin contadores por pista
+    Y una barra vertical recorre todas las pistas a la vez
     Cuando pauso en el segundo 5
-    Entonces la espera queda fija en 4 segundos
-    Cuando salto al segundo 11
-    Entonces veo Fin
+    Entonces la barra queda fija entre los dos tramos
+    Cuando toco la línea de otra pista en el segundo 9
+    Entonces la barra se sitúa al inicio del segundo tramo sin reanudar la escucha
+    Cuando pulso Detener
+    Entonces la barra vuelve al inicio
 
   @SC0051 @S0025
   Escenario: Ajustar una pista sin abrir la práctica

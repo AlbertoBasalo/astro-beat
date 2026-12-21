@@ -2,6 +2,12 @@
 
 > Novedades para quienes practican con Astro-beat.
 
+## 0.1.0-beta.10 · 2026-12-21
+
+- **Pistas** ocupa toda la ventana. La nueva línea de tiempo alinea las entradas y los silencios de todas las pistas. Una barra vertical marca la posición. Toca el gráfico para saltar a un pasaje.
+- El margen izquierdo indica qué pistas suenan. El volumen ocupa menos espacio y muestra el porcentaje al ajustarlo.
+- Marca **En práctica**, pulsa **Guardar mezcla** y vuelve a **Mis temas** para empezar a tocar.
+
 ## 0.1.0-beta.9 · 2026-12-21
 
 - En **Pistas**, marca **En práctica** en la última columna para practicar cualquier pista con notas válidas, incluidos acordes, percusión y efectos. La guía ilumina las teclas simultáneas. Se conservan las selecciones anteriores.

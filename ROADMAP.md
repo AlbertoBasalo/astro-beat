@@ -37,7 +37,7 @@ El [editor](docs/programming/specs/archive/S0022.pistas-practica.spec.md) permit
 
 ### Repertorio portátil y mezclador · beta 9
 
-Puedes [editar el repertorio de Windows](README.md#personalizar-el-repertorio-en-windows) sin recompilar. La aplicación conserva el catálogo incluido como respaldo. El mezclador señala las pistas que suenan y permite [practicar cualquier pista con notas válidas](docs/programming/specs/archive/S0024.mezclador.spec.md).
+Puedes [editar el repertorio de Windows](repertorio.json) sin recompilar. La aplicación conserva el catálogo incluido como respaldo. El mezclador señala las pistas que suenan y permite [practicar cualquier pista con notas válidas](docs/programming/specs/archive/S0024.mezclador.spec.md).
 
 ## Próximamente
 
@@ -49,11 +49,11 @@ Preparar y verificar el ZIP de Windows en el equipo local. Subir el paquete y su
 
 La edición personal ya permite buscar versiones en GitHub, verificar la descarga con SHA-256 y actualizar Astro-beat conservando los temas y las preferencias. Queda configurar la firma de publicación.
 
+### Línea de tiempo · beta 10
+
+El [mezclador](docs/programming/specs/archive/S0027.linea-tiempo.spec.md) muestra la actividad de todas las pistas con una barra de posición común. Puedes tocar el gráfico para cambiar la posición de escucha.
+
 ## A futuro
-
-### Ver la actividad de las pistas
-
-Valorar una línea de tiempo por pista con entradas y silencios alineados con la duración del tema. Probarla junto al control de volumen y comprobar su uso táctil.
 
 ### Simplificar la instalación en Windows
 
