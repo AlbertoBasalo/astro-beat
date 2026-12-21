@@ -22,7 +22,7 @@ Sigue la melodía hasta el final en su teclado físico sin ayuda externa.
 ### Incluido en el MVP
 
 - **Biblioteca** — Mis temas permite importar archivos `.mid` y filtrar la biblioteca y las descargas disponibles por título o artista. En Windows se puede personalizar el repertorio con un archivo junto al ejecutable. Los arreglos sin pistas compatibles se pueden guardar para más adelante. Muestra primero los temas por último uso y después los nuevos por título.
-- **Editor de pistas** — El usuario puede escuchar cada pista, elegir qué pistas compatibles aparecen en el selector, ajustar la mezcla y exportar una copia MIDI sin las pistas excluidas.
+- **Editor de pistas** — El usuario puede escuchar cada pista, identificar las pistas que suenan, incluir cualquier pista con notas válidas en el selector, ajustar la mezcla y exportar una copia MIDI sin las pistas excluidas.
 - **Práctica** — Cada tema se abre en pausa con la última pista elegida si sigue siendo compatible. En otro caso se propone la más fácil para una mano.
 - **Controles** — El usuario puede reproducir, pausar, reiniciar y saltar cinco segundos en ambos sentidos. Puede practicar al 70 %, 90 % o 100 % del tempo original.
 - **Sonido** — El usuario puede escuchar la pista elegida, las demás o todas. Puede usar los instrumentos MIDI o el piano y silenciar el audio.
@@ -30,7 +30,7 @@ Sigue la melodía hasta el final en su teclado físico sin ayuda externa.
 
 ### Fuera del alcance del MVP
 
-El MVP excluye la conexión al teclado MIDI, la práctica de acordes y los ejercicios de mano izquierda.
+El MVP excluye la conexión al teclado MIDI, los ejercicios específicos de mano izquierda.
 También excluye las partituras, la puntuación, las cuentas y el catálogo en línea.
 El [Roadmap](../../ROADMAP.md) recoge las prioridades posteriores.
 

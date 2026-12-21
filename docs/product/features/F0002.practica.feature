@@ -64,7 +64,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Dado que reproduzco solo la elegida al 90 %
     Cuando elijo otra pista compatible desde la barra lateral
     Entonces escucho y veo la nueva pista desde la posición actual al 90 %
-    Y el selector oculta las pistas incompatibles
+    Y el selector oculta las pistas no incluidas en la práctica
     Cuando pauso, activo «Todas las demás» y cambio de pista
     Entonces la guía cambia y la posición permanece en pausa
     Cuando continúo

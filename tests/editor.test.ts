@@ -1,7 +1,8 @@
 import { expect, test } from "bun:test";
 import { firstPlayable, parseHistory, playableOrder } from "../src/library";
-import { exportMidi, readMidi } from "../src/midi";
-import { audible, createMix, previewNotes } from "../src/mix";
+import { exportMidi, Practice, readMidi } from "../src/midi";
+import { audible, createMix, inPreview, previewNotes } from "../src/mix";
+import { Player } from "../src/player";
 
 function midi(...parts: number[][]) {
   return new Uint8Array([
@@ -12,6 +13,43 @@ function midi(...parts: number[][]) {
 
 const solo = [0,144,60,90, 100,60,0, 0,64,90, 100,64,0];
 const chord = [20,145,60,80, 0,64,60, 100,60,0, 100,64,0];
+
+test("SC0048 S0024R1 la elección manual habilita acordes y percusión sin alterar mezclas antiguas", () => {
+  const practice = new Practice();
+  const tracks = practice.tracks = readMidi(midi([], chord, [0,153,36,90, 100,36,0]));
+  const legacy = tracks.map(() => ({volume: 100, muted: false, practice: true}));
+  expect(playableOrder(tracks, legacy)).toEqual([]);
+  const [song] = parseHistory([{ archivo: "midi/test.mid", pista: 3,
+    mezcla: legacy.map(level => ({...level, manual: true})) }]);
+  expect(playableOrder(tracks, song.mezcla)).toEqual([1, 2]);
+  expect(firstPlayable(tracks, song.pista, song.mezcla)).toBe(2);
+  practice.select(1);
+  expect(practice.melody.map(n => n.midi)).toEqual([60, 64]);
+  practice.select(2);
+  expect(practice.melody[0].channel).toBe(9);
+  practice.select(0);
+  expect(practice.selected).toBe(2);
+});
+
+test("SC0049 S0024R2 sigue notas contenidas, pausas, saltos y silencios", () => {
+  const notes = [{midi:60,start:1,duration:5}, {midi:64,start:1,duration:1}, {midi:67,start:8,duration:1}];
+  const player = new Player(notes);
+  player.play(0);
+  for (const [time, active] of [[0,false], [1,true], [3,true], [6,false], [8,true], [2,true]] as const) {
+    player.seek(time - player.position, 0);
+    expect(player.sounding(notes)).toBe(active);
+  }
+  player.pause(0);
+  expect(player.sounding(notes)).toBe(false);
+  const levels = [{volume:100, muted:true}, {volume:0, muted:false}, {volume:80, muted:false}];
+  const excluded = new Set([2]);
+  const rows = (solo: number) => levels.map((level, i) => inPreview(level, i, excluded, solo));
+  expect(rows(-1)).toEqual([false,false,false]);
+  expect(rows(0)).toEqual([true,false,false]);
+  expect(rows(1)).toEqual([false,false,false]);
+  excluded.clear();
+  expect(rows(-1)).toEqual([false,false,true]);
+});
 
 test("SC0040 se pueden escuchar los acordes sin elegirlos para practicar", () => {
   const tracks = readMidi(midi([], chord, solo));

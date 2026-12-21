@@ -1,8 +1,8 @@
 import { isTauri } from "@tauri-apps/api/core";
 import { files } from "./files";
-import { describe, firstPlayable, importMidi, playableOrder, type Library, type Recent } from "./library";
+import { describe, firstPlayable, includedInPractice, importMidi, playableOrder, type Library, type Recent } from "./library";
 import { exportMidi, type Track } from "./midi";
-import { audible, previewNotes } from "./mix";
+import { audible, inPreview, previewNotes } from "./mix";
 import { Playback } from "./playback";
 import { Player } from "./player";
 import { entryFor } from "./search";
@@ -21,7 +21,10 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   const message = dialog.querySelector<HTMLElement>('[role="status"]')!;
   const seek = dialog.querySelector<HTMLInputElement>(".transport input")!;
   const time = dialog.querySelector("output")!;
-  const levels = tracks.map((_, i) => ({ volume: 100, muted: false, practice: true, ...song.mezcla?.[i] }));
+  const levels = tracks.map((track, i) => ({
+    volume: 100, muted: false, ...song.mezcla?.[i],
+    practice: includedInPractice(track, song.mezcla?.[i])
+  }));
   const excluded = new Set<number>();
   const valid = tracks.map(audible);
   const duration = tracks.reduce((end, t) => Math.max(end, endOf(t)), 0);
@@ -33,6 +36,13 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   seek.max = String(duration);
   button("listen").disabled = !valid.some(Boolean);
   function paint() {
+    tracks.forEach((track, i) => {
+      const active = valid[i] && inPreview(levels[i], i, excluded, solo) && player.sounding(track.notes);
+      const row = list.children[i];
+      if (row.classList.contains("sounding") === active) return;
+      row.classList.toggle("sounding", active);
+      row.setAttribute("aria-label", row.querySelector("strong")!.textContent + (active ? " · Sonando" : ""));
+    });
     seek.value = String(player.position);
     time.textContent = clock(player.position) + " / " + clock(duration);
   }
@@ -55,6 +65,7 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     player.update(performance.now());
     audio.stop();
     audio.sync(player, previewNotes(tracks, levels, excluded, solo));
+    paint();
   }
   async function listen(index: number) {
     stop();
@@ -155,7 +166,7 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     row.querySelector("strong")!.textContent = name;
     const first = track.notes[0]?.start ?? 0;
     row.querySelector("small")!.textContent = [
-      track.notes.length && track.notes.length + " notas · entra " + clock(first) + " · dura " + clock(endOf(track) - first),
+      track.notes.length && track.notes.length + (track.notes.length === 1 ? " nota" : " notas") + " · entra " + clock(first) + " · dura " + clock(endOf(track) - first),
       track.reason
     ].filter(Boolean).join(" · ");
     list.append(row);
@@ -204,25 +215,24 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     });
     omit.className = "omit";
     omit.setAttribute("aria-pressed", "false");
-    if (!track.reason) {
-      const label = document.createElement("label");
-      label.className = "practice-option";
-      const choice = document.createElement("input");
-      choice.type = "checkbox";
-      choice.checked = level.practice;
-      choice.setAttribute("aria-label", "Incluir en práctica la pista " + name);
-      label.append(choice, "En práctica");
-      row.append(label);
-      const start = action("Practicar", () => void commit(i));
-      start.className = "practice";
+    const label = document.createElement("label");
+    label.className = "practice-option";
+    const choice = document.createElement("input");
+    choice.type = "checkbox";
+    choice.checked = level.practice;
+    choice.setAttribute("aria-label", "Incluir en práctica la pista " + name);
+    label.append(choice, "En práctica");
+    const start = action("Practicar", () => void commit(i));
+    start.className = "practice";
+    row.append(label);
+    start.disabled = !choice.checked;
+    choice.onchange = () => {
+      level.practice = choice.checked;
+      if (track.reason) level.manual = choice.checked;
       start.disabled = !choice.checked;
-      choice.onchange = () => {
-        level.practice = choice.checked;
-        start.disabled = !choice.checked;
-        dirty = true;
-        message.textContent = count() + " para practicar · Cambios sin guardar";
-      };
-    }
+      dirty = true;
+      message.textContent = count() + " para practicar · Cambios sin guardar";
+    };
   });
   paint();
   dialog.showModal();

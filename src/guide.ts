@@ -18,16 +18,17 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
     const pixels = line / 3;
     ctx.fillStyle = "#233858";
     for (let i = 1; i < whites; i++) ctx.fillRect(i * unit, 0, 1, line);
-    let active = -1;
+    const active = new Set<number>();
     for (let i = player.first(); i < player.notes.length; i++) {
       const note = player.notes[i];
       const delta = note.start - player.position;
       if (delta > 3) break;
+      if (delta + note.duration <= 0) continue;
       const key = keys.get(note.midi)!;
       const width = unit * (key.black ? .46 : .78);
       const bottom = line - Math.max(0, delta) * pixels;
       const top = line - (delta + note.duration) * pixels;
-      if (delta <= 0) active = note.midi;
+      if (delta <= 0) active.add(note.midi);
       ctx.fillStyle = key.black ? "#37d6b1" : "#4ade80";
       ctx.beginPath();
       const height = Math.max(3, bottom - top);
@@ -39,7 +40,7 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
         if (key.black !== black) continue;
         const x = key.center * unit;
         const width = unit * (black ? .58 : 1);
-        ctx.fillStyle = midi === active ? "#4ade80" : black ? "#101927" : "#eaf4ff";
+        ctx.fillStyle = active.has(midi) ? "#4ade80" : black ? "#101927" : "#eaf4ff";
         ctx.beginPath();
         ctx.roundRect(x - width / 2 + .75, line, Math.max(1,width - 1.5), depth * (black ? .62 : 1), 3);
         ctx.fill();

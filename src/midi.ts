@@ -1,6 +1,10 @@
 export type Note = { midi: number; start: number; duration: number; channel?: number; velocity?: number; gain?: number; program?: number };
 export type Track = { name: string; notes: Note[]; reason: string; guide?: Note[]; difficulty?: number };
 
+export function manualTrack(reason: string) {
+  return reason === "Notas solapadas" || reason === "Percusión o efectos";
+}
+
 export function validate(notes: Note[]) {
   if (!notes.length) return "Sin notas";
   if (notes.some(n => !Number.isInteger(n.midi) || n.midi < 0 || n.midi > 127 ||
@@ -209,7 +213,8 @@ export class Practice {
     this.selected = null;
   }
   select(index: number) {
-    if (this.tracks[index]?.reason === "") this.selected = index;
+    const track = this.tracks[index];
+    if (track && (!track.reason || manualTrack(track.reason))) this.selected = index;
   }
 }
 

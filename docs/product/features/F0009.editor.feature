@@ -45,3 +45,21 @@ Característica: Editar las pistas de un tema
     Dado que he desmarcado todas las pistas de práctica y guardado
     Cuando abro el tema
     Entonces se abre el editor para volver a elegir pistas
+
+  @SC0048 @S0024
+  Escenario: Practicar cualquier pista con notas válidas
+    Dado un tema con acordes, percusión y una pista vacía
+    Cuando abro Pistas
+    Entonces puedo marcar En práctica en la última columna de las dos primeras pistas
+    Y la pista vacía sigue inactiva
+    Cuando marco ambas y pulso Practicar en la pista de acordes
+    Entonces la guía muestra todas las teclas simultáneas y puedo cambiar a percusión
+    Y al volver a abrir el tema se conservan las dos opciones
+
+  @SC0049 @S0024
+  Escenario: Distinguir las pistas que suenan
+    Cuando reproduzco la mezcla
+    Entonces se resaltan las filas con notas activas que no están silenciadas, excluidas ni a volumen cero
+    Y el resaltado sigue los saltos y desaparece en los silencios y al pausar
+    Cuando escucho una pista en Solo
+    Entonces solo se resalta esa pista mientras suenan sus notas

@@ -1,5 +1,17 @@
 import type { Note } from "./midi";
 
+// Las notas están ordenadas por inicio, pero un acorde puede terminar en cualquier orden.
+const ends = new WeakMap<Note[], Float64Array>();
+function latestEnds(notes: Note[]) {
+  let index = ends.get(notes);
+  if (!index) {
+    let end = 0;
+    index = Float64Array.from(notes, n => end = Math.max(end, n.start + n.duration));
+    ends.set(notes, index);
+  }
+  return index;
+}
+
 export class Player {
   position = 0;
   rate = 1;
@@ -8,8 +20,7 @@ export class Player {
   readonly duration: number;
 
   constructor(public notes: Note[], duration?: number) {
-    const last = notes.at(-1)!;
-    this.duration = duration ?? last.start + last.duration;
+    this.duration = duration ?? latestEnds(notes).at(-1) ?? 0;
   }
 
   play(now: number) {
@@ -46,13 +57,17 @@ export class Player {
     this.position = 0;
   }
 
-  // Las notas no se solapan. Buscar la primera que todavía no ha terminado.
+  sounding(notes: Note[]) {
+    return this.running && (notes[this.first(notes)]?.start ?? Infinity) <= this.position;
+  }
+
+  // Primera nota que todavía no ha terminado.
   first(notes = this.notes) {
+    const index = latestEnds(notes);
     let lo = 0, hi = notes.length;
     while (lo < hi) {
       const mid = (lo + hi) >>> 1;
-      const n = notes[mid];
-      if (n.start + n.duration <= this.position) lo = mid + 1;
+      if (index[mid] <= this.position) lo = mid + 1;
       else hi = mid;
     }
     return lo;

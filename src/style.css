@@ -187,11 +187,21 @@ main [role=alert]:empty { display: none; }
 #strips { overflow-y: auto; }
 #strips > div {
   padding: 10px 14px; display: grid; align-items: center; gap: 8px;
-  grid-template-columns: minmax(162px, 2fr) 78px 92px minmax(76px, 1fr) 46px 78px 114px 100px;
+  grid-template-columns: minmax(162px, 2fr) 78px 92px minmax(76px, 1fr) 46px 78px 100px 114px;
   border-bottom: 1px solid #253754; overflow-wrap: anywhere;
 }
 #strips > .inactive > div { grid-column: 1 / -1; color: #bfd2eb; }
-#strips > .playing { background: #113b3a; box-shadow: inset 4px 0 #4ade80; }
+#editor #strips .playing > button:first-of-type { background: #76e4ae; color: #071724; }
+#strips > div.sounding {
+  background: #103634;
+  box-shadow: inset 4px 0 #4ade80;
+}
+#strips .sounding strong { color: #98f5ca; }
+#strips > div > div { position: relative; }
+#strips .sounding > div::before {
+  content: ""; position: absolute; width: 6px; height: 6px; border-radius: 50%;
+  left: -9px; top: .55em; background: #98f5ca;
+}
 #strips > div:has([aria-pressed=true]) strong { color: #ffbe98; }
 #strips .excluded { background: #070e18; }
 #strips .excluded > :not(.omit):not(:focus-within) { opacity: .48; }
@@ -204,7 +214,7 @@ main [role=alert]:empty { display: none; }
 @media (max-width: 900px) {
   #strips > div { grid-template-columns: auto auto minmax(60px,1fr) 45px; }
   #strips > div > div { grid-column: 1 / -1; }
-  #strips .practice { grid-column: 3 / -1; }
+  #strips .practice-option { grid-column: 3 / -1; }
   #editor header, #editor footer, .transport { flex-wrap: wrap; padding: 6px; gap: 6px; }
   #editor h2 { font-size: 16px; }
   #editor footer small { font-size: 12px; }

@@ -1,3 +1,4 @@
+import { manualTrack } from "./midi";
 import type { Files } from "./files";
 import { parseLevels, type Level, type Mode } from "./mix";
 import { decode, type Song } from "./recents";
@@ -76,10 +77,15 @@ export function windowTitle(path?: string) {
 
 type Candidate = { reason: string; difficulty?: number; notes?: unknown[] };
 
+// La beta 8 guardaba practice=true también en las filas sin casilla.
+export function includedInPractice(track: Candidate, level?: Level) {
+  return level?.practice !== false && (!track.reason || (manualTrack(track.reason) && level?.manual === true));
+}
+
 export function playableOrder(tracks: Candidate[], levels?: Level[]) {
   const fragment = (i: number) => Number((tracks[i].notes?.length ?? 4) < 4);
-  return tracks.map((_, i) => i).filter(i => !tracks[i].reason && levels?.[i]?.practice !== false)
-    .sort((a, b) => fragment(a) - fragment(b) || (tracks[a].difficulty ?? 0) - (tracks[b].difficulty ?? 0));
+  return tracks.map((_, i) => i).filter(i => includedInPractice(tracks[i], levels?.[i]))
+    .sort((a, b) => Number(!!tracks[a].reason) - Number(!!tracks[b].reason) || fragment(a) - fragment(b) || (tracks[a].difficulty ?? 0) - (tracks[b].difficulty ?? 0));
 }
 
 export function firstPlayable(tracks: Candidate[], saved?: number, levels?: Level[]) {

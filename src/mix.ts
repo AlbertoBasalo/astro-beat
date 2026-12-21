@@ -1,21 +1,22 @@
-import { validate, type Track, type Note } from "./midi";
+import { manualTrack, validate, type Track, type Note } from "./midi";
 
 export const modes = ["Solo la elegida", "Todas las demás", "Todas las pistas", "Silenciado"] as const;
 export type Mode = typeof modes[number];
 
-export type Level = { volume: number; muted: boolean; practice?: boolean };
+export type Level = { volume: number; muted: boolean; practice?: boolean; manual?: boolean };
 
 export function parseLevels(raw: unknown): Level[] | undefined {
   if (!Array.isArray(raw)) return;
   return raw.map(item => ({
     volume: Number.isInteger(item?.volume) && item.volume >= 0 && item.volume <= 100 ? item.volume : 100,
     muted: item?.muted === true,
-    practice: item?.practice !== false
+    practice: item?.practice !== false,
+    ...(item?.manual === true ? { manual: true } : {})
   }));
 }
 
 export function audible(track: Track) {
-  return (!track.reason || track.reason === "Notas solapadas" || track.reason === "Percusión o efectos")
+  return (!track.reason || manualTrack(track.reason))
     && !validate(track.notes);
 }
 
@@ -25,9 +26,13 @@ export function adjusted(notes: Note[], level?: Level) {
   return level.volume === 100 ? notes : notes.map(n => ({ ...n, gain: level.volume / 100 }));
 }
 
+export function inPreview(level: Level, i: number, excluded: Set<number>, solo: number) {
+  return level.volume > 0 && (solo >= 0 ? solo === i : !excluded.has(i) && !level.muted);
+}
+
 export function previewNotes(tracks: Track[], levels: Level[], excluded: Set<number>, solo: number) {
   return tracks.flatMap((track, i) => {
-    if ((solo >= 0 ? solo !== i : excluded.has(i)) || !audible(track)) return [];
+    if (!inPreview(levels[i], i, excluded, solo) || !audible(track)) return [];
     return adjusted(track.notes, solo === i ? { ...levels[i], muted: false } : levels[i]);
   }).sort((a, b) => a.start - b.start);
 }

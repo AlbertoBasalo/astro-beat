@@ -13,7 +13,7 @@ BLOCK
 
 LAST
 ----
-- S0023 verificada en Windows. Mis temas lee el repertorio portátil y recupera el incluido ante errores.
+- S0024 verificada en Windows. El mezclador permite practicar cualquier pista con notas válidas y señala las pistas que suenan.
 
 QUESTION
 --------

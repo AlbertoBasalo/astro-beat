@@ -5,7 +5,7 @@ import { describe, firstPlayable, importMidi, Library, windowTitle, type Recent 
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { startSession } from "./session";
-import { Practice } from "./midi";
+import { manualTrack, Practice } from "./midi";
 import "./style.css";
 import { setupUpdates } from "./updates";
 import { downloadSong, entryFor, loadCatalog, reviewLabel, searchSongs, type Entry } from "./search";
@@ -154,7 +154,8 @@ async function openSong(source: File | Recent | Entry, edit = false, picked?: nu
       });
     };
     if (edit && "ultimoUso" in source) return editor(source);
-    if (!practice.tracks.some(track => !track.reason)) {
+    if (!practice.tracks.some(track => !track.reason) &&
+        (source instanceof File || !practice.tracks.some(track => manualTrack(track.reason)))) {
       if (source instanceof File) {
         try {
           await importMidi(files, name, new Uint8Array(data));
@@ -164,7 +165,9 @@ async function openSong(source: File | Recent | Entry, edit = false, picked?: nu
           return;
         }
       }
-      error.textContent = name + " está en tu biblioteca, pero no tiene pistas compatibles.";
+      error.textContent = name + (practice.tracks.some(track => manualTrack(track.reason))
+        ? " está en tu biblioteca. Abre Pistas para elegir qué practicar."
+        : " no contiene pistas con notas válidas.");
       return;
     }
     let active: Recent | undefined;
@@ -175,7 +178,11 @@ async function openSong(source: File | Recent | Entry, edit = false, picked?: nu
       warn();
     }
     const selected = firstPlayable(practice.tracks, picked === undefined ? active?.pista : picked + 1, active?.mezcla);
-    if (selected < 0 && active) return editor(active);
+    if (selected < 0) {
+      if (active) return editor(active);
+      warn();
+      return;
+    }
     practice.select(selected);
     function saveSelection() {
       if (!active || practice.selected === null) return;

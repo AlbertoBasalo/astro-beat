@@ -24,7 +24,7 @@ Una secuencia de eventos musicales dentro de un archivo MIDI. Una pista puede co
 
 Una pista con notas válidas que el usuario puede practicar de una en una.
 Las notas se solapan si una empieza antes de que termine la anterior.
-La guía puede acortar finales hasta 70 ms para separar notas consecutivas. La percusión y los efectos quedan como acompañamiento.
+La guía puede acortar finales hasta 70 ms para separar notas consecutivas. Las pistas con acordes, percusión o efectos no se recomiendan automáticamente. El usuario puede incluirlas en la práctica desde el editor.
 
 Por ejemplo, una pista con acordes puede sonar como acompañamiento, pero no sirve como pista de práctica.
 
@@ -44,7 +44,7 @@ El teclado en pantalla y las notas que caen hacia él. Cada nota indica qué tec
 
 ### Pista elegida
 
-La pista compatible que el usuario sigue en la guía visual.
+La pista que el usuario sigue en la guía visual.
 
 ### Acompañamiento
 

@@ -3,3 +3,5 @@
 15:19 INFO Se interpreta el visto bueno general del usuario como conformidad con la instalación y la licencia del arreglo de Pachelbel. Sin revisión independiente de la licencia. Pasaron los tipos y las 49 pruebas de Bun. S0003R3 sigue abierta por falta de lecturas.
 15:25 INFO Definidos S0023 y los escenarios SC0046 y SC0047 de F0007 para editar el repertorio portátil.
 15:28 INFO Pasaron los tipos, 51 pruebas de Bun, tres de Rust y las compilaciones web y de Windows. En una copia aislada se comprobó el tema personalizado y la recuperación con aviso ante JSON truncado. Sin descargas reales.
+15:35 INFO S0024 y escenarios SC0048 y SC0049 para seleccionar pistas con notas válidas y resaltar las que suenan.
+15:41 INFO Pasaron los tipos, 53 pruebas de Bun y las compilaciones web y de Windows. En Windows se verificó la selección de acordes y percusión, el guardado y la apertura de la guía. Dos filas activas al reproducir, una al silenciar y ninguna al pausar.

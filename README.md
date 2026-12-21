@@ -54,6 +54,8 @@ Desde la beta 7, **Mis temas** muestra la biblioteca y las descargas disponibles
 
 En **Mis temas**, pulsa **Pistas** junto a un archivo local. **Solo** reproduce la pista desde su primera nota. **Mezcla** permite escuchar el conjunto. Ajusta el volumen y usa **Silenciar** para quitar un sonido de la escucha. **Guardar mezcla** conserva esos ajustes para el tema. **Practicar** también guarda la mezcla y abre la guía con el acompañamiento.
 
+En la versión de desarrollo, marca **En práctica** al final de cualquier fila con notas válidas. Las pistas de acordes, percusión y efectos empiezan desmarcadas y se distinguen en azul en el selector. La guía ilumina todas las teclas simultáneas. Durante **Mezcla** y **Solo**, una barra verde y un punto señalan las pistas con notas activas.
+
 Desde la beta 8, desmarca **En práctica** para quitar una pista del selector y conservarla en el acompañamiento. Pulsa **Guardar mezcla** para recordar la selección. Si desmarcas todas, al abrir el tema volverás al editor.
 
 Marca **Excluir** en las pistas que quieras quitar de la copia y pulsa **Exportar MIDI**. Desde la beta 8, la fila se atenúa y deja de sonar en la previsualización hasta que pulses **Incluir** o cierres el editor. La copia aparece en la biblioteca con el volumen aplicado a cada nota. En el navegador también se descarga. El archivo original permanece intacto.

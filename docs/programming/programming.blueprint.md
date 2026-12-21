@@ -76,10 +76,10 @@ El [sintetizador](../../src/synth.ts) usa WebAudio TinySynth sin conexión. El c
 
 Comprueba que el inicio y la duración sean finitos. El inicio debe ser cero o positivo y la duración debe ser positiva.
 La altura MIDI debe ser un entero entre 0 y 127.
-El selector excluye pistas vacías, notas inválidas, percusión y efectos (canal 10 o programas 112 a 127 contando desde cero).
-La guía acorta hasta 70 ms el final de una nota si la siguiente empieza y termina después. Excluye ataques simultáneos, notas contenidas y reataques ambiguos. El audio conserva las duraciones originales.
+El selector excluye pistas vacías y datos inválidos. La [selección manual](specs/archive/S0024.mezclador.spec.md) permite añadir percusión, efectos y pistas con notas simultáneas. La marca manual distingue la elección expresa de los valores predeterminados de la beta 8.
+La guía acorta hasta 70 ms el final de una nota si la siguiente empieza y termina después. La recomendación automática excluye ataques simultáneos, notas contenidas y reataques ambiguos. La guía manual conserva las notas superpuestas y resalta todas las teclas activas. Un índice de finales máximos permite buscar la actividad por tiempo en la guía y el mezclador. El audio conserva las duraciones originales.
 Ordena por dificultad creciente según rapidez, saltos y extensión. Deja los fragmentos de menos de cuatro notas al final y conserva el número de pista original.
-El selector usa verde por debajo de 5, amarillo desde 5 y naranja desde 8. El aviso de entrada se calcula con la posición y la velocidad de práctica. Solo se activa en silencios de al menos tres segundos reales.
+El selector usa azul para las pistas manuales. Para las recomendadas usa verde por debajo de 5, amarillo desde 5 y naranja desde 8. El aviso de entrada se calcula con la posición y la velocidad de práctica. Solo se activa en silencios de al menos tres segundos reales.
 Consulta los casos de apertura en la [Feature de biblioteca](../product/features/F0001.abrir-midi.feature).
 
 ## Desarrollo local

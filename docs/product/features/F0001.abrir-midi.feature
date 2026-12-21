@@ -7,7 +7,7 @@ Característica: Elegir un tema desde la biblioteca
     Dado un MIDI de formato 0 con melodía y percusión en canales distintos
     Cuando abro el tema
     Entonces puedo elegir el canal de la melodía para practicar
-    Y la percusión solo suena como acompañamiento
+    Y la percusión queda como acompañamiento hasta que la añada a la práctica
 
   @SC0007
   Escenario: Descubrir temas

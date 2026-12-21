@@ -1,11 +1,11 @@
-import type { Track } from "./midi";
+import { manualTrack, type Track } from "./midi";
 import type { Player } from "./player";
 
 export function trackLabel(tracks: Track[], index: number) {
   const { name, notes, difficulty = 0 } = tracks[index];
-  const duplicate = tracks.some((t, i) => i !== index && !t.reason && t.name === name);
+  const duplicate = tracks.some((t, i) => i !== index && (!t.reason || manualTrack(t.reason)) && t.name === name);
   const title = !name ? "Pista " + (index + 1) : duplicate ? name + " · " + (index + 1) : name;
-  const [dot, level] = difficulty < 5 ? ["🟢", "Fácil"] :
+  const [dot, level] = tracks[index].reason ? ["🔵", tracks[index].reason] : difficulty < 5 ? ["🟢", "Fácil"] :
     difficulty < 8 ? ["🟡", "Media"] : ["🟠", "Difícil"];
   const count = notes.length + (notes.length === 1 ? " nota" : " notas");
   return { title, dot, level, count };
