@@ -2,7 +2,7 @@
 
 > Practica melodías MIDI en tu teclado físico siguiendo las notas que caen en pantalla. No necesitas conectar el teclado al ordenador.
 
-[![Versión](https://img.shields.io/github/v/tag/AlbertoBasalo/astro-beat?sort=semver&include_prereleases)](CHANGELOG.md) [![Licencia](https://img.shields.io/github/license/AlbertoBasalo/astro-beat)](LICENSE)
+[![Versión](https://img.shields.io/github/v/tag/AlbertoBasalo/astro-beat?color=2563EB&sort=semver&include_prereleases)](CHANGELOG.md) [![Licencia](https://img.shields.io/github/license/AlbertoBasalo/astro-beat?color=047E58)](LICENSE)
 
 **[Descargar Astro-beat para Windows x64 · Beta 11](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.11/Astro-beat-0.1.0-beta.11-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.11/Astro-beat-0.1.0-beta.11-windows-x64.zip)
 
@@ -42,4 +42,4 @@ Al arrancar aparece **Mis temas**. Abre Canon 3 para comprobar la guía visual.
 
 [Historial](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Repertorio MIDI](repertorio.json)
 
-[Alberto Basalo](https://albertobasalo.dev) · [Licencia MIT](LICENSE) para el código. [Audiowide](src/audiowide-LICENSE.txt) y los MIDI de terceros conservan sus propias licencias.
+[Alberto Basalo](https://albertobasalo.dev) · [Licencia MIT](LICENSE) para el código. [Audiowide e Inter](src/audiowide-LICENSE.txt) y los MIDI de terceros conservan sus propias licencias.

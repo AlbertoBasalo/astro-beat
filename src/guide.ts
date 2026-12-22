@@ -2,6 +2,11 @@ import { keyboard, type Player } from "./player";
 
 export function guide(canvas: HTMLCanvasElement, player: Player) {
   const ctx = canvas.getContext("2d")!;
+  const style = getComputedStyle(canvas);
+  const color = (name: string) => style.getPropertyValue("--ab-" + name).trim();
+  const grid = color("border"), noteColor = color("accent"), primary = color("primary");
+  const whiteKey = color("text"), blackKey = color("bg");
+  const darkNote = `color-mix(in srgb, ${noteColor} 70%, ${primary})`;
   const { keys, whites } = keyboard(player.notes);
   return (light = 0) => {
     const w = canvas.clientWidth, h = canvas.clientHeight;
@@ -16,7 +21,7 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
     const depth = Math.min(130, h * .29);
     const line = h - depth;
     const pixels = line / 3;
-    ctx.fillStyle = "#233858";
+    ctx.fillStyle = grid;
     for (let i = 1; i < whites; i++) ctx.fillRect(i * unit, 0, 1, line);
     const active = new Set<number>();
     for (let i = player.first(); i < player.notes.length; i++) {
@@ -29,7 +34,7 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
       const bottom = line - Math.max(0, delta) * pixels;
       const top = line - (delta + note.duration) * pixels;
       if (delta <= 0) active.add(note.midi);
-      ctx.fillStyle = key.black ? "#37d6b1" : "#4ade80";
+      ctx.fillStyle = key.black ? darkNote : noteColor;
       ctx.beginPath();
       const height = Math.max(3, bottom - top);
       ctx.roundRect(key.center * unit - width / 2, bottom - height, width, height, 4);
@@ -40,12 +45,12 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
         if (key.black !== black) continue;
         const x = key.center * unit;
         const width = unit * (black ? .58 : 1);
-        ctx.fillStyle = active.has(midi) ? "#4ade80" : black ? "#101927" : "#eaf4ff";
+        ctx.fillStyle = active.has(midi) ? noteColor : black ? blackKey : whiteKey;
         ctx.beginPath();
         ctx.roundRect(x - width / 2 + .75, line, Math.max(1,width - 1.5), depth * (black ? .62 : 1), 3);
         ctx.fill();
         if (midi % 12 === 0 && unit >= 18) {
-          ctx.fillStyle = "#203658";
+          ctx.fillStyle = grid;
           ctx.font = "bold " + Math.min(16, unit * .55) + "px system-ui";
           ctx.textAlign = "center";
           ctx.fillText("C" + (midi / 12 - 1), x, h - 9);
@@ -55,11 +60,11 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
     if (light) {
       const glow = ctx.createLinearGradient(0, line - 24, 0, line);
       glow.addColorStop(0, "transparent");
-      glow.addColorStop(1, "rgba(40,160,255," + light + ")");
+      glow.addColorStop(1, "rgba(96,165,250," + light + ")");
       ctx.fillStyle = glow;
       ctx.fillRect(0, line - 24, w, 24);
     }
-    ctx.fillStyle = light ? "#82e4ff" : "#60a5fa";
+    ctx.fillStyle = light ? whiteKey : primary;
     ctx.fillRect(0, line - 2, w, 2);
   };
 }

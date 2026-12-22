@@ -22,7 +22,7 @@ export function drawActivity(canvas: HTMLCanvasElement, notes: Note[], duration:
   const width = canvas.width = Math.round(canvas.clientWidth * ratio);
   const height = canvas.height = Math.round(canvas.clientHeight * ratio);
   const ctx = canvas.getContext("2d")!;
-  ctx.fillStyle = "#69d8c2";
+  ctx.fillStyle = getComputedStyle(canvas).getPropertyValue("--ab-accent").trim();
   activity(notes, duration, width).forEach((velocity, x) => {
     if (!velocity) return;
     const half = Math.round(height * (.08 + .36 * velocity / 127));
