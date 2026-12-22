@@ -45,8 +45,10 @@
           <button id="save-levels">Guardar mezcla</button>
         </header>
         <div class="transport">
-          <button id="listen">▶ Mezcla</button>
-          <button id="halt">Detener</button>
+          <div class="playback">
+            <button id="listen">Mezcla</button>
+            <button id="halt">Detener</button>
+          </div>
           <input type="range" min="0" step="0.1" value="0" aria-label="Posición de escucha" />
           <output></output>
         </div>
@@ -59,7 +61,7 @@
         <footer>
           <div>
             <div role="status"></div>
-            <small>«Excluir» quita la pista de la previsualización y de la copia. «En práctica» decide si aparece en el selector.</small>
+            <small>La papelera excluye la pista de la mezcla y de la copia sin borrar el original. El piano la incluye en el selector de práctica.</small>
           </div>
           <button id="export">Exportar MIDI</button>
         </footer>

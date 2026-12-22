@@ -2,9 +2,16 @@
 
 ## Ahora
 
-### Validar la beta 12 y preparar la versión estable de Windows x64
+### Validar la beta 13 y preparar la versión estable de Windows x64
 
-Comprueba por tacto el mezclador y la línea de tiempo. Sigue la [prueba en Surface](docs/process/PRUEBA.txt). La validación termina cuando constan las mediciones de [B6](docs/programming/programming.blueprint.md#requisitos) y se conservan los datos al actualizar. Verifica el instalador y el ZIP según el [Playbook](docs/process/process.playbook.md#release-portátil-en-windows).
+**[B6](docs/programming/programming.blueprint.md#requisitos) cumplido.** El 22 de diciembre de 2026, el usuario confirmó los resultados de [SC0018](docs/product/features/F0003.surface.feature) en la [prueba en Surface](docs/process/PRUEBA.txt) con la pantalla configurada a 60 Hz en ambas velocidades.
+
+| Velocidad | Última lectura | Racha máxima bajo 55 fps | Sonido y llegada de las notas |
+| --- | --- | --- | --- |
+| 70 % | 60 fps | 0,0 s | Sincronizados |
+| 100 % | 60 fps | 0,0 s | Sincronizados |
+
+El usuario confirmó que el mezclador de la beta 12 responde bien al tacto en Surface. Verifica el instalador y el ZIP según el [Playbook](docs/process/process.playbook.md#release-portátil-en-windows).
 
 Consulta las funciones disponibles en el [historial de cambios](CHANGELOG.md).
 

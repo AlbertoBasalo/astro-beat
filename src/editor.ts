@@ -1,3 +1,4 @@
+import { createElement, Headphones, Pause, Piano, Play, Square, Trash, Undo2, Volume1, Volume2, VolumeX, type IconNode } from "lucide";
 import { isTauri } from "@tauri-apps/api/core";
 import { files } from "./files";
 import { describe, firstPlayable, includedInPractice, importMidi, playableOrder, type Library, type Recent } from "./library";
@@ -11,6 +12,12 @@ import { entryFor } from "./search";
 const libraryScreen = document.querySelector("main")!;
 const mixer = document.querySelector<HTMLElement>("#editor")!;
 const button = (id: string) => mixer.querySelector<HTMLButtonElement>("#" + id)!;
+function iconButton(control: HTMLButtonElement, icon: IconNode, label: string, text = "") {
+  control.replaceChildren(createElement(icon, { "aria-hidden": "true" }), text);
+  control.title = label;
+  control.setAttribute("aria-label", label);
+}
+
 const audio = new Playback();
 const clock = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 const endOf = (track: Track) => track.notes.reduce((end, n) => Math.max(end, n.start + n.duration), 0);
@@ -36,6 +43,8 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   const count = () => playableOrder(tracks, levels).length;
   message.textContent = tracks.length + " pistas · " + count() + " para practicar";
   seek.max = String(duration);
+  iconButton(button("listen"), Play, "Reproducir mezcla");
+  iconButton(button("halt"), Square, "Detener");
   button("listen").disabled = !valid.some(Boolean);
   const sweep = mixer.querySelector<HTMLElement>(".sweep")!;
   const lanes: HTMLCanvasElement[] = [];
@@ -47,8 +56,9 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   const resize = new ResizeObserver(() => {
     const first = lanes[0];
     if (!first?.clientWidth) return;
-    laneWidth = first.clientWidth;
-    sweep.style.left = first.offsetLeft + "px";
+    const bounds = first.getBoundingClientRect();
+    laneWidth = bounds.width;
+    sweep.style.left = bounds.left - list.getBoundingClientRect().left + "px";
     lanes.forEach((lane, i) => drawActivity(lane, valid[i] ? tracks[i].notes : [], duration));
     moveSweep();
   });
@@ -80,7 +90,7 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
       current.querySelector("button")!.setAttribute("aria-pressed", "false");
     }
     solo = -1;
-    button("listen").textContent = "▶ Mezcla";
+    iconButton(button("listen"), Play, "Reproducir mezcla");
     paint();
   }
   function sync() {
@@ -102,7 +112,7 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
       player.position = tracks[solo].notes[0].start;
       list.children[solo].classList.add("playing");
       list.children[solo].querySelector("button")!.setAttribute("aria-pressed", "true");
-    } else button("listen").textContent = "Ⅱ Pausar";
+    } else iconButton(button("listen"), Pause, "Pausar");
     player.play(performance.now());
     sync();
     timer = window.setInterval(() => {
@@ -193,7 +203,8 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     row.setAttribute("role", "group");
     row.setAttribute("aria-label", name);
     row.innerHTML = '<div><strong></strong><small></small></div>';
-    row.querySelector("strong")!.textContent = name;
+    const heading = row.querySelector("strong")!;
+    heading.textContent = heading.title = name;
     row.querySelector("small")!.textContent = valid[i] ? "" : track.reason;
     const lane = document.createElement("canvas");
     lane.className = "lane";
@@ -208,16 +219,16 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     list.append(row);
     if (!valid[i]) { row.className = "inactive"; return; }
     const level = levels[i];
-    const action = (label: string, click: () => void) => {
+    const action = (icon: IconNode, label: string, click: () => void) => {
       const b = document.createElement("button");
-      b.textContent = label;
+      iconButton(b, icon, label);
       b.onclick = click;
       row.append(b);
       return b;
     };
-    const listenOnly = action("Solo", () => solo === i ? stop() : void listen(i));
+    const listenOnly = action(Headphones, "Solo", () => solo === i ? stop() : void listen(i));
     listenOnly.setAttribute("aria-pressed", "false");
-    const volume = action("", () => {
+    const volume = action(Volume2, "Volumen", () => {
       cycleVolume(level);
       showVolume();
       if (solo === i && !level.volume) stop();
@@ -228,24 +239,24 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     volume.className = "track-volume";
     function showVolume() {
       const percent = volumeOf(level);
-      volume.textContent = percent + "%";
-      volume.setAttribute("aria-label", "Volumen " + percent + "% de " + name);
+      const speaker = percent === 0 ? VolumeX : percent <= 50 ? Volume1 : Volume2;
+      iconButton(volume, speaker, "Volumen " + percent + "% de " + name, percent + "%");
       row.classList.toggle("silent", percent === 0);
       listenOnly.disabled = percent === 0;
     }
     showVolume();
-    const omit = action("Excluir", () => {
+    const omit = action(Trash, "Excluir", () => {
       if (!excluded.delete(i)) excluded.add(i);
       const removed = excluded.has(i);
       row.classList.toggle("excluded", removed);
-      omit.textContent = removed ? "Incluir" : "Excluir";
+      iconButton(omit, removed ? Undo2 : Trash, removed ? "Incluir" : "Excluir");
       omit.setAttribute("aria-pressed", String(removed));
       if (removed && solo === i) stop();
       else if (solo < 0) sync();
     });
     omit.className = "omit";
     omit.setAttribute("aria-pressed", "false");
-    const practice = action("En práctica", () => {
+    const practice = action(Piano, "En práctica", () => {
       level.practice = !level.practice;
       if (track.reason) level.manual = level.practice;
       practice.setAttribute("aria-pressed", String(level.practice));

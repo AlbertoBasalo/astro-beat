@@ -4,6 +4,10 @@
 
 ## Sin publicar
 
+## 0.1.0-beta.13 · 2026-12-22
+
+- El mezclador alinea el deslizador con las pistas. Los botones de auriculares, volumen, papelera y piano dejan más espacio para ver la música.
+
 ## 0.1.0-beta.12 · 2026-12-22
 
 ### Diseño

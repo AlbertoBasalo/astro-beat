@@ -29,6 +29,7 @@ Característica: Editar las pistas de un tema
     Dado que estoy preparando una copia MIDI
     Cuando excluyo una pista
     Entonces su fila se atenúa y deja de sonar en la previsualización de la mezcla
+    Y la papelera cambia a un icono de deshacer con el nombre Incluir
     Cuando vuelvo a incluirla
     Entonces recupera su aspecto y vuelve a sonar al volumen anterior
 
@@ -71,6 +72,7 @@ Característica: Editar las pistas de un tema
     Cuando reproduzco la mezcla desde el principio
     Entonces veo dos tramos separados por un silencio sin contadores por pista
     Y una barra vertical recorre todas las pistas a la vez
+    Y el indicador superior coincide horizontalmente con la barra vertical de las pistas
     Cuando pauso en el segundo 5
     Entonces la barra queda fija entre los dos tramos
     Cuando toco la línea de otra pista en el segundo 9
@@ -92,6 +94,8 @@ Característica: Editar las pistas de un tema
     Cuando vuelvo a pulsarlo cuatro veces
     Entonces pasa por 25 %, 50 %, 75 % y 100 %
     Y la fila solo tiene los botones Solo, volumen, Excluir y En práctica
+    Y los identifico por los iconos de auriculares, altavoz, papelera y piano
+    Y el altavoz muestra el porcentaje y refleja el silencio
 
   @SC0052
   Escenario: Usar el mezclador como pantalla de la aplicación
