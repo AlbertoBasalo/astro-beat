@@ -2,7 +2,7 @@
 
 ## Ahora
 
-### Validar la beta 11 y preparar la versión estable de Windows x64
+### Validar la beta 12 y preparar la versión estable de Windows x64
 
 Comprueba por tacto el mezclador y la línea de tiempo. Sigue la [prueba en Surface](docs/process/PRUEBA.txt). La validación termina cuando constan las mediciones de [B6](docs/programming/programming.blueprint.md#requisitos) y se conservan los datos al actualizar. Verifica el instalador y el ZIP según el [Playbook](docs/process/process.playbook.md#release-portátil-en-windows).
 

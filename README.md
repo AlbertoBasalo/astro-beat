@@ -4,7 +4,7 @@
 
 [![Versión](https://img.shields.io/github/v/tag/AlbertoBasalo/astro-beat?color=2563EB&sort=semver&include_prereleases)](CHANGELOG.md) [![Licencia](https://img.shields.io/github/license/AlbertoBasalo/astro-beat?color=047E58)](LICENSE)
 
-**[Descargar Astro-beat para Windows x64 · Beta 11](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.11/Astro-beat-0.1.0-beta.11-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.11/Astro-beat-0.1.0-beta.11-windows-x64.zip)
+**[Descargar Astro-beat para Windows x64 · Beta 12](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.12/Astro-beat-0.1.0-beta.12-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.12/Astro-beat-0.1.0-beta.12-windows-x64.zip)
 
 El instalador aún no está firmado y Windows puede mostrar un aviso de editor desconocido. Si ya tienes Astro-beat, abre **Mis temas → Buscar actualizaciones**.
 
