@@ -1,5 +1,6 @@
 # language: es
-@F0008 @S0018
+# Alcance: [Brief](../product.brief.md#alcance)
+@F0008
 Característica: Instalar Astro-beat en Windows
 
   @SC0037

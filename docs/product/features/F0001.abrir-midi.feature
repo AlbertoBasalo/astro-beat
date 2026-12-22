@@ -1,8 +1,9 @@
 # language: es
-@F0001 @S0011
+# Alcance: [Brief](../product.brief.md#alcance)
+@F0001
 Característica: Elegir un tema desde la biblioteca
 
-  @SC0036 @S0017
+  @SC0036
   Escenario: Practicar una melodía mezclada con percusión en una sola pista
     Dado un MIDI de formato 0 con melodía y percusión en canales distintos
     Cuando abro el tema
@@ -38,7 +39,7 @@ Característica: Elegir un tema desde la biblioteca
       | un MIDI con acordes en cada pista    |
       | un archivo ilegible                  |
 
-  @SC0021 @S0012
+  @SC0021
   Escenario: Recomendar una pista para una mano
     Dado un tema nuevo con bombo, aplausos, un bajo rápido y una melodía lenta con pasos cortos y solapamientos de 20 ms
     Cuando abro el tema
@@ -50,7 +51,7 @@ Característica: Elegir un tema desde la biblioteca
     Cuando cancelo Abrir MIDI
     Entonces se conserva la biblioteca sin cambios
 
-  @SC0005 @S0010
+  @SC0005
   Escenario: Retomar una práctica
     Dado que elegí la pista 3 al 70 % y después practiqué otro tema al 90 %
     Cuando reinicio la aplicación y pulso el primer tema
@@ -59,13 +60,13 @@ Característica: Elegir un tema desde la biblioteca
     Cuando la pista guardada deja de ser compatible y vuelvo a abrir el tema
     Entonces se selecciona la pista recomendada
 
-  @SC0008 @S0010
+  @SC0008
   Escenario: Trasladar la biblioteca
     Dado que he practicado un tema al 70 % con piano
     Cuando cierro la aplicación y copio la carpeta completa a otra ubicación
     Entonces al abrir allí el mismo tema recupero la pista, el 70 % y el piano
 
-  @SC0009 @S0010
+  @SC0009
   Escenario: Practicar sin permiso de escritura
     Cuando abro un MIDI compatible en una carpeta portátil de solo lectura
     Entonces puedo practicar y veo que los cambios no se han guardado

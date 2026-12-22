@@ -1,6 +1,8 @@
 # Astro-beat
 
-Practica melodías MIDI en tu teclado físico siguiendo las notas que caen en pantalla. No necesitas conectar el teclado al ordenador.
+> Practica melodías MIDI en tu teclado físico siguiendo las notas que caen en pantalla. No necesitas conectar el teclado al ordenador.
+
+[![Versión](https://img.shields.io/github/v/tag/AlbertoBasalo/astro-beat?sort=semver&include_prereleases)](CHANGELOG.md) [![Licencia](https://img.shields.io/github/license/AlbertoBasalo/astro-beat)](LICENSE)
 
 **[Descargar Astro-beat para Windows x64 · Beta 11](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.11/Astro-beat-0.1.0-beta.11-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.11/Astro-beat-0.1.0-beta.11-windows-x64.zip)
 
@@ -26,6 +28,17 @@ Abre [localhost:1420](http://127.0.0.1:1420/). Si Vite ya está en marcha, abre 
 - **Escritorio** · Instala los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) y ejecuta `bun start`.
 - **Tipos y pruebas** · `bun run verify`.
 - **Instalador y ZIP** · `bun run release` en Windows x64. Consulta el [proceso de publicación](docs/process/process.playbook.md#release-portátil-en-windows).
+
+Al arrancar aparece **Mis temas**. Abre Canon 3 para comprobar la guía visual.
+
+## Documentación del proyecto
+
+- [Brief](docs/product/product.brief.md) para el alcance y los escenarios.
+- [Blueprint](docs/programming/programming.blueprint.md) para la arquitectura y las restricciones.
+- [Playbook](docs/process/process.playbook.md) para cambios y publicaciones.
+- [AGENTS.md](AGENTS.md) para trabajar con agentes.
+- [Notas de sesión](docs/process/session.notes.txt) para el trabajo abierto.
+- [Documentación anterior a Light](docs/history/README.md) para consultar el histórico.
 
 [Historial](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Repertorio MIDI](repertorio.json)
 

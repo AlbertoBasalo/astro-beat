@@ -4,6 +4,12 @@
 
 ## Contexto
 
+### Usuarios
+
+Principiantes que practican con un teclado físico y una pantalla en el atril.
+
+### Problema
+
 Quien empieza a tocar el piano necesita identificar la tecla y saber cuándo pulsarla.
 Una Surface con Windows en posición horizontal sirve de atril.
 La pantalla muestra las notas que caen hacia un teclado virtual.
@@ -30,7 +36,7 @@ Sigue la melodía hasta el final en su teclado físico sin ayuda externa.
 
 ### Fuera del alcance del MVP
 
-El MVP excluye la conexión al teclado MIDI, los ejercicios específicos de mano izquierda.
+El MVP excluye la conexión al teclado MIDI y los ejercicios específicos de mano izquierda.
 También excluye las partituras, la puntuación, las cuentas y el catálogo en línea.
 El [Roadmap](../../ROADMAP.md) recoge las prioridades posteriores.
 
@@ -41,11 +47,11 @@ Usa el [glosario](glossary.md) para nombrar los elementos de la biblioteca y de 
 ## Interfaz de usuario
 
 El usuario debe poder elegir la pista y controlar la reproducción por tacto.
-Aplica el [sistema de diseño](DESIGN.md) a las dos pantallas.
+Aplica el [sistema de diseño](DESIGN.md) a Mis temas, al mezclador y a la práctica.
 
 ## Comportamiento
 
-Los escenarios definen lo que el usuario puede hacer y observar.
+Los escenarios de las [Features](features/) definen lo que el usuario puede hacer y observar.
 
 - [Biblioteca](features/F0001.abrir-midi.feature) para descubrir, abrir y retomar temas.
 - [Práctica](features/F0002.practica.feature) para seguir la guía y controlar el sonido.

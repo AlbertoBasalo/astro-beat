@@ -1,14 +1,15 @@
 # language: es
-@F0007 @S0020
+# Alcance: [Brief](../product.brief.md#alcance)
+@F0007
 Característica: Buscar un tema por título o artista
 
-  @SC0046 @S0023
+  @SC0046
   Escenario: Personalizar las descargas disponibles
     Dado que guardé junto al ejecutable un repertorio.json válido con un único tema nuevo
     Cuando reinicio Astro-beat sin temas locales
     Entonces solo veo el tema nuevo y puedo buscarlo por artista
 
-  @SC0047 @S0023
+  @SC0047
   Escenario: Recuperar el repertorio incluido
     Dado que repertorio.json contiene una entrada inválida
     Cuando inicio Astro-beat

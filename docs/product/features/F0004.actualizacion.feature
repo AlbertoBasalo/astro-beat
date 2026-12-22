@@ -1,5 +1,6 @@
 # language: es
-@F0004 @S0014
+# Alcance: [Brief](../product.brief.md#alcance)
+@F0004
 Característica: Actualizar la aplicación portátil desde Mis temas
 
   @SC0024

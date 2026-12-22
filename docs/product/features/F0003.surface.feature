@@ -1,5 +1,6 @@
 # language: es
-@F0003 @S0003
+# Alcance: [Brief](../product.brief.md#alcance)
+@F0003
 Característica: Practicar en Surface
   @SC0017
   Escenario: Tocar desde el atril

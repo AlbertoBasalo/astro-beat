@@ -1,0 +1,32 @@
+# Astro-beat
+
+Practica melodías MIDI en tu teclado físico siguiendo las notas que caen en pantalla. No necesitas conectar el teclado al ordenador.
+
+**[Descargar Astro-beat para Windows x64 · Beta 11](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.11/Astro-beat-0.1.0-beta.11-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0-beta.11/Astro-beat-0.1.0-beta.11-windows-x64.zip)
+
+El instalador aún no está firmado y Windows puede mostrar un aviso de editor desconocido. Si ya tienes Astro-beat, abre **Mis temas → Buscar actualizaciones**.
+
+## Cómo practicar
+
+1. Instala Astro-beat y abre el canon de Pachelbel en **Mis temas** o importa un archivo con **Abrir MIDI**.
+2. Elige una pista, empieza al **70 %** y pulsa **Reproducir**.
+3. Para preparar el acompañamiento, vuelve a **Mis temas → Pistas**. Toca la línea de tiempo para escuchar un pasaje, pulsa el porcentaje para cambiar el volumen (0 % silencia la pista) y activa **En práctica** en las pistas que quieras tocar. Pulsa **Guardar mezcla**.
+
+## Desarrollo
+
+Instala [Bun](https://bun.com/docs/installation) y ejecuta estos comandos desde la raíz del proyecto.
+
+```sh
+bun install --frozen-lockfile
+bun run dev
+```
+
+Abre [localhost:1420](http://127.0.0.1:1420/). Si Vite ya está en marcha, abre esa dirección directamente.
+
+- **Escritorio** · Instala los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) y ejecuta `bun start`.
+- **Tipos y pruebas** · `bun run verify`.
+- **Instalador y ZIP** · `bun run release` en Windows x64. Consulta el [proceso de publicación](docs/process/process.playbook.md#release-portátil-en-windows).
+
+[Historial](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Repertorio MIDI](repertorio.json)
+
+[Alberto Basalo](https://albertobasalo.dev) · [Licencia MIT](LICENSE) para el código. [Audiowide](src/audiowide-LICENSE.txt) y los MIDI de terceros conservan sus propias licencias.

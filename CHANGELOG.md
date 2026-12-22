@@ -2,7 +2,11 @@
 
 > Novedades para quienes practican con Astro-beat.
 
+## Sin publicar
+
 ## 0.1.0-beta.11 · 2026-12-21
+
+### Cambios en el mezclador
 
 - Cada pista de la mesa se controla con cuatro botones, **Solo**, **volumen**, **Excluir** y **En práctica**. Las filas más compactas dejan más espacio para la línea de tiempo.
 - Pulsa el porcentaje para cambiar el volumen entre 0 %, 25 %, 50 %, 75 % y 100 %. El 0 % sustituye a **Silenciar**.

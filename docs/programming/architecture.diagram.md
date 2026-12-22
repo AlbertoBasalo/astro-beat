@@ -2,6 +2,8 @@
 
 > Tauri abre la ventana de Windows. Dentro de ella, WebView2 ejecuta la interfaz y la lógica que escribimos en TypeScript.
 
+Consulta el [Blueprint](programming.blueprint.md) para las restricciones técnicas.
+
 ## De los archivos fuente a la ventana
 
 ```mermaid

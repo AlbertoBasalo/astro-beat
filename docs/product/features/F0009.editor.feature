@@ -1,5 +1,6 @@
 # language: es
-@F0009 @S0022
+# Alcance: [Brief](../product.brief.md#alcance)
+@F0009
 Característica: Editar las pistas de un tema
 
   @SC0040
@@ -46,7 +47,7 @@ Característica: Editar las pistas de un tema
     Cuando abro el tema
     Entonces se abre el editor para volver a elegir pistas
 
-  @SC0048 @S0024
+  @SC0048
   Escenario: Practicar cualquier pista con notas válidas
     Dado un tema con acordes, percusión y una pista vacía
     Cuando abro Pistas
@@ -56,7 +57,7 @@ Característica: Editar las pistas de un tema
     Entonces la guía muestra todas las teclas simultáneas y puedo cambiar a percusión
     Y al volver a abrir el tema se conservan las dos opciones
 
-  @SC0049 @S0024
+  @SC0049
   Escenario: Distinguir las pistas que suenan
     Cuando reproduzco la mezcla
     Entonces se resaltan las filas con notas activas que no están silenciadas, excluidas ni a volumen cero
@@ -64,7 +65,7 @@ Característica: Editar las pistas de un tema
     Cuando escucho una pista en Solo
     Entonces solo se resalta esa pista mientras suenan sus notas
 
-  @SC0050 @S0027
+  @SC0050
   Escenario: Anticipar cada entrada desde la mesa
     Dado que una pista tiene notas entre los segundos 2 y 4 y entre los segundos 9 y 10
     Cuando reproduzco la mezcla desde el principio
@@ -77,13 +78,13 @@ Característica: Editar las pistas de un tema
     Cuando pulso Detener
     Entonces la barra vuelve al inicio
 
-  @SC0051 @S0028
+  @SC0051
   Escenario: Ajustar una pista sin abrir la práctica
     Cuando ajusto el volumen y marco En práctica en la última columna
     Entonces puedo guardar ambos cambios sin salir de la mesa
     Y el botón En práctica muestra la selección sin abrir la guía
 
-  @SC0053 @S0028
+  @SC0053
   Escenario: Ajustar el volumen por pulsaciones
     Dado que una pista está al 100 %
     Cuando pulso su botón de volumen
@@ -92,7 +93,7 @@ Característica: Editar las pistas de un tema
     Entonces pasa por 25 %, 50 %, 75 % y 100 %
     Y la fila solo tiene los botones Solo, volumen, Excluir y En práctica
 
-  @SC0052 @S0026
+  @SC0052
   Escenario: Usar el mezclador como pantalla de la aplicación
     Cuando pulso Pistas desde Mis temas
     Entonces la mesa ocupa toda la ventana en lugar de la biblioteca

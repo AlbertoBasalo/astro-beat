@@ -1,5 +1,6 @@
 # language: es
-@F0002 @S0002
+# Alcance: [Brief](../product.brief.md#alcance)
+@F0002
 Característica: Practicar con guía visual y sonido MIDI o piano
   Antecedentes:
     Dado que he elegido una pista compatible y abierto la práctica
@@ -32,7 +33,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Cuando vuelvo a Mis temas
     Entonces el audio deja de sonar y puedo elegir otro tema
 
-  @SC0013 @S0004
+  @SC0013
   Escenario: Controlar la sesión desde la izquierda
     Dado que la práctica está en pausa al 100 %
     Cuando pulso tres veces la velocidad desde el 100 %
@@ -40,7 +41,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Cuando adelanto o retrocedo cinco segundos
     Entonces la posición queda dentro de la pista y se conserva la pausa
 
-  @SC0014 @S0006
+  @SC0014
   Escenario: Cambiar de modo durante la reproducción
     Dado que suenan las notas de la elegida y hay otra pista con acordes
     Y el modo inicial es «Solo la elegida»
@@ -49,7 +50,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Y escucho los acordes, la mezcla, silencio y la melodía sola en ese orden
     Y la guía sigue mostrando la pista elegida sin saltos de posición
 
-  @SC0015 @S0007
+  @SC0015
   Escenario: Comparar los instrumentos del archivo con el piano
     Dado un tema con melodía y percusión en el canal 10
     Cuando reproduzco todas las pistas
@@ -59,7 +60,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Cuando pauso o vuelvo a Mis temas
     Entonces dejan de sonar también los golpes de percusión
 
-  @SC0016 @S0009
+  @SC0016
   Escenario: Comparar pistas durante el mismo pasaje
     Dado que reproduzco solo la elegida al 90 %
     Cuando elijo otra pista compatible desde la barra lateral
@@ -72,20 +73,20 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Cuando vuelvo a Mis temas
     Entonces veo la última pista elegida junto al título del tema
 
-  @SC0022 @S0013
+  @SC0022
   Escenario: Distinguir las pistas
     Cuando despliego el selector
     Entonces veo el color de dificultad, el nombre y la cantidad de notas
     Y solo veo el número original en pistas sin nombre o con nombre repetido
 
-  @SC0023 @S0013
+  @SC0023
   Escenario: Preparar la entrada tras un silencio largo
     Dado que el contador muestra un 5 gris sin pulso durante un silencio
     Cuando quedan tres segundos
     Entonces veo la cuenta atrás y un pulso azul sobre el teclado
     Y al pausar se congelan ambos hasta continuar
 
-  @SC0039 @S0019
+  @SC0039
   Escenario: Comparar la espera antes de elegir una pista
     Dado que estoy en pausa al 70 % y una pista entra dentro de 7 segundos del tema
     Cuando despliego el selector de pistas

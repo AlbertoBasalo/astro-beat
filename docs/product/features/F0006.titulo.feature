@@ -1,5 +1,6 @@
 # language: es
-@F0006 @S0015
+# Alcance: [Brief](../product.brief.md#alcance)
+@F0006
 Característica: Identificar el tema en la ventana
 
   @SC0030

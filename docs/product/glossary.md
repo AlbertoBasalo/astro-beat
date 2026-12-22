@@ -2,6 +2,8 @@
 
 > Usa estos términos en la interfaz, los escenarios de aceptación y la documentación de producto.
 
+Consulta el [Brief](product.brief.md) para el contexto de producto.
+
 ## Biblioteca
 
 ### Tema

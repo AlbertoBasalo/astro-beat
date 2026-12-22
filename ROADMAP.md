@@ -1,45 +1,14 @@
 # Astro-beat — Roadmap
 
-> Prioridades para completar el MVP y ampliar las formas de encontrar, preparar y practicar melodías.
+## Ahora
 
-## MVP
+### Validar la beta 11 y preparar la versión estable de Windows x64
 
-> [!IMPORTANT]
-> La prioridad actual es completar la validación para publicar la versión estable. Ya puedes probar la [beta para Windows x64](https://github.com/AlbertoBasalo/astro-beat/releases).
+Comprueba por tacto el mezclador y la línea de tiempo. Sigue la [prueba en Surface](docs/process/PRUEBA.txt). La validación termina cuando constan las mediciones de [B6](docs/programming/programming.blueprint.md#requisitos) y se conservan los datos al actualizar. Verifica el instalador y el ZIP según el [Playbook](docs/process/process.playbook.md#release-portátil-en-windows).
 
-### Disponible en la beta
+Consulta las funciones disponibles en el [historial de cambios](CHANGELOG.md).
 
-- **Aplicación de escritorio.** La [base de Windows](docs/programming/specs/archive/S0000.base-escritorio.spec.md) funciona con Tauri, Vite y TypeScript. El ejecutable abre sin el servidor de desarrollo.
-- **Biblioteca MIDI.** Puedes [abrir un archivo local y elegir una pista compatible](docs/programming/specs/archive/S0001.abrir-midi.spec.md). [Mis temas](docs/programming/specs/archive/S0011.biblioteca.spec.md) muestra los archivos de la carpeta `midi/` y permite retomar la práctica desde el [historial](docs/programming/specs/archive/S0005.temas.spec.md).
-- **Guía visual.** Puedes [practicar al 70 %, 90 % o 100 %](docs/programming/specs/archive/S0002.practica.spec.md), pausar, reiniciar, [saltar cinco segundos](docs/programming/specs/archive/S0004.barra.spec.md) y [cambiar de pista](docs/programming/specs/archive/S0009.cambio-pista.spec.md) desde la posición actual.
-- **Sonido.** Puedes [escuchar el acompañamiento](docs/programming/specs/archive/S0006.escucha.spec.md), silenciar el audio y alternar entre [los instrumentos MIDI y el piano](docs/programming/specs/archive/S0007.sintetizador.spec.md).
-- **Configuración portátil.** Al copiar la carpeta completa, puedes [llevarte los temas, la pista elegida y la velocidad](docs/programming/specs/archive/S0010.configuracion.spec.md).
-
-### Instalación en Windows · beta 5
-
-El instalador en español añade Astro-beat a Inicio y permite crear un acceso directo en el escritorio. El ZIP portátil sigue disponible como alternativa. El usuario ha dado el visto bueno a la instalación y la actualización en Surface con la beta 8.
-
-### Validar y empaquetar el MVP
-
-Las pruebas confirmaron que los controles táctiles funcionan y que la guía permite seguir la melodía con el teclado físico. Queda registrar la sincronía y la cadencia al 70 % y al 100 % según la [guía de prueba](docs/process/PRUEBA.txt) de [S0003](docs/programming/specs/S0003.surface.spec.md).
-
-Tras la validación, se preparará el [paquete estable para Windows x64](docs/programming/specs/S0008.release.spec.md).
-
-El [Brief](docs/product/product.brief.md#alcance) define los límites del MVP.
-
-### Repertorio y editor · beta 7
-
-El [visor del repertorio](docs/programming/specs/archive/S0020.repertorio.spec.md) muestra los temas antes de buscar. El [editor de pistas](docs/programming/specs/archive/S0021.editor.spec.md) permite escuchar cada pista, guardar la mezcla, practicar con acompañamiento y exportar una copia MIDI.
-
-### Selección de pistas · beta 8
-
-El [editor](docs/programming/specs/archive/S0022.pistas-practica.spec.md) permite guardar qué pistas practicar y previsualizar la mezcla sin las pistas excluidas.
-
-### Repertorio portátil y mezclador · beta 9
-
-Puedes [editar el repertorio de Windows](repertorio.json) sin recompilar. La aplicación conserva el catálogo incluido como respaldo. El mezclador señala las pistas que suenan y permite [practicar cualquier pista con notas válidas](docs/programming/specs/archive/S0024.mezclador.spec.md).
-
-## Próximamente
+## Después
 
 ### Publicar desde un paquete local
 
@@ -48,10 +17,6 @@ Preparar y verificar el ZIP de Windows en el equipo local. Subir el paquete y su
 ### Incorporar la firma a las actualizaciones
 
 La edición personal ya permite buscar versiones en GitHub, verificar la descarga con SHA-256 y actualizar Astro-beat conservando los temas y las preferencias. Queda configurar la firma de publicación.
-
-### Línea de tiempo · beta 10
-
-El [mezclador](docs/programming/specs/archive/S0027.linea-tiempo.spec.md) muestra la actividad de todas las pistas con una barra de posición común. Puedes tocar el gráfico para cambiar la posición de escucha.
 
 ## A futuro
 
