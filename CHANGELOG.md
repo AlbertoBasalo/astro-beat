@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+## 0.1.0-beta.12 · 2026-12-22
+
 ### Diseño
 
 - La biblioteca, el mezclador y la guía de práctica adoptan la identidad Atlántico Eléctrico. Los controles usan Inter y las notas se destacan en verde sobre el fondo oscuro.
