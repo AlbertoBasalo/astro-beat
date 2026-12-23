@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+## 0.1.0-beta.14 · 2026-12-23
+
 - Astro-beat sigue el tema claro u oscuro del sistema y carga la identidad 2027 de Alberto Basalo desde la web. Sin conexión usa las fuentes y los colores del sistema.
 
 ## 0.1.0-beta.13 · 2026-12-22
