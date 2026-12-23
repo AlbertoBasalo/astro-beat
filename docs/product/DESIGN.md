@@ -7,16 +7,6 @@ aiddbot:
   type: design-system
   title: "Astro-beat — Sistema de diseño"
   status: draft
-colors:
-  bg: "#070D19"
-  surface: "#0F172A"
-  muted: "#94A3B8"
-  border: "#1E293B"
-  warning: "#FBBF24"
-  error: "#F87171"
-  on-surface: "#E2E8F0"
-  primary: "#60A5FA"
-  accent: "#34D399"
 ---
 
 # Astro-beat — Sistema de diseño
@@ -25,17 +15,17 @@ Consulta el [Brief](product.brief.md) para el contexto de producto.
 
 ## Visión general
 
-Usar el tema oscuro de [Atlántico Eléctrico](https://github.com/AlbertoBasalo/AlbertoBasalo/blob/master/DESIGN.md). Conservar los [tokens originales](../../src/brand/tokens.css) y el [símbolo A_](../../src/brand/assets/a-mark-dark.svg) junto al nombre de la aplicación. En horizontal, la caída de notas ocupa el área principal y el teclado virtual permanece debajo. Cada tema compatible de la biblioteca abre la práctica en pausa. Mostrar título, autor, pista y velocidad o «Sin practicar». Reservar la selección de pista para la barra de práctica. Durante la sesión, los controles se agrupan en una barra a la izquierda. La guía y el teclado ocupan toda la altura disponible bajo el indicador de progreso. Usar Blades CSS como base para los controles HTML. [Blades CSS](https://blades.dev/).
+Cargar [Blades](https://blades.dev/), los [estilos publicados](https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/tokens.css) y después los estilos propios. Seguir el tema del sistema y la [identidad 2027](https://github.com/AlbertoBasalo/albertobasalo/blob/master/DESIGN.md). Mostrar A_ en Mis temas y Pistas. En horizontal, la caída de notas ocupa el área principal y el teclado virtual permanece debajo. Cada tema compatible de la biblioteca abre la práctica en pausa. Mostrar título, autor, pista y velocidad o «Sin practicar». Reservar la selección de pista para la barra de práctica. Durante la sesión, los controles se agrupan en una barra a la izquierda. La guía y el teclado ocupan toda la altura disponible bajo el indicador de progreso.
 
 ## Colores
 
-- Usar el azul para las acciones principales y el verde para destacar las notas sobre el fondo azul noche.
+- Usar el azul para las acciones principales y el verde para destacar las notas sobre el fondo del tema.
 - Mantener visibles la separación entre teclas y el punto de llegada de las notas.
 - Distinguir estados como pausa y reproducción con texto o iconos, además del color.
 
 ## Tipografía
 
-Reservar Audiowide para el nombre de Astro-beat. Usar Inter local con la fuente del sistema como alternativa para controles, nombres de pistas y mensajes, con prioridad a la legibilidad a distancia. Mostrar la velocidad como porcentaje junto a su control. [Audiowide en Google Fonts](https://fonts.google.com/specimen/Audiowide).
+Usar Audiowide en la marca, títulos h1 y h2 y acciones de contorno. Usar Fira Code en código e Inter con la fuente del sistema como alternativa para controles, nombres de pistas y mensajes, con prioridad a la legibilidad a distancia. Mostrar la velocidad como porcentaje junto a su control.
 
 ## Componentes
 

@@ -99,8 +99,10 @@ Característica: Editar las pistas de un tema
 
   @SC0052
   Escenario: Usar el mezclador como pantalla de la aplicación
+    Dado que Mis temas muestra la marca A_ publicada con el tema claro u oscuro del sistema
     Cuando pulso Pistas desde Mis temas
-    Entonces la mesa ocupa toda la ventana en lugar de la biblioteca
+    Entonces Pistas conserva el tema y el símbolo A_ con el cursor visible sin movimiento si reduzco las animaciones
+    Y la mesa ocupa toda la ventana en lugar de la biblioteca
     Y al desplazar las pistas siguen visibles la reproducción, el guardado y la exportación
     Cuando pulso Escape con cambios pendientes
     Entonces puedo cancelar la salida y seguir editando

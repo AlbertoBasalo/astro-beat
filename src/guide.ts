@@ -4,8 +4,10 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
   const ctx = canvas.getContext("2d")!;
   const style = getComputedStyle(canvas);
   const color = (name: string) => style.getPropertyValue("--ab-" + name).trim();
-  const grid = color("border"), noteColor = color("accent"), primary = color("primary");
-  const whiteKey = color("text"), blackKey = color("bg");
+  const grid = color("border") || "GrayText", noteColor = color("accent") || "Highlight", primary = color("primary") || "LinkText";
+  const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+  const whiteKey = color(dark ? "text" : "bg") || (dark ? "CanvasText" : "Canvas");
+  const blackKey = color(dark ? "bg" : "text") || (dark ? "Canvas" : "CanvasText");
   const darkNote = `color-mix(in srgb, ${noteColor} 70%, ${primary})`;
   const { keys, whites } = keyboard(player.notes);
   return (light = 0) => {
@@ -40,6 +42,8 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
       ctx.roundRect(key.center * unit - width / 2, bottom - height, width, height, 4);
       ctx.fill();
     }
+    ctx.fillStyle = grid;
+    ctx.fillRect(0, line, w, depth);
     for (const black of [false, true]) {
       for (const [midi, key] of keys) {
         if (key.black !== black) continue;
@@ -50,7 +54,7 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
         ctx.roundRect(x - width / 2 + .75, line, Math.max(1,width - 1.5), depth * (black ? .62 : 1), 3);
         ctx.fill();
         if (midi % 12 === 0 && unit >= 18) {
-          ctx.fillStyle = grid;
+          ctx.fillStyle = blackKey;
           ctx.font = "bold " + Math.min(16, unit * .55) + "px system-ui";
           ctx.textAlign = "center";
           ctx.fillText("C" + (midi / 12 - 1), x, h - 9);
@@ -58,13 +62,12 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
       }
     }
     if (light) {
-      const glow = ctx.createLinearGradient(0, line - 24, 0, line);
-      glow.addColorStop(0, "transparent");
-      glow.addColorStop(1, "rgba(96,165,250," + light + ")");
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, line - 24, w, 24);
+      ctx.fillStyle = primary;
+      ctx.globalAlpha = light;
+      ctx.fillRect(0, line - 6, w, 6);
+      ctx.globalAlpha = 1;
     }
-    ctx.fillStyle = light ? whiteKey : primary;
+    ctx.fillStyle = primary;
     ctx.fillRect(0, line - 2, w, 2);
   };
 }

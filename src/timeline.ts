@@ -22,7 +22,11 @@ export function drawActivity(canvas: HTMLCanvasElement, notes: Note[], duration:
   const width = canvas.width = Math.round(canvas.clientWidth * ratio);
   const height = canvas.height = Math.round(canvas.clientHeight * ratio);
   const ctx = canvas.getContext("2d")!;
-  ctx.fillStyle = getComputedStyle(canvas).getPropertyValue("--ab-accent").trim();
+  const style = getComputedStyle(canvas);
+  ctx.fillStyle = style.getPropertyValue("--ab-border").trim() || "GrayText";
+  ctx.fillRect(0, Math.floor(height / 2), width, 1);
+  for (let i = 0; i < 10; i++) ctx.fillRect(Math.round(i * width / 10), 0, 1, height);
+  ctx.fillStyle = style.getPropertyValue("--ab-accent").trim() || "Highlight";
   activity(notes, duration, width).forEach((velocity, x) => {
     if (!velocity) return;
     const half = Math.round(height * (.08 + .36 * velocity / 127));

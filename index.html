@@ -1,17 +1,24 @@
 <!doctype html>
-<html lang="es" data-theme="dark">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="dark" />
-    <link rel="icon" href="/src/brand/assets/favicon.svg" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@sveti/blades@3.1.4/css/layered/content/button.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/tokens.css" />
+    <link rel="stylesheet" href="/src/style.css" />
+    <link rel="icon" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/favicon.svg" />
+    <link rel="apple-touch-icon" href="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/a-mark-dark.svg" />
     <title>Astro-beat</title>
     <script type="module" src="/src/main.ts"></script>
   </head>
   <body>
     <main>
       <header>
-        <h1><img src="/src/brand/assets/a-mark-dark.svg" width="56" height="56" alt="" />Astro-beat</h1>
+        <h1><span class="mark"><picture>
+          <source media="(prefers-color-scheme: dark)" srcset="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/a-mark-dark.svg" />
+          <img src="https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/assets/a-mark-light.svg" alt="" />
+        </picture></span>Astro-beat</h1>
         <button id="open" disabled>＋ Abrir MIDI</button>
         <input type="file" accept=".mid" hidden />
       </header>
@@ -40,7 +47,7 @@
     <article id="editor" hidden aria-labelledby="editor-title">
       <div class="desk">
         <header>
-          <button id="leave">‹ Temas</button>
+          <button id="leave"><span class="mark"></span>‹ Temas</button>
           <h2 id="editor-title"></h2>
           <button id="save-levels">Guardar mezcla</button>
         </header>

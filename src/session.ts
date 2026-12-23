@@ -27,6 +27,8 @@ export function startSession(
   player.rate = Number(speed.value) / 100;
   const canvas = screen.querySelector("canvas")!;
   let draw = guide(canvas, player);
+  const theme = matchMedia("(prefers-color-scheme: dark)");
+  const recolor = () => { draw = guide(canvas, player); render(); };
   const resize = () => render();
   const picker = screen.querySelector<HTMLElement>("#track-picker")!;
   const select = picker.querySelector("select")!;
@@ -192,11 +194,13 @@ export function startSession(
     closed = true;
     cancelAnimationFrame(frame);
     audio.stop();
+    theme.removeEventListener("change", recolor);
     window.removeEventListener("resize", resize);
     screen.hidden = true;
     library.hidden = false;
     back();
   };
+  theme.addEventListener("change", recolor);
   window.addEventListener("resize", resize);
   render();
   play.focus();

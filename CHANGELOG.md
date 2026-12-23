@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+- Astro-beat sigue el tema claro u oscuro del sistema y carga la identidad 2027 de Alberto Basalo desde la web. Sin conexión usa las fuentes y los colores del sistema.
+
 ## 0.1.0-beta.13 · 2026-12-22
 
 - El mezclador alinea el deslizador con las pistas. Los botones de auriculares, volumen, papelera y piano dejan más espacio para ver la música.

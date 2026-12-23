@@ -6,7 +6,7 @@ import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { startSession } from "./session";
 import { manualTrack, Practice } from "./midi";
-import "./style.css";
+import "./brand";
 import { setupUpdates } from "./updates";
 import { downloadSong, entryFor, loadCatalog, reviewLabel, searchSongs, type Entry } from "./search";
 

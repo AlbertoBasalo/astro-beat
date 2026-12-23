@@ -53,7 +53,8 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     const x = duration ? player.position / duration * laneWidth : 0;
     sweep.style.transform = "translateX(" + x + "px)";
   }
-  const resize = new ResizeObserver(() => {
+  const theme = matchMedia("(prefers-color-scheme: dark)");
+  function redraw() {
     const first = lanes[0];
     if (!first?.clientWidth) return;
     const bounds = first.getBoundingClientRect();
@@ -61,7 +62,9 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     sweep.style.left = bounds.left - list.getBoundingClientRect().left + "px";
     lanes.forEach((lane, i) => drawActivity(lane, valid[i] ? tracks[i].notes : [], duration));
     moveSweep();
-  });
+  }
+  const resize = new ResizeObserver(redraw);
+  theme.addEventListener("change", redraw);
   function paint() {
     moveSweep();
     tracks.forEach((track, i) => {
@@ -137,6 +140,7 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   function close() {
     stop();
     resize.disconnect();
+    theme.removeEventListener("change", redraw);
     document.removeEventListener("keydown", onKey);
     mixer.hidden = true;
     libraryScreen.hidden = false;
