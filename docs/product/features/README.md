@@ -24,4 +24,4 @@ Abre la característica y busca la etiqueta `@SC` con sus cuatro cifras. La últ
 2. Ejecuta `bun start`. En una biblioteca de prueba, abre cada archivo de la tabla de ejemplos de [SC0030](F0006.titulo.feature).
 3. Compara el título de la ventana con el de la fila correspondiente. Vuelve a **Mis temas** después de cada ejemplo y comprueba que el título vuelve a ser **Astro-beat**.
 
-Para localizar otras pruebas con una referencia explícita, ejecuta `git grep -n SC0030 -- tests` con el ID que te interese. Algunas pruebas se identifican solo por la función que comprueban. Sigue el [Playbook](../../process/process.playbook.md#verificación-y-publicación) para cerrar el cambio.
+Para localizar otras pruebas con una referencia explícita, ejecuta `git grep -n SC0030 -- tests` con el ID que te interese. Algunas pruebas se identifican solo por la función que comprueban. Sigue el [Playbook](../../process/process.playbook.md#verificar) para cerrar el cambio.

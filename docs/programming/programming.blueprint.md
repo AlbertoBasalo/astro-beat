@@ -4,7 +4,11 @@
 
 ## Tecnologías
 
-Bun 1.5.0 ejecuta las tareas y las pruebas. Aplica el formato con `bun run format`. Tauri 2 conecta Rust y TypeScript en Windows.
+| Capa | Tecnología | Motivo |
+| --- | --- | --- |
+| Desarrollo | Bun y Vite | Ejecutar las pruebas del motor sin abrir la ventana y compilar la interfaz por separado. |
+| Escritorio | Tauri 2, Rust y WebView2 | Usar la interfaz web en Windows y gestionar archivos y actualizaciones desde el puente nativo. |
+| Audio | WebAudio TinySynth | Reproducir los instrumentos MIDI sin conexión. |
 
 ## Arquitectura
 
@@ -83,31 +87,11 @@ Usa `bun run build` para la interfaz y `bun run build:desktop` para el ejecutabl
 
 ## Requisitos
 
-- `B1` La aplicación deberá permitir el uso de la biblioteca local y la práctica sin conexión a Internet.
-- `B2` La aplicación deberá mantener los controles accesibles por tacto y teclado, con nombre accesible y foco visible.
-- `B3` Si falla la lectura de un archivo de configuración o historial, entonces la aplicación deberá impedir su sobrescritura durante esa ejecución.
-
-- `B4` El paquete deberá funcionar en Windows x64 con WebView2 sin instalar el entorno de desarrollo.
-- `B5` El cálculo de cadencia deberá excluir los intervalos en pausa de las rachas bajo 55 fps.
-- `B6` Antes de publicar la versión estable, la validación deberá documentar sincronía, fps y racha máxima bajo 55 fps al 70 % y al 100 % en una Surface a 60 Hz.
-- `B7` El empaquetado deberá verificar cada archivo frente al original y conservar las rutas relativas de los MIDI seleccionados.
-- `B8` La distribución beta deberá incluir el ejecutable, la guía, las licencias y solo `midi/canon-3.astro-beat.mid` como tema. El SHA-256 del ZIP deberá coincidir con el de `SHA256SUMS.txt`.
-- `B9` Si el tag difiere de la versión de cualquiera de los manifiestos de Bun, Tauri o Cargo, entonces la compilación deberá detenerse.
-- `B10` La caché deberá excluir los artefactos propios de Astro-beat y distinguir cambios de compilador y dependencias sin invalidarse por la versión de la aplicación.
-- `B11` El actualizador deberá consultar GitHub solo a petición del usuario y descargar el paquete solo con su consentimiento.
-- `B12` El instalador deberá aceptar solo versiones posteriores para Windows x64 del repositorio del proyecto. Antes de extraer deberá verificar el SHA-256 en la edición personal o exigir una firma válida si integra clave pública.
-- `B13` El instalador deberá esperar a que terminen las escrituras y se cierre la aplicación antes de sustituir únicamente el ejecutable, las licencias y las instrucciones.
-- `B14` Si faltan permisos de escritura o falla la verificación, entonces el instalador deberá mantener intactos los archivos de la instalación.
-- `B15` El sistema deberá conservar los MIDI personales y los dos JSON durante la reinstalación, actualización y desinstalación.
-- `B16` El sistema deberá generar una suma SHA-256 independiente para el instalador sin cambiar el manifiesto del ZIP que leen las betas anteriores.
-
-B6 conserva el criterio de validación de S0003R3.
-
-Comprueba B1 sin red, B2 con tacto y Tab en la biblioteca, el mezclador y la práctica y B3 con copias dañadas de cada JSON. Compara los archivos antes y después.
+Consulta las [restricciones B1 a B16 y sus comprobaciones](constraints.md). Los [escenarios](../product/features/README.md) describen el comportamiento de cada función.
 
 ## Verificación
 
-Ejecuta `bun run verify` para comprobar formato, análisis estático, tipos y pruebas. Verifica B4 a B7 con la [prueba en Surface](../process/PRUEBA.txt) y el paquete extraído. Para B8 a B16 comprueba el tag, la caché, las sumas y la conservación de datos según el [Playbook](../process/process.playbook.md#release-portátil-en-windows).
+Sigue los [criterios de cierre](../../AGENTS.md#criterios-de-cierre).
 
 Usa las herramientas nativas de Bun cuando cubran el caso.
 Prueba el lector y el motor sin abrir la ventana.

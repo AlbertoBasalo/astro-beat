@@ -1,10 +1,12 @@
 # Astro-beat — Instrucciones para agentes
 
+> Astro-beat debe ayudar a una persona principiante a seguir una melodía con una mano en un teclado físico.
+
 ## Contexto
 
-1. Lee las [notas de sesión](docs/process/session.notes.txt). Anota el trabajo abierto en cuanto lo conozcas.
+1. Lee el [estado de la sesión](SESSION.txt). Actualízalo en cuanto cambie.
 2. Ejecuta `git status --short`. Revisa el [Brief](docs/product/product.brief.md) y el [Blueprint](docs/programming/programming.blueprint.md).
-3. Sigue el [Playbook](docs/process/process.playbook.md#cambios). Las [Features](docs/product/features/) definen el comportamiento observable.
+3. Sigue el [Playbook](docs/process/process.playbook.md#sesión). Las [Features](docs/product/features/) definen el comportamiento observable.
 
 ## Límites
 
@@ -14,7 +16,7 @@
 
 ## Criterios de cierre
 
-- Cumple la [verificación](docs/process/process.playbook.md#verificación-y-publicación). Si cambia el código, debe pasar `bun run verify`.
+- Cumple la [verificación](docs/process/process.playbook.md#verificar). Si cambia el código, debe pasar `bun run verify`.
 - Si cambia el comportamiento, actualiza los escenarios y el [historial de cambios](CHANGELOG.md).
-- Deja en las notas solo el trabajo abierto.
-- Informa de los cambios, las pruebas, los ID de los escenarios comprobados y las decisiones pendientes.
+- Deja en `SESSION.txt` el último resultado y el trabajo abierto. Registra los fallos pendientes en `FINDINGS.md` solo si los hay.
+- Informa de los cambios, las pruebas, los ID de los escenarios comprobados, las comprobaciones omitidas y las decisiones pendientes.

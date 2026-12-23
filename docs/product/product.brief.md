@@ -2,6 +2,8 @@
 
 > Astro-beat ayuda a principiantes a tocar una melodía con una mano en un teclado físico.
 
+La guía muestra qué teclas pulsar y cuándo. El usuario sigue las notas en pantalla sin conectar el teclado al equipo.
+
 ## Contexto
 
 ### Usuarios
@@ -37,7 +39,8 @@ Sigue la melodía hasta el final en su teclado físico sin ayuda externa.
 ### Fuera del alcance del MVP
 
 El MVP excluye la conexión al teclado MIDI y los ejercicios específicos de mano izquierda.
-También excluye las partituras, la puntuación, las cuentas y el catálogo en línea.
+También excluye las partituras, la puntuación, las cuentas y la búsqueda en un catálogo remoto.
+El [buscador](features/F0007.buscador.feature) consulta la biblioteca y un repertorio local. Descargar un MIDI requiere conexión. Una vez guardado, el tema se puede abrir sin red.
 El [Roadmap](../../ROADMAP.md) recoge las prioridades posteriores.
 
 ## Dominio
@@ -51,7 +54,7 @@ Aplica el [sistema de diseño](DESIGN.md) a Mis temas, al mezclador y a la prác
 
 ## Comportamiento
 
-Los escenarios de las [Features](features/) definen lo que el usuario puede hacer y observar.
+Los escenarios de las [Features](features/README.md) definen lo que el usuario puede hacer y observar.
 
 - [Biblioteca](features/F0001.abrir-midi.feature) para descubrir, abrir y retomar temas.
 - [Práctica](features/F0002.practica.feature) para seguir la guía y controlar el sonido.

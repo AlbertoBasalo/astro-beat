@@ -1,0 +1,21 @@
+Estado de la sesión
+===================
+
+Mantén de cero a tres elementos por sección. Actualiza el estado en cuanto cambie.
+Consulta la sección «Sesión» de docs/process/process.playbook.md.
+
+NEXT
+----
+- Preparar el paquete estable de Windows x64.
+
+LAST
+----
+- Se actualizó la documentación AIDD y se comprobaron los enlaces y los ID.
+
+BLOCK
+-----
+- Ninguno
+
+QUESTION
+--------
+- Ninguna

@@ -2,9 +2,13 @@
 
 ## Ahora
 
-### Preparar la versión estable de Windows x64
+### Practicar con la versión estable en Windows x64 desde el primer arranque
 
-**[B6](docs/programming/programming.blueprint.md#requisitos) cumplido.** El 22 de diciembre de 2026, el usuario confirmó los resultados de [SC0018](docs/product/features/F0003.surface.feature) en la [prueba en Surface](docs/process/PRUEBA.txt) con la pantalla configurada a 60 Hz en ambas velocidades.
+Una persona principiante puede abrir Astro-beat y seguir el canon sin instalar herramientas de desarrollo.
+
+**Medida de éxito.** En un equipo Windows x64 con WebView2, la persona completa la práctica en las dos modalidades de distribución (2 de 2). Con el [instalador](docs/product/features/F0008.instalacion.feature) abre la aplicación desde Inicio. Con el ZIP la abre desde la carpeta extraída. En ambos casos sigue el canon hasta el final sin conexión.
+
+**[B6](docs/programming/constraints.md) cumplido.** El 22 de diciembre de 2026, el usuario confirmó los resultados de [SC0018](docs/product/features/F0003.surface.feature) en la [prueba en Surface](docs/process/PRUEBA.txt) con la pantalla configurada a 60 Hz en ambas velocidades.
 
 | Velocidad | Última lectura | Racha máxima bajo 55 fps | Sonido y llegada de las notas |
 | --- | --- | --- | --- |

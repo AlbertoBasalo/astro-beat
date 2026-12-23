@@ -35,11 +35,13 @@ Al arrancar aparece **Mis temas**. Abre Canon 3 para comprobar la guía visual.
 
 ## Documentación del proyecto
 
+El proyecto sigue [AIDD](https://github.com/AIDDlabs/AIDDbook/tree/main/examples/templates). Para localizar una función, consulta el [índice de escenarios, código y pruebas](docs/product/features/README.md).
+
 - [Brief](docs/product/product.brief.md) para el alcance y los escenarios.
 - [Blueprint](docs/programming/programming.blueprint.md) para la arquitectura y las restricciones.
 - [Playbook](docs/process/process.playbook.md) para cambios y publicaciones.
 - [AGENTS.md](AGENTS.md) para trabajar con agentes.
-- [Notas de sesión](docs/process/session.notes.txt) para el trabajo abierto.
+- [Estado de la sesión](SESSION.txt) para retomar el trabajo.
 - [Documentación anterior a Light](docs/history/README.md) para consultar el histórico.
 
 [Historial](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Repertorio MIDI](repertorio.json)
