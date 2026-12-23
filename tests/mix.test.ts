@@ -11,7 +11,7 @@ test("la guía conserva la melodía y la mezcla incluye acordes hasta la última
   const song = createMix([chord, solo, { ...solo, reason: "Datos inválidos" }], 1);
   expect(song.audio["Solo la elegida"]).toEqual(solo.notes);
   expect(song.audio["Todas las demás"]).toEqual(chord.notes);
-  expect(song.audio["Todas las pistas"].map(n => n.midi)).toEqual([60,48,55]);
+  expect(song.audio["Todas las pistas"].map((n) => n.midi)).toEqual([60, 48, 55]);
   expect(song.audio.Silenciado).toEqual([]);
   const player = new Player(song.melody, song.duration);
   player.play(0);
@@ -31,9 +31,9 @@ test("Oxygene combina las trece pistas con notas y permite excluir KALIMBA", asy
   const tracks = readMidi(await Bun.file("midi/oxygen-iv.jmj-jarre.mid").arrayBuffer());
   const { audio } = createMix(tracks, 2);
   expect(tracks[2].name).toBe("KALIMBA");
-  expect(audio["Todas las pistas"]).toHaveLength(tracks.flatMap(t => t.notes).length);
+  expect(audio["Todas las pistas"]).toHaveLength(tracks.flatMap((t) => t.notes).length);
   const melody = new Set(tracks[2].notes);
-  expect(audio["Todas las demás"].some(note => melody.has(note))).toBe(false);
+  expect(audio["Todas las demás"].some((note) => melody.has(note))).toBe(false);
   expect(audio["Todas las demás"].length + melody.size).toBe(audio["Todas las pistas"].length);
 });
 
@@ -42,7 +42,7 @@ test("cambiar la guía conserva el reloj y excluye la nueva pista del acompañam
   const tracks = [solo, other];
   const initial = createMix(tracks, 0);
   const player = new Player(initial.melody, initial.duration);
-  player.speed(.9, 0);
+  player.speed(0.9, 0);
   player.play(0);
   player.update(2000);
   expect(player.first()).toBe(1);
@@ -51,7 +51,7 @@ test("cambiar la guía conserva el reloj y excluye la nueva pista del acompañam
   expect(player.first()).toBe(0);
   expect(player.position).toBeCloseTo(1.8);
   expect(player.running).toBe(true);
-  expect(player.rate).toBe(.9);
+  expect(player.rate).toBe(0.9);
   expect(next.duration).toBe(initial.duration);
   expect(next.audio["Todas las demás"]).toEqual(solo.notes);
   expect(next.audio["Todas las pistas"]).toEqual(initial.audio["Todas las pistas"]);

@@ -16,7 +16,7 @@ El instalador aún no está firmado y Windows puede mostrar un aviso de editor d
 
 ## Desarrollo
 
-Instala [Bun](https://bun.com/docs/installation) y ejecuta estos comandos desde la raíz del proyecto.
+Instala [Bun](https://bun.com/docs/installation) 1.5.0 y ejecuta estos comandos desde la raíz del proyecto.
 
 ```sh
 bun install --frozen-lockfile
@@ -26,7 +26,9 @@ bun run dev
 Abre [localhost:1420](http://127.0.0.1:1420/). Si Vite ya está en marcha, abre esa dirección directamente.
 
 - **Escritorio** · Instala los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) y ejecuta `bun start`.
-- **Tipos y pruebas** · `bun run verify`.
+- **Formato** · `bun run format` aplica el formato a la interfaz, los scripts TypeScript, las pruebas y la configuración.
+- **Comprobaciones** · `bun run check` revisa formato, análisis estático y tipos en paralelo sin modificar archivos.
+- **Verificación completa** · `bun run verify` ejecuta las comprobaciones y después las pruebas.
 - **Instalador y ZIP** · `bun run release` en Windows x64. Consulta el [proceso de publicación](docs/process/process.playbook.md#release-portátil-en-windows).
 
 Al arrancar aparece **Mis temas**. Abre Canon 3 para comprobar la guía visual.

@@ -4,14 +4,17 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
   const ctx = canvas.getContext("2d")!;
   const style = getComputedStyle(canvas);
   const color = (name: string) => style.getPropertyValue("--ab-" + name).trim();
-  const grid = color("border") || "GrayText", noteColor = color("accent") || "Highlight", primary = color("primary") || "LinkText";
+  const grid = color("border") || "GrayText",
+    noteColor = color("accent") || "Highlight",
+    primary = color("primary") || "LinkText";
   const dark = matchMedia("(prefers-color-scheme: dark)").matches;
   const whiteKey = color(dark ? "text" : "bg") || (dark ? "CanvasText" : "Canvas");
   const blackKey = color(dark ? "bg" : "text") || (dark ? "Canvas" : "CanvasText");
   const darkNote = `color-mix(in srgb, ${noteColor} 70%, ${primary})`;
   const { keys, whites } = keyboard(player.notes);
   return (light = 0) => {
-    const w = canvas.clientWidth, h = canvas.clientHeight;
+    const w = canvas.clientWidth,
+      h = canvas.clientHeight;
     const scale = devicePixelRatio;
     if (canvas.width !== Math.round(w * scale) || canvas.height !== Math.round(h * scale)) {
       canvas.width = Math.round(w * scale);
@@ -20,7 +23,7 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
     ctx.setTransform(scale, 0, 0, scale, 0, 0);
     ctx.clearRect(0, 0, w, h);
     const unit = w / whites;
-    const depth = Math.min(130, h * .29);
+    const depth = Math.min(130, h * 0.29);
     const line = h - depth;
     const pixels = line / 3;
     ctx.fillStyle = grid;
@@ -32,7 +35,7 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
       if (delta > 3) break;
       if (delta + note.duration <= 0) continue;
       const key = keys.get(note.midi)!;
-      const width = unit * (key.black ? .46 : .78);
+      const width = unit * (key.black ? 0.46 : 0.78);
       const bottom = line - Math.max(0, delta) * pixels;
       const top = line - (delta + note.duration) * pixels;
       if (delta <= 0) active.add(note.midi);
@@ -48,14 +51,14 @@ export function guide(canvas: HTMLCanvasElement, player: Player) {
       for (const [midi, key] of keys) {
         if (key.black !== black) continue;
         const x = key.center * unit;
-        const width = unit * (black ? .58 : 1);
+        const width = unit * (black ? 0.58 : 1);
         ctx.fillStyle = active.has(midi) ? noteColor : black ? blackKey : whiteKey;
         ctx.beginPath();
-        ctx.roundRect(x - width / 2 + .75, line, Math.max(1,width - 1.5), depth * (black ? .62 : 1), 3);
+        ctx.roundRect(x - width / 2 + 0.75, line, Math.max(1, width - 1.5), depth * (black ? 0.62 : 1), 3);
         ctx.fill();
         if (midi % 12 === 0 && unit >= 18) {
           ctx.fillStyle = blackKey;
-          ctx.font = "bold " + Math.min(16, unit * .55) + "px system-ui";
+          ctx.font = "bold " + Math.min(16, unit * 0.55) + "px system-ui";
           ctx.textAlign = "center";
           ctx.fillText("C" + (midi / 12 - 1), x, h - 9);
         }

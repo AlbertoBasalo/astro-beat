@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
       - uses: oven-sh/setup-bun@v2
         with:
-          bun-version: 1.4.5
+          bun-version: 1.5.0
       - if: env.PUBLISH == 'true'
         run: bun scripts/version.ts --check "$env:GITHUB_REF_NAME"
       - id: cargo
@@ -42,7 +42,10 @@ jobs:
           key: ${{ steps.cargo.outputs.key }}
           path: ${{ env.RUST_PATHS }}
       - if: env.PUBLISH == 'true' || github.event_name == 'workflow_dispatch' || steps.cache.outputs.cache-hit != 'true'
-        run: bun install --frozen-lockfile
+        run: |
+          bun install --frozen-lockfile
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          bun run verify
       - name: Compilar sin publicar
         if: env.PUBLISH != 'true' && (github.event_name == 'workflow_dispatch' || steps.cache.outputs.cache-hit != 'true')
         run: bun run build:desktop

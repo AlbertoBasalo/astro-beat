@@ -11,7 +11,12 @@ export class MidiSynth {
   play(note: Note, start: number, end: number) {
     const channel = note.channel ?? 0;
     this.synth.setProgram(channel, note.program ?? 0);
-    this.synth.noteOn(channel, note.midi, Math.max(1, Math.round((note.velocity ?? 90) * (note.gain ?? 1))), start);
+    this.synth.noteOn(
+      channel,
+      note.midi,
+      Math.max(1, Math.round((note.velocity ?? 90) * (note.gain ?? 1))),
+      start,
+    );
     if (channel !== percussion) this.synth.noteOff(channel, note.midi, end);
   }
 

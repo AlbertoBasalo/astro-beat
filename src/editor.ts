@@ -1,7 +1,28 @@
-import { createElement, Headphones, Pause, Piano, Play, Square, Trash, Undo2, Volume1, Volume2, VolumeX, type IconNode } from "lucide";
+import {
+  createElement,
+  Headphones,
+  Pause,
+  Piano,
+  Play,
+  Square,
+  Trash,
+  Undo2,
+  Volume1,
+  Volume2,
+  VolumeX,
+  type IconNode,
+} from "lucide";
 import { isTauri } from "@tauri-apps/api/core";
 import { files } from "./files";
-import { describe, firstPlayable, includedInPractice, importMidi, playableOrder, type Library, type Recent } from "./library";
+import {
+  describe,
+  firstPlayable,
+  includedInPractice,
+  importMidi,
+  playableOrder,
+  type Library,
+  type Recent,
+} from "./library";
 import { exportMidi, type Track } from "./midi";
 import { audible, cycleVolume, inPreview, previewNotes, volumeOf } from "./mix";
 import { drawActivity, positionAt } from "./timeline";
@@ -22,8 +43,13 @@ const audio = new Playback();
 const clock = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 const endOf = (track: Track) => track.notes.reduce((end, n) => Math.max(end, n.start + n.duration), 0);
 
-export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, library: Library,
-  finish: () => void) {
+export function editTracks(
+  song: Recent,
+  tracks: Track[],
+  data: ArrayBuffer,
+  library: Library,
+  finish: () => void,
+) {
   const title = entryFor(song.archivo)?.titulo ?? describe(song.archivo).title;
   mixer.querySelector("h2")!.textContent = title;
   const list = mixer.querySelector<HTMLElement>("#strips")!;
@@ -31,14 +57,19 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   const seek = mixer.querySelector<HTMLInputElement>(".transport input")!;
   const time = mixer.querySelector("output")!;
   const levels = tracks.map((track, i) => ({
-    volume: 100, muted: false, ...song.mezcla?.[i],
-    practice: includedInPractice(track, song.mezcla?.[i])
+    volume: 100,
+    muted: false,
+    ...song.mezcla?.[i],
+    practice: includedInPractice(track, song.mezcla?.[i]),
   }));
   const excluded = new Set<number>();
   const valid = tracks.map(audible);
   const duration = tracks.reduce((end, t) => Math.max(end, endOf(t)), 0);
   const player = new Player([], duration);
-  let solo = -1, timer = 0, request = 0, dirty = false;
+  let solo = -1,
+    timer = 0,
+    request = 0,
+    dirty = false;
   list.replaceChildren();
   const count = () => playableOrder(tracks, levels).length;
   message.textContent = tracks.length + " pistas · " + count() + " para practicar";
@@ -50,7 +81,7 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   const lanes: HTMLCanvasElement[] = [];
   let laneWidth = 0;
   function moveSweep() {
-    const x = duration ? player.position / duration * laneWidth : 0;
+    const x = duration ? (player.position / duration) * laneWidth : 0;
     sweep.style.transform = "translateX(" + x + "px)";
   }
   const theme = matchMedia("(prefers-color-scheme: dark)");
@@ -106,8 +137,12 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   async function listen(index: number) {
     stop();
     const key = request;
-    try { await audio.enable(); }
-    catch { message.textContent = "Audio no disponible."; return; }
+    try {
+      await audio.enable();
+    } catch {
+      message.textContent = "Audio no disponible.";
+      return;
+    }
     if (key !== request) return;
     solo = index;
     const end = solo < 0 ? duration : endOf(tracks[solo]);
@@ -125,8 +160,12 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
       paint();
     }, 40);
   }
-  button("listen").onclick = () => player.running && solo < 0 ? stop() : void listen(-1);
-  button("halt").onclick = () => { stop(); player.reset(); paint(); };
+  button("listen").onclick = () => (player.running && solo < 0 ? stop() : void listen(-1));
+  button("halt").onclick = () => {
+    stop();
+    player.reset();
+    paint();
+  };
   function jump(position: number) {
     const now = performance.now();
     player.update(now);
@@ -163,10 +202,10 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
       song.pista = replacement < 0 ? undefined : replacement + 1;
       song.nombrePista = tracks[replacement]?.name;
     }
-    song.mezcla = levels.map(l => ({ ...l }));
+    song.mezcla = levels.map((l) => ({ ...l }));
     const fresh = !library.songs.includes(song);
     if (fresh) library.songs.push(song);
-    if (!await library.saveHistory()) {
+    if (!(await library.saveHistory())) {
       if (fresh) library.songs.splice(library.songs.indexOf(song), 1);
       Object.assign(song, previous);
       message.textContent = "No se pudo guardar la mezcla.";
@@ -177,8 +216,11 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
   }
   button("save-levels").onclick = async () => {
     mixer.inert = true;
-    try { await save(); }
-    finally { mixer.inert = false; }
+    try {
+      await save();
+    } finally {
+      mixer.inert = false;
+    }
   };
   button("export").onclick = async () => {
     mixer.inert = true;
@@ -198,15 +240,17 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
       }
     } catch (e) {
       message.textContent = e instanceof Error ? e.message : "No se pudo exportar la copia.";
-    } finally { mixer.inert = false; }
+    } finally {
+      mixer.inert = false;
+    }
   };
 
   tracks.forEach((track, i) => {
     const row = document.createElement("div");
-    const name = (i + 1) + " · " + (track.name || "Sin nombre");
+    const name = i + 1 + " · " + (track.name || "Sin nombre");
     row.setAttribute("role", "group");
     row.setAttribute("aria-label", name);
-    row.innerHTML = '<div><strong></strong><small></small></div>';
+    row.innerHTML = "<div><strong></strong><small></small></div>";
     const heading = row.querySelector("strong")!;
     heading.textContent = heading.title = name;
     row.querySelector("small")!.textContent = valid[i] ? "" : track.reason;
@@ -214,14 +258,17 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
     lane.className = "lane";
     lane.setAttribute("role", "img");
     lane.setAttribute("aria-label", "Actividad de " + name);
-    lane.onclick = event => {
+    lane.onclick = (event) => {
       const bounds = lane.getBoundingClientRect();
       jump(positionAt((event.clientX - bounds.left) / bounds.width, duration));
     };
     lanes.push(lane);
     row.append(lane);
     list.append(row);
-    if (!valid[i]) { row.className = "inactive"; return; }
+    if (!valid[i]) {
+      row.className = "inactive";
+      return;
+    }
     const level = levels[i];
     const action = (icon: IconNode, label: string, click: () => void) => {
       const b = document.createElement("button");
@@ -230,7 +277,7 @@ export function editTracks(song: Recent, tracks: Track[], data: ArrayBuffer, lib
       row.append(b);
       return b;
     };
-    const listenOnly = action(Headphones, "Solo", () => solo === i ? stop() : void listen(i));
+    const listenOnly = action(Headphones, "Solo", () => (solo === i ? stop() : void listen(i)));
     listenOnly.setAttribute("aria-pressed", "false");
     const volume = action(Volume2, "Volumen", () => {
       cycleVolume(level);

@@ -28,7 +28,8 @@ function showTitle(path?: string) {
 }
 
 function warn() {
-  const text = "No se pudo leer o guardar la biblioteca o la configuración. Comprueba los permisos de la carpeta.";
+  const text =
+    "No se pudo leer o guardar la biblioteca o la configuración. Comprueba los permisos de la carpeta.";
   error.textContent = text;
   const target = document.querySelector("#session:not([hidden]) p, #editor:not([hidden]) [role=status]");
   if (target) target.textContent = text;
@@ -39,7 +40,8 @@ function songButton(song: Recent) {
   const entry = entryFor(song.archivo);
   const { title, author } = describe(song.archivo);
   item.title = song.archivo.slice(5);
-  item.innerHTML = '<span class="arrow" aria-hidden="true">▶</span><span><strong></strong><small></small></span><span class="artist"></span><span class="rate"></span>';
+  item.innerHTML =
+    '<span class="arrow" aria-hidden="true">▶</span><span><strong></strong><small></small></span><span class="artist"></span><span class="rate"></span>';
   item.querySelector("strong")!.textContent = entry?.titulo ?? title;
   item.querySelector(".artist")!.textContent = entry?.artista ?? author;
   item.querySelector("small")!.textContent = song.pista
@@ -63,7 +65,8 @@ function resultRow(entry: Entry) {
   source.href = entry.paginaFuente;
   source.target = "_blank";
   source.rel = "noopener noreferrer";
-  source.textContent = new URL(entry.paginaFuente).hostname === "bitmidi.com" ? "BitMidi ↗" : "MIDI-Karaoke ↗";
+  source.textContent =
+    new URL(entry.paginaFuente).hostname === "bitmidi.com" ? "BitMidi ↗" : "MIDI-Karaoke ↗";
   const label = document.createElement("span");
   label.textContent = entry.titulo + " · " + entry.artista;
   label.append(document.createElement("br"), source);
@@ -85,10 +88,11 @@ function display(focus?: string) {
   const { local, remote } = searchSongs(catalog, search.value);
   const rows = local.map(songButton);
   list.replaceChildren(...rows);
-  if (!rows.length && !remote.length) list.textContent = "Sin resultados en la biblioteca ni en el repertorio.";
+  if (!rows.length && !remote.length)
+    list.textContent = "Sin resultados en la biblioteca ni en el repertorio.";
   results.replaceChildren(...remote.map(resultRow));
   repertoire.hidden = !remote.length;
-  if (focus) (rows[local.findIndex(s => s.archivo === focus)]?.querySelector("button") ?? search).focus();
+  if (focus) (rows[local.findIndex((s) => s.archivo === focus)]?.querySelector("button") ?? search).focus();
 }
 
 search.oninput = () => {
@@ -106,16 +110,22 @@ async function render(focus?: string) {
   display(focus);
 }
 
-setupUpdates(() => library.flush(), () => !busy && !main.hidden);
-library.init(loadSongs).then(async () => {
-  if (isTauri() && !await loadCatalog()) {
-    error.textContent = "No se pudo leer repertorio.json. Se usa el repertorio incluido.";
-  }
-  await render();
-}).finally(() => {
-  busy = false;
-  button.disabled = search.disabled = false;
-});
+setupUpdates(
+  () => library.flush(),
+  () => !busy && !main.hidden,
+);
+library
+  .init(loadSongs)
+  .then(async () => {
+    if (isTauri() && !(await loadCatalog())) {
+      error.textContent = "No se pudo leer repertorio.json. Se usa el repertorio incluido.";
+    }
+    await render();
+  })
+  .finally(() => {
+    busy = false;
+    button.disabled = search.disabled = false;
+  });
 
 window.addEventListener("focus", () => {
   if (!busy && !main.hidden) void render();
@@ -136,15 +146,19 @@ async function openSong(source: File | Recent | Entry, edit = false) {
   error.textContent = "";
   try {
     if ("url" in source) {
-      try { source = await downloadSong(source); }
-      catch (cause) {
+      try {
+        source = await downloadSong(source);
+      } catch (cause) {
         console.error(cause);
         error.textContent = "No se pudo descargar el tema. Comprueba la conexión o prueba otro tema.";
         return;
       }
     }
     const name = source instanceof File ? source.name : source.archivo.slice(5);
-    const data = source instanceof File ? await source.arrayBuffer() : (await files.read(source.archivo))?.slice().buffer;
+    const data =
+      source instanceof File
+        ? await source.arrayBuffer()
+        : (await files.read(source.archivo))?.slice().buffer;
     if (!data) throw Error("Falta el MIDI");
     const practice = new Practice();
     await practice.open({ name, arrayBuffer: async () => data });
@@ -156,8 +170,10 @@ async function openSong(source: File | Recent | Entry, edit = false) {
       showTitle(song.archivo);
     };
     if (edit && "ultimoUso" in source) return editor(source);
-    if (!practice.tracks.some(track => !track.reason) &&
-        (source instanceof File || !practice.tracks.some(track => manualTrack(track.reason)))) {
+    if (
+      !practice.tracks.some((track) => !track.reason) &&
+      (source instanceof File || !practice.tracks.some((track) => manualTrack(track.reason)))
+    ) {
       if (source instanceof File) {
         try {
           await importMidi(files, name, new Uint8Array(data));
@@ -167,14 +183,17 @@ async function openSong(source: File | Recent | Entry, edit = false) {
           return;
         }
       }
-      error.textContent = name + (practice.tracks.some(track => manualTrack(track.reason))
-        ? " está en tu biblioteca. Abre Pistas para elegir qué practicar."
-        : " no contiene pistas con notas válidas.");
+      error.textContent =
+        name +
+        (practice.tracks.some((track) => manualTrack(track.reason))
+          ? " está en tu biblioteca. Abre Pistas para elegir qué practicar."
+          : " no contiene pistas con notas válidas.");
       return;
     }
     let active: Recent | undefined;
     try {
-      const path = source instanceof File ? await importMidi(files, name, new Uint8Array(data)) : source.archivo;
+      const path =
+        source instanceof File ? await importMidi(files, name, new Uint8Array(data)) : source.archivo;
       active = library.touch(path);
     } catch {
       warn();
@@ -194,19 +213,26 @@ async function openSong(source: File | Recent | Entry, edit = false) {
       void library.saveHistory();
     }
     saveSelection();
-    startSession(practice, library.config, active?.velocidad, change => {
-      if (change) {
-        Object.assign(library.config, change);
-        void library.saveConfig();
-        if (!change.velocidad) return;
-        if (active) active.velocidad = change.velocidad;
-      }
-      saveSelection();
-    }, () => {
-      showTitle();
-      void render(active?.archivo);
-      if (!active) button.focus();
-    }, active?.mezcla);
+    startSession(
+      practice,
+      library.config,
+      active?.velocidad,
+      (change) => {
+        if (change) {
+          Object.assign(library.config, change);
+          void library.saveConfig();
+          if (!change.velocidad) return;
+          if (active) active.velocidad = change.velocidad;
+        }
+        saveSelection();
+      },
+      () => {
+        showTitle();
+        void render(active?.archivo);
+        if (!active) button.focus();
+      },
+      active?.mezcla,
+    );
     showTitle(active?.archivo ?? "midi/" + name);
     document.querySelector("#session p")!.textContent = error.textContent;
   } catch {

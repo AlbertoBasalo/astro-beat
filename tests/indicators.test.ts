@@ -21,12 +21,16 @@ test("La espera del selector de práctica sigue la pausa y los saltos en ambos s
 });
 
 test("distingue duplicados y pistas anónimas sin numerar nombres únicos", () => {
-  const tracks = ["Vox","Bass","Bass","","Vox"].map((name, i) =>
-    ({ name, notes: [note(0)], reason: i === 4 ? "Inválida" : "", difficulty: i * 4 }));
-  const labels = tracks.slice(0,4).map((_, i) => trackLabel(tracks, i));
-  expect(labels.map(l => l.title)).toEqual(["Vox","Bass · 2","Bass · 3","Pista 4"]);
-  expect(labels.map(l => l.dot)).toEqual(["🟢","🟢","🟠","🟠"]);
-  expect(trackLabel([{...tracks[0], difficulty: 5}], 0).dot).toBe("🟡");
+  const tracks = ["Vox", "Bass", "Bass", "", "Vox"].map((name, i) => ({
+    name,
+    notes: [note(0)],
+    reason: i === 4 ? "Inválida" : "",
+    difficulty: i * 4,
+  }));
+  const labels = tracks.slice(0, 4).map((_, i) => trackLabel(tracks, i));
+  expect(labels.map((l) => l.title)).toEqual(["Vox", "Bass · 2", "Bass · 3", "Pista 4"]);
+  expect(labels.map((l) => l.dot)).toEqual(["🟢", "🟢", "🟠", "🟠"]);
+  expect(trackLabel([{ ...tracks[0], difficulty: 5 }], 0).dot).toBe("🟡");
 });
 
 test("avisa al entrar, congela el pulso en pausa y evita huecos cortos", () => {
@@ -60,7 +64,7 @@ test("avisa al entrar, congela el pulso en pausa y evita huecos cortos", () => {
 test("cuenta segundos reales a velocidad reducida", () => {
   const player = new Player([note(2.1)]);
   expect(entryCue(player).light).toBe(0);
-  player.rate = .7;
+  player.rate = 0.7;
   expect(entryCue(player).text).toBe("3");
   player.position = 1.4;
   expect(entryCue(player).text).toBe("1");
@@ -70,9 +74,9 @@ test("SC0039 S0019R1 calcula la espera por pista sin alterar la reproducción", 
   const player = new Player([note(0), note(20)]);
   const track = { name: "Voz", reason: "", notes: [note(2), note(9)] };
   player.position = 2;
-  player.rate = .7;
+  player.rate = 0.7;
   expect(trackWait(track, player)).toBe("Ahora");
-  expect(trackWait({...track, notes: [note(9)]}, player)).toBe("En 10 s");
+  expect(trackWait({ ...track, notes: [note(9)] }, player)).toBe("En 10 s");
   expect(player.position).toBe(2);
   expect(player.notes[0].start).toBe(0);
   player.seek(5, 0);

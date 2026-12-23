@@ -1,24 +1,30 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
 import catalog from "../repertorio.json";
-import { describe, type Recent } from "./library";
+import { describe, validMidiName, type Recent } from "./library";
 
-export type Entry = typeof catalog.temas[number];
+export type Entry = (typeof catalog.temas)[number];
 
 function indexCatalog(data: typeof catalog) {
   if (data.version !== 1 || !Array.isArray(data.temas)) throw Error("Formato desconocido");
   const byFile = new Map<string, Entry>();
   for (const entry of data.temas) {
     const { titulo, artista, archivo, url, paginaFuente, status, alias = [] } = entry;
-    if (![titulo, artista, url, paginaFuente].every(s => typeof s === "string" && s.trim()) ||
-        !["active", "draft", "failed", "incompatible"].includes(status) || !Array.isArray(alias)) {
+    if (
+      ![titulo, artista, url, paginaFuente].every((s) => typeof s === "string" && s.trim()) ||
+      !["active", "draft", "failed", "incompatible"].includes(status) ||
+      !Array.isArray(alias)
+    ) {
       throw Error("Datos incompletos");
     }
-    if (!/^https:\/\/(?:bitmidi\.com\/uploads\/\d+|www\.midi-karaoke\.info\/[a-fA-F0-9]{8})\.mid$/.test(url) ||
-        !paginaFuente.startsWith(new URL(url).origin + "/")) throw Error("Fuente desconocida");
+    if (
+      !/^https:\/\/(?:bitmidi\.com\/uploads\/\d+|www\.midi-karaoke\.info\/[a-fA-F0-9]{8})\.mid$/.test(url) ||
+      !paginaFuente.startsWith(new URL(url).origin + "/")
+    )
+      throw Error("Fuente desconocida");
     const original = url.split("/").pop()!;
     for (const name of [archivo, original, ...alias]) {
-      if (typeof name !== "string" || !/^[^\\/:*?"<>|\x00-\x1f]+\.mid$/i.test(name) ||
-          /^(con|prn|aux|nul|com\d|lpt\d)\./i.test(name)) throw Error("Nombre MIDI inválido");
+      if (typeof name !== "string" || !validMidiName(name) || /^(con|prn|aux|nul|com\d|lpt\d)\./i.test(name))
+        throw Error("Nombre MIDI inválido");
       const key = "midi/" + name.toLowerCase();
       if (byFile.has(key) && byFile.get(key) !== entry) throw Error("Nombre repetido");
       byFile.set(key, entry);
@@ -47,30 +53,39 @@ export function entryFor(path: string) {
 
 export function reviewLabel(entry?: Entry) {
   switch (entry?.status) {
-    case "incompatible": return "Sin pistas compatibles";
-    case "draft": return "Borrador";
-    case "failed": return "Pendiente de revisión";
-    default: return "";
+    case "incompatible":
+      return "Sin pistas compatibles";
+    case "draft":
+      return "Borrador";
+    case "failed":
+      return "Pendiente de revisión";
+    default:
+      return "";
   }
 }
 
 function normalize(value: string) {
-  return value.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
-    .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  return value
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
 }
 
 export function searchSongs(songs: Recent[], query: string) {
   const search = normalize(query);
   const words = search.split(" ").filter(Boolean);
-  const downloaded = new Set(songs.map(s => entryFor(s.archivo)));
+  const downloaded = new Set(songs.map((s) => entryFor(s.archivo)));
   function matches(path: string, entry?: Entry) {
     const { title, author } = describe(path);
     const text = normalize([title, author, entry?.titulo, entry?.artista, entry?.archivo].join(" "));
-    return words.every(word => text.includes(word));
+    return words.every((word) => text.includes(word));
   }
-  const local = songs.filter(s => matches(s.archivo, entryFor(s.archivo)));
-  const remote = current.songs.filter(t => t.url && !downloaded.has(t) &&
-    matches(t.archivo, t)).sort((a, b) => a.titulo.localeCompare(b.titulo, "es"));
+  const local = songs.filter((s) => matches(s.archivo, entryFor(s.archivo)));
+  const remote = current.songs
+    .filter((t) => t.url && !downloaded.has(t) && matches(t.archivo, t))
+    .sort((a, b) => a.titulo.localeCompare(b.titulo, "es"));
   return { local, remote };
 }
 
@@ -80,9 +95,15 @@ export async function downloadSong(entry: Entry) {
     const bytes = await invoke<ArrayBuffer>("download_midi", { url: entry.url });
     return new File([bytes], entry.archivo, { type: "audio/midi" });
   }
-  const url = karaoke && import.meta.env?.DEV && typeof window !== "undefined"
-    ? "/midi-karaoke" + new URL(entry.url).pathname : entry.url;
-  const response = await fetch(url, { signal: AbortSignal.timeout(20000), credentials: "omit", redirect: "error" });
+  const url =
+    karaoke && import.meta.env?.DEV && typeof window !== "undefined"
+      ? "/midi-karaoke" + new URL(entry.url).pathname
+      : entry.url;
+  const response = await fetch(url, {
+    signal: AbortSignal.timeout(20000),
+    credentials: "omit",
+    redirect: "error",
+  });
   if (!response.ok) throw Error("Descarga fallida");
   return new File([await response.blob()], entry.archivo, { type: "audio/midi" });
 }

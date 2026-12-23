@@ -1,4 +1,12 @@
-export type Note = { midi: number; start: number; duration: number; channel?: number; velocity?: number; gain?: number; program?: number };
+export type Note = {
+  midi: number;
+  start: number;
+  duration: number;
+  channel?: number;
+  velocity?: number;
+  gain?: number;
+  program?: number;
+};
 export type Track = { name: string; notes: Note[]; reason: string; guide?: Note[]; difficulty?: number };
 
 export function manualTrack(reason: string) {
@@ -7,8 +15,18 @@ export function manualTrack(reason: string) {
 
 export function validate(notes: Note[]) {
   if (!notes.length) return "Sin notas";
-  if (notes.some(n => !Number.isInteger(n.midi) || n.midi < 0 || n.midi > 127 ||
-    !Number.isFinite(n.start) || n.start < 0 || !Number.isFinite(n.duration) || n.duration <= 0))
+  if (
+    notes.some(
+      (n) =>
+        !Number.isInteger(n.midi) ||
+        n.midi < 0 ||
+        n.midi > 127 ||
+        !Number.isFinite(n.start) ||
+        n.start < 0 ||
+        !Number.isFinite(n.duration) ||
+        n.duration <= 0,
+    )
+  )
     return "Datos inválidos";
   return "";
 }
@@ -16,7 +34,9 @@ export function validate(notes: Note[]) {
 class Reader {
   pos = 0;
   constructor(readonly bytes: Uint8Array) {}
-  get remaining() { return this.bytes.length - this.pos; }
+  get remaining() {
+    return this.bytes.length - this.pos;
+  }
   take(size: number) {
     if (size > this.remaining) throw Error("MIDI incompleto");
     this.pos += size;
@@ -45,7 +65,8 @@ type Tempo = { tick: number; micros: number };
 type Program = { tick: number; order: number; value: number };
 
 function programAt(changes: Program[], tick: number, order: number) {
-  let lo = 0, hi = changes.length;
+  let lo = 0,
+    hi = changes.length;
   while (lo < hi) {
     const mid = (lo + hi) >>> 1;
     const change = changes[mid];
@@ -58,10 +79,19 @@ function programAt(changes: Program[], tick: number, order: number) {
 type EventVisitor = (start: number, status: number, data: number, end: number) => void;
 
 function readTrack(input: Reader, tempos: Tempo[], programs: Program[][], visit?: EventVisitor) {
-  let tick = 0, status = 0, name = "";
+  let tick = 0,
+    status = 0,
+    name = "";
   const errors = Array<string>(16).fill("");
   const active = new Map<number, { begin: number; order: number; velocity: number }>();
-  const events: { midi: number; channel: number; velocity: number; begin: number; order: number; end: number }[] = [];
+  const events: {
+    midi: number;
+    channel: number;
+    velocity: number;
+    begin: number;
+    order: number;
+    end: number;
+  }[] = [];
   while (input.remaining) {
     tick += input.variable();
     const start = input.pos;
@@ -121,7 +151,8 @@ function readTrack(input: Reader, tempos: Tempo[], programs: Program[][], visit?
 function timeline(tempos: Tempo[], division: number) {
   const segments = [{ tick: 0, seconds: 0, rate: 0.5 / division }];
   const at = (tick: number) => {
-    let low = 0, high = segments.length;
+    let low = 0,
+      high = segments.length;
     while (low + 1 < high) {
       const mid = Math.floor((low + high) / 2);
       if (segments[mid].tick <= tick) low = mid;
@@ -130,7 +161,7 @@ function timeline(tempos: Tempo[], division: number) {
     const segment = segments[low];
     return segment.seconds + (tick - segment.tick) * segment.rate;
   };
-  for (const { tick, micros } of tempos.sort((a,b) => a.tick - b.tick))
+  for (const { tick, micros } of tempos.sort((a, b) => a.tick - b.tick))
     segments.push({ tick, seconds: at(tick), rate: micros / 1e6 / division });
   return at;
 }
@@ -138,7 +169,9 @@ function timeline(tempos: Tempo[], division: number) {
 export function readMidi(buffer: ArrayBuffer): Track[] {
   const file = new Reader(new Uint8Array(buffer));
   const header = file.chunk("MThd");
-  const format = header.number(2), count = header.number(2), division = header.number(2);
+  const format = header.number(2),
+    count = header.number(2),
+    division = header.number(2);
   if (format > 1 || !count || (!format && count !== 1) || !division || division >= 32768)
     throw Error("Formato MIDI no compatible");
   const tempos: Tempo[] = [];
@@ -147,44 +180,53 @@ export function readMidi(buffer: ArrayBuffer): Track[] {
   for (const changes of programs) changes.sort((a, b) => a.tick - b.tick);
   const seconds = timeline(tempos, division);
   const parts = tracks.flatMap(({ name, events, errors }) => {
-    const channels = [...new Set(events.map(e => e.channel))].sort((a, b) => a - b);
-    if (format !== 0 || channels.length < 2)
-      return [{ name, events, reason: errors.find(Boolean) ?? "" }];
-    return channels.map(channel => ({
+    const channels = [...new Set(events.map((e) => e.channel))].sort((a, b) => a - b);
+    if (format !== 0 || channels.length < 2) return [{ name, events, reason: errors.find(Boolean) ?? "" }];
+    return channels.map((channel) => ({
       name: (name ? name + " · " : "") + "Canal " + (channel + 1),
-      events: events.filter(e => e.channel === channel),
-      reason: errors[channel]
+      events: events.filter((e) => e.channel === channel),
+      reason: errors[channel],
     }));
   });
   return parts.map(({ name, events, reason }) => {
-    events.sort((a,b) => a.begin - b.begin || a.order - b.order);
+    events.sort((a, b) => a.begin - b.begin || a.order - b.order);
     const notes = events.map(({ midi, channel, velocity, begin, order, end }) => ({
-      midi, channel, velocity,
+      midi,
+      channel,
+      velocity,
       program: programAt(programs[channel], begin, order),
-      start: seconds(begin), duration: seconds(end) - seconds(begin)
+      start: seconds(begin),
+      duration: seconds(end) - seconds(begin),
     }));
     reason ||= validate(notes);
-    if (!reason && notes.some(n => n.channel === 9 || n.program >= 112))
-      reason = "Percusión o efectos";
+    if (!reason && notes.some((n) => n.channel === 9 || n.program >= 112)) reason = "Percusión o efectos";
     let guide: Note[] | undefined;
     for (let i = 1; !reason && i < events.length; i++) {
-      const prev = events[i - 1], next = events[i];
+      const prev = events[i - 1],
+        next = events[i];
       if (next.begin >= prev.end) continue;
       const overlap = seconds(prev.end) - seconds(next.begin);
-      if (next.begin === prev.begin || next.end <= prev.end || overlap > 0.070 + 1e-9) {
+      if (next.begin === prev.begin || next.end <= prev.end || overlap > 0.07 + 1e-9) {
         reason = "Notas solapadas";
         break;
       }
       guide ??= notes.slice();
       guide[i - 1] = { ...notes[i - 1], duration: notes[i].start - notes[i - 1].start };
     }
-    return { name, notes, reason, guide: reason ? undefined : guide,
-      difficulty: reason ? undefined : difficulty(notes) };
+    return {
+      name,
+      notes,
+      reason,
+      guide: reason ? undefined : guide,
+      difficulty: reason ? undefined : difficulty(notes),
+    };
   });
 }
 
 function difficulty(notes: Note[]) {
-  let low = 127, high = 0, effort = 0;
+  let low = 127,
+    high = 0,
+    effort = 0;
   for (const [i, note] of notes.entries()) {
     low = Math.min(low, note.midi);
     high = Math.max(high, note.midi);
@@ -222,7 +264,8 @@ export class Practice {
 export function exportMidi(buffer: ArrayBuffer, tracks: Track[], volumes: number[], excluded: Set<number>) {
   const file = new Reader(new Uint8Array(buffer));
   const header = file.chunk("MThd");
-  const format = header.number(2), count = header.number(2);
+  const format = header.number(2),
+    count = header.number(2);
   const prefix = file.bytes.slice(0, file.pos);
   const chunks: Uint8Array[] = [];
   const programs = Array.from({ length: 16 }, (): Program[] => []);
@@ -231,7 +274,8 @@ export function exportMidi(buffer: ArrayBuffer, tracks: Track[], volumes: number
     const input = file.chunk("MTrk");
     const bytes = input.bytes;
     const body: number[] = [];
-    let cursor = 0, conductor = false;
+    let cursor = 0,
+      conductor = false;
     const omit = format === 1 && excluded.has(i);
     const copy = (a: number, b: number) => {
       for (let j = a; j < b; j++) body.push(bytes[j]);
@@ -251,9 +295,9 @@ export function exportMidi(buffer: ArrayBuffer, tracks: Track[], volumes: number
       }
       body.push(status);
       copy(data, end);
-      if ((status >> 4) === 9 && bytes[data + 1] && index !== undefined) {
+      if (status >> 4 === 9 && bytes[data + 1] && index !== undefined) {
         const volume = volumes[index] ?? 100;
-        body[body.length - 1] = volume ? Math.max(1, Math.round(bytes[data + 1] * volume / 100)) : 0;
+        body[body.length - 1] = volume ? Math.max(1, Math.round((bytes[data + 1] * volume) / 100)) : 0;
       }
     });
     if (omit && !conductor) continue;
@@ -271,7 +315,7 @@ export function exportMidi(buffer: ArrayBuffer, tracks: Track[], volumes: number
     result.set(chunk, offset);
     offset += chunk.length;
   }
-  if (!chunks.length || !readMidi(result.buffer).some(t => t.notes.length))
+  if (!chunks.length || !readMidi(result.buffer).some((t) => t.notes.length))
     throw Error("La copia necesita al menos una pista con notas.");
   return result;
 }

@@ -4,7 +4,10 @@ const [arg, tag] = Bun.argv.slice(2);
 const check = arg === "--check";
 const current = JSON.parse(readFileSync("package.json", "utf8")).version;
 const version = check ? current : arg;
-if (!version || !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(?:alpha|beta|rc)\.(?:0|[1-9]\d*))?$/.test(version))
+if (
+  !version ||
+  !/^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-(?:alpha|beta|rc)\.(?:0|[1-9]\d*))?$/.test(version)
+)
   throw Error("Usa una versión como 0.1.0 o 0.2.0-beta.1");
 if (tag !== undefined && tag !== "v" + version) throw Error("El tag debe ser v" + version);
 

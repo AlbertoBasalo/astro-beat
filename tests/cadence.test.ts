@@ -6,7 +6,7 @@ test("mide intervalos entre fotogramas y la racha más larga bajo 55 fps", () =>
   meter.sample(0);
   let start = 0;
   for (const fps of [60, 30, 50, 55, 40]) {
-    for (let frame = 1; frame <= fps; frame++) meter.sample(start + 1000 * frame / fps);
+    for (let frame = 1; frame <= fps; frame++) meter.sample(start + (1000 * frame) / fps);
     start += 1000;
     expect(meter.fps).toBe(fps);
   }

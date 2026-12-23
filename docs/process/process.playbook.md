@@ -16,7 +16,7 @@ Para cambios grandes, acuerda un plan breve y retíralo al terminar. Mantén las
 ## Verificación y publicación
 
 1. Comprueba los enlaces locales, los ID y la coherencia entre Brief, Blueprint y Playbook.
-2. Si cambia el código, ejecuta `bun run verify` para comprobar los tipos y las pruebas. Si falla una prueba, revisa el comportamiento acordado y el historial antes de modificarla.
+2. Si cambia el código, ejecuta `bun run verify` para comprobar formato, análisis estático, tipos y pruebas. Si falla una prueba, revisa el comportamiento acordado y el historial antes de modificarla.
 3. Si cambia la ventana, comprueba el resultado en el escritorio.
 4. Para distribuir la aplicación, sigue la [prueba en Surface](PRUEBA.txt) en horizontal a 60 Hz. Prueba también un MIDI local con varias pistas. Elige la melodía por tacto y síguela en el teclado físico.
 5. Repite la prueba al 70 % y al 100 %. Registra la sincronía, los fps, la racha máxima bajo 55 fps y los pendientes de cada velocidad.

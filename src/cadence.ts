@@ -18,7 +18,7 @@ export class Cadence {
     const elapsed = time - this.start;
     this.frames++;
     if (elapsed < 1000) return;
-    this.fps = this.frames * 1000 / elapsed;
+    this.fps = (this.frames * 1000) / elapsed;
     this.streak = this.fps < 55 ? this.streak + elapsed : 0;
     this.longest = Math.max(this.longest, this.streak);
     this.start = time;
@@ -26,7 +26,8 @@ export class Cadence {
   }
 
   get label() {
-    return this.fps === undefined ? "— fps" :
-      this.fps.toFixed(1) + " fps · Máx. bajo 55 fps " + (this.longest / 1000).toFixed(1) + " s";
+    return this.fps === undefined
+      ? "— fps"
+      : this.fps.toFixed(1) + " fps · Máx. bajo 55 fps " + (this.longest / 1000).toFixed(1) + " s";
   }
 }

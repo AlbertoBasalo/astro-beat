@@ -1,0 +1,9 @@
+# Mantener el formato de Bun también en Windows.
+/src/**/*.ts text eol=lf
+/src/**/*.css text eol=lf
+/scripts/**/*.ts text eol=lf
+/tests/**/*.ts text eol=lf
+/vite.config.ts text eol=lf
+/index.html text eol=lf
+/package.json text eol=lf
+/tsconfig.json text eol=lf

@@ -4,7 +4,7 @@
 
 ## Tecnologías
 
-Bun ejecuta las tareas y las pruebas. Tauri 2 conecta Rust y TypeScript en Windows.
+Bun 1.5.0 ejecuta las tareas y las pruebas. Aplica el formato con `bun run format`. Tauri 2 conecta Rust y TypeScript en Windows.
 
 ## Arquitectura
 
@@ -107,7 +107,7 @@ Comprueba B1 sin red, B2 con tacto y Tab en la biblioteca, el mezclador y la pr�
 
 ## Verificación
 
-Ejecuta `bun run verify` para comprobar tipos y pruebas. Verifica B4 a B7 con la [prueba en Surface](../process/PRUEBA.txt) y el paquete extraído. Para B8 a B16 comprueba el tag, la caché, las sumas y la conservación de datos según el [Playbook](../process/process.playbook.md#release-portátil-en-windows).
+Ejecuta `bun run verify` para comprobar formato, análisis estático, tipos y pruebas. Verifica B4 a B7 con la [prueba en Surface](../process/PRUEBA.txt) y el paquete extraído. Para B8 a B16 comprueba el tag, la caché, las sumas y la conservación de datos según el [Playbook](../process/process.playbook.md#release-portátil-en-windows).
 
 Usa las herramientas nativas de Bun cuando cubran el caso.
 Prueba el lector y el motor sin abrir la ventana.

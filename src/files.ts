@@ -10,22 +10,22 @@ export interface Files {
 const baseDir = BaseDirectory.Resource;
 const desktop: Files = {
   async list() {
-    if (!await exists("midi", { baseDir })) return [];
+    if (!(await exists("midi", { baseDir }))) return [];
     return (await readDir("midi", { baseDir }))
-      .filter(entry => entry.isFile && !entry.isSymlink)
-      .map(entry => entry.name);
+      .filter((entry) => entry.isFile && !entry.isSymlink)
+      .map((entry) => entry.name);
   },
   async read(path) {
-    return await exists(path, { baseDir }) ? readFile(path, { baseDir }) : undefined;
+    return (await exists(path, { baseDir })) ? readFile(path, { baseDir }) : undefined;
   },
   async write(path, data) {
     if (path.startsWith("midi/")) {
-      if (!await exists("midi", { baseDir })) await mkdir("midi", { baseDir });
+      if (!(await exists("midi", { baseDir }))) await mkdir("midi", { baseDir });
       return writeFile(path, data, { baseDir, createNew: true });
     }
     await writeFile(path + ".tmp", data, { baseDir });
     await rename(path + ".tmp", path, { oldPathBaseDir: baseDir, newPathBaseDir: baseDir });
-  }
+  },
 };
 
 async function browserFile(path: string, create: boolean) {
@@ -59,7 +59,7 @@ const browser: Files = {
     const writer = await (await browserFile(path, true)).createWritable();
     await writer.write(data.slice());
     await writer.close();
-  }
+  },
 };
 
 export const files = isTauri() ? desktop : browser;

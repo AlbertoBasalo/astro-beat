@@ -7,7 +7,7 @@ export const listening = {
   elegida: "Solo la elegida",
   otras: "Todas las demás",
   todas: "Todas las pistas",
-  silencio: "Silenciado"
+  silencio: "Silenciado",
 } as const satisfies Record<string, Mode>;
 
 export type Preferences = {
@@ -15,31 +15,45 @@ export type Preferences = {
   sonido: "midi" | "piano";
   escucha: keyof typeof listening;
 };
-export type Recent = { mezcla?: Level[]; archivo: string; pista?: number; nombrePista?: string; velocidad?: number; ultimoUso: string };
+export type Recent = {
+  mezcla?: Level[];
+  archivo: string;
+  pista?: number;
+  nombrePista?: string;
+  velocidad?: number;
+  ultimoUso: string;
+};
 
 export function preferences(value: Partial<Preferences> = {}): Preferences {
   return {
     velocidad: value.velocidad === 70 || value.velocidad === 90 ? value.velocidad : 100,
     sonido: value.sonido === "piano" ? "piano" : "midi",
-    escucha: typeof value.escucha === "string" && Object.hasOwn(listening, value.escucha) ? value.escucha : "elegida"
+    escucha:
+      typeof value.escucha === "string" && Object.hasOwn(listening, value.escucha)
+        ? value.escucha
+        : "elegida",
   };
 }
 
+export function validMidiName(name: string) {
+  return /^[^\\/:*?"<>|]+\.mid$/i.test(name) && !Array.from(name).some((char) => char.charCodeAt(0) < 32);
+}
+
 function validPath(path: string) {
-  return /^midi\/[^\\/:*?"<>|\x00-\x1f]+\.mid$/i.test(path) && !path.includes("\n");
+  return /^midi\//i.test(path) && validMidiName(path.slice(5));
 }
 
 export function parseHistory(value: unknown): Recent[] {
   if (!Array.isArray(value)) throw Error("Historial inválido");
-  return value.map(item => {
+  return value.map((item) => {
     if (typeof item?.archivo !== "string" || !validPath(item.archivo)) throw Error("Ruta inválida");
     return {
       archivo: item.archivo,
       mezcla: parseLevels(item.mezcla),
       nombrePista: typeof item.nombrePista === "string" ? item.nombrePista : undefined,
       pista: Number.isSafeInteger(item.pista) && item.pista > 0 ? item.pista : undefined,
-      velocidad: [70,90,100].includes(item.velocidad) ? item.velocidad : undefined,
-      ultimoUso: typeof item.ultimoUso === "string" ? item.ultimoUso : ""
+      velocidad: [70, 90, 100].includes(item.velocidad) ? item.velocidad : undefined,
+      ultimoUso: typeof item.ultimoUso === "string" ? item.ultimoUso : "",
     };
   });
 }
@@ -64,8 +78,14 @@ export function describe(path: string) {
   const split = name.lastIndexOf(".");
   const title = split > 0 ? name.slice(0, split) : name;
   const author = split > 0 ? name.slice(split + 1) : "";
-  const format = (text: string) => text.split(/[-_. ]+/).filter(Boolean).map(word =>
-    /^(iv|vi{0,3}|ix|jmj|omd)$/.test(word) ? word.toUpperCase() : word[0].toUpperCase() + word.slice(1)).join(" ");
+  const format = (text: string) =>
+    text
+      .split(/[-_. ]+/)
+      .filter(Boolean)
+      .map((word) =>
+        /^(iv|vi{0,3}|ix|jmj|omd)$/.test(word) ? word.toUpperCase() : word[0].toUpperCase() + word.slice(1),
+      )
+      .join(" ");
   return { title: format(title), author: format(author) };
 }
 
@@ -79,28 +99,42 @@ type Candidate = { reason: string; difficulty?: number; notes?: unknown[] };
 
 // La beta 8 guardaba practice=true también en las filas sin casilla.
 export function includedInPractice(track: Candidate, level?: Level) {
-  return level?.practice !== false && (!track.reason || (manualTrack(track.reason) && level?.manual === true));
+  return (
+    level?.practice !== false && (!track.reason || (manualTrack(track.reason) && level?.manual === true))
+  );
 }
 
 export function playableOrder(tracks: Candidate[], levels?: Level[]) {
   const fragment = (i: number) => Number((tracks[i].notes?.length ?? 4) < 4);
-  return tracks.map((_, i) => i).filter(i => includedInPractice(tracks[i], levels?.[i]))
-    .sort((a, b) => Number(!!tracks[a].reason) - Number(!!tracks[b].reason) || fragment(a) - fragment(b) || (tracks[a].difficulty ?? 0) - (tracks[b].difficulty ?? 0));
+  return tracks
+    .map((_, i) => i)
+    .filter((i) => includedInPractice(tracks[i], levels?.[i]))
+    .sort(
+      (a, b) =>
+        Number(!!tracks[a].reason) - Number(!!tracks[b].reason) ||
+        fragment(a) - fragment(b) ||
+        (tracks[a].difficulty ?? 0) - (tracks[b].difficulty ?? 0),
+    );
 }
 
 export function firstPlayable(tracks: Candidate[], saved?: number, levels?: Level[]) {
   const available = playableOrder(tracks, levels);
-  return saved && available.includes(saved - 1) ? saved - 1 : available[0] ?? -1;
+  return saved && available.includes(saved - 1) ? saved - 1 : (available[0] ?? -1);
 }
 
 export class Library {
   config = preferences();
   songs: Recent[] = [];
   private pending = Promise.resolve();
-  flush() { return this.pending; }
+  flush() {
+    return this.pending;
+  }
   private blocked = new Set<string>();
 
-  constructor(private files: Files, private warn: () => void) {}
+  constructor(
+    private files: Files,
+    private warn: () => void,
+  ) {}
 
   private async load(path: string, apply: (data: unknown) => void, init: () => Promise<unknown>) {
     try {
@@ -115,33 +149,43 @@ export class Library {
   }
 
   async init(legacy: () => Promise<Song[]>) {
-    await this.load("config.json", value => {
-      if (!value || typeof value !== "object" || Array.isArray(value)) throw Error("Configuración inválida");
-      this.config = preferences(value);
-    }, () => this.saveConfig());
-    await this.load("temas.json", value => {
-      this.songs = parseHistory(value);
-    }, async () => {
-      for (const old of await legacy()) {
-        const archivo = await importMidi(this.files, old.name, new Uint8Array(decode(old)));
-        this.songs.push({ archivo, ultimoUso: "" });
-      }
-      await this.saveHistory();
-    });
+    await this.load(
+      "config.json",
+      (value) => {
+        if (!value || typeof value !== "object" || Array.isArray(value))
+          throw Error("Configuración inválida");
+        this.config = preferences(value);
+      },
+      () => this.saveConfig(),
+    );
+    await this.load(
+      "temas.json",
+      (value) => {
+        this.songs = parseHistory(value);
+      },
+      async () => {
+        for (const old of await legacy()) {
+          const archivo = await importMidi(this.files, old.name, new Uint8Array(decode(old)));
+          this.songs.push({ archivo, ultimoUso: "" });
+        }
+        await this.saveHistory();
+      },
+    );
   }
 
   async catalog(): Promise<Recent[]> {
-    const entries = new Set((await this.files.list()).map(name => "midi/" + name).filter(validPath));
-    const known = this.songs.filter(song => entries.delete(song.archivo));
-    const fresh = [...entries].sort((a,b) => a.localeCompare(b, "es", { numeric: true }));
-    return [...known, ...fresh.map(archivo => ({ archivo, ultimoUso: "" }))];
+    const entries = new Set((await this.files.list()).map((name) => "midi/" + name).filter(validPath));
+    const known = this.songs.filter((song) => entries.delete(song.archivo));
+    const fresh = [...entries].sort((a, b) => a.localeCompare(b, "es", { numeric: true }));
+    return [...known, ...fresh.map((archivo) => ({ archivo, ultimoUso: "" }))];
   }
 
   touch(archivo: string, date = new Date()) {
-    const song = this.songs.find(s => s.archivo === archivo) ?? { archivo, ultimoUso: "" };
+    const song = this.songs.find((s) => s.archivo === archivo) ?? { archivo, ultimoUso: "" };
     song.ultimoUso = [date.getFullYear(), date.getMonth() + 1, date.getDate()]
-      .map(value => String(value).padStart(2, "0")).join("-");
-    this.songs = [song, ...this.songs.filter(s => s.archivo !== archivo)];
+      .map((value) => String(value).padStart(2, "0"))
+      .join("-");
+    this.songs = [song, ...this.songs.filter((s) => s.archivo !== archivo)];
     return song;
   }
 
@@ -153,9 +197,16 @@ export class Library {
     const bytes = new TextEncoder().encode(JSON.stringify(value, null, 2) + "\n");
     const saved = this.pending.then(() => this.files.write(path, bytes));
     this.pending = saved.catch(this.warn);
-    return saved.then(() => true, () => false);
+    return saved.then(
+      () => true,
+      () => false,
+    );
   }
 
-  saveConfig() { return this.save("config.json", this.config); }
-  saveHistory() { return this.save("temas.json", this.songs); }
+  saveConfig() {
+    return this.save("config.json", this.config);
+  }
+  saveHistory() {
+    return this.save("temas.json", this.songs);
+  }
 }

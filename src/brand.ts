@@ -17,13 +17,28 @@ async function showMark() {
     for (const element of [svg, ...svg.querySelectorAll("*")]) {
       if (!["svg", "path", "rect"].includes(element.localName)) return;
       for (const attr of [...element.attributes]) {
-        if (!["viewBox", "class", "x", "y", "width", "height", "rx", "ry", "d", "fill", "stroke", "stroke-width"].includes(attr.name)) {
+        if (
+          ![
+            "viewBox",
+            "class",
+            "x",
+            "y",
+            "width",
+            "height",
+            "rx",
+            "ry",
+            "d",
+            "fill",
+            "stroke",
+            "stroke-width",
+          ].includes(attr.name)
+        ) {
           element.removeAttribute(attr.name);
         }
       }
     }
     svg.setAttribute("aria-hidden", "true");
-    marks.forEach(mark => mark.replaceChildren(svg.cloneNode(true)));
+    marks.forEach((mark) => mark.replaceChildren(svg.cloneNode(true)));
   } catch {
     // Conservar la imagen estática si falla la descarga.
   }

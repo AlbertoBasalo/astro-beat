@@ -4,16 +4,25 @@ import { downloadSong, loadCatalog, reviewLabel, searchSongs } from "../src/sear
 import { importMidi, Library } from "../src/library";
 import { readMidi } from "../src/midi";
 
-const custom = { ...catalog.temas[0], titulo: "Luna", artista: "Órbita", archivo: "luna.mid",
-  alias: ["moon.mid"], url: "https://bitmidi.com/uploads/123456.mid", paginaFuente: "https://bitmidi.com/luna-mid" };
+const custom = {
+  ...catalog.temas[0],
+  titulo: "Luna",
+  artista: "Órbita",
+  archivo: "luna.mid",
+  alias: ["moon.mid"],
+  url: "https://bitmidi.com/uploads/123456.mid",
+  paginaFuente: "https://bitmidi.com/luna-mid",
+};
 
 test("SC0046 carga la copia portátil, reconoce alias y recupera el catálogo al retirarla", async () => {
   try {
-    expect(await loadCatalog(async () => "\uFEFF" + JSON.stringify({version: 1, temas: [custom]}))).toBe(true);
+    expect(await loadCatalog(async () => "\uFEFF" + JSON.stringify({ version: 1, temas: [custom] }))).toBe(
+      true,
+    );
     expect(searchSongs([], "").remote).toEqual([custom]);
     expect(searchSongs([], "orbita").remote).toEqual([custom]);
     const song = { archivo: "midi/MOON.mid", ultimoUso: "" };
-    expect(searchSongs([song], "orbita")).toEqual({local: [song], remote: []});
+    expect(searchSongs([song], "orbita")).toEqual({ local: [song], remote: [] });
   } finally {
     expect(await loadCatalog(async () => null)).toBe(true);
   }
@@ -21,11 +30,24 @@ test("SC0046 carga la copia portátil, reconoce alias y recupera el catálogo al
 });
 
 test("SC0047 S0023R1 descarta la copia completa si hay errores o colisiones", async () => {
-  const invalid = [{archivo: "../otro.mid"}, {alias: ["LUNA.mid"]}, {url: "https://otro.test/a.mid"},
-    {paginaFuente: "javascript:alert(1)"}, {titulo: 42}, {status: "otro"}];
-  for (const text of ["{", "{}", ...invalid.map(change => JSON.stringify({
-    version: 1, temas: [custom, {...catalog.temas[0], ...change}]
-  }))]) {
+  const invalid = [
+    { archivo: "../otro.mid" },
+    { alias: ["LUNA.mid"] },
+    { url: "https://otro.test/a.mid" },
+    { paginaFuente: "javascript:alert(1)" },
+    { titulo: 42 },
+    { status: "otro" },
+  ];
+  for (const text of [
+    "{",
+    "{}",
+    ...invalid.map((change) =>
+      JSON.stringify({
+        version: 1,
+        temas: [custom, { ...catalog.temas[0], ...change }],
+      }),
+    ),
+  ]) {
     expect(await loadCatalog(async () => text)).toBe(false);
     expect(searchSongs([], "").remote).toHaveLength(catalog.temas.length);
     expect(searchSongs([], "orbita").remote).toEqual([]);
@@ -33,11 +55,13 @@ test("SC0047 S0023R1 descarta la copia completa si hay errores o colisiones", as
 });
 
 test("SC0031 conserva el orden y evita descargas duplicadas", () => {
-  const songs = ["canon-3.astro-beat.mid","modell.kraftwerk.mid"].map(name =>
-    ({archivo: "midi/" + name, ultimoUso: ""}));
-  expect(searchSongs(songs,"KRAFTWERK")).toEqual({local: [songs[1]], remote: []});
-  expect(searchSongs(songs,"").local).toEqual(songs);
-  expect(searchSongs(songs, "Pachelbel")).toEqual({local: [songs[0]], remote: []});
+  const songs = ["canon-3.astro-beat.mid", "modell.kraftwerk.mid"].map((name) => ({
+    archivo: "midi/" + name,
+    ultimoUso: "",
+  }));
+  expect(searchSongs(songs, "KRAFTWERK")).toEqual({ local: [songs[1]], remote: [] });
+  expect(searchSongs(songs, "").local).toEqual(songs);
+  expect(searchSongs(songs, "Pachelbel")).toEqual({ local: [songs[0]], remote: [] });
 });
 
 test("SC0032 busca con y sin acentos y permite reabrir el tema sin red", async () => {
@@ -47,23 +71,31 @@ test("SC0032 busca con y sin acentos y permite reabrir el tema sin red", async (
   const bytes = await Bun.file("midi/oxygen-iv.jmj-jarre.mid").bytes();
   const data = new Map<string, Uint8Array>();
   const files = {
-    async list() { return [...data.keys()].map(path => path.slice(5)); },
-    async read(path: string) { return data.get(path); },
-    async write(path: string, value: Uint8Array) { data.set(path, value); }
+    async list() {
+      return [...data.keys()].map((path) => path.slice(5));
+    },
+    async read(path: string) {
+      return data.get(path);
+    },
+    async write(path: string, value: Uint8Array) {
+      data.set(path, value);
+    },
   };
   await importMidi(files, entry.archivo, bytes);
   const result = searchSongs(await new Library(files, () => {}).catalog(), "OXYGÈNE");
   expect(result.remote).toHaveLength(0);
   const copy = await files.read(result.local[0].archivo);
-  expect(readMidi(copy!.slice().buffer).some(t => !t.reason)).toBe(true);
+  expect(readMidi(copy!.slice().buffer).some((t) => !t.reason)).toBe(true);
 });
 
 test("SC0035 muestra todo el repertorio y distingue las versiones al filtrar", () => {
   const all = searchSongs([], "").remote;
-  expect(new Set(all.map(t => t.archivo)).size).toBe(catalog.temas.length);
+  expect(new Set(all.map((t) => t.archivo)).size).toBe(catalog.temas.length);
   expect(searchSongs([], "  ").remote).toEqual(all);
-  expect(searchSongs([], "blade runner").remote.map(t => t.titulo)).toEqual([
-    "Blade Runner", "Blade Runner (110 BPM)", "Blade Runner (119 BPM)"
+  expect(searchSongs([], "blade runner").remote.map((t) => t.titulo)).toEqual([
+    "Blade Runner",
+    "Blade Runner (110 BPM)",
+    "Blade Runner (119 BPM)",
   ]);
   expect(searchSongs([], "equinoxe").remote[0].url).toBe("https://www.midi-karaoke.info/212df909.mid");
   expect(reviewLabel(searchSongs([], "Enola Gay").remote[0])).toBe("Pendiente de revisión");
@@ -71,15 +103,18 @@ test("SC0035 muestra todo el repertorio y distingue las versiones al filtrar", (
 });
 
 test("SC0035 reconoce los nombres de las descargas manuales", () => {
-  const songs = ["213c2209.mid", "enola.gay.omd.mid"].map(name => ({archivo: "midi/" + name, ultimoUso: ""}));
-  expect(searchSongs(songs, "119 bpm")).toEqual({local: [songs[0]], remote: []});
-  expect(searchSongs(songs, "enola")).toEqual({local: [songs[1]], remote: []});
+  const songs = ["213c2209.mid", "enola.gay.omd.mid"].map((name) => ({
+    archivo: "midi/" + name,
+    ultimoUso: "",
+  }));
+  expect(searchSongs(songs, "119 bpm")).toEqual({ local: [songs[0]], remote: [] });
+  expect(searchSongs(songs, "enola")).toEqual({ local: [songs[1]], remote: [] });
   expect(searchSongs(songs, "chariots").remote).toHaveLength(2);
 });
 
 test("SC0034 un error de descarga no se interpreta como MIDI", async () => {
   const [entry] = searchSongs([], "oxygene").remote;
-  await expect(downloadSong({...entry, url:"invalid://offline"})).rejects.toThrow();
+  await expect(downloadSong({ ...entry, url: "invalid://offline" })).rejects.toThrow();
 });
 
 test("SC0035 un archivo local sustituye solo su versión en todos los estados", () => {

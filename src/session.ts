@@ -14,8 +14,12 @@ const speed = document.querySelector<HTMLButtonElement>("#cycle")!;
 const audio = new Playback();
 
 export function startSession(
-  practice: Practice, config: Preferences, rate: number | undefined,
-  save: (change?: Partial<Preferences>) => void, back: () => void, levels?: Level[]
+  practice: Practice,
+  config: Preferences,
+  rate: number | undefined,
+  save: (change?: Partial<Preferences>) => void,
+  back: () => void,
+  levels?: Level[],
 ) {
   let muted = false;
   speed.value = String(rate ?? config.velocidad);
@@ -28,13 +32,16 @@ export function startSession(
   const canvas = screen.querySelector("canvas")!;
   let draw = guide(canvas, player);
   const theme = matchMedia("(prefers-color-scheme: dark)");
-  const recolor = () => { draw = guide(canvas, player); render(); };
+  const recolor = () => {
+    draw = guide(canvas, player);
+    render();
+  };
   const resize = () => render();
   const picker = screen.querySelector<HTMLElement>("#track-picker")!;
   const select = picker.querySelector("select")!;
   const hint = picker.querySelector("small")!;
   select.replaceChildren();
-  const choices = playableOrder(practice.tracks, levels).map(index => {
+  const choices = playableOrder(practice.tracks, levels).map((index) => {
     const option = new Option("", String(index));
     select.add(option);
     return { option, track: practice.tracks[index], ...trackLabel(practice.tracks, index) };
@@ -80,8 +87,13 @@ export function startSession(
     const label = meter.label;
     if (counter.textContent !== label) counter.textContent = label;
     play.children[0]!.textContent = player.running ? "Ⅱ" : "▶";
-    play.children[1]!.textContent = player.running ? "Pausar" : player.position === player.duration
-      ? "Repetir" : player.position ? "Continuar" : "Reproducir";
+    play.children[1]!.textContent = player.running
+      ? "Pausar"
+      : player.position === player.duration
+        ? "Repetir"
+        : player.position
+          ? "Continuar"
+          : "Reproducir";
     const progress = screen.querySelector("progress")!;
     progress.max = player.duration;
     progress.value = player.position;
@@ -137,7 +149,10 @@ export function startSession(
     }
     refresh();
   };
-  for (const [id, seconds] of [["#rewind", -5], ["#forward", 5]] as const) {
+  for (const [id, seconds] of [
+    ["#rewind", -5],
+    ["#forward", 5],
+  ] as const) {
     screen.querySelector<HTMLButtonElement>(id)!.onclick = () => {
       player.seek(seconds, performance.now());
       refresh();
@@ -153,14 +168,17 @@ export function startSession(
   };
   const mix = screen.querySelector<HTMLButtonElement>("#mix")!;
   let mode: Mode;
-  function setMode(next: typeof modes[number]) {
+  function setMode(next: (typeof modes)[number]) {
     mode = next;
     muted = mode === "Silenciado";
     mix.querySelector("span")!.textContent = mode;
     mix.querySelector("small")!.hidden = mode !== "Todas las demás" || song.audio[mode].length > 0;
   }
-  setMode(levels && listening[config.escucha] === "Solo la elegida" && !song.audio["Solo la elegida"].length
-    ? "Todas las pistas" : listening[config.escucha]);
+  setMode(
+    levels && listening[config.escucha] === "Solo la elegida" && !song.audio["Solo la elegida"].length
+      ? "Todas las pistas"
+      : listening[config.escucha],
+  );
   select.onchange = () => {
     practice.select(Number(select.value));
     save();
@@ -179,7 +197,7 @@ export function startSession(
     const wasMuted = muted;
     setMode(modes[(modes.indexOf(mode) + 1) % modes.length]!);
     const keys = Object.keys(listening) as Preferences["escucha"][];
-    save({ escucha: keys.find(key => listening[key] === mode)! });
+    save({ escucha: keys.find((key) => listening[key] === mode)! });
     if (wasMuted && !muted && player.running) await enable();
     if (closed) return;
     player.update(performance.now());

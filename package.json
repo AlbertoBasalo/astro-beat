@@ -9,12 +9,17 @@
   "license": "MIT",
   "private": true,
   "type": "module",
-  "packageManager": "bun@1.4.5",
+  "packageManager": "bun@1.5.0",
   "scripts": {
     "start": "bun run tauri dev",
     "dev": "bun ./node_modules/vite/bin/vite.js",
-    "verify": "bun check && bun test",
-    "build": "bun check && bun ./node_modules/vite/bin/vite.js build",
+    "format": "bun fmt --print-width=110 src scripts tests vite.config.ts index.html package.json tsconfig.json",
+    "check:format": "bun run format --check",
+    "check:lint": "bun lint --max-warnings=0 src scripts tests vite.config.ts",
+    "check:types": "bun check --no-script",
+    "check": "bun run --parallel check:format check:lint check:types",
+    "verify": "bun run check && bun test",
+    "build": "bun run check:types && bun ./node_modules/vite/bin/vite.js build",
     "build:desktop": "bun run tauri build --no-bundle",
     "tauri": "powershell.exe -NoProfile -File ./scripts/tauri.ps1",
     "version": "bun scripts/version.ts",
@@ -22,7 +27,7 @@
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0",
-    "bun-types": "1.4.5",
+    "bun-types": "1.5.0",
     "vite": "8.4.2"
   },
   "dependencies": {
