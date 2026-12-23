@@ -2,7 +2,7 @@
 
 ## Ahora
 
-### Validar la beta 13 y preparar la versión estable de Windows x64
+### Preparar la versión estable de Windows x64
 
 **[B6](docs/programming/programming.blueprint.md#requisitos) cumplido.** El 22 de diciembre de 2026, el usuario confirmó los resultados de [SC0018](docs/product/features/F0003.surface.feature) en la [prueba en Surface](docs/process/PRUEBA.txt) con la pantalla configurada a 60 Hz en ambas velocidades.
 

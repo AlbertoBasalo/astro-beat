@@ -5,8 +5,6 @@ Solo trabajo abierto. Consulta «Trabajo abierto» en process.playbook.md.
 
 NEXT
 ----
-- Probar en Surface los iconos y la alineación del mezclador de la beta 13.
-- Comprobar en Surface la opción de crear un acceso directo durante la instalación (SC0037).
 - Preparar el paquete estable de Windows x64.
 
 BLOCK
