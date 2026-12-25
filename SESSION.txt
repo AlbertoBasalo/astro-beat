@@ -10,7 +10,7 @@ NEXT
 
 LAST
 ----
-- Se actualizó la documentación AIDD y se comprobaron los enlaces y los ID.
+- Se ampliaron las propuestas del Roadmap para Studio, Play, biblioteca personal y evaluación de Tone.js. La prioridad de Windows x64 se conserva.
 
 BLOCK
 -----
