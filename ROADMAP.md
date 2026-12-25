@@ -55,9 +55,36 @@ Astro-beat comparará las notas que toques en el teclado físico con las de la p
 - **Ratón.** Haz clic en las teclas del piano en pantalla para tocar las notas.
 - **Teclado del ordenador.** Usa las teclas habituales para tocar notas. La pantalla indicará qué tecla corresponde a cada nota.
 
-### Administrar el repertorio MIDI
+### Ampliar el editor de temas (Studio)
 
-Crear una herramienta de administración para buscar archivos MIDI por título o artista, comparar arreglos y escuchar cada pista por separado. Antes de incorporar un tema al repertorio, comprobar que una pista contiene la melodía principal y se puede tocar con una mano. Valorar si es viable editar las pistas y las notas en una copia del archivo original.
+Evolucionar el editor de pistas de [F0009](docs/product/features/F0009.editor.feature). Ya permite escuchar pistas por separado, ajustar la mezcla, elegir las pistas de práctica y exportar una copia MIDI sin las pistas excluidas.
+
+- Recortar fragmentos, transponer notas y octavas, y simplificar acordes y solapamientos para tocar con una mano.
+- Conservar el MIDI original intacto. Permitir varias versiones de práctica de un mismo tema con distintos niveles de dificultad y exportarlas como copias.
+- Valorar la edición visual de notas y la cuantización como opciones posteriores.
+
+### Ampliar la práctica musical (Play)
+
+Evolucionar la [práctica actual](docs/product/features/F0002.practica.feature), que ya controla el tempo, la mezcla, el sonido y la guía visual.
+
+- Repetir un fragmento entre dos posiciones y añadir un metrónomo sincronizado con el tempo.
+- Valorar más velocidades de práctica y la elección de instrumentos virtuales.
+- Integrar estas opciones con los modos de espera y corrección cuando se conecte un teclado MIDI.
+
+### Evaluar las bibliotecas de Tone.js
+
+Comparar dos alternativas independientes con la implementación actual antes de incorporar dependencias.
+
+- [@tonejs/midi](https://github.com/Tonejs/Midi) para leer, editar y exportar MIDI. Compararlo con el lector y el exportador propios, incluidos cambios de tempo, formatos SMF 0 y 1 y conservación de eventos.
+- [Tone.js](https://tonejs.github.io/) para secuenciar notas, gestionar tempo y bucles, sincronizar la guía y reproducir instrumentos. Compararlo con la planificación mediante Web Audio y WebAudio TinySynth. Tone.js no aporta por sí solo un banco General MIDI completo.
+- Valorar calidad sonora, precisión temporal, consumo de recursos, tamaño del paquete, licencias y funcionamiento sin conexión en Surface. Conservar la compatibilidad con los formatos y datos actuales.
+- Mantener la lógica de transformación y evaluación en TypeScript puro y encapsular el lector y el motor de audio en adaptadores si se incorporan estas bibliotecas. Registrar la decisión en el ADR solo tras comprobar sus ventajas.
+
+### Administrar el repertorio MIDI personal
+
+Ampliar Mis temas y el buscador existente para comparar arreglos de un mismo tema y preparar versiones mediante el editor. Antes de incorporar un tema, comprobar que una pista contiene la melodía principal y se puede tocar con una mano.
+
+Mantener la biblioteca local y separada del código y de los paquetes publicados. Permitir que el usuario importe sus propios MIDI de procedencia lícita y conserve cada original y sus adaptaciones personales sin subirlos al repositorio ni a un servidor. Distribuir únicamente temas y sonidos cuya licencia lo permita; no crear un catálogo comercial propio de canciones protegidas.
 
 ### Generar un MIDI a partir de una partitura o una grabación
 
