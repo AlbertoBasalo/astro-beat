@@ -4,13 +4,11 @@
 
 [![Versión](https://img.shields.io/github/v/tag/AlbertoBasalo/astro-beat?color=2563EB&sort=semver&include_prereleases)](CHANGELOG.md) [![Licencia](https://img.shields.io/github/license/AlbertoBasalo/astro-beat?color=047E58)](LICENSE)
 
-**[Descargar Astro-beat para Windows x64 · 0.1.0 estable](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0/Astro-beat-0.1.0-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.1.0/Astro-beat-0.1.0-windows-x64.zip)
+**[Descargar Astro-beat para Windows x64 · 0.2.0 estable](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0/Astro-beat-0.2.0-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0/Astro-beat-0.2.0-windows-x64.zip)
 
-**[Probar Mi repertorio · 0.2.0-beta.1](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0-beta.1/Astro-beat-0.2.0-beta.1-windows-x64-Setup.exe)** · [ZIP portátil de la beta](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0-beta.1/Astro-beat-0.2.0-beta.1-windows-x64.zip) · [Notas de la beta](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.2.0-beta.1)
+Abre **Ajustes → Repertorio** para crear o elegir una carpeta y revisar la importación desde 0.1.0.
 
-En la beta, abre **Ajustes → Repertorio** para crear o elegir una carpeta y revisar la importación desde 0.1.0.
-
-El instalador aún no está firmado y Windows puede mostrar un aviso de editor desconocido. Si ya tienes Astro-beat, abre **Mis temas → Buscar actualizaciones**.
+El instalador aún no está firmado y Windows puede mostrar un aviso de editor desconocido. Si ya tienes Astro-beat, abre **Mi repertorio → Buscar actualizaciones**.
 
 ## Cómo practicar
 
