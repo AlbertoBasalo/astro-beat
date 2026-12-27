@@ -57,6 +57,8 @@ Comprueba el estado final. Publica en remoto solo a petición del usuario.
 
 ### Release portátil en Windows
 
+Mantén sencilla la distribución. Antes de añadir trámites, costes o gestión de claves, comprueba si Windows o GitHub los exigen para el canal elegido. La versión estable puede publicarse con las comprobaciones actuales de SHA-256, sin firmar el instalador ni activar la firma de actualizaciones.
+
 Cuando el usuario pida una release, publica la siguiente beta salvo que indique otra versión. La petición autoriza el push y la publicación de esa versión. Informa al terminar con el enlace de descarga. Avisa antes si hay un bloqueo.
 
 1. Actualiza la versión con `bun run version <versión>` y resume las novedades en el [historial](../../CHANGELOG.md).

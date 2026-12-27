@@ -6,6 +6,8 @@ La guía muestra qué teclas pulsar y cuándo. El usuario sigue las notas en pan
 
 ## Contexto
 
+Astro-beat es un proyecto personal de código abierto que también sirve para demostrar capacidades de programación. Priorizamos una experiencia de práctica cuidada, código fácil de mantener y pruebas proporcionales al riesgo de cada cambio.
+
 ### Usuarios
 
 Principiantes que practican con un teclado físico y una pantalla en el atril.

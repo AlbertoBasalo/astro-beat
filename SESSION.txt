@@ -10,7 +10,7 @@ NEXT
 
 LAST
 ----
-- Se actualizó la documentación AIDD y se comprobaron los enlaces y los ID.
+- Se documentó el carácter personal y abierto del proyecto. La firma es opcional para la estable.
 
 BLOCK
 -----

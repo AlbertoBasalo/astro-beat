@@ -25,11 +25,11 @@ Consulta las funciones disponibles en el [historial de cambios](CHANGELOG.md).
 
 Preparar y verificar el ZIP de Windows en el equipo local. Subir el paquete y su SHA-256 a GitHub sin recompilar en Actions. Mantener Actions para comprobar el tag y crear el borrador. Documentar el proceso para repetir la instalación en Surface.
 
-### Incorporar la firma a las actualizaciones
-
-La edición personal ya permite buscar versiones en GitHub, verificar la descarga con SHA-256 y actualizar Astro-beat conservando los temas y las preferencias. Queda configurar la firma de publicación.
-
 ## A futuro
+
+### Firma opcional de las actualizaciones
+
+La edición personal comprueba las descargas con SHA-256. Activar la firma queda como opción sin fecha ni compromiso de implementación. La versión estable puede publicarse sin configurar claves.
 
 ### Simplificar la instalación en Windows
 
