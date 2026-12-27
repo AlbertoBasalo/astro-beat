@@ -6,11 +6,12 @@ Consulta la sección «Sesión» de docs/process/process.playbook.md.
 
 NEXT
 ----
-- Preparar el paquete estable de Windows x64.
+- Verificar y publicar Astro-beat 0.1.0 estable para Windows x64.
 
 LAST
 ----
 - Se documentó el carácter personal y abierto del proyecto. La firma es opcional para la estable.
+- Se amplió la hoja de ruta de Studio, Play, biblioteca personal y evaluación de Tone.js.
 
 BLOCK
 -----
