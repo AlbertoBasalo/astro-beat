@@ -108,3 +108,4 @@ Característica: Editar las pistas de un tema
     Entonces puedo cancelar la salida y seguir editando
     Cuando guardo y pulso Temas
     Entonces vuelve la biblioteca con el filtro anterior y se detiene la escucha
+    Y si el tema sigue visible, recupera el foco del teclado

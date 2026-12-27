@@ -1,4 +1,4 @@
-import { manualTrack } from "./midi";
+import { manualTrack, type TrackReason } from "./midi";
 import type { Files } from "./files";
 import { parseLevels, type Level, type Mode } from "./mix";
 import { decode, type Song } from "./recents";
@@ -15,9 +15,9 @@ export type Preferences = {
   sonido: "midi" | "piano";
   escucha: keyof typeof listening;
 };
-export type Recent = {
+export type Recent = Settings & { archivo: string };
+export type Settings = {
   mezcla?: Level[];
-  archivo: string;
   pista?: number;
   nombrePista?: string;
   velocidad?: number;
@@ -43,18 +43,20 @@ function validPath(path: string) {
   return /^midi\//i.test(path) && validMidiName(path.slice(5));
 }
 
+export function parseSettings(item: Partial<Settings>): Settings {
+  return {
+    mezcla: parseLevels(item.mezcla),
+    nombrePista: typeof item.nombrePista === "string" ? item.nombrePista : undefined,
+    pista: Number.isSafeInteger(item.pista) && (item.pista ?? 0) > 0 ? item.pista : undefined,
+    velocidad: [70, 90, 100].includes(item.velocidad ?? 0) ? item.velocidad : undefined,
+    ultimoUso: typeof item.ultimoUso === "string" ? item.ultimoUso : "",
+  };
+}
 export function parseHistory(value: unknown): Recent[] {
   if (!Array.isArray(value)) throw Error("Historial inválido");
   return value.map((item) => {
     if (typeof item?.archivo !== "string" || !validPath(item.archivo)) throw Error("Ruta inválida");
-    return {
-      archivo: item.archivo,
-      mezcla: parseLevels(item.mezcla),
-      nombrePista: typeof item.nombrePista === "string" ? item.nombrePista : undefined,
-      pista: Number.isSafeInteger(item.pista) && item.pista > 0 ? item.pista : undefined,
-      velocidad: [70, 90, 100].includes(item.velocidad) ? item.velocidad : undefined,
-      ultimoUso: typeof item.ultimoUso === "string" ? item.ultimoUso : "",
-    };
+    return { archivo: item.archivo, ...parseSettings(item) };
   });
 }
 
@@ -74,7 +76,10 @@ export async function importMidi(files: Files, name: string, data: Uint8Array) {
 }
 
 export function describe(path: string) {
-  const name = path.slice(5, -4);
+  return describeName(path.slice(5));
+}
+export function describeName(file: string) {
+  const name = file.slice(0, -4);
   const split = name.lastIndexOf(".");
   const title = split > 0 ? name.slice(0, split) : name;
   const author = split > 0 ? name.slice(split + 1) : "";
@@ -91,11 +96,14 @@ export function describe(path: string) {
 
 export function windowTitle(path?: string) {
   if (!path) return "Astro-beat";
-  const { title, author } = describe(path);
-  return "Astro-beat · " + (title || path.slice(5, -4)) + (author ? " — " + author : "");
+  return titleForName(path.slice(5));
+}
+export function titleForName(name: string) {
+  const { title, author } = describeName(name);
+  return "Astro-beat · " + (title || name.slice(0, -4)) + (author ? " — " + author : "");
 }
 
-type Candidate = { reason: string; difficulty?: number; notes?: unknown[] };
+type Candidate = { reason: TrackReason; difficulty?: number; notes?: unknown[] };
 
 // La beta 8 guardaba practice=true también en las filas sin casilla.
 export function includedInPractice(track: Candidate, level?: Level) {

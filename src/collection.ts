@@ -1,19 +1,10 @@
+import { disk } from "./disk";
 import { files } from "./files";
-import { firstPlayable, type Library, type Recent } from "./library";
-import { readMidi } from "./midi";
+import type { Library } from "./library";
+import { previewMigration, migrate } from "./migration";
+import { candidate, type Prepared } from "./opening";
 import { catalogEntries, normalize, reviewLabel, type Entry } from "./search";
-import {
-  Repertoire,
-  disk,
-  entries,
-  recent,
-  settings,
-  hash,
-  catalogId,
-  workId,
-  type RecordFile,
-  type Selection,
-} from "./repertoire";
+import { Repertoire, entries, catalogId, workId, type RecordFile, type Selection } from "./repertoire";
 
 export function groups(records: RecordFile[], catalog: Entry[], query: string, filter: number) {
   type Group = { record?: RecordFile; remote: Entry[]; title: string; artist: string; last: string };
@@ -99,9 +90,13 @@ export class Collection {
   private query = document.querySelector<HTMLInputElement>("#search")!;
   constructor(
     private library: Library,
-    private play: (s: Selection, edit?: boolean) => Promise<void>,
+    private play: (s: Selection, edit?: boolean, prepared?: Prepared) => Promise<void>,
     private download: (e: Entry) => HTMLElement,
   ) {}
+  private folderActions = [
+    action("Explorador", () => this.store?.io.show()),
+    action("Incorporar 0.1.0", () => this.migrate()),
+  ];
   async init() {
     this.folders.hidden = false;
     this.filter.onchange = () => this.display();
@@ -109,14 +104,13 @@ export class Collection {
       action("Crear", () => this.choose(true)),
       action("Abrir", () => this.choose(false)),
       action("Reintentar", () => this.initPath()),
-      action("Explorador", () => this.store?.io("show")),
-      action("Incorporar 0.1.0", () => this.migrate()),
+      ...this.folderActions,
     );
     await this.initPath();
   }
   private async initPath() {
     try {
-      this.path = (await disk()<string>("restore")) || "";
+      this.path = (await disk().restore()) || "";
       if (this.path) {
         const rep = new Repertoire(disk(this.path));
         await rep.open();
@@ -133,20 +127,19 @@ export class Collection {
     this.folders.querySelector("p")!.textContent =
       this.path || "Biblioteca de 0.1.0 · Crea o abre una carpeta para usar arreglos y versiones.";
     this.folders.open = !this.store;
-    for (const button of this.folders.querySelectorAll("button"))
-      if (["Explorador", "Incorporar 0.1.0"].includes(button.textContent ?? "")) button.hidden = !this.store;
+    for (const button of this.folderActions) button.hidden = !this.store;
     this.filter.hidden = !this.store;
     if (this.path) this.display();
   }
   private async choose(create: boolean) {
-    const path = await disk()<string>("pick");
+    const path = await disk().pick();
     if (!path) return;
     const rep = new Repertoire(disk(path));
     if (create) await rep.create();
     else await rep.open();
     if (confirm("¿Revisar los MIDI de la instalación anterior para incorporarlos?")) await this.migrate(rep);
     await rep.open();
-    await rep.io("activate");
+    await rep.io.activate();
     this.store = rep;
     this.path = path;
     this.filter.selectedIndex = 0;
@@ -154,99 +147,43 @@ export class Collection {
   }
   private async migrate(rep = this.store) {
     if (!rep) throw Error("Primero crea o abre una carpeta.");
-    const songs = await this.library.catalog();
-    const seen = new Set<string>();
-    const preview: string[] = [];
-    const pending: { song: Recent; data: Uint8Array }[] = [];
-    for (const song of songs) {
-      try {
-        const data = await files.read(song.archivo);
-        if (!data) throw Error();
-        readMidi(data.slice().buffer);
-        const digest = await hash(data);
-        const repeat = seen.has(digest) || (await rep.duplicate(digest));
-        seen.add(digest);
-        preview.push(
-          song.archivo +
-            " · " +
-            (repeat
-              ? "Repetido"
-              : digest.startsWith("836461a0695de263")
-                ? "Incluido"
-                : "Origen desconocido") +
-            " " +
-            (song.ultimoUso || "") +
-            (song.mezcla ? " · Mezcla" : ""),
-        );
-        pending.push({ song, data });
-      } catch {
-        preview.push(song.archivo + " · No disponible");
-      }
-    }
-    for (const song of this.library.songs)
-      if (!songs.includes(song)) preview.push(song.archivo + " · Sin archivo");
-    if (!preview.length) {
-      alert("No hay temas anteriores.");
+    const plan = await previewMigration(rep, await this.library.catalog(), this.library.songs, (path) =>
+      files.read(path),
+    );
+    if (!plan.preview.length) return alert("No hay temas anteriores.");
+    if (
+      !confirm(
+        plan.preview.join("\n") + "\n¿Copiar los MIDI válidos y sus ajustes sin borrar los anteriores?",
+      )
+    )
       return;
-    }
-    if (!confirm(preview.join("\n") + "\n¿Copiar los MIDI válidos y sus ajustes sin borrar los anteriores?"))
-      return;
-    for (const { song, data } of pending) {
-      const old = { ...song };
-      if (old.ultimoUso && Number.isFinite(Date.parse(old.ultimoUso)))
-        old.ultimoUso = new Date(old.ultimoUso).toISOString();
-      const result = await rep.add(song.archivo.slice(5), data, { legacy: old });
-      if (result.existing && (old.ultimoUso || old.mezcla || old.pista || old.velocidad)) {
-        const current = settings(recent(result.item));
-        if (
-          (JSON.stringify({ ...current, ultimoUso: undefined }) !==
-            JSON.stringify({ ...settings(old), ultimoUso: undefined }) ||
-            current.ultimoUso !== old.ultimoUso) &&
-          confirm(
-            song.archivo +
-              " · ¿Usar los ajustes anteriores?\n" +
-              JSON.stringify(settings(old)) +
-              "\nCancelar conserva los actuales\n" +
-              JSON.stringify(current),
-          )
-        )
-          await rep.practice(result, old);
-      }
-    }
-    await rep.open();
-    if (rep === this.store) this.display();
-  }
-  async importFile(file: File, data: Uint8Array, entry?: Entry) {
-    const rep = this.store!;
-    const match = rep.records.find((r) =>
-      r.theme.arreglos.some(
-        (a) => (a.original ?? a.nombre + ".mid").toLowerCase() === file.name.toLowerCase(),
+    await migrate(rep, plan, (path, old, current) =>
+      confirm(
+        path +
+          " · ¿Usar los ajustes anteriores?\n" +
+          JSON.stringify(old) +
+          "\nCancelar conserva los actuales\n" +
+          JSON.stringify(current),
       ),
     );
-    const parent =
-      !entry &&
-      match &&
-      !(await rep.duplicate(await hash(data))) &&
-      confirm("¿Añadir otro arreglo de " + match.theme.titulo + "? Cancelar crea un tema independiente.")
-        ? match
-        : undefined;
-    const result = await rep.add(file.name, data, { entry, parent });
+    if (rep === this.store) this.display();
+  }
+  imported(result: Selection) {
     this.filter.selectedIndex = 0;
     this.query.value = "";
     this.display(result.record.dir);
-    return result;
   }
   async refresh(focus?: string) {
     await this.library.flush();
     if (!this.store) return;
     try {
       await this.store.open();
-      this.display(focus);
+      this.display(focus, true);
     } catch {
       await this.initPath();
     }
   }
-  display(focus?: string) {
+  display(focus?: string, restoreFocus = false) {
     const rep = this.store;
     document.querySelector<HTMLElement>("#repertoire")!.hidden = true;
     this.list.replaceChildren();
@@ -308,19 +245,9 @@ export class Collection {
           }),
           action("Practicar", async () => {
             details.open = true;
-            for (const s of sorted) {
-              try {
-                const tracks = readMidi((await rep.read(s)).slice().buffer);
-                if (firstPlayable(tracks, s.item.practica?.pista, s.item.practica?.mezcla) >= 0)
-                  return this.play(s);
-              } catch {
-                if (s.item.practica?.ultimoUso) {
-                  alert(s.item.nombre + " no está disponible. Elige otra opción en la ficha.");
-                  return;
-                }
-              }
-            }
-            alert("Elige Editar para revisar las pistas.");
+            const choice = await candidate(rep, sorted);
+            if ("message" in choice) return alert(choice.message);
+            return this.play(choice.selection, false, choice);
           }),
         );
         for (const { arr, item } of choices) {
@@ -397,6 +324,7 @@ export class Collection {
       const section = document.createElement("section");
       section.append(details, controls);
       this.list.append(section);
+      if (restoreFocus && focus && record?.dir === focus) heading.focus();
     }
     if (!rows.length) this.list.textContent = "Sin resultados.";
   }

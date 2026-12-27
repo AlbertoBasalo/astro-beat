@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+- Al salir del editor de Mi repertorio, el foco del teclado vuelve al tema si sigue visible con el filtro actual.
+
 ## 0.2.0 · 2026-12-27
 
 - Mi repertorio llega al canal estable con las funciones de la beta 1. Desde 0.1.0 puedes actualizar y elegir cuándo incorporar tu biblioteca.

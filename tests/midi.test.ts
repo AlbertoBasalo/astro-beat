@@ -45,14 +45,14 @@ test("selección única, notas contiguas y cambio de tempo dentro de una nota", 
 test("distingue pistas vacías, acordes y notas inválidas", () => {
   expect(
     readMidi(midi([], chord, [0, 144, 60, 90, 0, 60, 0], [0, 144, 60, 90])).map((t) => t.reason),
-  ).toEqual(["Sin notas", "Notas solapadas", "Datos inválidos", "Datos inválidos"]);
+  ).toEqual(["empty", "overlap", "invalid", "invalid"]);
   for (const [start, duration] of [
     [-1, 1],
     [NaN, 1],
     [0, Infinity],
     [0, -1],
   ])
-    expect(validate([{ midi: 60, start, duration }])).toBe("Datos inválidos");
+    expect(validate([{ midi: 60, start, duration }])).toBe("invalid");
 });
 
 test("ajusta hasta 70 ms en la guía y conserva el audio y la percusión", () => {
@@ -152,5 +152,5 @@ test("S0017R2 conserva la pista original de un canal y las de formato 1", () => 
 
 test("SC0036 un reataque ambiguo solo excluye su propio canal", () => {
   const tracks = readMidi(midi([0, 145, 65, 90, 5, 65, 90, 5, 65, 0, ...melody]));
-  expect(tracks.map((t) => t.reason)).toEqual(["", "Notas solapadas"]);
+  expect(tracks.map((t) => t.reason)).toEqual(["", "overlap"]);
 });

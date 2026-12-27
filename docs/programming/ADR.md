@@ -21,3 +21,7 @@ Implementada en F0010. Se conserva el ADR 2 para la biblioteca anterior. Un JSON
 Cada equipo mantendrá su propia instalación y guardará localmente la ruta de la carpeta de biblioteca elegida por el usuario. Dentro de la biblioteca, las referencias a archivos serán relativas a esa carpeta. Así, el ordenador y la Surface podrán usar rutas locales distintas para la misma biblioteca.
 
 La carpeta podrá ser local, portátil o estar sincronizada por un servicio como OneDrive. Astro-beat trabajará con archivos locales y delegará la sincronización en el servicio elegido. Para practicar sin conexión, los archivos necesarios deberán estar disponibles en el dispositivo.
+
+## ADR 5 · Referencias de práctica y persistencia
+
+[S0029](specs/S0029.mantenibilidad-src.spec.md) comparte la apertura y la edición mediante [dos adaptadores](../../src/songs.ts). La biblioteca anterior identifica cada MIDI por su ruta real. Mi repertorio lo identifica por tema, arreglo y versión opcional. Así se validan los ajustes sin inventar rutas y cada formato conserva su fecha de último uso. Las escrituras de práctica pasan por la misma cola que espera la aplicación antes de actualizarse. Las preferencias siguen en el equipo. Las versiones y la recuperación de conflictos pertenecen a Mi repertorio.

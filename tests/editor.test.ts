@@ -1,8 +1,13 @@
 import { expect, test } from "bun:test";
-import { firstPlayable, parseHistory, playableOrder } from "../src/library";
+import { Library, firstPlayable, parseHistory, playableOrder } from "../src/library";
 import { exportMidi, Practice, readMidi } from "../src/midi";
 import { audible, createMix, cycleVolume, inPreview, previewNotes, volumeOf } from "../src/mix";
 import { Player } from "../src/player";
+import { storageError } from "../src/storage-error";
+import { openMidi } from "../src/opening";
+import { catalogEntries } from "../src/search";
+import { editing } from "../src/editing";
+import { preview } from "../src/preview";
 
 function midi(...parts: number[][]) {
   return new Uint8Array([
@@ -113,7 +118,7 @@ test("SC0049 S0024R2 sigue notas contenidas, pausas, saltos y silencios", () => 
 test("SC0040 se pueden escuchar los acordes sin elegirlos para practicar", () => {
   const tracks = readMidi(midi([], chord, solo));
   expect(tracks.map(audible)).toEqual([false, true, true]);
-  expect(tracks[1].reason).toBe("Notas solapadas");
+  expect(tracks[1].reason).toBe("overlap");
   expect(tracks[1].notes[0].start).toBeCloseTo(0.1);
 });
 
@@ -202,4 +207,132 @@ test("SC0045 no se recupera la última pista si todas están desmarcadas", () =>
   expect(firstPlayable(tracks, 1, levels)).toBe(-1);
   levels[0].practice = true;
   expect(firstPlayable(tracks, 1, levels)).toBe(0);
+});
+
+test("SC0060 SC0061 distingue los errores del puente y conserva la causa", () => {
+  expect(storageError("Conflicto externo").code).toBe("conflict");
+  expect(storageError("Pendiente de sincronización").code).toBe("pending");
+  const cause = Error("Conflicto de permisos");
+  expect(storageError(cause).code).toBe("other");
+  expect(storageError(cause).cause).toBe(cause);
+});
+
+test("SC0033 conserva la descarga sin pista compatible", async () => {
+  const saved = new Map<string, Uint8Array>();
+  const files = {
+    read: async (p: string) => saved.get(p),
+    list: async () => [],
+    write: async (p: string, b: Uint8Array) => {
+      saved.set(p, b);
+    },
+  };
+  const result = await openMidi(
+    {
+      library: new Library(files, () => {}),
+      files,
+      choose: () => "cancel",
+      download: async () => new File([midi(chord)], "a.mid"),
+    },
+    catalogEntries()[0],
+  );
+  expect(result.kind).toBe("problem");
+  expect(saved.has("midi/a.mid")).toBeTrue();
+});
+
+test("SC0041 SC0044 se reintenta la mezcla y sin selección se abre el editor", async () => {
+  const data = midi(solo);
+  let blocked = true;
+  const files = {
+    list: async () => [],
+    read: async () => new Uint8Array(data),
+    write: async () => {
+      if (blocked) throw Error("solo lectura");
+    },
+  };
+  const library = new Library(files, () => {});
+  const song = library.touch("midi/a.mid");
+  song.pista = 1;
+  const state = editing(song, readMidi(data), data);
+  state.toggle(0);
+  expect(await state.save(() => library.saveHistory())).toBeFalse();
+  expect(song.pista).toBe(1);
+  expect(song.mezcla).toBeUndefined();
+  expect(state.dirty).toBeTrue();
+  blocked = false;
+  expect(await state.save(() => library.saveHistory())).toBeTrue();
+  expect(
+    (
+      await openMidi(
+        {
+          library,
+          files,
+          choose: () => "cancel",
+          download: async () => {
+            throw Error();
+          },
+        },
+        song,
+      )
+    ).kind,
+  ).toBe("edit");
+});
+test("SC0040 SC0050 Solo, salto en pausa, detener y cierre con audio pendiente", async () => {
+  const data = midi(solo, chord);
+  const state = editing({ ultimoUso: "" }, readMidi(data), data);
+  let timers = 0,
+    sounds = 0;
+  const audio = {
+    enable: async () => {},
+    stop() {},
+    schedule() {},
+    sync() {
+      sounds++;
+    },
+  };
+  const p = preview(
+    state,
+    audio,
+    () => {},
+    () => {},
+    {
+      now: () => 0,
+      every: () => {
+        timers++;
+        return () => {
+          timers--;
+        };
+      },
+    },
+  );
+  await p.listen(1);
+  expect([p.solo, timers, sounds]).toEqual([1, 1, 1]);
+  p.stop();
+  p.jump(0.2);
+  expect(p.player.position).toBeCloseTo(0.2);
+  expect(p.player.running).toBeFalse();
+  p.halt();
+  expect(p.player.position).toBe(0);
+  let resume!: () => void;
+  audio.enable = () =>
+    new Promise<void>((resolve) => {
+      resume = resolve;
+    });
+  const pending = p.listen(-1);
+  p.stop();
+  resume();
+  await pending;
+  expect([sounds, timers]).toEqual([1, 0]);
+});
+test("SC0058 exclusiones, niveles de versión y exportación con una sola atenuación", () => {
+  for (const data of [midi(solo, chord), midi([...solo, ...chord])]) {
+    const snapshot = data.slice(0);
+    const state = editing({ ultimoUso: "" }, readMidi(data), data);
+    state.omit(0, true);
+    state.levels[1].volume = 50;
+    const { bytes, practice } = state.version(false);
+    expect(practice.mezcla.map(volumeOf)).toEqual([50]);
+    expect(readMidi(bytes.slice().buffer)[0].notes[0].velocity).toBe(80);
+    expect(readMidi(state.exportCopy().slice().buffer)[0].notes[0].velocity).toBe(40);
+    expect(data).toEqual(snapshot);
+  }
 });

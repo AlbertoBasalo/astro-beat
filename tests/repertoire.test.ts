@@ -12,9 +12,16 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { entries, parseTheme, recent, Repertoire, type IO } from "../src/repertoire";
+import { entries, parseTheme, recent, Repertoire, isCanon } from "../src/repertoire";
 import { groups } from "../src/collection";
 import { catalogEntries } from "../src/search";
+import type { IO } from "../src/disk";
+import { conflict, storageError } from "../src/storage-error";
+import { candidate, openMidi } from "../src/opening";
+import { migrate, previewMigration } from "../src/migration";
+import { Library, firstPlayable } from "../src/library";
+import { readMidi } from "../src/midi";
+import { songs, reference } from "../src/songs";
 
 const roots: string[] = [];
 function temp() {
@@ -26,33 +33,30 @@ afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 function folder(root: string) {
-  const io: IO = async <T>(op: string, rel = "", data?: Uint8Array, expected?: string) => {
-    const path = join(root, rel);
-    switch (op) {
-      case "list":
-        return readdirSync(path, { withFileTypes: true }).map((e) => [e.name, e.isDirectory()]) as T;
-      case "mkdir":
-        mkdirSync(path);
-        break;
-      case "read":
-        return readFileSync(path, "utf8") as T;
-      case "midi":
-        return readFileSync(path) as T;
-      case "copy":
-        writeFileSync(path, data!, { flag: "wx" });
-        break;
-      case "write":
-        if ((existsSync(path) ? readFileSync(path, "utf8") : undefined) !== expected)
-          throw Error("Conflicto externo");
-        writeFileSync(path, data!);
-        break;
-      case "remove":
-        rmSync(path);
-        break;
-      default:
-        throw Error(op);
-    }
-    return undefined as T;
+  const io: IO = {
+    pick: async () => null,
+    restore: async () => null,
+    export: async () => false,
+    activate: async () => {},
+    show: async () => {},
+    list: async (rel = "") =>
+      readdirSync(join(root, rel), { withFileTypes: true }).map((e) => [e.name, e.isDirectory()]),
+    mkdir: async (rel) => {
+      mkdirSync(join(root, rel));
+    },
+    read: async (rel) => readFileSync(join(root, rel), "utf8"),
+    midi: async (rel) => new Uint8Array(readFileSync(join(root, rel))),
+    copy: async (rel, data) => writeFileSync(join(root, rel), data, { flag: "wx" }),
+    write: async (rel, text, expected) => {
+      const path = join(root, rel);
+      if ((existsSync(path) ? readFileSync(path, "utf8") : undefined) !== expected) throw conflict();
+      writeFileSync(path, text);
+    },
+    remove: async (rel) => rmSync(join(root, rel)),
+    archive: async (rel, expected) => {
+      if ((await io.read(rel)) !== expected) throw conflict();
+      renameSync(join(root, rel), join(root, rel + ".bak"));
+    },
   };
   return new Repertoire(io);
 }
@@ -171,4 +175,221 @@ test("SC0063 bloquea rutas externas y esquemas futuros", async () => {
     expect(() => parseTheme(record.text.replace(item.archivo, path))).toThrow();
   }
   expect(() => parseTheme(JSON.stringify({ ...record.theme, schemaVersion: 2 }))).toThrow();
+});
+
+test("SC0059 SC0063 cancelar o fallar la copia conserva el documento", async () => {
+  const rep = folder(temp());
+  expect(await rep.io.pick()).toBeNull();
+  expect(await rep.io.restore()).toBeNull();
+  expect(await rep.io.export(midi)).toBeFalse();
+  expect(isCanon("836461a0695de263" + "0".repeat(48))).toBeFalse();
+  await rep.create();
+  const { record } = await rep.add("canon.mid", midi);
+  rep.io.copy = async () => {
+    throw Error("copia");
+  };
+  await expect(rep.add("otro.mid", other, { parent: record })).rejects.toThrow("copia");
+  await rep.open();
+  expect(rep.records[0].text).toBe(record.text);
+});
+
+function operations(rep?: Repertoire) {
+  const files = {
+    list: async () => [],
+    read: async () => undefined,
+    write: async () => {
+      throw Error("solo lectura");
+    },
+  };
+  return {
+    rep,
+    files,
+    library: new Library(files, () => {}),
+    choose: () => "cancel" as const,
+    download: async (): Promise<File> => {
+      throw Error("red");
+    },
+  };
+}
+test("SC0056 SC0005 la ficha entrega el análisis a la apertura", async () => {
+  const rep = folder(temp());
+  await rep.create();
+  const selection = await rep.add("canon.mid", midi);
+  for (const pista of [1, 999]) {
+    selection.item.practica = { pista };
+    let reads = 0,
+      parses = 0;
+    const choice = await candidate(
+      {
+        read: async (s) => {
+          reads++;
+          return rep.read(s);
+        },
+      },
+      [selection],
+      (b) => {
+        parses++;
+        return readMidi(b);
+      },
+    );
+    if (!choice.selection) throw Error(choice.message);
+    const result = await openMidi(operations(rep), selection, false, choice);
+    if (result.kind !== "practice") throw Error(result.kind);
+    expect(result.practice.tracks).toBe(choice.tracks);
+    expect(result.practice.selected).toBe(firstPlayable(choice.tracks, pista));
+    expect([reads, parses]).toEqual([1, 1]);
+  }
+});
+test("SC0059 vista previa, cancelación, repetición y decisión de ajustes", async () => {
+  const rep = folder(temp());
+  await rep.create();
+  const songs = ["a", "b", "c"].map((n) => ({ archivo: "midi/" + n + ".mid", ultimoUso: "", velocidad: 70 }));
+  const plan = await previewMigration(rep, songs, [], async (path) =>
+    path === songs[2].archivo ? other : midi,
+  );
+  expect(plan.preview.map((x) => x.split(" · ")[1].trim())).toEqual([
+    "Incluido",
+    "Repetido",
+    "Origen desconocido",
+  ]);
+  await migrate(rep, null, () => true);
+  expect(rep.records).toHaveLength(0);
+  await migrate(rep, plan, () => false);
+  songs[2].velocidad = 90;
+  let asked = false;
+  await migrate(rep, plan, () => {
+    asked = true;
+    return false;
+  });
+  expect(asked).toBeTrue();
+  expect(rep.records).toHaveLength(2);
+  const unknown = () => rep.records.flatMap((r) => r.theme.arreglos).find((a) => a.origen === "desconocido");
+  expect(unknown()?.practica?.velocidad).toBe(70);
+  await migrate(rep, plan, () => true);
+  expect(unknown()?.practica?.velocidad).toBe(90);
+});
+test("SC0002 SC0009 SC0034 cancelación, descarga, MIDI ilegible y solo lectura", async () => {
+  const rep = folder(temp());
+  await rep.create();
+  const ops = operations(rep);
+  expect((await openMidi(ops, catalogEntries()[0])).kind).toBe("problem");
+  await expect(openMidi(ops, new File(["x"], "a.mid"))).rejects.toThrow();
+  expect(rep.records).toHaveLength(0);
+  await rep.add("a.mid", midi);
+  expect((await openMidi(ops, new File([other], "a.mid"))).kind).toBe("cancel");
+  expect(rep.records).toHaveLength(1);
+  expect(await openMidi(operations(), new File([midi], "a.mid"))).toMatchObject({
+    kind: "practice",
+    warning: true,
+  });
+});
+
+for (const mode of ["biblioteca", "repertorio"]) {
+  test("SC0007 SC0008 SC0016 SC0057 dos guardados y reapertura en " + mode, async () => {
+    const map = new Map<string, Uint8Array>();
+    const files = {
+      list: async () => [],
+      read: async (p: string) => map.get(p),
+      write: async (p: string, b: Uint8Array) => {
+        map.set(p, b);
+      },
+    };
+    const rep = mode === "repertorio" ? folder(temp()) : undefined;
+    await rep?.create();
+    async function reopen() {
+      const library = new Library(files, () => {});
+      await library.init(async () => []);
+      await rep?.open();
+      return songs(library, files, rep);
+    }
+    const store = await reopen();
+    const a = await store.import("a.mid", midi, () => "theme");
+    let asked = false;
+    const b = await store.import("a.mid", other, () => {
+      asked = true;
+      return "theme";
+    });
+    if (a.kind !== "added" || b.kind !== "added") throw Error();
+    expect(asked).toBe(!!rep);
+    if (!rep) expect(b.song.name).toBe("a-2.mid");
+    store.touch(a.song);
+    a.song.settings.velocidad = 90;
+    const first = store.save(a.song, midi, () => false);
+    Object.assign(a.song.settings, {
+      velocidad: 70,
+      pista: 2,
+      mezcla: [{ volume: 25, muted: false, practice: true }],
+    });
+    const last = store.save(a.song, midi, () => false);
+    await store.flush();
+    expect(await Promise.all([first, last])).toEqual([true, true]);
+    const next = await reopen();
+    const saved = next.resolve(a.song.ref),
+      untouched = next.resolve(b.song.ref);
+    expect(saved.settings).toMatchObject({
+      pista: 2,
+      velocidad: 70,
+      mezcla: [{ volume: 25, muted: false, practice: true }],
+    });
+    expect(saved.settings.ultimoUso).toMatch(rep ? /T/ : /^\d{4}-\d{2}-\d{2}$/);
+    expect(untouched.settings.velocidad).toBeUndefined();
+    expect(untouched.settings.mezcla).toBeUndefined();
+    expect(await next.load(saved)).toEqual(midi);
+    expect(await next.load(untouched)).toEqual(other);
+  });
+}
+test("SC0058 guardar y exportar una versión mantiene el original y sus ajustes", async () => {
+  const rep = folder(temp());
+  await rep.create();
+  const original = await rep.add("canon.mid", midi);
+  await rep.version(original, "Personal", other, { mezcla: [{ volume: 50, muted: false }] });
+  await rep.open();
+  const record = rep.records[0];
+  const ref = reference({ ...entries(record.theme)[1], record });
+  const { library, files } = operations(rep);
+  const store = songs(library, files, rep);
+  const version = store.resolve(ref);
+  expect(version.settings.mezcla?.[0].volume).toBe(50);
+  version.settings.velocidad = 70;
+  expect(await store.save(version, other, () => false)).toBeTrue();
+  let output: Uint8Array | undefined;
+  rep.io.export = async (bytes) => {
+    output = bytes;
+    return true;
+  };
+  expect(await store.export(version, other)).toBeTrue();
+  expect(output).toEqual(other);
+  await rep.open();
+  expect(store.resolve(ref).settings.velocidad).toBe(70);
+  const items = entries(rep.records[0].theme);
+  expect(items).toHaveLength(2);
+  expect(items[0].item.practica).toBeUndefined();
+  expect(await rep.read({ ...items[0], record: rep.records[0] })).toEqual(midi);
+});
+test("SC0060 SC0061 solo el conflicto externo ofrece copia y la espera no pide localizar", async () => {
+  const rep = folder(temp());
+  await rep.create();
+  const selection = await rep.add("canon.mid", midi);
+  const ops = operations(rep);
+  const store = songs(ops.library, ops.files, rep);
+  const song = store.resolve(reference(selection));
+  let offers = 0;
+  for (const cause of ["Conflicto de permisos", "Pendiente de sincronización", "Conflicto externo"]) {
+    rep.io.write = async () => {
+      throw storageError(cause);
+    };
+    expect(
+      await store.save(song, midi, () => {
+        offers++;
+        return false;
+      }),
+    ).toBeFalse();
+    expect(offers).toBe(Number(cause === "Conflicto externo"));
+  }
+  rep.io.midi = async () => {
+    throw storageError("Pendiente de sincronización");
+  };
+  const result = await openMidi(ops, selection);
+  if (result.kind !== "problem") throw Error();
+  expect(result.locate).toBeUndefined();
 });

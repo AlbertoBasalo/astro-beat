@@ -4,11 +4,11 @@ import { Player } from "../src/player";
 import { readMidi } from "../src/midi";
 
 const note = (midi: number, start = 0, duration = 1) => ({ midi, start, duration });
-const solo = { name: "Melodía", notes: [note(60)], reason: "" };
+const solo = { name: "Melodía", notes: [note(60)], reason: "" as const };
 
 test("la guía conserva la melodía y la mezcla incluye acordes hasta la última nota sostenida", () => {
-  const chord = { name: "Acorde", notes: [note(48, 0, 6), note(55, 1)], reason: "Notas solapadas" };
-  const song = createMix([chord, solo, { ...solo, reason: "Datos inválidos" }], 1);
+  const chord = { name: "Acorde", notes: [note(48, 0, 6), note(55, 1)], reason: "overlap" as const };
+  const song = createMix([chord, solo, { ...solo, reason: "invalid" as const }], 1);
   expect(song.audio["Solo la elegida"]).toEqual(solo.notes);
   expect(song.audio["Todas las demás"]).toEqual(chord.notes);
   expect(song.audio["Todas las pistas"].map((n) => n.midi)).toEqual([60, 48, 55]);

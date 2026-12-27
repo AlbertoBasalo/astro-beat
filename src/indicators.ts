@@ -1,3 +1,4 @@
+import { reasonLabel } from "./midi";
 import { manualTrack, type Track } from "./midi";
 import type { Player } from "./player";
 
@@ -8,7 +9,7 @@ export function trackLabel(tracks: Track[], index: number) {
   );
   const title = !name ? "Pista " + (index + 1) : duplicate ? name + " · " + (index + 1) : name;
   const [dot, level] = tracks[index].reason
-    ? ["🔵", tracks[index].reason]
+    ? ["🔵", reasonLabel[tracks[index].reason]]
     : difficulty < 5
       ? ["🟢", "Fácil"]
       : difficulty < 8
