@@ -1,6 +1,6 @@
-import { reasonLabel } from "./midi";
-import { manualTrack, type Track } from "./midi";
-import type { Player } from "./player";
+import { reasonLabel } from "../../shared/midi/midi";
+import { manualTrack, type Track } from "../../shared/midi/midi";
+import type { Player } from "../../shared/audio/player";
 
 export function trackLabel(tracks: Track[], index: number) {
   const { name, notes, difficulty = 0 } = tracks[index];

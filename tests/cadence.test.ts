@@ -1,5 +1,5 @@
 import { test, expect } from "bun:test";
-import { Cadence } from "../src/cadence";
+import { Cadence } from "../src/features/practice/cadence";
 
 test("mide intervalos entre fotogramas y la racha más larga bajo 55 fps", () => {
   const meter = new Cadence();

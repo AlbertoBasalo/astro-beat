@@ -1,4 +1,4 @@
-import type { Note } from "./midi";
+import type { Note } from "../midi/midi";
 import type { Player } from "./player";
 import { MidiSynth } from "./synth";
 

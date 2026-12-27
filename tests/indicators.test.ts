@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { entryCue, trackLabel, trackWait } from "../src/indicators";
-import { Player } from "../src/player";
+import { entryCue, trackLabel, trackWait } from "../src/features/practice/indicators";
+import { Player } from "../src/shared/audio/player";
 
 const note = (start: number) => ({ start, duration: 1, midi: 60 });
 

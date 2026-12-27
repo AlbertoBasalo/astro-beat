@@ -1,13 +1,13 @@
 import { expect, test } from "bun:test";
-import { Library, firstPlayable, parseHistory, playableOrder } from "../src/library";
-import { exportMidi, Practice, readMidi } from "../src/midi";
-import { audible, createMix, cycleVolume, inPreview, previewNotes, volumeOf } from "../src/mix";
-import { Player } from "../src/player";
-import { storageError } from "../src/storage-error";
-import { openMidi } from "../src/opening";
-import { catalogEntries } from "../src/search";
-import { editing } from "../src/editing";
-import { preview } from "../src/preview";
+import { Library, firstPlayable, parseHistory, playableOrder } from "../src/features/library/library";
+import { exportMidi, Practice, readMidi } from "../src/shared/midi/midi";
+import { audible, createMix, cycleVolume, inPreview, previewNotes, volumeOf } from "../src/shared/audio/mix";
+import { Player } from "../src/shared/audio/player";
+import { storageError } from "../src/shared/storage/storage-error";
+import { openMidi } from "../src/features/library/opening";
+import { catalogEntries } from "../src/features/library/search";
+import { editing } from "../src/features/editor/editing";
+import { preview } from "../src/features/editor/preview";
 
 function midi(...parts: number[][]) {
   return new Uint8Array([

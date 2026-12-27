@@ -1,6 +1,6 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import { version } from "../package.json";
-import verification from "../src-tauri/update-public.xml?raw";
+import { version } from "../../../package.json";
+import verification from "../../../src-tauri/update-public.xml?raw";
 
 type Release = {
   tag_name: string;

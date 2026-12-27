@@ -1,4 +1,4 @@
-import type { Note } from "./midi";
+import type { Note } from "../../shared/midi/midi";
 
 export function positionAt(fraction: number, duration: number) {
   return Math.max(0, Math.min(1, fraction)) * duration;

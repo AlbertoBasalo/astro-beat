@@ -1,6 +1,6 @@
-import { manualTrack, type TrackReason } from "./midi";
-import type { Files } from "./files";
-import { parseLevels, type Level, type Mode } from "./mix";
+import { manualTrack, type TrackReason } from "../../shared/midi/midi";
+import type { Files } from "../../shared/storage/files";
+import { parseLevels, type Level, type Mode } from "../../shared/audio/mix";
 import { decode, type Song } from "./recents";
 
 export const listening = {

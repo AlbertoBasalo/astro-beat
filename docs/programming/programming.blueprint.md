@@ -20,57 +20,57 @@ El [diagrama de arquitectura](architecture.diagram.md) muestra el arranque y la 
 
 ### Actualización de Windows
 
-La [consulta](../../src/updates.ts) compara hasta cien publicaciones de GitHub con la versión instalada. El [puente de Windows](../../src-tauri/src/updates.rs) comprueba el canal y la versión de nuevo. Solo se habilita en compilaciones de distribución x64.
+La [consulta](../../src/features/updates/updates.ts) compara hasta cien publicaciones de GitHub con la versión instalada. El [puente de Windows](../../src-tauri/src/updates.rs) comprueba el canal y la versión de nuevo. Solo se habilita en compilaciones de distribución x64.
 El [script integrado](../../scripts/update.ps1) descarga en una carpeta temporal junto al ejecutable y verifica el paquete antes de extraer. El modo personal compara SHA-256 y nombre. Con clave pública exige firma. El script avisa al proceso principal, espera su salida y reemplaza solo los cinco archivos de la aplicación. Conserva una copia para deshacer cambios si falla la sustitución.
 
 ### Biblioteca de temas
 
-La [apertura](../../src/opening.ts) usa un [contrato común](../../src/songs.ts) para la biblioteca de 0.1.0 y [Mi repertorio](../product/repertorio.md). El nombre visible es independiente de la ruta o los identificadores. La ficha pasa los bytes y las pistas a la apertura en curso. Las copias se verifican por separado. La [migración](../../src/migration.ts) prepara la vista previa sin escribir y aplica las decisiones al copiar. El [adaptador de disco](../../src/disk.ts) concentra las órdenes del puente y la [clasificación de errores](../../src/storage-error.ts).
+La [apertura](../../src/features/library/opening.ts) usa un [contrato común](../../src/features/library/songs.ts) para la biblioteca de 0.1.0 y [Mi repertorio](../product/repertorio.md). El nombre visible es independiente de la ruta o los identificadores. La ficha pasa los bytes y las pistas a la apertura en curso. Las copias se verifican por separado. La [migración](../../src/features/repertoire/migration.ts) prepara la vista previa sin escribir y aplica las decisiones al copiar. El [adaptador de disco](../../src/shared/storage/disk.ts) concentra las órdenes del puente y la [clasificación de errores](../../src/shared/storage/storage-error.ts).
 
-El [buscador](../../src/search.ts) combina los nombres locales con el [repertorio](../../repertorio.json) incluido al compilar o con el repertorio portátil validado al abrir Astro-beat en Windows. Cada entrada identifica su archivo, título, artista, estado (`status`), URL de descarga y página de origen. El filtro local muestra todos los estados. Distingue los borradores (`draft`), los temas activos (`active`), los pendientes de revisión (`failed`) y los que carecen de pistas compatibles (`incompatible`). Reconoce los nombres de archivo del catálogo, de origen y alternativos. El lector valida el MIDI antes de guardarlo. Solo una pista compatible permite iniciar la práctica.
+El [buscador](../../src/features/library/search.ts) combina los nombres locales con el [repertorio](../../repertorio.json) incluido al compilar o con el repertorio portátil validado al abrir Astro-beat en Windows. Cada entrada identifica su archivo, título, artista, estado (`status`), URL de descarga y página de origen. El filtro local muestra todos los estados. Distingue los borradores (`draft`), los temas activos (`active`), los pendientes de revisión (`failed`) y los que carecen de pistas compatibles (`incompatible`). Reconoce los nombres de archivo del catálogo, de origen y alternativos. El lector valida el MIDI antes de guardarlo. Solo una pista compatible permite iniciar la práctica.
 
 Para MIDI-Karaoke, el servidor de desarrollo admite las URL del catálogo integrado. El puente de Windows admite también los archivos MIDI del catálogo portátil con identificador hexadecimal de ocho cifras. BitMidi admite descargas directas. Se rechazan las redirecciones.
 
-La [biblioteca](../../src/library.ts) lee los archivos `.mid` del primer nivel de `midi/`.
+La [biblioteca](../../src/features/library/library.ts) lee los archivos `.mid` del primer nivel de `midi/`.
 Actualiza la lista al abrir la ventana, recuperar el foco o volver de la práctica.
 Al importar, copia el archivo. Si el mismo nombre identifica otro contenido, añade un sufijo numérico.
 
-En Windows, [files.ts](../../src/files.ts) usa el plugin oficial de Tauri con [permisos limitados](../../src-tauri/capabilities/portable.json).
+En Windows, [files.ts](../../src/shared/storage/files.ts) usa el plugin oficial de Tauri con [permisos limitados](../../src-tauri/capabilities/portable.json).
 En Windows, [Mi repertorio](../product/repertorio.md) guarda un JSON por tema. El [puente nativo](../../src-tauri/src/repertoire.rs) limita las operaciones a las carpetas seleccionadas, comprueba los datos temporales y detecta cambios antes de sustituir cada documento. La ruta activa y las preferencias de equipo se conservan junto al ejecutable. Sin carpeta elegida se usa el formato anterior. El [instalador NSIS](../../src-tauri/installer.json) usa la cuenta actual. El [paso posterior a la instalación](../../src-tauri/installer.nsh) copia el canon a `midi/` solo si falta. El desinstalador gestiona la copia de `samples/` y deja intactos `midi/`, `temas.json` y `config.json`. Ambas ediciones se actualizan con el ZIP. En el navegador usa la carpeta `portable` de OPFS.
 
 - `config.json` guarda la velocidad inicial, el sonido y el modo de escucha.
 - `temas.json` guarda la ruta relativa, el último uso, la pista, la velocidad y la mezcla opcional de cada tema. Cada posición de la mezcla conserva el volumen, el silencio y la inclusión en el selector de práctica. Si falta esta preferencia, se incluyen todas las pistas compatibles.
-- La velocidad del tema tiene prioridad sobre la general. Si falta el historial, [recents.ts](../../src/recents.ts) intenta recuperar el anterior.
+- La velocidad del tema tiene prioridad sobre la general. Si falta el historial, [recents.ts](../../src/features/library/recents.ts) intenta recuperar el anterior.
 
 Serializa las escrituras. Sustituye cada JSON mediante un archivo temporal.
 Aplica B3 por separado a cada archivo.
 
 ### Lectura de archivos MIDI
 
-El [lector](../../src/midi.ts) admite los formatos SMF 0 y 1 con división por pulsos por negra. En formato 0 con varios canales de notas, presenta una pista por canal en orden numérico. El archivo original se conserva intacto.
+El [lector](../../src/shared/midi/midi.ts) admite los formatos SMF 0 y 1 con división por pulsos por negra. En formato 0 con varios canales de notas, presenta una pista por canal en orden numérico. El archivo original se conserva intacto.
 Convierte los pulsos en tiempos según los cambios de tempo.
 Conserva la altura, el inicio, la duración, el canal, el programa y la intensidad de cada nota.
 
 ### Motor de práctica
 
-El [motor](../../src/player.ts) calcula la posición según el tiempo transcurrido y la velocidad. La afinación permanece constante.
-La pantalla del mezclador oculta la biblioteca mientras se usa. Al salir detiene la escucha y devuelve el foco al tema. El [estado de edición](../../src/editing.ts) calcula la mezcla, la versión y los bytes de exportación. La [escucha](../../src/preview.ts) recibe el reloj y la salida de audio. El [editor](../../src/editor.ts) comparte el lector y el motor de audio con la práctica. La línea de tiempo representa la intensidad máxima por píxel. Solo se redibuja al cambiar las dimensiones. La barra vertical comparte el reloj de la escucha. Los botones de mezcla conservan los porcentajes anteriores hasta el primer ajuste. El volumen efectivo de una pista silenciada es cero. La escucha individual y las exclusiones son temporales. Las exclusiones afectan a la previsualización y a la copia. El selector filtra las pistas sin cambiar el acompañamiento. La exportación aplica el volumen a la intensidad de las notas y conserva los eventos de tempo. Para el formato 0 excluye canales y para el formato 1 excluye pistas. En 0.1.0 importa la copia con otro nombre. En Mi repertorio la exporta fuera de la carpeta sin crear una versión.
+El [motor](../../src/shared/audio/player.ts) calcula la posición según el tiempo transcurrido y la velocidad. La afinación permanece constante.
+La pantalla del mezclador oculta la biblioteca mientras se usa. Al salir detiene la escucha y devuelve el foco al tema. El [estado de edición](../../src/features/editor/editing.ts) calcula la mezcla, la versión y los bytes de exportación. La [escucha](../../src/features/editor/preview.ts) recibe el reloj y la salida de audio. El [editor](../../src/features/editor/editor.ts) comparte el lector y el motor de audio con la práctica. La línea de tiempo representa la intensidad máxima por píxel. Solo se redibuja al cambiar las dimensiones. La barra vertical comparte el reloj de la escucha. Los botones de mezcla conservan los porcentajes anteriores hasta el primer ajuste. El volumen efectivo de una pista silenciada es cero. La escucha individual y las exclusiones son temporales. Las exclusiones afectan a la previsualización y a la copia. El selector filtra las pistas sin cambiar el acompañamiento. La exportación aplica el volumen a la intensidad de las notas y conserva los eventos de tempo. Para el formato 0 excluye canales y para el formato 1 excluye pistas. En 0.1.0 importa la copia con otro nombre. En Mi repertorio la exporta fuera de la carpeta sin crear una versión.
 
-La [sesión](../../src/session.ts) conserva la posición al cambiar de pista y actualiza el teclado y la mezcla.
+La [sesión](../../src/features/practice/session.ts) conserva la posición al cambiar de pista y actualiza el teclado y la mezcla.
 La duración del tema incluye la última nota válida de todas las pistas.
 
 ### Interfaz de práctica
 
-Usa HTML y Blades CSS para los controles. Aplica el [sistema de diseño](../product/DESIGN.md) también a la [guía](../../src/guide.ts).
+Usa HTML y Blades CSS para los controles. Aplica el [sistema de diseño](../product/DESIGN.md) también a la [guía](../../src/features/practice/guide.ts).
 Dibuja el teclado y las notas en Canvas 2D con `requestAnimationFrame`.
 Usa `performance.now()` en los controles. Calcula cada posición desde el reloj para evitar retrasos si se pierde un fotograma.
 
 ### Sonido
 
-La [mezcla](../../src/mix.ts) admite acordes en el acompañamiento.
-El [reproductor](../../src/playback.ts) programa las notas con antelación mediante Web Audio.
+La [mezcla](../../src/shared/audio/mix.ts) admite acordes en el acompañamiento.
+El [reproductor](../../src/shared/audio/playback.ts) programa las notas con antelación mediante Web Audio.
 Sincroniza de nuevo el sonido al cambiar la velocidad, la pista o el modo de escucha.
-El [sintetizador](../../src/synth.ts) usa WebAudio TinySynth sin conexión. El canal 10 controla la percusión.
+El [sintetizador](../../src/shared/audio/synth.ts) usa WebAudio TinySynth sin conexión. El canal 10 controla la percusión.
 
 ## Integridad de los datos
 

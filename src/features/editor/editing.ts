@@ -1,7 +1,7 @@
-import { firstPlayable, includedInPractice, playableOrder, type Settings } from "./library";
-import { exportMidi, type Track } from "./midi";
-import { cycleVolume, volumeOf } from "./mix";
-import { settings } from "./repertoire";
+import { firstPlayable, includedInPractice, playableOrder, type Settings } from "../library/library";
+import { exportMidi, type Track } from "../../shared/midi/midi";
+import { cycleVolume, volumeOf } from "../../shared/audio/mix";
+import { settings } from "../repertoire/repertoire";
 export function editing(song: Settings, tracks: Track[], data: ArrayBuffer) {
   const levels = tracks.map((track, i) => ({
     volume: 100,

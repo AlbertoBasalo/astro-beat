@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { keyboard, Player } from "../src/player";
+import { keyboard, Player } from "../src/shared/audio/player";
 
 const notes = [
   { midi: 60, start: 0, duration: 1 },

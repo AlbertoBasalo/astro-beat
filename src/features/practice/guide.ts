@@ -1,4 +1,4 @@
-import { keyboard, type Player } from "./player";
+import { keyboard, type Player } from "../../shared/audio/player";
 
 export function guide(canvas: HTMLCanvasElement, player: Player) {
   const ctx = canvas.getContext("2d")!;

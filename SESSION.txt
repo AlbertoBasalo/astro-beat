@@ -6,6 +6,7 @@ Consulta la sección «Sesión» de docs/process/process.playbook.md.
 
 NEXT
 ----
+- Organizar src por funcionalidades y comprobar cada paso.
 - El usuario probará la actualización desde 0.1.0 y la sincronización con Surface.
 
 LAST

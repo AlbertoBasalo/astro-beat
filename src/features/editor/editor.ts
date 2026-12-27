@@ -1,5 +1,5 @@
-import { reasonLabel } from "./midi";
-import { StorageError } from "./storage-error";
+import { reasonLabel } from "../../shared/midi/midi";
+import { StorageError } from "../../shared/storage/storage-error";
 import {
   createElement,
   Headphones,
@@ -15,11 +15,11 @@ import {
   type IconNode,
 } from "lucide";
 import { isTauri } from "@tauri-apps/api/core";
-import type { Song, Songs } from "./songs";
-import { type Track } from "./midi";
-import { audible, inPreview, volumeOf } from "./mix";
+import type { Song, Songs } from "../library/songs";
+import { type Track } from "../../shared/midi/midi";
+import { audible, inPreview, volumeOf } from "../../shared/audio/mix";
 import { drawActivity, positionAt } from "./timeline";
-import { Playback } from "./playback";
+import { Playback } from "../../shared/audio/playback";
 import { editing } from "./editing";
 import { preview } from "./preview";
 

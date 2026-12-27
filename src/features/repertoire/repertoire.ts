@@ -1,8 +1,8 @@
-import { conflict } from "./storage-error";
-import type { IO } from "./disk";
-import { describeName, parseSettings, validMidiName, type Settings } from "./library";
-import { readMidi } from "./midi";
-import { entryFor, type Entry } from "./search";
+import { conflict } from "../../shared/storage/storage-error";
+import type { IO } from "../../shared/storage/disk";
+import { describeName, parseSettings, validMidiName, type Settings } from "../library/library";
+import { readMidi } from "../../shared/midi/midi";
+import { entryFor, type Entry } from "../library/search";
 
 type PracticeData = Partial<Settings>;
 export type Item = { id: string; nombre: string; archivo: string; practica?: PracticeData; sha256?: string };

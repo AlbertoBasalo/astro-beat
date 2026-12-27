@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
-import { activity, positionAt } from "../src/timeline";
-import { Player } from "../src/player";
+import { activity, positionAt } from "../src/features/editor/timeline";
+import { Player } from "../src/shared/audio/player";
 
 const notes = [
   { midi: 60, start: 2, duration: 2, velocity: 50 },

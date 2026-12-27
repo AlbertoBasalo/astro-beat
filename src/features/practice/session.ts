@@ -1,9 +1,9 @@
-import { listening, playableOrder, type Preferences } from "./library";
+import { listening, playableOrder, type Preferences } from "../library/library";
 import { Cadence } from "./cadence";
-import { modes, type Mode, type Level, createMix } from "./mix";
-import type { Practice } from "./midi";
-import { Player } from "./player";
-import { Playback } from "./playback";
+import { modes, type Mode, type Level, createMix } from "../../shared/audio/mix";
+import type { Practice } from "../../shared/midi/midi";
+import { Player } from "../../shared/audio/player";
+import { Playback } from "../../shared/audio/playback";
 import { guide } from "./guide";
 import { entryCue, trackLabel, trackWait } from "./indicators";
 

@@ -1,10 +1,17 @@
-import { disk } from "./disk";
-import { files } from "./files";
+import { disk } from "../../shared/storage/disk";
+import { files } from "../../shared/storage/files";
 import type { Library } from "./library";
-import { previewMigration, migrate } from "./migration";
+import { previewMigration, migrate } from "../repertoire/migration";
 import { candidate, type Prepared } from "./opening";
 import { catalogEntries, normalize, reviewLabel, type Entry } from "./search";
-import { Repertoire, entries, catalogId, workId, type RecordFile, type Selection } from "./repertoire";
+import {
+  Repertoire,
+  entries,
+  catalogId,
+  workId,
+  type RecordFile,
+  type Selection,
+} from "../repertoire/repertoire";
 
 export function groups(records: RecordFile[], catalog: Entry[], query: string, filter: number) {
   type Group = { record?: RecordFile; remote: Entry[]; title: string; artist: string; last: string };

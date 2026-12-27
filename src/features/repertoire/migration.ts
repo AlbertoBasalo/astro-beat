@@ -1,5 +1,5 @@
-import type { Recent } from "./library";
-import { readMidi } from "./midi";
+import type { Recent } from "../library/library";
+import { readMidi } from "../../shared/midi/midi";
 import { hash, isCanon, recent, settings, type Repertoire } from "./repertoire";
 export async function previewMigration(
   rep: Repertoire,

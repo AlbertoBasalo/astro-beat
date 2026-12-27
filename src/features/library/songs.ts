@@ -1,8 +1,8 @@
 import { describe, importMidi, type Library, type Recent, type Settings } from "./library";
-import type { Files } from "./files";
-import { entries, hash, recent, type Selection, type Repertoire } from "./repertoire";
+import type { Files } from "../../shared/storage/files";
+import { entries, hash, recent, type Selection, type Repertoire } from "../repertoire/repertoire";
 import { entryFor, type Entry } from "./search";
-import { StorageError } from "./storage-error";
+import { StorageError } from "../../shared/storage/storage-error";
 
 export type Reference =
   | { kind: "legacy"; path: string }

@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { latestRelease } from "../src/updates";
+import { latestRelease } from "../src/features/updates/updates";
 
 function release(version: string, signed = true) {
   const zip = "Astro-beat-" + version + "-windows-x64.zip";

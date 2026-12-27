@@ -12,16 +12,16 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { entries, parseTheme, recent, Repertoire, isCanon } from "../src/repertoire";
-import { groups } from "../src/collection";
-import { catalogEntries } from "../src/search";
-import type { IO } from "../src/disk";
-import { conflict, storageError } from "../src/storage-error";
-import { candidate, openMidi } from "../src/opening";
-import { migrate, previewMigration } from "../src/migration";
-import { Library, firstPlayable } from "../src/library";
-import { readMidi } from "../src/midi";
-import { songs, reference } from "../src/songs";
+import { entries, parseTheme, recent, Repertoire, isCanon } from "../src/features/repertoire/repertoire";
+import { groups } from "../src/features/library/collection";
+import { catalogEntries } from "../src/features/library/search";
+import type { IO } from "../src/shared/storage/disk";
+import { conflict, storageError } from "../src/shared/storage/storage-error";
+import { candidate, openMidi } from "../src/features/library/opening";
+import { migrate, previewMigration } from "../src/features/repertoire/migration";
+import { Library, firstPlayable } from "../src/features/library/library";
+import { readMidi } from "../src/shared/midi/midi";
+import { songs, reference } from "../src/features/library/songs";
 
 const roots: string[] = [];
 function temp() {

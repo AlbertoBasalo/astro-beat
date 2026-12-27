@@ -1,8 +1,8 @@
 import { expect, test } from "bun:test";
 import catalog from "../repertorio.json";
-import { downloadSong, loadCatalog, reviewLabel, searchSongs } from "../src/search";
-import { importMidi, Library } from "../src/library";
-import { readMidi } from "../src/midi";
+import { downloadSong, loadCatalog, reviewLabel, searchSongs } from "../src/features/library/search";
+import { importMidi, Library } from "../src/features/library/library";
+import { readMidi } from "../src/shared/midi/midi";
 
 const custom = {
   ...catalog.temas[0],

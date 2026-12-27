@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
-import { createMix } from "../src/mix";
-import { Player } from "../src/player";
-import { readMidi } from "../src/midi";
+import { createMix } from "../src/shared/audio/mix";
+import { Player } from "../src/shared/audio/player";
+import { readMidi } from "../src/shared/midi/midi";
 
 const note = (midi: number, start = 0, duration = 1) => ({ midi, start, duration });
 const solo = { name: "Melodía", notes: [note(60)], reason: "" as const };

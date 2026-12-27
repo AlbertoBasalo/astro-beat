@@ -1,8 +1,8 @@
 import type { Editing } from "./editing";
-import type { Playback } from "./playback";
-import type { Track } from "./midi";
-import { Player } from "./player";
-import { previewNotes } from "./mix";
+import type { Playback } from "../../shared/audio/playback";
+import type { Track } from "../../shared/midi/midi";
+import { Player } from "../../shared/audio/player";
+import { previewNotes } from "../../shared/audio/mix";
 const endOf = (track: Track) => track.notes.reduce((end, n) => Math.max(end, n.start + n.duration), 0);
 type Clock = { now: () => number; every: (tick: () => void) => () => void };
 export function preview(

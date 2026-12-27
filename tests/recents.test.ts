@@ -7,8 +7,8 @@ import {
   parseHistory,
   preferences,
   windowTitle,
-} from "../src/library";
-import { parseSongs } from "../src/recents";
+} from "../src/features/library/library";
+import { parseSongs } from "../src/features/library/recents";
 
 test("SC0030 muestra tema y artista y recupera el título de la biblioteca", () => {
   expect(windowTitle("midi/modell.kraftwerk.mid")).toBe("Astro-beat · Modell — Kraftwerk");

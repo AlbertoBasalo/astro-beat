@@ -1,5 +1,5 @@
 import TinySynth from "webaudio-tinysynth";
-import type { Note } from "./midi";
+import type { Note } from "../midi/midi";
 
 const percussion = 9;
 

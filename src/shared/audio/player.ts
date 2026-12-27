@@ -1,4 +1,4 @@
-import type { Note } from "./midi";
+import type { Note } from "../midi/midi";
 
 // Las notas están ordenadas por inicio, pero un acorde puede terminar en cualquier orden.
 const ends = new WeakMap<Note[], Float64Array>();

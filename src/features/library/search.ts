@@ -1,5 +1,5 @@
 import { invoke, isTauri } from "@tauri-apps/api/core";
-import catalog from "../repertorio.json";
+import catalog from "../../../repertorio.json";
 import { describe, validMidiName, type Recent } from "./library";
 
 export type Entry = Omit<(typeof catalog.temas)[number], "id" | "obraId" | "alias"> & { alias?: string[] } & {

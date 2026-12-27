@@ -1,16 +1,23 @@
-import { Collection } from "./collection";
-import { type Selection } from "./repertoire";
-import { editTracks } from "./editor";
-import { loadSongs } from "./recents";
-import { files } from "./files";
-import { describe, Library, titleForName, type Recent } from "./library";
+import { Collection } from "./features/library/collection";
+import { type Selection } from "./features/repertoire/repertoire";
+import { editTracks } from "./features/editor/editor";
+import { loadSongs } from "./features/library/recents";
+import { files } from "./shared/storage/files";
+import { describe, Library, titleForName, type Recent } from "./features/library/library";
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
-import { startSession } from "./session";
-import { openMidi, type Prepared } from "./opening";
-import "./brand";
-import { setupUpdates } from "./updates";
-import { downloadSong, entryFor, loadCatalog, reviewLabel, searchSongs, type Entry } from "./search";
+import { startSession } from "./features/practice/session";
+import { openMidi, type Prepared } from "./features/library/opening";
+import "./app/brand";
+import { setupUpdates } from "./features/updates/updates";
+import {
+  downloadSong,
+  entryFor,
+  loadCatalog,
+  reviewLabel,
+  searchSongs,
+  type Entry,
+} from "./features/library/search";
 
 const main = document.querySelector("main")!;
 const button = document.querySelector<HTMLButtonElement>("#open")!;

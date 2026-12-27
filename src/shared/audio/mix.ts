@@ -1,4 +1,4 @@
-import { manualTrack, validate, type Track, type Note } from "./midi";
+import { manualTrack, validate, type Track, type Note } from "../midi/midi";
 
 export const modes = ["Solo la elegida", "Todas las demás", "Todas las pistas", "Silenciado"] as const;
 export type Mode = (typeof modes)[number];
