@@ -6,11 +6,11 @@ Consulta la sección «Sesión» de docs/process/process.playbook.md.
 
 NEXT
 ----
-- Comprobar el canon completo sin conexión con el instalador y el ZIP de 0.1.0 en una cuenta de prueba.
+- Preparar la publicación desde un ZIP generado y verificado en el equipo local.
 
 LAST
 ----
-- Se documentó el carácter personal y abierto del proyecto. La firma es opcional para la estable.
+- El usuario validó la práctica completa del canon sin conexión con la instalación limpia y el ZIP portátil de 0.1.0 (2 de 2).
 - Se publicó v0.1.0 para Windows x64. Pasaron 59 pruebas y se verificaron las dos descargas públicas y sus sumas SHA-256 (SC0020).
 - El usuario confirmó que la actualización a 0.1.0 funcionó en Surface.
 
