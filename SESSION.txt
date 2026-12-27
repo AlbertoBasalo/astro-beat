@@ -12,6 +12,7 @@ LAST
 ----
 - Se documentó el carácter personal y abierto del proyecto. La firma es opcional para la estable.
 - Se publicó v0.1.0 para Windows x64. Pasaron 59 pruebas y se verificaron las dos descargas públicas y sus sumas SHA-256 (SC0020).
+- El usuario confirmó que la actualización a 0.1.0 funcionó en Surface.
 
 BLOCK
 -----
