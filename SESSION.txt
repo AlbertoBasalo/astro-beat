@@ -6,7 +6,7 @@ Consulta la sección «Sesión» de docs/process/process.playbook.md.
 
 NEXT
 ----
-- Validar F0010 con una carpeta de prueba sincronizada entre Windows y Surface, también sin conexión.
+- Publicar v0.2.0-beta.1 y comprobar ambas descargas y sus sumas SHA-256.
 
 LAST
 ----

@@ -4,6 +4,8 @@
 
 ## Sin publicar
 
+## 0.2.0-beta.1 · 2026-12-27
+
 - En Windows, Mi repertorio permite elegir una carpeta, reunir arreglos y versiones por tema y filtrar por favoritos o disponibilidad.
 - Studio guarda versiones con mezcla y práctica independientes. Exportar MIDI crea una copia externa al usar una carpeta de repertorio.
 - Puedes revisar los datos de 0.1.0 antes de copiarlos, localizar MIDI ausentes y conservar una edición aparte si el tema cambió en otro equipo.
