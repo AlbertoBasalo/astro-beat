@@ -21,11 +21,27 @@ Consulta las funciones disponibles en el [historial de cambios](CHANGELOG.md).
 
 ## Ahora
 
-### Publicar desde un paquete local
+### Ampliar el editor de temas (Studio)
 
-Preparar y verificar el ZIP de Windows en el equipo local. Subir el paquete y su SHA-256 a GitHub sin recompilar en Actions. Mantener Actions para comprobar el tag y crear el borrador. Documentar el proceso para repetir la instalación en Surface.
+Evolucionar el editor de pistas de [F0009](docs/product/features/F0009.editor.feature). Ya permite escuchar pistas por separado, ajustar la mezcla, elegir las pistas de práctica y exportar una copia MIDI sin las pistas excluidas.
+
+- Recortar fragmentos, transponer notas y octavas, y simplificar acordes y solapamientos para tocar con una mano.
+- Conservar el MIDI original intacto. Permitir varias versiones de práctica de un mismo tema con distintos niveles de dificultad y exportarlas como copias.
+- Valorar la edición visual de notas y la cuantización como opciones posteriores.
+
+### Ampliar la práctica musical (Play)
+
+Evolucionar la [práctica actual](docs/product/features/F0002.practica.feature), que ya controla el tempo, la mezcla, el sonido y la guía visual.
+
+- Repetir un fragmento entre dos posiciones y añadir un metrónomo sincronizado con el tempo.
+- Valorar más velocidades de práctica y la elección de instrumentos virtuales.
+- Integrar estas opciones con los modos de espera y corrección cuando se conecte un teclado MIDI.
 
 ## A futuro
+
+### Reconsiderar la publicación local si aumentan los tiempos de compilación
+
+Mantenemos la compilación, las pruebas y el empaquetado en GitHub Actions. La publicación de 0.1.0 tardó unos tres minutos y el flujo automatizado sirve como demostración de integración y entrega continuas.
 
 ### Firma opcional de las actualizaciones
 
@@ -54,22 +70,6 @@ Astro-beat comparará las notas que toques en el teclado físico con las de la p
 
 - **Ratón.** Haz clic en las teclas del piano en pantalla para tocar las notas.
 - **Teclado del ordenador.** Usa las teclas habituales para tocar notas. La pantalla indicará qué tecla corresponde a cada nota.
-
-### Ampliar el editor de temas (Studio)
-
-Evolucionar el editor de pistas de [F0009](docs/product/features/F0009.editor.feature). Ya permite escuchar pistas por separado, ajustar la mezcla, elegir las pistas de práctica y exportar una copia MIDI sin las pistas excluidas.
-
-- Recortar fragmentos, transponer notas y octavas, y simplificar acordes y solapamientos para tocar con una mano.
-- Conservar el MIDI original intacto. Permitir varias versiones de práctica de un mismo tema con distintos niveles de dificultad y exportarlas como copias.
-- Valorar la edición visual de notas y la cuantización como opciones posteriores.
-
-### Ampliar la práctica musical (Play)
-
-Evolucionar la [práctica actual](docs/product/features/F0002.practica.feature), que ya controla el tempo, la mezcla, el sonido y la guía visual.
-
-- Repetir un fragmento entre dos posiciones y añadir un metrónomo sincronizado con el tempo.
-- Valorar más velocidades de práctica y la elección de instrumentos virtuales.
-- Integrar estas opciones con los modos de espera y corrección cuando se conecte un teclado MIDI.
 
 ### Evaluar las bibliotecas de Tone.js
 

@@ -6,7 +6,7 @@ Consulta la sección «Sesión» de docs/process/process.playbook.md.
 
 NEXT
 ----
-- Preparar la publicación desde un ZIP generado y verificado en el equipo local.
+- Elegir la primera mejora de Studio o Play y definir cómo comprobarla.
 
 LAST
 ----
