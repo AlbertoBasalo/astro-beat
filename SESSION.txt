@@ -6,11 +6,11 @@ Consulta la sección «Sesión» de docs/process/process.playbook.md.
 
 NEXT
 ----
-- Publicar v0.2.0-beta.1 y comprobar ambas descargas y sus sumas SHA-256.
+- Validar F0010 con una carpeta de prueba sincronizada entre Windows y Surface, también sin conexión.
 
 LAST
 ----
-- F0010 implementada sin migrar datos personales. La selección de carpeta y la incorporación de 0.1.0 son explícitas.
+- Publicada v0.2.0-beta.1 con F0010 para Windows x64. Verificadas las dos descargas públicas y sus sumas SHA-256 (SC0020).
 - Pasaron bun run verify (66 pruebas), bun run build, cargo build y 5 pruebas de Rust. Cobertura de SC0054–SC0063 con carpetas temporales.
 - Escritorio Windows con dos instalaciones temporales. Se comprobó la migración del canon, el favorito, la versión al 70 %, la reapertura desde otra ruta y el reintento tras perder la carpeta.
 
