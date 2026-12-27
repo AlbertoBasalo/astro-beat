@@ -11,7 +11,7 @@ NEXT
 LAST
 ----
 - Publicada v0.2.0 estable con F0010 para Windows x64 (SC0020). El Playbook deja las pruebas manuales al usuario.
-- Pasaron bun run verify (66 pruebas), bun run build, cargo build y 5 pruebas de Rust. Cobertura de SC0054–SC0063 con carpetas temporales.
+- Revisión de src con cinco mejoras de mantenimiento priorizadas, sin cambios de código. Pasó bun run verify con Bun 1.5.0 (66 pruebas, incluidas SC0054–SC0063).
 - Escritorio Windows con dos instalaciones temporales. Se comprobó la migración del canon, el favorito, la versión al 70 %, la reapertura desde otra ruta y el reintento tras perder la carpeta.
 
 BLOCK
