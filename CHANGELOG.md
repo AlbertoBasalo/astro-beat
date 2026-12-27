@@ -4,6 +4,10 @@
 
 ## Sin publicar
 
+## 0.2.0 · 2026-12-27
+
+- Mi repertorio llega al canal estable con las funciones de la beta 1. Desde 0.1.0 puedes actualizar y elegir cuándo incorporar tu biblioteca.
+
 ## 0.2.0-beta.1 · 2026-12-27
 
 - En Windows, Mi repertorio permite elegir una carpeta, reunir arreglos y versiones por tema y filtrar por favoritos o disponibilidad.
