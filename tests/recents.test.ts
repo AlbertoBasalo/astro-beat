@@ -1,13 +1,8 @@
 import { expect, test } from "bun:test";
-import {
-  describe,
-  firstPlayable,
-  importMidi,
-  Library,
-  parseHistory,
-  preferences,
-  windowTitle,
-} from "../src/features/library/library";
+import { describe, windowTitle } from "../src/shared/songs/names";
+import { firstPlayable } from "../src/shared/songs/tracks";
+import { importMidi, Library, parseHistory } from "../src/features/library/library";
+import { preferences } from "../src/shared/songs/settings";
 import { parseSongs } from "../src/features/library/recents";
 
 test("SC0030 muestra tema y artista y recupera el título de la biblioteca", () => {

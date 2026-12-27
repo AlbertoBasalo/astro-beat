@@ -13,15 +13,16 @@ import {
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { entries, parseTheme, recent, Repertoire, isCanon } from "../src/features/repertoire/repertoire";
-import { groups } from "../src/features/library/collection";
-import { catalogEntries } from "../src/features/library/search";
+import { groups } from "../src/app/collection";
+import { catalogEntries } from "../src/shared/songs/catalog";
 import type { IO } from "../src/shared/storage/disk";
 import { conflict, storageError } from "../src/shared/storage/storage-error";
-import { candidate, openMidi } from "../src/features/library/opening";
+import { candidate, openMidi } from "../src/app/opening";
 import { migrate, previewMigration } from "../src/features/repertoire/migration";
-import { Library, firstPlayable } from "../src/features/library/library";
+import { Library } from "../src/features/library/library";
+import { firstPlayable } from "../src/shared/songs/tracks";
 import { readMidi } from "../src/shared/midi/midi";
-import { songs, reference } from "../src/features/library/songs";
+import { songs, reference } from "../src/app/songs";
 
 const roots: string[] = [];
 function temp() {

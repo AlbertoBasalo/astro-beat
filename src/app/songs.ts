@@ -1,8 +1,10 @@
-import { describe, importMidi, type Library, type Recent, type Settings } from "./library";
-import type { Files } from "../../shared/storage/files";
-import { entries, hash, recent, type Selection, type Repertoire } from "../repertoire/repertoire";
-import { entryFor, type Entry } from "./search";
-import { StorageError } from "../../shared/storage/storage-error";
+import { describe } from "../shared/songs/names";
+import { importMidi, type Library } from "../features/library/library";
+import { type Recent, type Settings } from "../shared/songs/settings";
+import type { Files } from "../shared/storage/files";
+import { entries, hash, recent, type Selection, type Repertoire } from "../features/repertoire/repertoire";
+import { entryFor, type Entry } from "../shared/songs/catalog";
+import { StorageError } from "../shared/storage/storage-error";
 
 export type Reference =
   | { kind: "legacy"; path: string }

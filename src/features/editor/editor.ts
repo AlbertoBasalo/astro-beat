@@ -15,7 +15,7 @@ import {
   type IconNode,
 } from "lucide";
 import { isTauri } from "@tauri-apps/api/core";
-import type { Song, Songs } from "../library/songs";
+import type { Settings } from "../../shared/songs/settings";
 import { type Track } from "../../shared/midi/midi";
 import { audible, inPreview, volumeOf } from "../../shared/audio/mix";
 import { drawActivity, positionAt } from "./timeline";
@@ -35,11 +35,21 @@ function iconButton(control: HTMLButtonElement, icon: IconNode, label: string, t
 const audio = new Playback();
 const clock = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 
+type EditableSong = {
+  title: string;
+  settings: Settings;
+  personal?: {
+    name: string;
+    own: boolean;
+    saveVersion(name: string, bytes: Uint8Array, practice: Settings, replace: boolean): Promise<void>;
+    saveCopy(name: string, bytes: Uint8Array, practice: Settings): Promise<void>;
+  };
+};
 export function editTracks(
-  item: Song,
+  item: EditableSong,
   tracks: Track[],
   data: ArrayBuffer,
-  store: Songs,
+  exportCopy: (bytes: Uint8Array) => Promise<boolean | string>,
   finish: () => void,
   persist: () => Promise<boolean>,
 ) {
@@ -160,28 +170,25 @@ export function editTracks(
     message.textContent = "Mezcla guardada · " + count() + " para practicar";
   }
   const version = button("version");
-  const own = personal && personal.target.item !== personal.target.arr;
+  const own = personal?.own;
   version.hidden = !personal;
   button("save-levels").textContent = own ? "Guardar" : "Guardar mezcla";
   async function saveVersion(replace: boolean) {
     if (!personal) return;
-    const { rep, target } = personal;
+
     const name = replace
-      ? target.item.nombre
-      : prompt("Nombre de la versión", target.item.nombre + " · Adaptación")?.trim();
+      ? personal.name
+      : prompt("Nombre de la versión", personal.name + " · Adaptación")?.trim();
     if (!name) return;
     mixer.inert = true;
     try {
       const { bytes, practice } = state.version(replace);
       try {
-        await rep.version(target, name, bytes, practice, replace);
+        await personal.saveVersion(name, bytes, practice, replace);
       } catch (e) {
         if (!(e instanceof StorageError && e.code === "conflict")) throw e;
         if (confirm("Cambio externo. ¿Guardar la edición como tema independiente? Cancelar recarga."))
-          await rep.add(name + ".mid", bytes, {
-            independent: true,
-            legacy: practice,
-          });
+          await personal.saveCopy(name, bytes, practice);
       }
       close();
     } catch (e) {
@@ -204,7 +211,7 @@ export function editTracks(
     mixer.inert = true;
     try {
       const copy = state.exportCopy();
-      const output = await store.export(item, copy);
+      const output = await exportCopy(copy);
       if (typeof output === "boolean") {
         message.textContent = output ? "MIDI exportado." : "Exportación cancelada.";
         return;

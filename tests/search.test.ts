@@ -1,6 +1,7 @@
 import { expect, test } from "bun:test";
 import catalog from "../repertorio.json";
-import { downloadSong, loadCatalog, reviewLabel, searchSongs } from "../src/features/library/search";
+import { downloadSong, searchSongs } from "../src/features/library/search";
+import { loadCatalog, reviewLabel } from "../src/shared/songs/catalog";
 import { importMidi, Library } from "../src/features/library/library";
 import { readMidi } from "../src/shared/midi/midi";
 

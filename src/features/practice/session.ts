@@ -1,4 +1,5 @@
-import { listening, playableOrder, type Preferences } from "../library/library";
+import { listening, type Preferences } from "../../shared/songs/settings";
+import { playableOrder } from "../../shared/songs/tracks";
 import { Cadence } from "./cadence";
 import { modes, type Mode, type Level, createMix } from "../../shared/audio/mix";
 import type { Practice } from "../../shared/midi/midi";

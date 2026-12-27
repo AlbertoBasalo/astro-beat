@@ -1,7 +1,7 @@
 import { expect, test } from "bun:test";
 import { Practice, readMidi, validate } from "../src/shared/midi/midi";
 import { createMix } from "../src/shared/audio/mix";
-import { firstPlayable, playableOrder } from "../src/features/library/library";
+import { firstPlayable, playableOrder } from "../src/shared/songs/tracks";
 
 function midi(...tracks: number[][]) {
   return new Uint8Array([

@@ -1,10 +1,12 @@
 import { songs, reference, type Song } from "./songs";
-import { StorageError } from "../../shared/storage/storage-error";
-import { Practice, readMidi, manualTrack, type Track } from "../../shared/midi/midi";
-import { firstPlayable, type Recent, type Library } from "./library";
-import type { Files } from "../../shared/storage/files";
-import type { Entry } from "./search";
-import { type Selection, type Repertoire } from "../repertoire/repertoire";
+import { StorageError } from "../shared/storage/storage-error";
+import { Practice, readMidi, manualTrack, type Track } from "../shared/midi/midi";
+import { firstPlayable } from "../shared/songs/tracks";
+import { type Recent } from "../shared/songs/settings";
+import { type Library } from "../features/library/library";
+import type { Files } from "../shared/storage/files";
+import type { Entry } from "../shared/songs/catalog";
+import { type Selection, type Repertoire } from "../features/repertoire/repertoire";
 export type Prepared = { buffer: ArrayBuffer; tracks: Track[] };
 export async function candidate(rep: Pick<Repertoire, "read">, choices: Selection[], parse = readMidi) {
   for (const selection of choices) {

@@ -1,23 +1,19 @@
-import { Collection } from "./features/library/collection";
+import { Collection } from "./app/collection";
 import { type Selection } from "./features/repertoire/repertoire";
 import { editTracks } from "./features/editor/editor";
 import { loadSongs } from "./features/library/recents";
 import { files } from "./shared/storage/files";
-import { describe, Library, titleForName, type Recent } from "./features/library/library";
+import { describe, titleForName } from "./shared/songs/names";
+import { Library } from "./features/library/library";
+import { type Recent } from "./shared/songs/settings";
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { startSession } from "./features/practice/session";
-import { openMidi, type Prepared } from "./features/library/opening";
+import { openMidi, type Prepared } from "./app/opening";
 import "./app/brand";
 import { setupUpdates } from "./features/updates/updates";
-import {
-  downloadSong,
-  entryFor,
-  loadCatalog,
-  reviewLabel,
-  searchSongs,
-  type Entry,
-} from "./features/library/search";
+import { downloadSong, searchSongs } from "./features/library/search";
+import { entryFor, loadCatalog, reviewLabel, type Entry } from "./shared/songs/catalog";
 
 const main = document.querySelector("main")!;
 const button = document.querySelector<HTMLButtonElement>("#open")!;
@@ -217,11 +213,25 @@ async function openSong(source: File | Recent | Entry | Selection, edit = false,
           )
         : Promise.resolve(false);
     if (result.kind === "edit") {
+      const { personal, title, settings } = result.song;
       editTracks(
-        result.song,
+        {
+          title,
+          settings,
+          personal: personal && {
+            name: personal.target.item.nombre,
+            own: personal.target.item !== personal.target.arr,
+            async saveVersion(name, bytes, practice, replace) {
+              await personal.rep.version(personal.target, name, bytes, practice, replace);
+            },
+            async saveCopy(name, bytes, practice) {
+              await personal.rep.add(name + ".mid", bytes, { independent: true, legacy: practice });
+            },
+          },
+        },
         practice.tracks,
         buffer,
-        store,
+        (bytes) => store.export(result.song, bytes),
         () => {
           showTitle();
           void render(result.song.focus);

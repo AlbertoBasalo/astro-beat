@@ -17,7 +17,7 @@ Abre la característica y busca la etiqueta `@SC` con sus cuatro cifras. La últ
 | [F0007 Buscador](F0007.buscador.feature) | SC0031–SC0035, SC0046–SC0047 | [Buscador](../../../src/features/library/search.ts) | Revisa los [filtros](../../../tests/search.test.ts) y abre un resultado desde Mi repertorio. |
 | [F0008 Instalación](F0008.instalacion.feature) | SC0037–SC0038 | [Empaquetado](../../../scripts/portable.ps1) | Usa una cuenta de prueba de Windows. Comprueba los accesos directos y la conservación de la biblioteca. |
 | [F0009 Editor](F0009.editor.feature) | SC0040–SC0045, SC0048–SC0053 | [Editor](../../../src/features/editor/editor.ts) | Revisa las pruebas del [editor](../../../tests/editor.test.ts) y la [línea de tiempo](../../../tests/timeline.test.ts). Guarda una mezcla y vuelve a abrir el tema. |
-| [F0010 Repertorio](F0010.repertorio.feature) | SC0054–SC0063 | [Repertorio](../../../src/features/repertoire/repertoire.ts) y [ventana](../../../src/features/library/collection.ts) | [Pruebas con carpetas temporales](../../../tests/repertoire.test.ts). Revisar la migración y el guardado desde Studio según el [formato](../repertorio.md). |
+| [F0010 Repertorio](F0010.repertorio.feature) | SC0054–SC0063 | [Repertorio](../../../src/features/repertoire/repertoire.ts) y [ventana](../../../src/app/collection.ts) | [Pruebas con carpetas temporales](../../../tests/repertoire.test.ts). Revisar la migración y el guardado desde Studio según el [formato](../repertorio.md). |
 
 ## Ejemplo de verificación de SC0030
 

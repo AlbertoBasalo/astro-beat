@@ -1,11 +1,12 @@
 import { expect, test } from "bun:test";
-import { Library, firstPlayable, parseHistory, playableOrder } from "../src/features/library/library";
+import { Library, parseHistory } from "../src/features/library/library";
+import { firstPlayable, playableOrder } from "../src/shared/songs/tracks";
 import { exportMidi, Practice, readMidi } from "../src/shared/midi/midi";
 import { audible, createMix, cycleVolume, inPreview, previewNotes, volumeOf } from "../src/shared/audio/mix";
 import { Player } from "../src/shared/audio/player";
 import { storageError } from "../src/shared/storage/storage-error";
-import { openMidi } from "../src/features/library/opening";
-import { catalogEntries } from "../src/features/library/search";
+import { openMidi } from "../src/app/opening";
+import { catalogEntries } from "../src/shared/songs/catalog";
 import { editing } from "../src/features/editor/editing";
 import { preview } from "../src/features/editor/preview";
 

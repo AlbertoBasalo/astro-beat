@@ -1,8 +1,9 @@
 import { conflict } from "../../shared/storage/storage-error";
 import type { IO } from "../../shared/storage/disk";
-import { describeName, parseSettings, validMidiName, type Settings } from "../library/library";
+import { settings, parseSettings, type Settings } from "../../shared/songs/settings";
+import { describeName, validMidiName } from "../../shared/songs/names";
 import { readMidi } from "../../shared/midi/midi";
-import { entryFor, type Entry } from "../library/search";
+import { entryFor, type Entry } from "../../shared/songs/catalog";
 
 type PracticeData = Partial<Settings>;
 export type Item = { id: string; nombre: string; archivo: string; practica?: PracticeData; sha256?: string };
@@ -84,10 +85,6 @@ export const workId = (entry: Entry) => entry.obraId ?? catalogId(entry);
 export const entries = (theme: Theme) =>
   theme.arreglos.flatMap((arr) => [arr, ...arr.versiones].map((item) => ({ arr, item })));
 export const recent = (item: Item): Settings => ({ ultimoUso: "", ...item.practica });
-export function settings(song: Settings) {
-  const { mezcla, nombrePista, pista, velocidad, ultimoUso } = song;
-  return { mezcla, nombrePista, pista, velocidad, ultimoUso };
-}
 export class Repertoire {
   records: RecordFile[] = [];
   issues: string[] = [];
