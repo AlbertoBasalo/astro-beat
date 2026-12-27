@@ -27,6 +27,10 @@ El usuario anticipa la siguiente nota y toca sin leer una partitura.
 Una persona principiante abre un archivo MIDI local y elige una pista compatible.
 Sigue la melodía hasta el final en su teclado físico sin ayuda externa.
 
+## Próxima ampliación
+
+[Mi repertorio](repertorio.md) propone reunir los arreglos y las versiones personales en una carpeta configurable. Los [escenarios F0010](features/F0010.repertorio.feature) describen el comportamiento previsto. El alcance siguiente corresponde a la versión actual.
+
 ## Alcance
 
 ### Incluido en el MVP

@@ -4,6 +4,10 @@
 
 Consulta el [Brief](product.brief.md) para el contexto de producto.
 
+## Mi repertorio (propuesta)
+
+En [Mi repertorio](repertorio.md), el **repertorio** es la colección personal. El **catálogo** ofrece arreglos para descargar. Un **tema** es la obra musical, un **arreglo** es una interpretación en MIDI y una **versión** es una adaptación personal de un arreglo. La pantalla Mi repertorio sustituirá a Mis temas.
+
 ## Biblioteca
 
 ### Tema

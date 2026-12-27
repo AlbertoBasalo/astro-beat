@@ -25,6 +25,8 @@ El [script integrado](../../scripts/update.ps1) descarga en una carpeta temporal
 
 ### Biblioteca de temas
 
+La sección describe 0.1.0. El [formato propuesto de Mi repertorio](../product/repertorio.md) separa el catálogo y los metadatos personales y define la transición desde esta versión.
+
 El [buscador](../../src/search.ts) combina los nombres locales con el [repertorio](../../repertorio.json) incluido al compilar o con el repertorio portátil validado al abrir Astro-beat en Windows. Cada entrada identifica su archivo, título, artista, estado (`status`), URL de descarga y página de origen. El filtro local muestra todos los estados. Distingue los borradores (`draft`), los temas activos (`active`), los pendientes de revisión (`failed`) y los que carecen de pistas compatibles (`incompatible`). Reconoce los nombres de archivo del catálogo, de origen y alternativos. El lector valida el MIDI antes de guardarlo. Solo una pista compatible permite iniciar la práctica.
 
 Para MIDI-Karaoke, el servidor de desarrollo admite las URL del catálogo integrado. El puente de Windows admite también los archivos MIDI del catálogo portátil con identificador hexadecimal de ocho cifras. BitMidi admite descargas directas. Se rechazan las redirecciones.

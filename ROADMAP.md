@@ -21,11 +21,13 @@ Consulta las funciones disponibles en el [historial de cambios](CHANGELOG.md).
 
 ## Ahora
 
-### Unificar la biblioteca antes de ampliar Studio y Play
+### Unificar el repertorio antes de ampliar Studio y Play
 
-Diseñar una vista de Mis temas que relacione los arreglos incluidos, disponibles para descargar, descargados e importados con sus versiones editadas. Distinguir qué se puede abrir sin conexión.
+Consultar la [especificación de Mi repertorio](docs/product/repertorio.md) y sus [escenarios](docs/product/features/F0010.repertorio.feature).
 
-Permitir que el ordenador y la Surface usen la misma biblioteca mediante una carpeta sincronizada. Definir cómo conservar los datos de ambas instalaciones y resolver cambios simultáneos antes de migrar.
+Preparar una vista de Mi repertorio que relacione los arreglos incluidos, disponibles para descargar, descargados e importados con sus versiones editadas. Distinguir qué se puede abrir sin conexión.
+
+Permitir que el ordenador y la Surface usen el mismo repertorio mediante una carpeta sincronizada. Definir cómo conservar los datos de ambas instalaciones y resolver cambios simultáneos antes de migrar.
 
 ### Ampliar el editor de temas (Studio)
 
