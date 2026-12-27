@@ -4,6 +4,10 @@
 
 ## Sin publicar
 
+## 0.1.0 · 2026-12-27
+
+Primera versión estable para Windows x64. Puedes practicar el canon sin conexión o importar un MIDI, elegir una pista y ajustar la velocidad. Disponible con instalador por usuario y como ZIP portátil. Mantiene las funciones de la beta 14.
+
 ## 0.1.0-beta.14 · 2026-12-23
 
 - Astro-beat sigue el tema claro u oscuro del sistema y carga la identidad 2027 de Alberto Basalo desde la web. Sin conexión usa las fuentes y los colores del sistema.
