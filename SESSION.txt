@@ -10,7 +10,7 @@ NEXT
 
 LAST
 ----
-- Publicada v0.2.0 estable con F0010 para Windows x64 (SC0020). El Playbook deja las pruebas manuales al usuario.
+- Bun 1.5.0 analizó los 28 archivos TypeScript de src sin errores ni avisos. El Bun predeterminado (1.4.5) carece de lint. Publicada v0.2.0 estable con F0010 para Windows x64 (SC0020). El Playbook deja las pruebas manuales al usuario.
 - [S0029](docs/programming/specs/S0029.mantenibilidad-src.spec.md) integrada en main. Pasaron bun run verify (Bun 1.5.0, 79 pruebas) y bun run build. Revisados 177 enlaces y anclas y 36 ID de escenario.
 - Windows con datos temporales de ambos formatos. SC0030 y SC0052 comprobados en apertura y salida. Se corrigió el retorno del foco al tema y se verificaron la mezcla, la pausa y el filtro Favoritos.
 
