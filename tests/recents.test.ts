@@ -137,7 +137,7 @@ test("la biblioteca descubre MIDI nuevos, omite ausentes y conserva el orden de 
 });
 
 test("selecciona la pista recordada o la primera compatible con su índice original", () => {
-  const tracks = [{ reason: "Sin notas" }, { reason: "" }, { reason: "" }];
+  const tracks = [{ reason: "empty" as const }, { reason: "" as const }, { reason: "" as const }];
   expect(firstPlayable(tracks, 3)).toBe(2);
   for (const saved of [undefined, 1, 8]) expect(firstPlayable(tracks, saved)).toBe(1);
   expect(firstPlayable(tracks.slice(0, 1))).toBe(-1);

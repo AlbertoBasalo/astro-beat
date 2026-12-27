@@ -1,4 +1,4 @@
-import { manualTrack } from "./midi";
+import { manualTrack, type TrackReason } from "./midi";
 import type { Files } from "./files";
 import { parseLevels, type Level, type Mode } from "./mix";
 import { decode, type Song } from "./recents";
@@ -95,7 +95,7 @@ export function windowTitle(path?: string) {
   return "Astro-beat · " + (title || path.slice(5, -4)) + (author ? " — " + author : "");
 }
 
-type Candidate = { reason: string; difficulty?: number; notes?: unknown[] };
+type Candidate = { reason: TrackReason; difficulty?: number; notes?: unknown[] };
 
 // La beta 8 guardaba practice=true también en las filas sin casilla.
 export function includedInPractice(track: Candidate, level?: Level) {

@@ -1,3 +1,5 @@
+import { reasonLabel } from "./midi";
+import { StorageError } from "./storage-error";
 import {
   createElement,
   Headphones,
@@ -250,7 +252,7 @@ export function editTracks(
       try {
         await rep.version(target, name, bytes, practice, replace);
       } catch (e) {
-        if (!String(e).includes("Conflicto")) throw e;
+        if (!(e instanceof StorageError && e.code === "conflict")) throw e;
         if (confirm("Cambio externo. ¿Guardar la edición como tema independiente? Cancelar recarga."))
           await rep.add(name + ".mid", bytes, {
             independent: true,
@@ -311,7 +313,7 @@ export function editTracks(
     row.innerHTML = "<div><strong></strong><small></small></div>";
     const heading = row.querySelector("strong")!;
     heading.textContent = heading.title = name;
-    row.querySelector("small")!.textContent = valid[i] ? "" : track.reason;
+    row.querySelector("small")!.textContent = valid[i] ? "" : reasonLabel[track.reason];
     const lane = document.createElement("canvas");
     lane.className = "lane";
     lane.setAttribute("role", "img");

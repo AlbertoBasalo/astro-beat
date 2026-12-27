@@ -113,7 +113,7 @@ test("SC0049 S0024R2 sigue notas contenidas, pausas, saltos y silencios", () => 
 test("SC0040 se pueden escuchar los acordes sin elegirlos para practicar", () => {
   const tracks = readMidi(midi([], chord, solo));
   expect(tracks.map(audible)).toEqual([false, true, true]);
-  expect(tracks[1].reason).toBe("Notas solapadas");
+  expect(tracks[1].reason).toBe("overlap");
   expect(tracks[1].notes[0].start).toBeCloseTo(0.1);
 });
 
@@ -202,4 +202,13 @@ test("SC0045 no se recupera la última pista si todas están desmarcadas", () =>
   expect(firstPlayable(tracks, 1, levels)).toBe(-1);
   levels[0].practice = true;
   expect(firstPlayable(tracks, 1, levels)).toBe(0);
+});
+
+import { storageError } from "../src/storage-error";
+test("SC0060 SC0061 distingue los errores del puente y conserva la causa", () => {
+  expect(storageError("Conflicto externo").code).toBe("conflict");
+  expect(storageError("Pendiente de sincronización").code).toBe("pending");
+  const cause = Error("Conflicto de permisos");
+  expect(storageError(cause).code).toBe("other");
+  expect(storageError(cause).cause).toBe(cause);
 });

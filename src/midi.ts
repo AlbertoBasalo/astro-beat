@@ -7,14 +7,22 @@ export type Note = {
   gain?: number;
   program?: number;
 };
-export type Track = { name: string; notes: Note[]; reason: string; guide?: Note[]; difficulty?: number };
+export type TrackReason = "" | "empty" | "invalid" | "overlap" | "percussion";
+export const reasonLabel: Record<TrackReason, string> = {
+  "": "",
+  empty: "Sin notas",
+  invalid: "Datos inválidos",
+  overlap: "Notas solapadas",
+  percussion: "Percusión o efectos",
+};
+export type Track = { name: string; notes: Note[]; reason: TrackReason; guide?: Note[]; difficulty?: number };
 
-export function manualTrack(reason: string) {
-  return reason === "Notas solapadas" || reason === "Percusión o efectos";
+export function manualTrack(reason: TrackReason) {
+  return reason === "overlap" || reason === "percussion";
 }
 
-export function validate(notes: Note[]) {
-  if (!notes.length) return "Sin notas";
+export function validate(notes: Note[]): TrackReason {
+  if (!notes.length) return "empty";
   if (
     notes.some(
       (n) =>
@@ -27,7 +35,7 @@ export function validate(notes: Note[]) {
         n.duration <= 0,
     )
   )
-    return "Datos inválidos";
+    return "invalid";
   return "";
 }
 
@@ -82,7 +90,7 @@ function readTrack(input: Reader, tempos: Tempo[], programs: Program[][], visit?
   let tick = 0,
     status = 0,
     name = "";
-  const errors = Array<string>(16).fill("");
+  const errors = Array<TrackReason>(16).fill("");
   const active = new Map<number, { begin: number; order: number; velocity: number }>();
   const events: {
     midi: number;
@@ -114,7 +122,7 @@ function readTrack(input: Reader, tempos: Tempo[], programs: Program[][], visit?
       }
       if (type === 47) {
         if (data.length || input.remaining) throw Error("Fin de pista inválido");
-        for (const key of active.keys()) errors[key >> 7] = "Datos inválidos";
+        for (const key of active.keys()) errors[key >> 7] = "invalid";
         return { name, events, errors };
       }
       continue;
@@ -130,14 +138,14 @@ function readTrack(input: Reader, tempos: Tempo[], programs: Program[][], visit?
     const midi = input.number();
     const velocity = kind === 12 || kind === 13 ? 0 : input.number();
     visit?.(start, status, first >= 128 ? start + 1 : start, input.pos);
-    if (midi > 127 || velocity > 127) errors[status & 15] = "Datos inválidos";
+    if (midi > 127 || velocity > 127) errors[status & 15] = "invalid";
     const order = input.bytes.byteOffset + input.pos;
     const channel = status & 15;
     if (kind === 12 && midi < 128) programs[channel].push({ tick, order, value: midi });
     if (kind !== 8 && kind !== 9) continue;
     const key = channel * 128 + midi;
     if (kind === 9 && velocity) {
-      if (active.has(key)) errors[channel] ||= "Notas solapadas";
+      if (active.has(key)) errors[channel] ||= "overlap";
       active.set(key, { begin: tick, order, velocity });
     } else {
       const attack = active.get(key);
@@ -199,7 +207,7 @@ export function readMidi(buffer: ArrayBuffer): Track[] {
       duration: seconds(end) - seconds(begin),
     }));
     reason ||= validate(notes);
-    if (!reason && notes.some((n) => n.channel === 9 || n.program >= 112)) reason = "Percusión o efectos";
+    if (!reason && notes.some((n) => n.channel === 9 || n.program >= 112)) reason = "percussion";
     let guide: Note[] | undefined;
     for (let i = 1; !reason && i < events.length; i++) {
       const prev = events[i - 1],
@@ -207,7 +215,7 @@ export function readMidi(buffer: ArrayBuffer): Track[] {
       if (next.begin >= prev.end) continue;
       const overlap = seconds(prev.end) - seconds(next.begin);
       if (next.begin === prev.begin || next.end <= prev.end || overlap > 0.07 + 1e-9) {
-        reason = "Notas solapadas";
+        reason = "overlap";
         break;
       }
       guide ??= notes.slice();

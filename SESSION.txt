@@ -6,13 +6,13 @@ Consulta la sección «Sesión» de docs/process/process.playbook.md.
 
 NEXT
 ----
-- Para implementar [S0029](docs/programming/specs/S0029.mantenibilidad-src.spec.md), empezar por R3 con las pruebas de selección manual y errores de almacenamiento.
+- S0029 en curso. Tipar el almacenamiento (R5).
 - El usuario probará la actualización desde 0.1.0 y la sincronización con Surface.
 
 LAST
 ----
 - Publicada v0.2.0 estable con F0010 para Windows x64 (SC0020). El Playbook deja las pruebas manuales al usuario.
-- S0029 propuesta con cinco deudas de src y 15 criterios de aceptación. Verificadas las referencias a 36 escenarios. Pasó bun run verify con Bun 1.5.0 (66 pruebas). Implementación pendiente.
+- S0029 verificada hasta R3 con bun run verify (Bun 1.5.0, 67 pruebas).
 - Escritorio Windows con dos instalaciones temporales. Se comprobó la migración del canon, el favorito, la versión al 70 %, la reapertura desde otra ruta y el reintento tras perder la carpeta.
 
 BLOCK

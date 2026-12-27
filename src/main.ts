@@ -1,3 +1,4 @@
+import { StorageError } from "./storage-error";
 import { Collection } from "./collection";
 import { recent, type Selection } from "./repertoire";
 import { editTracks } from "./editor";
@@ -189,7 +190,7 @@ async function openSong(source: File | Recent | Entry, edit = false, selection?:
       } catch (e) {
         error.textContent = name + " · No disponible. " + String(e);
         if (
-          !String(e).includes("sincronización") &&
+          !(e instanceof StorageError && e.code === "pending") &&
           confirm("¿Localizar " + name + "? Cancelar permite reintentar.")
         ) {
           locating = selection;
@@ -242,7 +243,7 @@ async function openSong(source: File | Recent | Entry, edit = false, selection?:
         try {
           await personal.rep.practice(personal.target, song);
         } catch (e) {
-          if (!String(e).includes("Conflicto")) throw e;
+          if (!(e instanceof StorageError && e.code === "conflict")) throw e;
           conflict = true;
           if (
             confirm(

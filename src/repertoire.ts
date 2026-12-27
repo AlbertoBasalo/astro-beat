@@ -1,3 +1,4 @@
+import { storageError, conflict } from "./storage-error";
 import { invoke } from "@tauri-apps/api/core";
 import { describe, parseHistory, validMidiName, type Recent } from "./library";
 import { readMidi } from "./midi";
@@ -26,8 +27,16 @@ export type Selection = { record: RecordFile; arr: Arrangement; item: Item };
 export type IO = <T>(op: string, rel?: string, data?: Uint8Array, expected?: string) => Promise<T>;
 export const disk =
   (root = ""): IO =>
-  (op, rel = "", data, expected) =>
-    invoke("repertoire", { op, root, rel, data: data ? Array.from(data) : [], expected: expected ?? null });
+  <T>(op: string, rel = "", data?: Uint8Array, expected?: string) =>
+    invoke<T>("repertoire", {
+      op,
+      root,
+      rel,
+      data: data ? Array.from(data) : [],
+      expected: expected ?? null,
+    }).catch((e) => {
+      throw storageError(e);
+    });
 const uid = () => crypto.randomUUID();
 const encode = (text: string) => new TextEncoder().encode(text);
 const json = (value: unknown) => JSON.stringify(value, null, 2) + "\n";
@@ -179,7 +188,7 @@ export class Repertoire {
     check((await this.io("read", "repertorio.json")) === this.marker, "Repertorio diferente");
     const path = record.dir + "/tema.json";
     await this.io("write", path, encode(text), record.text || undefined);
-    check((await this.io("read", path)) === text, "Conflicto externo");
+    if ((await this.io("read", path)) !== text) throw conflict();
     if (!record.text) this.records.push(record);
     record.text = text;
     record.theme = theme;
@@ -275,7 +284,7 @@ export class Repertoire {
     readMidi(data.slice().buffer);
     const archivo = "versiones/" + uid() + ".mid";
     const version = { id: replace ? item.id : uid(), nombre, archivo, practica, sha256: await hash(data) };
-    if ((await this.io("read", record.dir + "/tema.json")) !== record.text) throw Error("Conflicto externo");
+    if ((await this.io("read", record.dir + "/tema.json")) !== record.text) throw conflict();
     if (!(await this.io<[string, boolean][]>("list", record.dir)).some(([name]) => name === "versiones"))
       await this.io("mkdir", record.dir + "/versiones");
     await this.copy(record, archivo, data);

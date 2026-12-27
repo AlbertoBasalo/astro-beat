@@ -102,6 +102,10 @@ export class Collection {
     private play: (s: Selection, edit?: boolean) => Promise<void>,
     private download: (e: Entry) => HTMLElement,
   ) {}
+  private folderActions = [
+    action("Explorador", () => this.store?.io("show")),
+    action("Incorporar 0.1.0", () => this.migrate()),
+  ];
   async init() {
     this.folders.hidden = false;
     this.filter.onchange = () => this.display();
@@ -109,8 +113,7 @@ export class Collection {
       action("Crear", () => this.choose(true)),
       action("Abrir", () => this.choose(false)),
       action("Reintentar", () => this.initPath()),
-      action("Explorador", () => this.store?.io("show")),
-      action("Incorporar 0.1.0", () => this.migrate()),
+      ...this.folderActions,
     );
     await this.initPath();
   }
@@ -133,8 +136,7 @@ export class Collection {
     this.folders.querySelector("p")!.textContent =
       this.path || "Biblioteca de 0.1.0 · Crea o abre una carpeta para usar arreglos y versiones.";
     this.folders.open = !this.store;
-    for (const button of this.folders.querySelectorAll("button"))
-      if (["Explorador", "Incorporar 0.1.0"].includes(button.textContent ?? "")) button.hidden = !this.store;
+    for (const button of this.folderActions) button.hidden = !this.store;
     this.filter.hidden = !this.store;
     if (this.path) this.display();
   }

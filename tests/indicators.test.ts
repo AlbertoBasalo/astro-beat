@@ -5,7 +5,7 @@ import { Player } from "../src/player";
 const note = (start: number) => ({ start, duration: 1, midi: 60 });
 
 test("La espera del selector de práctica sigue la pausa y los saltos en ambos sentidos", () => {
-  const track = { name: "Voz", reason: "", notes: [{ ...note(2), duration: 2 }, note(9)] };
+  const track = { name: "Voz", reason: "" as const, notes: [{ ...note(2), duration: 2 }, note(9)] };
   const player = new Player([], 12);
   player.play(0);
   expect(trackWait(track, player)).toBe("En 2 s");
@@ -24,7 +24,7 @@ test("distingue duplicados y pistas anónimas sin numerar nombres únicos", () =
   const tracks = ["Vox", "Bass", "Bass", "", "Vox"].map((name, i) => ({
     name,
     notes: [note(0)],
-    reason: i === 4 ? "Inválida" : "",
+    reason: i === 4 ? ("invalid" as const) : ("" as const),
     difficulty: i * 4,
   }));
   const labels = tracks.slice(0, 4).map((_, i) => trackLabel(tracks, i));
@@ -72,7 +72,7 @@ test("cuenta segundos reales a velocidad reducida", () => {
 
 test("SC0039 S0019R1 calcula la espera por pista sin alterar la reproducción", () => {
   const player = new Player([note(0), note(20)]);
-  const track = { name: "Voz", reason: "", notes: [note(2), note(9)] };
+  const track = { name: "Voz", reason: "" as const, notes: [note(2), note(9)] };
   player.position = 2;
   player.rate = 0.7;
   expect(trackWait(track, player)).toBe("Ahora");
