@@ -212,3 +212,28 @@ test("SC0060 SC0061 distingue los errores del puente y conserva la causa", () =>
   expect(storageError(cause).code).toBe("other");
   expect(storageError(cause).cause).toBe(cause);
 });
+
+import { Library } from "../src/library";
+import { openMidi } from "../src/opening";
+import { catalogEntries } from "../src/search";
+test("SC0033 conserva la descarga sin pista compatible", async () => {
+  const saved = new Map<string, Uint8Array>();
+  const files = {
+    read: async (p: string) => saved.get(p),
+    list: async () => [],
+    write: async (p: string, b: Uint8Array) => {
+      saved.set(p, b);
+    },
+  };
+  const result = await openMidi(
+    {
+      library: new Library(files, () => {}),
+      files,
+      choose: () => "cancel",
+      download: async () => new File([midi(chord)], "a.mid"),
+    },
+    catalogEntries()[0],
+  );
+  expect(result.kind).toBe("problem");
+  expect(saved.has("midi/a.mid")).toBeTrue();
+});

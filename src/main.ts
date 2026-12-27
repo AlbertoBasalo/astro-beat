@@ -4,11 +4,11 @@ import { recent, type Selection } from "./repertoire";
 import { editTracks } from "./editor";
 import { loadSongs } from "./recents";
 import { files } from "./files";
-import { describe, firstPlayable, importMidi, Library, windowTitle, type Recent } from "./library";
+import { describe, Library, windowTitle, type Recent } from "./library";
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { startSession } from "./session";
-import { manualTrack, Practice } from "./midi";
+import { openMidi, type Prepared } from "./opening";
 import "./brand";
 import { setupUpdates } from "./updates";
 import { downloadSong, entryFor, loadCatalog, reviewLabel, searchSongs, type Entry } from "./search";
@@ -24,7 +24,11 @@ const results = document.querySelector<HTMLElement>("#results")!;
 let catalog: Recent[] = [];
 const library = new Library(files, warn);
 let busy = true;
-const collection = new Collection(library, (s, edit) => openSong(recent(s.item), edit, s), resultRow);
+const collection = new Collection(
+  library,
+  (s, edit, prepared) => openSong(recent(s.item), edit, s, prepared),
+  resultRow,
+);
 let locating: Selection | undefined;
 
 function showTitle(path?: string) {
@@ -159,7 +163,12 @@ picker.onchange = () => {
   } else if (file) void openSong(file);
 };
 
-async function openSong(source: File | Recent | Entry, edit = false, selection?: Selection) {
+async function openSong(
+  source: File | Recent | Entry,
+  edit = false,
+  selection?: Selection,
+  prepared?: Prepared,
+) {
   if (busy) return;
   busy = true;
   button.disabled = search.disabled = true;
@@ -172,52 +181,37 @@ async function openSong(source: File | Recent | Entry, edit = false, selection?:
       error.textContent = "Reintenta o elige otra carpeta.";
       return;
     }
-    const entry = "url" in source ? source : undefined;
-    if ("url" in source) {
-      try {
-        source = await downloadSong(source);
-      } catch (cause) {
-        console.error(cause);
-        error.textContent = "No se pudo descargar el tema. Comprueba la conexión o prueba otro tema.";
-        return;
+    const result = await openMidi(
+      {
+        library,
+        files,
+        rep,
+        download: downloadSong,
+        choose: (title) =>
+          confirm("¿Añadir otro arreglo de " + title + "? Cancelar crea un tema independiente.")
+            ? "arrangement"
+            : "theme",
+      },
+      source,
+      edit,
+      selection,
+      prepared,
+    );
+    if (result.kind === "cancel") return;
+    if (result.imported) collection.imported(result.imported);
+    if (result.kind === "existing") return;
+    if (result.kind === "problem") {
+      if (result.warning) warn();
+      else error.textContent = result.message;
+      if (result.locate && confirm("¿Localizar " + result.name + "? Cancelar permite reintentar.")) {
+        locating = result.locate;
+        picker.click();
       }
+      if (result.refresh) await render();
+      return;
     }
-    const name = source instanceof File ? source.name : source.archivo.slice(5);
-    let data: ArrayBuffer | undefined;
-    if (selection && rep) {
-      try {
-        data = (await rep.read(selection)).slice().buffer;
-      } catch (e) {
-        error.textContent = name + " · No disponible. " + String(e);
-        if (
-          !(e instanceof StorageError && e.code === "pending") &&
-          confirm("¿Localizar " + name + "? Cancelar permite reintentar.")
-        ) {
-          locating = selection;
-          picker.click();
-        }
-        return;
-      }
-    } else
-      data =
-        source instanceof File
-          ? await source.arrayBuffer()
-          : (await files.read(source.archivo))?.slice().buffer;
-    if (!data) throw Error("Falta el MIDI");
-    const buffer = data;
-    const practice = new Practice();
-    await practice.open({ name, arrayBuffer: async () => buffer });
-    if (rep && source instanceof File) {
-      const imported = await collection.importFile(source, new Uint8Array(buffer), entry);
-      if (imported.existing) return;
-      selection = imported;
-      source = recent(imported.item);
-      if (firstPlayable(practice.tracks) < 0) {
-        error.textContent = "Guardado sin pistas compatibles. Abre Editar para revisar las pistas.";
-        return;
-      }
-    }
-    const target = selection;
+    const { selection: target, name, buffer, practice, active } = result;
+    if (result.warning) warn();
     const personal = target && rep ? { target, rep } : undefined;
     let savePersonal: (() => Promise<void>) | undefined;
     const editor = (song: Recent) => {
@@ -235,8 +229,8 @@ async function openSong(source: File | Recent | Entry, edit = false, selection?:
       );
       showTitle(song.archivo);
     };
-    if (personal && "ultimoUso" in source) {
-      const song = source;
+    if (personal && active) {
+      const song = active;
       let conflict = false;
       savePersonal = async () => {
         if (conflict) throw Error("Recarga el tema.");
@@ -256,43 +250,7 @@ async function openSong(source: File | Recent | Entry, edit = false, selection?:
         }
       };
     }
-    if (edit && "ultimoUso" in source) return editor(source);
-    if (
-      !practice.tracks.some((track) => !track.reason) &&
-      (source instanceof File || !practice.tracks.some((track) => manualTrack(track.reason)))
-    ) {
-      if (source instanceof File) {
-        try {
-          await importMidi(files, name, new Uint8Array(data));
-          await render();
-        } catch {
-          warn();
-          return;
-        }
-      }
-      error.textContent =
-        name +
-        (practice.tracks.some((track) => manualTrack(track.reason))
-          ? " está en tu biblioteca. Abre Pistas para elegir qué practicar."
-          : " no contiene pistas con notas válidas.");
-      return;
-    }
-    let active: Recent | undefined;
-    try {
-      const path =
-        source instanceof File ? await importMidi(files, name, new Uint8Array(data)) : source.archivo;
-      active = personal && "ultimoUso" in source ? source : library.touch(path);
-      if (personal) active.ultimoUso = new Date().toISOString();
-    } catch {
-      warn();
-    }
-    const selected = firstPlayable(practice.tracks, active?.pista, active?.mezcla);
-    if (selected < 0) {
-      if (active) return editor(active);
-      warn();
-      return;
-    }
-    practice.select(selected);
+    if (result.kind === "edit") return editor(result.active);
     function saveSelection() {
       if (!active || practice.selected === null) return;
       active.pista = practice.selected + 1;

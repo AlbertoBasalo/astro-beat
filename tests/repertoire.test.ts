@@ -187,3 +187,98 @@ test("SC0059 SC0063 cancelar o fallar la copia conserva el documento", async () 
   await rep.open();
   expect(rep.records[0].text).toBe(record.text);
 });
+
+import { candidate, openMidi } from "../src/opening";
+import { migrate, previewMigration } from "../src/migration";
+import { Library, firstPlayable } from "../src/library";
+import { readMidi } from "../src/midi";
+function operations(rep?: Repertoire) {
+  const files = {
+    list: async () => [],
+    read: async () => undefined,
+    write: async () => {
+      throw Error("solo lectura");
+    },
+  };
+  return {
+    rep,
+    files,
+    library: new Library(files, () => {}),
+    choose: () => "cancel" as const,
+    download: async (): Promise<File> => {
+      throw Error("red");
+    },
+  };
+}
+test("SC0056 SC0005 la ficha entrega el análisis a la apertura", async () => {
+  const rep = folder(temp());
+  await rep.create();
+  const selection = await rep.add("canon.mid", midi);
+  for (const pista of [1, 999]) {
+    selection.item.practica = { pista };
+    let reads = 0,
+      parses = 0;
+    const choice = await candidate(
+      {
+        read: async (s) => {
+          reads++;
+          return rep.read(s);
+        },
+      },
+      [selection],
+      (b) => {
+        parses++;
+        return readMidi(b);
+      },
+    );
+    if (!choice.selection) throw Error(choice.message);
+    const result = await openMidi(operations(rep), recent(selection.item), false, selection, choice);
+    if (result.kind !== "practice") throw Error(result.kind);
+    expect(result.practice.tracks).toBe(choice.tracks);
+    expect(result.practice.selected).toBe(firstPlayable(choice.tracks, pista));
+    expect([reads, parses]).toEqual([1, 1]);
+  }
+});
+test("SC0059 vista previa, cancelación, repetición y decisión de ajustes", async () => {
+  const rep = folder(temp());
+  await rep.create();
+  const songs = ["a", "b", "c"].map((n) => ({ archivo: "midi/" + n + ".mid", ultimoUso: "", velocidad: 70 }));
+  const plan = await previewMigration(rep, songs, [], async (path) =>
+    path === songs[2].archivo ? other : midi,
+  );
+  expect(plan.preview.map((x) => x.split(" · ")[1].trim())).toEqual([
+    "Incluido",
+    "Repetido",
+    "Origen desconocido",
+  ]);
+  await migrate(rep, null, () => true);
+  expect(rep.records).toHaveLength(0);
+  await migrate(rep, plan, () => false);
+  songs[2].velocidad = 90;
+  let asked = false;
+  await migrate(rep, plan, () => {
+    asked = true;
+    return false;
+  });
+  expect(asked).toBeTrue();
+  expect(rep.records).toHaveLength(2);
+  const unknown = () => rep.records.flatMap((r) => r.theme.arreglos).find((a) => a.origen === "desconocido");
+  expect(unknown()?.practica?.velocidad).toBe(70);
+  await migrate(rep, plan, () => true);
+  expect(unknown()?.practica?.velocidad).toBe(90);
+});
+test("SC0002 SC0009 SC0034 cancelación, descarga, MIDI ilegible y solo lectura", async () => {
+  const rep = folder(temp());
+  await rep.create();
+  const ops = operations(rep);
+  expect((await openMidi(ops, catalogEntries()[0])).kind).toBe("problem");
+  await expect(openMidi(ops, new File(["x"], "a.mid"))).rejects.toThrow();
+  expect(rep.records).toHaveLength(0);
+  await rep.add("a.mid", midi);
+  expect((await openMidi(ops, new File([other], "a.mid"))).kind).toBe("cancel");
+  expect(rep.records).toHaveLength(1);
+  expect(await openMidi(operations(), new File([midi], "a.mid"))).toMatchObject({
+    kind: "practice",
+    warning: true,
+  });
+});

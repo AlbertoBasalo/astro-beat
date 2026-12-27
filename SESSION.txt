@@ -6,13 +6,13 @@ Consulta la sección «Sesión» de docs/process/process.playbook.md.
 
 NEXT
 ----
-- S0029 en curso. Extraer apertura y migración (R1).
+- S0029 en curso. Separar el editor (R4).
 - El usuario probará la actualización desde 0.1.0 y la sincronización con Surface.
 
 LAST
 ----
 - Publicada v0.2.0 estable con F0010 para Windows x64 (SC0020). El Playbook deja las pruebas manuales al usuario.
-- S0029 verificada hasta R5 con bun run verify (Bun 1.5.0, 68 pruebas).
+- S0029 verificada hasta R1 con bun run verify (Bun 1.5.0, 72 pruebas).
 - Escritorio Windows con dos instalaciones temporales. Se comprobó la migración del canon, el favorito, la versión al 70 %, la reapertura desde otra ruta y el reintento tras perder la carpeta.
 
 BLOCK
