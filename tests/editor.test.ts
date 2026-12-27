@@ -1,8 +1,13 @@
 import { expect, test } from "bun:test";
-import { firstPlayable, parseHistory, playableOrder } from "../src/library";
+import { Library, firstPlayable, parseHistory, playableOrder } from "../src/library";
 import { exportMidi, Practice, readMidi } from "../src/midi";
 import { audible, createMix, cycleVolume, inPreview, previewNotes, volumeOf } from "../src/mix";
 import { Player } from "../src/player";
+import { storageError } from "../src/storage-error";
+import { openMidi } from "../src/opening";
+import { catalogEntries } from "../src/search";
+import { editing } from "../src/editing";
+import { preview } from "../src/preview";
 
 function midi(...parts: number[][]) {
   return new Uint8Array([
@@ -204,7 +209,6 @@ test("SC0045 no se recupera la última pista si todas están desmarcadas", () =>
   expect(firstPlayable(tracks, 1, levels)).toBe(0);
 });
 
-import { storageError } from "../src/storage-error";
 test("SC0060 SC0061 distingue los errores del puente y conserva la causa", () => {
   expect(storageError("Conflicto externo").code).toBe("conflict");
   expect(storageError("Pendiente de sincronización").code).toBe("pending");
@@ -213,9 +217,6 @@ test("SC0060 SC0061 distingue los errores del puente y conserva la causa", () =>
   expect(storageError(cause).cause).toBe(cause);
 });
 
-import { Library } from "../src/library";
-import { openMidi } from "../src/opening";
-import { catalogEntries } from "../src/search";
 test("SC0033 conserva la descarga sin pista compatible", async () => {
   const saved = new Map<string, Uint8Array>();
   const files = {
@@ -238,20 +239,26 @@ test("SC0033 conserva la descarga sin pista compatible", async () => {
   expect(saved.has("midi/a.mid")).toBeTrue();
 });
 
-import { editing } from "../src/editing";
-import { preview } from "../src/preview";
 test("SC0041 SC0044 se reintenta la mezcla y sin selección se abre el editor", async () => {
   const data = midi(solo);
-  const files = { list: async () => [], read: async () => new Uint8Array(data), write: async () => {} };
+  let blocked = true;
+  const files = {
+    list: async () => [],
+    read: async () => new Uint8Array(data),
+    write: async () => {
+      if (blocked) throw Error("solo lectura");
+    },
+  };
   const library = new Library(files, () => {});
   const song = library.touch("midi/a.mid");
   song.pista = 1;
   const state = editing(song, readMidi(data), data);
   state.toggle(0);
-  expect(await state.save(async () => false)).toBeFalse();
+  expect(await state.save(() => library.saveHistory())).toBeFalse();
   expect(song.pista).toBe(1);
   expect(song.mezcla).toBeUndefined();
   expect(state.dirty).toBeTrue();
+  blocked = false;
   expect(await state.save(() => library.saveHistory())).toBeTrue();
   expect(
     (
@@ -269,7 +276,7 @@ test("SC0041 SC0044 se reintenta la mezcla y sin selección se abre el editor", 
     ).kind,
   ).toBe("edit");
 });
-test("SC0042 SC0043 Solo, salto en pausa, detener y cierre con audio pendiente", async () => {
+test("SC0040 SC0050 Solo, salto en pausa, detener y cierre con audio pendiente", async () => {
   const data = midi(solo, chord);
   const state = editing({ ultimoUso: "" }, readMidi(data), data);
   let timers = 0,

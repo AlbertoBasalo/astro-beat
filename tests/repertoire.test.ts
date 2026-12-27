@@ -15,6 +15,13 @@ import { join } from "node:path";
 import { entries, parseTheme, recent, Repertoire, isCanon } from "../src/repertoire";
 import { groups } from "../src/collection";
 import { catalogEntries } from "../src/search";
+import type { IO } from "../src/disk";
+import { conflict, storageError } from "../src/storage-error";
+import { candidate, openMidi } from "../src/opening";
+import { migrate, previewMigration } from "../src/migration";
+import { Library, firstPlayable } from "../src/library";
+import { readMidi } from "../src/midi";
+import { songs, reference } from "../src/songs";
 
 const roots: string[] = [];
 function temp() {
@@ -170,8 +177,6 @@ test("SC0063 bloquea rutas externas y esquemas futuros", async () => {
   expect(() => parseTheme(JSON.stringify({ ...record.theme, schemaVersion: 2 }))).toThrow();
 });
 
-import type { IO } from "../src/disk";
-import { conflict } from "../src/storage-error";
 test("SC0059 SC0063 cancelar o fallar la copia conserva el documento", async () => {
   const rep = folder(temp());
   expect(await rep.io.pick()).toBeNull();
@@ -188,10 +193,6 @@ test("SC0059 SC0063 cancelar o fallar la copia conserva el documento", async () 
   expect(rep.records[0].text).toBe(record.text);
 });
 
-import { candidate, openMidi } from "../src/opening";
-import { migrate, previewMigration } from "../src/migration";
-import { Library, firstPlayable } from "../src/library";
-import { readMidi } from "../src/midi";
 function operations(rep?: Repertoire) {
   const files = {
     list: async () => [],
@@ -283,7 +284,6 @@ test("SC0002 SC0009 SC0034 cancelación, descarga, MIDI ilegible y solo lectura"
   });
 });
 
-import { songs, reference } from "../src/songs";
 for (const mode of ["biblioteca", "repertorio"]) {
   test("SC0007 SC0008 SC0016 SC0057 dos guardados y reapertura en " + mode, async () => {
     const map = new Map<string, Uint8Array>();
@@ -393,4 +393,3 @@ test("SC0060 SC0061 solo el conflicto externo ofrece copia y la espera no pide l
   if (result.kind !== "problem") throw Error();
   expect(result.locate).toBeUndefined();
 });
-import { storageError } from "../src/storage-error";

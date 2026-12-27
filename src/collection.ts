@@ -178,12 +178,12 @@ export class Collection {
     if (!this.store) return;
     try {
       await this.store.open();
-      this.display(focus);
+      this.display(focus, true);
     } catch {
       await this.initPath();
     }
   }
-  display(focus?: string) {
+  display(focus?: string, restoreFocus = false) {
     const rep = this.store;
     document.querySelector<HTMLElement>("#repertoire")!.hidden = true;
     this.list.replaceChildren();
@@ -324,6 +324,7 @@ export class Collection {
       const section = document.createElement("section");
       section.append(details, controls);
       this.list.append(section);
+      if (restoreFocus && focus && record?.dir === focus) heading.focus();
     }
     if (!rows.length) this.list.textContent = "Sin resultados.";
   }
