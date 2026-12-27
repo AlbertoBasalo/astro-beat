@@ -1,10 +1,11 @@
+import { disk } from "./disk";
 import { files } from "./files";
 import { firstPlayable, type Library, type Recent } from "./library";
 import { readMidi } from "./midi";
 import { catalogEntries, normalize, reviewLabel, type Entry } from "./search";
 import {
   Repertoire,
-  disk,
+  isCanon,
   entries,
   recent,
   settings,
@@ -103,7 +104,7 @@ export class Collection {
     private download: (e: Entry) => HTMLElement,
   ) {}
   private folderActions = [
-    action("Explorador", () => this.store?.io("show")),
+    action("Explorador", () => this.store?.io.show()),
     action("Incorporar 0.1.0", () => this.migrate()),
   ];
   async init() {
@@ -119,7 +120,7 @@ export class Collection {
   }
   private async initPath() {
     try {
-      this.path = (await disk()<string>("restore")) || "";
+      this.path = (await disk().restore()) || "";
       if (this.path) {
         const rep = new Repertoire(disk(this.path));
         await rep.open();
@@ -141,14 +142,14 @@ export class Collection {
     if (this.path) this.display();
   }
   private async choose(create: boolean) {
-    const path = await disk()<string>("pick");
+    const path = await disk().pick();
     if (!path) return;
     const rep = new Repertoire(disk(path));
     if (create) await rep.create();
     else await rep.open();
     if (confirm("¿Revisar los MIDI de la instalación anterior para incorporarlos?")) await this.migrate(rep);
     await rep.open();
-    await rep.io("activate");
+    await rep.io.activate();
     this.store = rep;
     this.path = path;
     this.filter.selectedIndex = 0;
@@ -171,11 +172,7 @@ export class Collection {
         preview.push(
           song.archivo +
             " · " +
-            (repeat
-              ? "Repetido"
-              : digest.startsWith("836461a0695de263")
-                ? "Incluido"
-                : "Origen desconocido") +
+            (repeat ? "Repetido" : isCanon(digest) ? "Incluido" : "Origen desconocido") +
             " " +
             (song.ultimoUso || "") +
             (song.mezcla ? " · Mezcla" : ""),

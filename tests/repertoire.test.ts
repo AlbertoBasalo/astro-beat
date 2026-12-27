@@ -12,7 +12,7 @@ import {
 } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { entries, parseTheme, recent, Repertoire, type IO } from "../src/repertoire";
+import { entries, parseTheme, recent, Repertoire, isCanon } from "../src/repertoire";
 import { groups } from "../src/collection";
 import { catalogEntries } from "../src/search";
 
@@ -26,33 +26,30 @@ afterEach(() => {
   for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
 });
 function folder(root: string) {
-  const io: IO = async <T>(op: string, rel = "", data?: Uint8Array, expected?: string) => {
-    const path = join(root, rel);
-    switch (op) {
-      case "list":
-        return readdirSync(path, { withFileTypes: true }).map((e) => [e.name, e.isDirectory()]) as T;
-      case "mkdir":
-        mkdirSync(path);
-        break;
-      case "read":
-        return readFileSync(path, "utf8") as T;
-      case "midi":
-        return readFileSync(path) as T;
-      case "copy":
-        writeFileSync(path, data!, { flag: "wx" });
-        break;
-      case "write":
-        if ((existsSync(path) ? readFileSync(path, "utf8") : undefined) !== expected)
-          throw Error("Conflicto externo");
-        writeFileSync(path, data!);
-        break;
-      case "remove":
-        rmSync(path);
-        break;
-      default:
-        throw Error(op);
-    }
-    return undefined as T;
+  const io: IO = {
+    pick: async () => null,
+    restore: async () => null,
+    export: async () => false,
+    activate: async () => {},
+    show: async () => {},
+    list: async (rel = "") =>
+      readdirSync(join(root, rel), { withFileTypes: true }).map((e) => [e.name, e.isDirectory()]),
+    mkdir: async (rel) => {
+      mkdirSync(join(root, rel));
+    },
+    read: async (rel) => readFileSync(join(root, rel), "utf8"),
+    midi: async (rel) => new Uint8Array(readFileSync(join(root, rel))),
+    copy: async (rel, data) => writeFileSync(join(root, rel), data, { flag: "wx" }),
+    write: async (rel, text, expected) => {
+      const path = join(root, rel);
+      if ((existsSync(path) ? readFileSync(path, "utf8") : undefined) !== expected) throw conflict();
+      writeFileSync(path, text);
+    },
+    remove: async (rel) => rmSync(join(root, rel)),
+    archive: async (rel, expected) => {
+      if ((await io.read(rel)) !== expected) throw conflict();
+      renameSync(join(root, rel), join(root, rel + ".bak"));
+    },
   };
   return new Repertoire(io);
 }
@@ -171,4 +168,22 @@ test("SC0063 bloquea rutas externas y esquemas futuros", async () => {
     expect(() => parseTheme(record.text.replace(item.archivo, path))).toThrow();
   }
   expect(() => parseTheme(JSON.stringify({ ...record.theme, schemaVersion: 2 }))).toThrow();
+});
+
+import type { IO } from "../src/disk";
+import { conflict } from "../src/storage-error";
+test("SC0059 SC0063 cancelar o fallar la copia conserva el documento", async () => {
+  const rep = folder(temp());
+  expect(await rep.io.pick()).toBeNull();
+  expect(await rep.io.restore()).toBeNull();
+  expect(await rep.io.export(midi)).toBeFalse();
+  expect(isCanon("836461a0695de263" + "0".repeat(48))).toBeFalse();
+  await rep.create();
+  const { record } = await rep.add("canon.mid", midi);
+  rep.io.copy = async () => {
+    throw Error("copia");
+  };
+  await expect(rep.add("otro.mid", other, { parent: record })).rejects.toThrow("copia");
+  await rep.open();
+  expect(rep.records[0].text).toBe(record.text);
 });

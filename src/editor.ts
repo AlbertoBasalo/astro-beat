@@ -281,7 +281,7 @@ export function editTracks(
     try {
       const copy = exportMidi(data, tracks, levels.map(volumeOf), excluded);
       if (personal) {
-        message.textContent = (await personal.rep.io("export", "", copy))
+        message.textContent = (await personal.rep.io.export(copy))
           ? "MIDI exportado."
           : "Exportación cancelada.";
         return;
