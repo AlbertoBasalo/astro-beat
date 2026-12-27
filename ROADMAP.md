@@ -15,7 +15,7 @@ Una persona principiante puede abrir Astro-beat y seguir el canon sin instalar h
 | 70 % | 60 fps | 0,0 s | Sincronizados |
 | 100 % | 60 fps | 0,0 s | Sincronizados |
 
-El usuario confirmó que el mezclador de la beta 12 responde bien al tacto en Surface. Verifica el instalador y el ZIP según el [Playbook](docs/process/process.playbook.md#release-portátil-en-windows).
+El usuario confirmó que el mezclador de la beta 12 responde bien al tacto en Surface. El 27 de diciembre se publicó [Astro-beat 0.1.0](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0) y se verificaron las dos descargas y sus sumas SHA-256. Queda comprobar la práctica completa sin conexión en ambas modalidades.
 
 Consulta las funciones disponibles en el [historial de cambios](CHANGELOG.md).
 

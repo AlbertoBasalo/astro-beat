@@ -6,12 +6,12 @@ Consulta la sección «Sesión» de docs/process/process.playbook.md.
 
 NEXT
 ----
-- Verificar y publicar Astro-beat 0.1.0 estable para Windows x64.
+- Comprobar el canon completo sin conexión con el instalador y el ZIP de 0.1.0 en una cuenta de prueba.
 
 LAST
 ----
 - Se documentó el carácter personal y abierto del proyecto. La firma es opcional para la estable.
-- Se amplió la hoja de ruta de Studio, Play, biblioteca personal y evaluación de Tone.js.
+- Se publicó v0.1.0 para Windows x64. Pasaron 59 pruebas y se verificaron las dos descargas públicas y sus sumas SHA-256 (SC0020).
 
 BLOCK
 -----
