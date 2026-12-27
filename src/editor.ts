@@ -15,22 +15,15 @@ import {
   type IconNode,
 } from "lucide";
 import { isTauri } from "@tauri-apps/api/core";
-import { settings, type Repertoire, type Selection } from "./repertoire";
+import { type Repertoire, type Selection } from "./repertoire";
 import { files } from "./files";
-import {
-  describe,
-  firstPlayable,
-  includedInPractice,
-  importMidi,
-  playableOrder,
-  type Library,
-  type Recent,
-} from "./library";
-import { exportMidi, type Track } from "./midi";
-import { audible, cycleVolume, inPreview, previewNotes, volumeOf } from "./mix";
+import { describe, importMidi, type Library, type Recent } from "./library";
+import { type Track } from "./midi";
+import { audible, inPreview, volumeOf } from "./mix";
 import { drawActivity, positionAt } from "./timeline";
 import { Playback } from "./playback";
-import { Player } from "./player";
+import { editing } from "./editing";
+import { preview } from "./preview";
 import { entryFor } from "./search";
 
 const libraryScreen = document.querySelector("main")!;
@@ -44,7 +37,6 @@ function iconButton(control: HTMLButtonElement, icon: IconNode, label: string, t
 
 const audio = new Playback();
 const clock = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
-const endOf = (track: Track) => track.notes.reduce((end, n) => Math.max(end, n.start + n.duration), 0);
 
 export function editTracks(
   song: Recent,
@@ -62,22 +54,28 @@ export function editTracks(
   const message = mixer.querySelector<HTMLElement>('[role="status"]')!;
   const seek = mixer.querySelector<HTMLInputElement>(".transport input")!;
   const time = mixer.querySelector("output")!;
-  const levels = tracks.map((track, i) => ({
-    volume: 100,
-    muted: false,
-    ...song.mezcla?.[i],
-    practice: includedInPractice(track, song.mezcla?.[i]),
-  }));
-  const excluded = new Set<number>();
+  const state = editing(song, tracks, data);
+  const { levels, excluded, count } = state;
   const valid = tracks.map(audible);
-  const duration = tracks.reduce((end, t) => Math.max(end, endOf(t)), 0);
-  const player = new Player([], duration);
-  let solo = -1,
-    timer = 0,
-    request = 0,
-    dirty = false;
+  const transport = preview(
+    state,
+    audio,
+    paint,
+    () => {
+      message.textContent = "Audio no disponible.";
+    },
+    {
+      now: () => performance.now(),
+      every: (tick) => {
+        const timer = window.setInterval(tick, 40);
+        return () => clearInterval(timer);
+      },
+    },
+  );
+  const { player, duration, listen, stop, sync, jump } = transport;
   list.replaceChildren();
-  const count = () => playableOrder(tracks, levels).length;
+  let shown = -1,
+    wasPlaying = false;
   message.textContent = tracks.length + " pistas · " + count() + " para practicar";
   seek.max = String(duration);
   iconButton(button("listen"), Play, "Reproducir mezcla");
@@ -103,10 +101,26 @@ export function editTracks(
   const resize = new ResizeObserver(redraw);
   theme.addEventListener("change", redraw);
   function paint() {
+    const playing = player.running && transport.solo < 0;
+    if (playing !== wasPlaying) {
+      wasPlaying = playing;
+      iconButton(button("listen"), playing ? Pause : Play, playing ? "Pausar" : "Reproducir mezcla");
+    }
+    if (shown !== transport.solo) {
+      const current = list.querySelector(".playing");
+      current?.classList.remove("playing");
+      current?.querySelector("button")?.setAttribute("aria-pressed", "false");
+      shown = transport.solo;
+      if (shown >= 0) {
+        list.children[shown].classList.add("playing");
+        list.children[shown].querySelector("button")!.setAttribute("aria-pressed", "true");
+      }
+    }
+
     moveSweep();
     tracks.forEach((track, i) => {
       if (!valid[i]) return;
-      const active = inPreview(levels[i], i, excluded, solo) && player.sounding(track.notes);
+      const active = inPreview(levels[i], i, excluded, transport.solo) && player.sounding(track.notes);
       const row = list.children[i];
       if (row.classList.contains("sounding") === active) return;
       row.classList.toggle("sounding", active);
@@ -119,67 +133,8 @@ export function editTracks(
       seek.setAttribute("aria-valuetext", text);
     }
   }
-  function stop() {
-    request++;
-    clearInterval(timer);
-    player.pause(performance.now());
-    audio.stop();
-    const current = list.querySelector(".playing");
-    if (current) {
-      current.classList.remove("playing");
-      current.querySelector("button")!.setAttribute("aria-pressed", "false");
-    }
-    solo = -1;
-    iconButton(button("listen"), Play, "Reproducir mezcla");
-    paint();
-  }
-  function sync() {
-    if (!player.running) return;
-    player.update(performance.now());
-    audio.stop();
-    audio.sync(player, previewNotes(tracks, levels, excluded, solo));
-    paint();
-  }
-  async function listen(index: number) {
-    stop();
-    const key = request;
-    try {
-      await audio.enable();
-    } catch {
-      message.textContent = "Audio no disponible.";
-      return;
-    }
-    if (key !== request) return;
-    solo = index;
-    const end = solo < 0 ? duration : endOf(tracks[solo]);
-    if (solo >= 0) {
-      player.position = tracks[solo].notes[0].start;
-      list.children[solo].classList.add("playing");
-      list.children[solo].querySelector("button")!.setAttribute("aria-pressed", "true");
-    } else iconButton(button("listen"), Pause, "Pausar");
-    player.play(performance.now());
-    sync();
-    timer = window.setInterval(() => {
-      player.update(performance.now());
-      if (!player.running || player.position >= end) return stop();
-      audio.schedule(player);
-      paint();
-    }, 40);
-  }
-  button("listen").onclick = () => (player.running && solo < 0 ? stop() : void listen(-1));
-  button("halt").onclick = () => {
-    stop();
-    player.reset();
-    paint();
-  };
-  function jump(position: number) {
-    const now = performance.now();
-    player.update(now);
-    player.seek(position - player.position, now);
-    if (!player.running) stop();
-    sync();
-    paint();
-  }
+  button("listen").onclick = () => (player.running && transport.solo < 0 ? stop() : void listen(-1));
+  button("halt").onclick = transport.halt;
   seek.oninput = () => jump(seek.valueAsNumber);
 
   function close() {
@@ -193,7 +148,7 @@ export function editTracks(
   }
   function leave() {
     if (mixer.inert) return;
-    if (!dirty || confirm("¿Salir sin guardar los cambios de mezcla y práctica?")) close();
+    if (!state.dirty || confirm("¿Salir sin guardar los cambios de mezcla y práctica?")) close();
   }
   function onKey(event: KeyboardEvent) {
     if (event.key !== "Escape" || event.repeat || event.defaultPrevented) return;
@@ -202,22 +157,15 @@ export function editTracks(
   }
   button("leave").onclick = leave;
   async function save() {
-    const previous = { mezcla: song.mezcla, pista: song.pista, nombrePista: song.nombrePista };
-    if (song.pista && levels[song.pista - 1]?.practice === false) {
-      const replacement = firstPlayable(tracks, undefined, levels);
-      song.pista = replacement < 0 ? undefined : replacement + 1;
-      song.nombrePista = tracks[replacement]?.name;
-    }
-    song.mezcla = levels.map((l) => ({ ...l }));
     const fresh = !personal && !library.songs.includes(song);
     if (fresh) library.songs.push(song);
-    if (!(await library.saveHistory(savePersonal))) {
+    if (!(await state.save(() => library.saveHistory(savePersonal)))) {
       if (fresh) library.songs.splice(library.songs.indexOf(song), 1);
-      Object.assign(song, previous);
+
       message.textContent = "No se pudo guardar la mezcla.";
       return;
     }
-    dirty = false;
+
     message.textContent = "Mezcla guardada · " + count() + " para practicar";
   }
   const version = button("version");
@@ -233,22 +181,7 @@ export function editTracks(
     if (!name) return;
     mixer.inert = true;
     try {
-      const kept: number[] = [];
-      const bytes = excluded.size
-        ? exportMidi(
-            data,
-            tracks,
-            levels.map(() => 100),
-            excluded,
-            kept,
-          )
-        : new Uint8Array(data);
-      const practice = { ...settings(song), mezcla: excluded.size ? kept.map((i) => levels[i]) : levels };
-      if (!replace) practice.ultimoUso = "";
-      if (excluded.size) {
-        delete practice.pista;
-        delete practice.nombrePista;
-      }
+      const { bytes, practice } = state.version(replace);
       try {
         await rep.version(target, name, bytes, practice, replace);
       } catch (e) {
@@ -279,7 +212,7 @@ export function editTracks(
   button("export").onclick = async () => {
     mixer.inert = true;
     try {
-      const copy = exportMidi(data, tracks, levels.map(volumeOf), excluded);
+      const copy = state.exportCopy();
       if (personal) {
         message.textContent = (await personal.rep.io.export(copy))
           ? "MIDI exportado."
@@ -337,13 +270,13 @@ export function editTracks(
       row.append(b);
       return b;
     };
-    const listenOnly = action(Headphones, "Solo", () => (solo === i ? stop() : void listen(i)));
+    const listenOnly = action(Headphones, "Solo", () => (transport.solo === i ? stop() : void listen(i)));
     listenOnly.setAttribute("aria-pressed", "false");
     const volume = action(Volume2, "Volumen", () => {
-      cycleVolume(level);
+      state.volume(i);
       showVolume();
-      if (solo === i && !level.volume) stop();
-      dirty = true;
+      if (transport.solo === i && !level.volume) stop();
+
       message.textContent = "Mezcla sin guardar";
       sync();
     });
@@ -357,22 +290,20 @@ export function editTracks(
     }
     showVolume();
     const omit = action(Trash, "Excluir", () => {
-      if (!excluded.delete(i)) excluded.add(i);
-      if (personal) dirty = true;
+      state.omit(i, !!personal);
       const removed = excluded.has(i);
       row.classList.toggle("excluded", removed);
       iconButton(omit, removed ? Undo2 : Trash, removed ? "Incluir" : "Excluir");
       omit.setAttribute("aria-pressed", String(removed));
-      if (removed && solo === i) stop();
-      else if (solo < 0) sync();
+      if (removed && transport.solo === i) stop();
+      else if (transport.solo < 0) sync();
     });
     omit.className = "omit";
     omit.setAttribute("aria-pressed", "false");
     const practice = action(Piano, "En práctica", () => {
-      level.practice = !level.practice;
-      if (track.reason) level.manual = level.practice;
+      state.toggle(i);
       practice.setAttribute("aria-pressed", String(level.practice));
-      dirty = true;
+
       message.textContent = count() + " para practicar · Cambios sin guardar";
     });
     practice.className = "practice-option";
