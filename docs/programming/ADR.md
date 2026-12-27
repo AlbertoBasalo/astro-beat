@@ -13,3 +13,11 @@ El usuario puede trasladar sus temas y ajustes con la aplicación. Windows guard
 ## ADR 3 · Actualización común a las dos ediciones
 
 La instalación por usuario y la edición portátil comparten el ZIP. El actualizador verifica el paquete antes de sustituir los archivos de la aplicación. La suma del instalador se publica aparte para conservar la compatibilidad con las primeras betas. Mantenemos SHA-256 como opción predeterminada para publicar la edición personal sin gestionar claves, también en versiones estables. Una compilación con clave pública exige además una firma válida.
+
+## ADR 4 · Biblioteca independiente de la instalación
+
+Decisión para la próxima versión de la biblioteca. En 0.1.0 sigue vigente el ADR 2.
+
+Cada equipo mantendrá su propia instalación y guardará localmente la ruta de la carpeta de biblioteca elegida por el usuario. Dentro de la biblioteca, las referencias a archivos serán relativas a esa carpeta. Así, el ordenador y la Surface podrán usar rutas locales distintas para la misma biblioteca.
+
+La carpeta podrá ser local, portátil o estar sincronizada por un servicio como OneDrive. Astro-beat trabajará con archivos locales y delegará la sincronización en el servicio elegido. Para practicar sin conexión, los archivos necesarios deberán estar disponibles en el dispositivo.

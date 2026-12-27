@@ -21,6 +21,12 @@ Consulta las funciones disponibles en el [historial de cambios](CHANGELOG.md).
 
 ## Ahora
 
+### Unificar la biblioteca antes de ampliar Studio y Play
+
+Diseñar una vista de Mis temas que relacione los arreglos incluidos, disponibles para descargar, descargados e importados con sus versiones editadas. Distinguir qué se puede abrir sin conexión.
+
+Permitir que el ordenador y la Surface usen la misma biblioteca mediante una carpeta sincronizada. Definir cómo conservar los datos de ambas instalaciones y resolver cambios simultáneos antes de migrar.
+
 ### Ampliar el editor de temas (Studio)
 
 Evolucionar el editor de pistas de [F0009](docs/product/features/F0009.editor.feature). Ya permite escuchar pistas por separado, ajustar la mezcla, elegir las pistas de práctica y exportar una copia MIDI sin las pistas excluidas.

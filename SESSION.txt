@@ -6,13 +6,13 @@ Consulta la sección «Sesión» de docs/process/process.playbook.md.
 
 NEXT
 ----
-- Elegir la primera mejora de Studio o Play y definir cómo comprobarla.
+- Diseñar la biblioteca antes de ampliar Studio y Play. Definir los metadatos compartidos, los conflictos de sincronización y la migración desde 0.1.0.
 
 LAST
 ----
 - El usuario validó la práctica completa del canon sin conexión con la instalación limpia y el ZIP portátil de 0.1.0 (2 de 2).
 - Se publicó v0.1.0 para Windows x64. Pasaron 59 pruebas y se verificaron las dos descargas públicas y sus sumas SHA-256 (SC0020).
-- El usuario confirmó que la actualización a 0.1.0 funcionó en Surface.
+- Se acordó separar la biblioteca de la instalación mediante una carpeta configurable por equipo (ADR 4).
 
 BLOCK
 -----
