@@ -1,19 +1,17 @@
+import { libraryRows } from "./features/library/rows";
+import { enterWorkspace } from "./app/workspace";
 import { Collection } from "./app/collection";
 import { type Selection } from "./features/repertoire/repertoire";
-import { editTracks } from "./features/editor/editor";
 import { loadSongs } from "./features/library/recents";
 import { files } from "./shared/storage/files";
-import { describe, titleForName } from "./shared/songs/names";
 import { Library } from "./features/library/library";
 import { type Recent } from "./shared/songs/settings";
 import { isTauri } from "@tauri-apps/api/core";
-import { getCurrentWindow } from "@tauri-apps/api/window";
-import { startSession } from "./features/practice/session";
 import { openMidi, type Prepared } from "./app/opening";
 import "./app/brand";
 import { setupUpdates } from "./features/updates/updates";
 import { downloadSong, searchSongs } from "./features/library/search";
-import { entryFor, loadCatalog, reviewLabel, type Entry } from "./shared/songs/catalog";
+import { loadCatalog, type Entry } from "./shared/songs/catalog";
 
 const main = document.querySelector("main")!;
 const button = document.querySelector<HTMLButtonElement>("#open")!;
@@ -26,13 +24,9 @@ const results = document.querySelector<HTMLElement>("#results")!;
 let catalog: Recent[] = [];
 const library = new Library(files, warn);
 let busy = true;
+const { songButton, resultRow } = libraryRows(openSong);
 const collection = new Collection(library, (s, edit, prepared) => openSong(s, edit, prepared), resultRow);
 let locating: Selection | undefined;
-
-function showTitle(name?: string) {
-  document.title = name ? titleForName(name) : "Astro-beat";
-  if (isTauri()) void getCurrentWindow().setTitle(document.title).catch(console.warn);
-}
 
 function warn() {
   const text =
@@ -40,55 +34,6 @@ function warn() {
   error.textContent = text;
   const target = document.querySelector("#session:not([hidden]) p, #editor:not([hidden]) [role=status]");
   if (target) target.textContent = text;
-}
-
-function songButton(song: Recent) {
-  const item = document.createElement("button");
-  const entry = entryFor(song.archivo);
-  const { title, author } = describe(song.archivo);
-  item.title = song.archivo.slice(5);
-  item.innerHTML =
-    '<span class="arrow" aria-hidden="true">▶</span><span><strong></strong><small></small></span><span class="artist"></span><span class="rate"></span>';
-  item.querySelector("strong")!.textContent = entry?.titulo ?? title;
-  item.querySelector(".artist")!.textContent = entry?.artista ?? author;
-  item.querySelector("small")!.textContent = song.pista
-    ? ["Pista " + song.pista, song.nombrePista].filter(Boolean).join(" · ")
-    : reviewLabel(entry) || "Sin practicar";
-  item.querySelector(".rate")!.textContent = song.velocidad ? song.velocidad + " %" : "Abrir";
-  item.onclick = () => openSong(song);
-  const row = document.createElement("div");
-  const editor = document.createElement("button");
-  editor.className = "edit";
-  editor.textContent = "Pistas";
-  editor.setAttribute("aria-label", "Editar pistas de " + (entry?.titulo ?? title));
-  editor.onclick = () => openSong(song, true);
-  row.append(item, editor);
-  return row;
-}
-
-function resultRow(entry: Entry) {
-  const row = document.createElement("div");
-  const source = document.createElement("a");
-  source.href = entry.paginaFuente;
-  source.target = "_blank";
-  source.rel = "noopener noreferrer";
-  source.textContent =
-    new URL(entry.paginaFuente).hostname === "bitmidi.com" ? "BitMidi ↗" : "MIDI-Karaoke ↗";
-  const label = document.createElement("span");
-  label.textContent = entry.titulo + " · " + entry.artista;
-  label.append(document.createElement("br"), source);
-  const status = reviewLabel(entry);
-  if (status) label.append(" · " + status);
-  const action = entry.status === "incompatible" ? "Descargar" : "Descargar y abrir";
-  const download = document.createElement("button");
-  download.textContent = action;
-  download.onclick = async () => {
-    download.textContent = "Descargando…";
-    await openSong(entry);
-    download.textContent = action;
-  };
-  row.append(label, download);
-  return row;
 }
 
 function display(focus?: string) {
@@ -202,76 +147,16 @@ async function openSong(source: File | Recent | Entry | Selection, edit = false,
       if (result.refresh) await render();
       return;
     }
-    const { store, song, name, buffer, practice } = result;
     if (result.warning) warn();
-    const save = () =>
-      song
-        ? store.save(song, new Uint8Array(buffer), () =>
-            confirm(
-              "Cambio externo. ¿Guardar la edición en una copia independiente? Cancelar recarga al volver.",
-            ),
-          )
-        : Promise.resolve(false);
-    if (result.kind === "edit") {
-      const { personal, title, settings } = result.song;
-      editTracks(
-        {
-          title,
-          settings,
-          personal: personal && {
-            name: personal.target.item.nombre,
-            own: personal.target.item !== personal.target.arr,
-            async saveVersion(name, bytes, practice, replace) {
-              await personal.rep.version(personal.target, name, bytes, practice, replace);
-            },
-            async saveCopy(name, bytes, practice) {
-              await personal.rep.add(name + ".mid", bytes, { independent: true, legacy: practice });
-            },
-          },
-        },
-        practice.tracks,
-        buffer,
-        (bytes) => store.export(result.song, bytes),
-        () => {
-          showTitle();
-          void render(result.song.focus);
-        },
-        save,
-      );
-      showTitle(result.song.name);
-      return;
-    }
-    const active = result.active;
-    function saveSelection() {
-      if (!active || practice.selected === null) return;
-      active.pista = practice.selected + 1;
-      active.nombrePista = practice.tracks[practice.selected].name;
-      active.velocidad ??= library.config.velocidad;
-      void save();
-    }
-    saveSelection();
-    startSession(
-      practice,
-      library.config,
-      active?.velocidad,
-      (change) => {
-        if (change) {
-          Object.assign(library.config, change);
-          void library.saveConfig();
-          if (!change.velocidad) return;
-          if (active) active.velocidad = change.velocidad;
-        }
-        saveSelection();
+    enterWorkspace(
+      result,
+      library,
+      (focus) => {
+        void render(focus);
+        if (result.kind === "practice" && !result.active) button.focus();
       },
-      () => {
-        showTitle();
-        void render(song?.focus);
-        if (!active) button.focus();
-      },
-      active?.mezcla,
+      error.textContent,
     );
-    showTitle(song?.name ?? name);
-    document.querySelector("#session p")!.textContent = error.textContent;
   } catch (e) {
     error.textContent = "No se pudo abrir o guardar el MIDI. " + String(e);
     await render();

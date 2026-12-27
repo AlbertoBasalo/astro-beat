@@ -18,6 +18,14 @@ Tauri 2 abre la interfaz en WebView2 para Windows. Vite compila el HTML, el CSS 
 Mantén la lógica del MVP en TypeScript sin framework de interfaz. El puente nativo prepara la actualización portátil y permite descargar MIDI de las fuentes autorizadas.
 El [diagrama de arquitectura](architecture.diagram.md) muestra el arranque y la distribución.
 
+### Organización de src
+
+[main.ts](../../src/main.ts) inicia la aplicación y conecta la biblioteca con la ventana. En `app/` se coordinan la [apertura](../../src/app/opening.ts), el [guardado](../../src/app/songs.ts) y el [paso al editor o a la práctica](../../src/app/workspace.ts).
+
+Cada carpeta de `features/` agrupa una funcionalidad. Puede usar módulos propios y de `shared/`. Cuando intervienen varias funcionalidades, `app/` conecta sus operaciones mediante parámetros y funciones.
+
+En `shared/` se comparten el lector MIDI, el audio, el almacenamiento y los datos de los temas. Estos módulos son independientes de `app/` y de `features/`.
+
 ### Actualización de Windows
 
 La [consulta](../../src/features/updates/updates.ts) compara hasta cien publicaciones de GitHub con la versión instalada. El [puente de Windows](../../src-tauri/src/updates.rs) comprueba el canal y la versión de nuevo. Solo se habilita en compilaciones de distribución x64.
