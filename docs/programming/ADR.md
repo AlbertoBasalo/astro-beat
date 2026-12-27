@@ -16,7 +16,7 @@ La instalación por usuario y la edición portátil comparten el ZIP. El actuali
 
 ## ADR 4 · Biblioteca independiente de la instalación
 
-Decisión para la próxima versión de la biblioteca. En 0.1.0 sigue vigente el ADR 2.
+Implementada en F0010. Se conserva el ADR 2 para la biblioteca anterior. Un JSON por tema limita el alcance de los conflictos. Cada versión tiene un MIDI completo para poder abrirla sin reconstruir una secuencia de ediciones.
 
 Cada equipo mantendrá su propia instalación y guardará localmente la ruta de la carpeta de biblioteca elegida por el usuario. Dentro de la biblioteca, las referencias a archivos serán relativas a esa carpeta. Así, el ordenador y la Surface podrán usar rutas locales distintas para la misma biblioteca.
 

@@ -261,7 +261,13 @@ export class Practice {
 }
 
 // Reutilizar el lector para que el estado MIDI implícito y los canales coincidan con el visor.
-export function exportMidi(buffer: ArrayBuffer, tracks: Track[], volumes: number[], excluded: Set<number>) {
+export function exportMidi(
+  buffer: ArrayBuffer,
+  tracks: Track[],
+  volumes: number[],
+  excluded: Set<number>,
+  kept?: number[],
+) {
   const file = new Reader(new Uint8Array(buffer));
   const header = file.chunk("MThd");
   const format = header.number(2),
@@ -301,12 +307,17 @@ export function exportMidi(buffer: ArrayBuffer, tracks: Track[], volumes: number
       }
     });
     if (omit && !conductor) continue;
+    if (format === 1) kept?.push(i);
     const chunk = new Uint8Array(body.length + 8);
     chunk.set([77, 84, 114, 107]);
     new DataView(chunk.buffer).setUint32(4, body.length);
     chunk.set(body, 8);
     chunks.push(chunk);
   }
+  if (format === 0)
+    tracks.forEach((_, i) => {
+      if (!excluded.has(i)) kept?.push(i);
+    });
   new DataView(prefix.buffer).setUint16(10, chunks.length);
   const result = new Uint8Array(prefix.length + chunks.reduce((n, c) => n + c.length, 0));
   result.set(prefix);

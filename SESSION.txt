@@ -6,13 +6,13 @@ Consulta la sección «Sesión» de docs/process/process.playbook.md.
 
 NEXT
 ----
-- Revisar el formato y la migración de Mi repertorio antes de implementar F0010. Ver docs/product/repertorio.md.
+- Validar F0010 con una carpeta de prueba sincronizada entre Windows y Surface, también sin conexión.
 
 LAST
 ----
-- El usuario validó la práctica completa del canon sin conexión con la instalación limpia y el ZIP portátil de 0.1.0 (2 de 2).
-- Se publicó v0.1.0 para Windows x64. Pasaron 59 pruebas y se verificaron las dos descargas públicas y sus sumas SHA-256 (SC0020).
-- Se especificó Mi repertorio con un JSON por tema y diez escenarios propuestos (SC0054–SC0063).
+- F0010 implementada sin migrar datos personales. La selección de carpeta y la incorporación de 0.1.0 son explícitas.
+- Pasaron bun run verify (66 pruebas), bun run build, cargo build y 5 pruebas de Rust. Cobertura de SC0054–SC0063 con carpetas temporales.
+- Escritorio Windows con dos instalaciones temporales. Se comprobó la migración del canon, el favorito, la versión al 70 %, la reapertura desde otra ruta y el reintento tras perder la carpeta.
 
 BLOCK
 -----

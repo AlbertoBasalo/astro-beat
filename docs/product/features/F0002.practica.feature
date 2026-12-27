@@ -27,10 +27,10 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Entonces vuelvo al inicio en pausa
 
   @SC0012
-  Escenario: Repetir y volver a Mis temas
+  Escenario: Repetir y volver a Mi repertorio
     Cuando termina la última nota del tema y vuelvo a reproducir
     Entonces la melodía comienza de nuevo
-    Cuando vuelvo a Mis temas
+    Cuando vuelvo a Mi repertorio
     Entonces el audio deja de sonar y puedo elegir otro tema
 
   @SC0013
@@ -57,7 +57,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Entonces Sonido muestra MIDI y escucho la percusión y el instrumento de la melodía
     Cuando elijo Piano y después MIDI
     Entonces cambia el timbre sin reiniciar la guía ni cambiar la mezcla
-    Cuando pauso o vuelvo a Mis temas
+    Cuando pauso o vuelvo a Mi repertorio
     Entonces dejan de sonar también los golpes de percusión
 
   @SC0016
@@ -70,7 +70,7 @@ Característica: Practicar con guía visual y sonido MIDI o piano
     Entonces la guía cambia y la posición permanece en pausa
     Cuando continúo
     Entonces escucho el acompañamiento sin la nueva pista
-    Cuando vuelvo a Mis temas
+    Cuando vuelvo a Mi repertorio
     Entonces veo la última pista elegida junto al título del tema
 
   @SC0022

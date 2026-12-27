@@ -1,6 +1,6 @@
 # language: es
-# Propuesta pendiente de implementación. Alcance en ../repertorio.md.
-@F0010 @propuesta
+# Alcance en ../repertorio.md.
+@F0010
 Característica: Gestionar un repertorio personal independiente de la instalación
 
   @SC0054

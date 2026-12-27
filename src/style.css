@@ -701,3 +701,84 @@ main [role="alert"]:empty {
     font-size: 14px;
   }
 }
+#folders,
+#issues:not(:empty),
+#filter {
+  margin-bottom: 0.8rem;
+}
+#folders p,
+#issues,
+#songs section {
+  overflow-wrap: anywhere;
+}
+#folders summary,
+#songs summary,
+#filter,
+#issues button,
+#folders button,
+#songs section button {
+  min-height: 46px;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ab-text, CanvasText);
+}
+#folders summary,
+#songs summary {
+  padding: 0.6rem 0;
+  box-sizing: border-box;
+  font-weight: 600;
+}
+#folders div,
+#issues div,
+#songs section div {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+#songs section {
+  position: relative;
+  border: 1px solid var(--ab-border, GrayText);
+  border-radius: var(--ab-radius-lg, 12px);
+  padding: 0.5rem 0.8rem;
+  background: var(--ab-surface, Canvas);
+}
+#songs section button,
+#filter:not([hidden]) {
+  display: inline-block;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.9rem;
+  border-radius: var(--ab-radius, 8px);
+}
+#songs section details div {
+  border-top: 1px solid var(--ab-border, GrayText);
+  padding: 0.5rem 0;
+}
+#songs section span {
+  flex: 1 1 12rem;
+}
+#songs section a {
+  color: var(--ab-primary, LinkText);
+}
+#songs section:has(> div:not(:empty)) summary {
+  padding-right: 14rem;
+}
+#songs section > div {
+  position: absolute;
+  right: 0.8rem;
+  top: 0.5rem;
+}
+#editor footer button {
+  flex-shrink: 0;
+}
+@media (max-width: 680px) {
+  #songs section > div {
+    position: static;
+  }
+  #songs section:has(> div:not(:empty)) summary {
+    padding-right: 0;
+  }
+  #editor footer small {
+    display: none;
+  }
+}

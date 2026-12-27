@@ -32,7 +32,7 @@ Característica: Elegir un tema desde la biblioteca
   @SC0002
   Esquema del escenario: Rechazar un tema que no se puede practicar
     Cuando intento abrir <archivo>
-    Entonces veo un aviso en Mis temas y puedo elegir otro tema
+    Entonces veo un aviso en Mi repertorio y puedo elegir otro tema
 
     Ejemplos:
       | archivo                              |

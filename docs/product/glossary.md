@@ -4,9 +4,9 @@
 
 Consulta el [Brief](product.brief.md) para el contexto de producto.
 
-## Mi repertorio (propuesta)
+## Mi repertorio
 
-En [Mi repertorio](repertorio.md), el **repertorio** es la colección personal. El **catálogo** ofrece arreglos para descargar. Un **tema** es la obra musical, un **arreglo** es una interpretación en MIDI y una **versión** es una adaptación personal de un arreglo. La pantalla Mi repertorio sustituirá a Mis temas.
+En [Mi repertorio](repertorio.md), el **repertorio** es la colección personal. El **catálogo** ofrece arreglos para descargar. Un **tema** es la obra musical, un **arreglo** es una interpretación en MIDI y una **versión** es una adaptación personal de un arreglo. La pantalla Mi repertorio sustituye a Mis temas.
 
 ## Biblioteca
 
@@ -14,7 +14,7 @@ En [Mi repertorio](repertorio.md), el **repertorio** es la colección personal. 
 
 Una pieza musical que Astro-beat abre desde un archivo MIDI. Un tema puede contener varias pistas.
 
-### Mis temas
+### Mis temas (0.1.0)
 
 La pantalla que muestra los temas de la biblioteca local y permite importar otros archivos MIDI.
 
@@ -78,4 +78,4 @@ Por ejemplo, al 70 % la posición avanza siete segundos por cada diez segundos d
 
 ### Sesión de práctica
 
-La sesión empieza al abrir o reiniciar un tema. Termina al completar el tema, reiniciarlo o volver a Mis temas.
+La sesión empieza al abrir o reiniciar un tema. Termina al completar el tema, reiniciarlo o volver a Mi repertorio.

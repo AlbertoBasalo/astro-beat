@@ -27,15 +27,15 @@ El usuario anticipa la siguiente nota y toca sin leer una partitura.
 Una persona principiante abre un archivo MIDI local y elige una pista compatible.
 Sigue la melodía hasta el final en su teclado físico sin ayuda externa.
 
-## Próxima ampliación
+## Mi repertorio en Windows
 
-[Mi repertorio](repertorio.md) propone reunir los arreglos y las versiones personales en una carpeta configurable. Los [escenarios F0010](features/F0010.repertorio.feature) describen el comportamiento previsto. El alcance siguiente corresponde a la versión actual.
+[Mi repertorio](repertorio.md) reúne los arreglos y las versiones personales en una carpeta configurable. Los [escenarios F0010](features/F0010.repertorio.feature) describen la migración, la práctica y la recuperación. Sin seleccionar carpeta se mantiene el almacenamiento de 0.1.0.
 
 ## Alcance
 
 ### Incluido en el MVP
 
-- **Biblioteca** — Mis temas permite importar archivos `.mid` y filtrar la biblioteca y las descargas disponibles por título o artista. En Windows se puede personalizar el repertorio con un archivo junto al ejecutable. Los arreglos sin pistas compatibles se pueden guardar para más adelante. Muestra primero los temas por último uso y después los nuevos por título.
+- **Biblioteca** — Mi repertorio permite importar archivos `.mid` y filtrar la biblioteca y las descargas disponibles por título o artista. En Windows se puede personalizar el repertorio con un archivo junto al ejecutable. Los arreglos sin pistas compatibles se pueden guardar para más adelante. Muestra primero los temas por último uso y después los nuevos por título.
 - **Editor de pistas** — El usuario puede escuchar cada pista, identificar las pistas que suenan, incluir cualquier pista con notas válidas en el selector, ajustar la mezcla y exportar una copia MIDI sin las pistas excluidas.
 - **Práctica** — Cada tema se abre en pausa con la última pista elegida si sigue siendo compatible. En otro caso se propone la más fácil para una mano.
 - **Controles** — El usuario puede reproducir, pausar, reiniciar y saltar cinco segundos en ambos sentidos. Puede practicar al 70 %, 90 % o 100 % del tempo original.
@@ -56,16 +56,17 @@ Usa el [glosario](glossary.md) para nombrar los elementos de la biblioteca y de 
 ## Interfaz de usuario
 
 El usuario debe poder elegir la pista y controlar la reproducción por tacto.
-Aplica el [sistema de diseño](DESIGN.md) a Mis temas, al mezclador y a la práctica.
+Aplica el [sistema de diseño](DESIGN.md) a Mi repertorio, al mezclador y a la práctica.
 
 ## Comportamiento
 
 Los escenarios de las [Features](features/README.md) definen lo que el usuario puede hacer y observar.
 
+- [Repertorio](features/F0010.repertorio.feature) para gestionar carpetas, arreglos, favoritos y versiones personales.
 - [Biblioteca](features/F0001.abrir-midi.feature) para descubrir, abrir y retomar temas.
 - [Práctica](features/F0002.practica.feature) para seguir la guía y controlar el sonido.
 - [Surface](features/F0003.surface.feature) para practicar por tacto y consultar la cadencia.
-- [Actualización](features/F0004.actualizacion.feature) para buscar e instalar versiones desde Mis temas.
+- [Actualización](features/F0004.actualizacion.feature) para buscar e instalar versiones desde Mi repertorio.
 - [Publicación](features/F0005.publicacion.feature) para preparar el borrador de una versión para Windows.
 - [Instalación](features/F0008.instalacion.feature) por usuario con acceso desde Inicio y conservación de la biblioteca.
 - [Título de la ventana](features/F0006.titulo.feature) para identificar el tema durante la práctica.

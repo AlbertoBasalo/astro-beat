@@ -46,7 +46,20 @@
         <input type="file" accept=".mid" hidden />
       </header>
       <section aria-labelledby="topics">
-        <h2 id="topics">Mis temas</h2>
+        <h2 id="topics">Mi repertorio</h2>
+        <details id="folders" hidden>
+          <summary>Ajustes · Repertorio</summary>
+          <p></p>
+          <div></div>
+        </details>
+        <div id="issues"></div>
+        <select id="filter" aria-label="Filtrar repertorio" hidden>
+          <option>Todos</option>
+          <option>En este equipo</option>
+          <option>Por descargar</option>
+          <option>Mis versiones</option>
+          <option>Favoritos</option>
+        </select>
         <input
           id="search"
           type="search"
@@ -104,7 +117,7 @@
               incluye en el selector de práctica.</small
             >
           </div>
-          <button id="export">Exportar MIDI</button>
+          <button id="version" hidden>Guardar como versión</button><button id="export">Exportar MIDI</button>
         </footer>
       </div>
     </article>

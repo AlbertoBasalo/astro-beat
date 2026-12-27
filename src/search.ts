@@ -2,12 +2,23 @@ import { invoke, isTauri } from "@tauri-apps/api/core";
 import catalog from "../repertorio.json";
 import { describe, validMidiName, type Recent } from "./library";
 
-export type Entry = (typeof catalog.temas)[number];
+export type Entry = Omit<(typeof catalog.temas)[number], "id" | "obraId" | "alias"> & { alias?: string[] } & {
+  id?: string;
+  obraId?: string;
+};
 
 function indexCatalog(data: typeof catalog) {
   if (data.version !== 1 || !Array.isArray(data.temas)) throw Error("Formato desconocido");
   const byFile = new Map<string, Entry>();
+  const ids = new Set<string>();
   for (const entry of data.temas) {
+    const { id, obraId }: Entry = entry;
+    if (
+      [id, obraId].some((value) => value !== undefined && (typeof value !== "string" || !value.trim())) ||
+      ids.has(id ?? entry.url)
+    )
+      throw Error("Identificador de catálogo inválido");
+    ids.add(id ?? entry.url);
     const { titulo, artista, archivo, url, paginaFuente, status, alias = [] } = entry;
     if (
       ![titulo, artista, url, paginaFuente].every((s) => typeof s === "string" && s.trim()) ||
@@ -64,7 +75,10 @@ export function reviewLabel(entry?: Entry) {
   }
 }
 
-function normalize(value: string) {
+export function catalogEntries(): Entry[] {
+  return current.songs;
+}
+export function normalize(value: string) {
   return value
     .normalize("NFD")
     .replace(/\p{M}/gu, "")

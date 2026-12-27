@@ -4,6 +4,8 @@
     {
       "titulo": "Canon en re mayor",
       "archivo": "canon-3.astro-beat.mid",
+      "id": "canon-3.astro-beat",
+      "obraId": "canon-3.astro-beat",
       "artista": "Johann Pachelbel",
       "status": "draft",
       "url": "https://bitmidi.com/uploads/21743.mid",
@@ -12,6 +14,8 @@
     {
       "titulo": "Oxygène Part 4",
       "archivo": "oxygen-iv.jmj-jarre.mid",
+      "id": "oxygen-iv.jmj-jarre",
+      "obraId": "oxygen-iv.jmj-jarre",
       "artista": "Jean-Michel Jarre",
       "status": "active",
       "url": "https://bitmidi.com/uploads/83298.mid",
@@ -20,6 +24,8 @@
     {
       "titulo": "The Unknown Man",
       "archivo": "the-unknown-man.vangelis.mid",
+      "id": "the-unknown-man.vangelis",
+      "obraId": "the-unknown-man.vangelis",
       "artista": "Vangelis",
       "status": "active",
       "url": "https://bitmidi.com/uploads/102732.mid",
@@ -28,6 +34,8 @@
     {
       "titulo": "The Model",
       "archivo": "modell.kraftwerk.mid",
+      "id": "modell.kraftwerk",
+      "obraId": "modell.kraftwerk",
       "artista": "Kraftwerk",
       "status": "active",
       "url": "https://bitmidi.com/uploads/66734.mid",
@@ -36,6 +44,8 @@
     {
       "titulo": "Enola Gay",
       "archivo": "enola-gay.omd.mid",
+      "id": "enola-gay.omd",
+      "obraId": "enola-gay.omd",
       "artista": "Orchestral Manoeuvres in the Dark",
       "status": "failed",
       "url": "https://bitmidi.com/uploads/81602.mid",
@@ -47,6 +57,8 @@
     {
       "titulo": "Blade Runner",
       "archivo": "blade-runner.vangelis.mid",
+      "id": "blade-runner.vangelis",
+      "obraId": "blade-runner",
       "artista": "Vangelis",
       "status": "failed",
       "url": "https://bitmidi.com/uploads/107687.mid",
@@ -55,6 +67,8 @@
     {
       "titulo": "Chariots of Fire",
       "archivo": "theme-from-chariots-of-fire.vangelis.mid",
+      "id": "theme-from-chariots-of-fire.vangelis",
+      "obraId": "chariots",
       "artista": "Vangelis",
       "status": "failed",
       "url": "https://bitmidi.com/uploads/102966.mid",
@@ -63,6 +77,8 @@
     {
       "titulo": "Now We Are Free (Gladiator, v2)",
       "archivo": "now-we-are-free-gladiator-v2.hans-zimmer-lisa-gerrard.mid",
+      "id": "now-we-are-free-gladiator-v2.hans-zimmer-lisa-gerrard",
+      "obraId": "now-we-are-free-gladiator-v2.hans-zimmer-lisa-gerrard",
       "artista": "Hans Zimmer y Lisa Gerrard",
       "status": "incompatible",
       "url": "https://bitmidi.com/uploads/54916.mid",
@@ -71,6 +87,8 @@
     {
       "titulo": "The Song of the Sun",
       "archivo": "the-song-of-the-sun.m-oldfield.mid",
+      "id": "the-song-of-the-sun.m-oldfield",
+      "obraId": "the-song-of-the-sun.m-oldfield",
       "artista": "Mike Oldfield",
       "status": "active",
       "url": "https://bitmidi.com/uploads/70863.mid",
@@ -79,6 +97,8 @@
     {
       "titulo": "Équinoxe Part 4",
       "archivo": "equinoxe-part-4.jmj-jarre.mid",
+      "id": "equinoxe-part-4.jmj-jarre",
+      "obraId": "equinoxe-part-4.jmj-jarre",
       "artista": "Jean-Michel Jarre",
       "status": "active",
       "url": "https://www.midi-karaoke.info/212df909.mid",
@@ -87,6 +107,8 @@
     {
       "titulo": "Blade Runner (119 BPM)",
       "archivo": "blade-runner-119-bpm.vangelis.mid",
+      "id": "blade-runner-119-bpm.vangelis",
+      "obraId": "blade-runner",
       "artista": "Vangelis",
       "status": "active",
       "url": "https://www.midi-karaoke.info/213c2209.mid",
@@ -95,6 +117,8 @@
     {
       "titulo": "Blade Runner (110 BPM)",
       "archivo": "blade-runner-110-bpm.vangelis.mid",
+      "id": "blade-runner-110-bpm.vangelis",
+      "obraId": "blade-runner",
       "artista": "Vangelis",
       "status": "active",
       "url": "https://www.midi-karaoke.info/21b804e1.mid",
@@ -103,6 +127,8 @@
     {
       "titulo": "Hymne",
       "archivo": "hymne.vangelis.mid",
+      "id": "hymne.vangelis",
+      "obraId": "hymne.vangelis",
       "artista": "Vangelis",
       "status": "incompatible",
       "url": "https://www.midi-karaoke.info/213c27e5.mid",
@@ -111,6 +137,8 @@
     {
       "titulo": "Chariots of Fire (versión alternativa)",
       "archivo": "chariots-of-fire.vangelis.mid",
+      "id": "chariots-of-fire.vangelis",
+      "obraId": "chariots",
       "artista": "Vangelis",
       "status": "failed",
       "url": "https://bitmidi.com/uploads/107688.mid",

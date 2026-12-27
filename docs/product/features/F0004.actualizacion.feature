@@ -1,7 +1,7 @@
 # language: es
 # Alcance: [Brief](../product.brief.md#alcance)
 @F0004
-Característica: Actualizar la aplicación portátil desde Mis temas
+Característica: Actualizar la aplicación portátil desde Mi repertorio
 
   @SC0024
   Escenario: Consultar y cancelar
@@ -9,7 +9,7 @@ Característica: Actualizar la aplicación portátil desde Mis temas
     Cuando pulso Buscar actualizaciones
     Entonces veo mi versión y la beta disponible
     Cuando cancelo la propuesta
-    Entonces sigo en Mis temas sin descargar el paquete
+    Entonces sigo en Mi repertorio sin descargar el paquete
 
   @SC0025
   Escenario: Mantener el canal estable

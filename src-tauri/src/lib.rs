@@ -1,3 +1,4 @@
+mod repertoire;
 mod updates;
 
 #[tauri::command]
@@ -5,6 +6,12 @@ fn portable_catalog() -> Result<Option<String>, String> {
     let path = std::env::current_exe()
         .map_err(|e| e.to_string())?
         .with_file_name("repertorio.json");
+    let new = path.with_file_name("catalogo.json");
+    let path = if new.try_exists().map_err(|e| e.to_string())? {
+        new
+    } else {
+        path
+    };
     match std::fs::read_to_string(path) {
         Ok(text) => Ok(Some(text)),
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
@@ -70,6 +77,7 @@ pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_fs::init())
         .invoke_handler(tauri::generate_handler![
+            repertoire::repertoire,
             download_midi,
             portable_catalog,
             updates::updates_enabled,

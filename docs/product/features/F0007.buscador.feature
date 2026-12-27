@@ -5,19 +5,19 @@ Característica: Buscar un tema por título o artista
 
   @SC0046
   Escenario: Personalizar las descargas disponibles
-    Dado que guardé junto al ejecutable un repertorio.json válido con un único tema nuevo
+    Dado que guardé junto al ejecutable un catalogo.json válido con un único tema nuevo
     Cuando reinicio Astro-beat sin temas locales
     Entonces solo veo el tema nuevo y puedo buscarlo por artista
 
   @SC0047
   Escenario: Recuperar el repertorio incluido
-    Dado que repertorio.json contiene una entrada inválida
+    Dado que falta catalogo.json y repertorio.json contiene una entrada inválida
     Cuando inicio Astro-beat
     Entonces veo un aviso y el repertorio incluido completo
 
   @SC0031
   Escenario: Encontrar un tema local
-    Dado que tengo Modell de Kraftwerk en Mis temas
+    Dado que tengo Modell de Kraftwerk en Mi repertorio
     Cuando busco «kraftwerk»
     Entonces veo Modell en mi biblioteca sin otra oferta de descarga del mismo archivo
     Cuando borro la búsqueda
@@ -45,7 +45,7 @@ Característica: Buscar un tema por título o artista
   @SC0035
   Escenario: Explorar todo el repertorio antes de buscar
     Dado que hay temas activos, en borrador y descartados
-    Cuando entro en Mis temas con el filtro vacío
+    Cuando entro en Mi repertorio con el filtro vacío
     Entonces veo los temas locales y las descargas pendientes de todos los estados con su fuente
     Y puedo distinguir los arreglos pendientes de revisión
     Cuando filtro por «Blade Runner»

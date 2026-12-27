@@ -4,6 +4,10 @@
 
 ## Sin publicar
 
+- En Windows, Mi repertorio permite elegir una carpeta, reunir arreglos y versiones por tema y filtrar por favoritos o disponibilidad.
+- Studio guarda versiones con mezcla y práctica independientes. Exportar MIDI crea una copia externa al usar una carpeta de repertorio.
+- Puedes revisar los datos de 0.1.0 antes de copiarlos, localizar MIDI ausentes y conservar una edición aparte si el tema cambió en otro equipo.
+
 ## 0.1.0 · 2026-12-27
 
 Primera versión estable para Windows x64. Puedes practicar el canon sin conexión o importar un MIDI, elegir una pista y ajustar la velocidad. Disponible con instalador por usuario y como ZIP portátil. Mantiene las funciones de la beta 14.

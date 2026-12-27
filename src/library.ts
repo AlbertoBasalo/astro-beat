@@ -206,7 +206,15 @@ export class Library {
   saveConfig() {
     return this.save("config.json", this.config);
   }
-  saveHistory() {
+  saveHistory(savePersonal?: () => Promise<void>) {
+    if (savePersonal) {
+      const saved = this.pending.then(savePersonal);
+      this.pending = saved.catch(this.warn);
+      return saved.then(
+        () => true,
+        () => false,
+      );
+    }
     return this.save("temas.json", this.songs);
   }
 }

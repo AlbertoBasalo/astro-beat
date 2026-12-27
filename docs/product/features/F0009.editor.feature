@@ -21,7 +21,7 @@ Característica: Editar las pistas de un tema
   Escenario: Exportar un arreglo
     Dado que he marcado una pista para excluirla y ajustado el volumen de otra
     Cuando exporto la copia MIDI
-    Entonces la biblioteca contiene una copia sin la pista excluida y con la intensidad ajustada
+    Entonces obtengo una copia externa en modo repertorio sin la pista excluida y con la intensidad ajustada
     Y el archivo original permanece intacto
 
   @SC0043
@@ -54,7 +54,7 @@ Característica: Editar las pistas de un tema
     Cuando abro Pistas
     Entonces puedo marcar En práctica en la última columna de las dos primeras pistas
     Y la pista vacía sigue inactiva
-    Cuando marco ambas, guardo la mezcla y abro el tema desde Mis temas
+    Cuando marco ambas, guardo la mezcla y abro el tema desde Mi repertorio
     Entonces la guía muestra todas las teclas simultáneas y puedo cambiar a percusión
     Y al volver a abrir el tema se conservan las dos opciones
 
@@ -99,8 +99,8 @@ Característica: Editar las pistas de un tema
 
   @SC0052
   Escenario: Usar el mezclador como pantalla de la aplicación
-    Dado que Mis temas muestra la marca A_ publicada con el tema claro u oscuro del sistema
-    Cuando pulso Pistas desde Mis temas
+    Dado que Mi repertorio muestra la marca A_ publicada con el tema claro u oscuro del sistema
+    Cuando pulso Pistas desde Mi repertorio
     Entonces Pistas conserva el tema y el símbolo A_ con el cursor visible sin movimiento si reduzco las animaciones
     Y la mesa ocupa toda la ventana en lugar de la biblioteca
     Y al desplazar las pistas siguen visibles la reproducción, el guardado y la exportación

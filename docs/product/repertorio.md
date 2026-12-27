@@ -1,6 +1,6 @@
 # Mi repertorio
 
-**Especificación propuesta para Windows.** La versión 0.1.0 conserva su formato y su pantalla Mis temas. El [ADR 4](../programming/ADR.md) establece la carpeta configurable. Los detalles de formato y recuperación siguientes son la propuesta para implementar [F0010](features/F0010.repertorio.feature).
+**Windows · [F0010](features/F0010.repertorio.feature).** La versión 0.1.0 conserva su formato y su pantalla Mis temas. El [ADR 4](../programming/ADR.md) establece la carpeta configurable. Sin carpeta seleccionada se mantiene la biblioteca anterior. En Ajustes · Repertorio se puede crear o abrir la carpeta y revisar la importación.
 
 ## Qué ve quien practica
 
@@ -33,7 +33,7 @@ Cada dispositivo instala Astro-beat por separado. Puede abrir una carpeta local,
 | Configuración de cada equipo | Ruta a la carpeta activa, velocidad inicial, sonido y modo de escucha. Nunca se comparten rutas absolutas. |
 | Repertorio elegido | Identidad, originales, versiones, favoritos, ajustes de práctica y último uso de cada arreglo o versión. |
 
-La propuesta mantiene los MIDI legibles fuera de Astro-beat. Un JSON por tema limita los conflictos entre equipos y permite copiar un tema completo. Abrir el repertorio implica leer los metadatos de sus carpetas. El índice de búsqueda se construye en memoria. Practicar un tema solo modifica su propio JSON.
+El formato mantiene los MIDI legibles fuera de Astro-beat. Un JSON por tema limita los conflictos entre equipos y permite copiar un tema completo. Abrir el repertorio implica leer los metadatos de sus carpetas. El índice de búsqueda se construye en memoria. Practicar un tema solo modifica su propio JSON.
 
 ~~~text
 Repertorio/
@@ -89,18 +89,18 @@ Cada carpeta de tema es autónoma. Este ejemplo muestra una versión ya practica
 }
 ~~~
 
-### Reglas del formato propuesto
+### Reglas del formato
 
 - Los JSON se guardan en UTF-8. Los identificadores son cadenas estables generadas al crear cada entidad. Cambiar nombres o mover la carpeta conserva los ID. El nombre de la carpeta es libre y debe ser válido en Windows.
 - Cada tema tiene título, artista (puede quedar vacío), favorito y al menos un arreglo. Cada arreglo tiene un original y cero o más versiones. Cada versión pertenece al arreglo que la contiene. La primera entrega guarda MIDI completos. Las instrucciones de edición reversibles quedan fuera de esta entrega.
-- El origen del arreglo es `incluido`, `catalogo`, `importado` o `desconocido` para datos antiguos. Las descargas conservan `catalogoId` y `paginaFuente`. El catálogo nuevo necesita un ID estable por arreglo y un ID común por obra para agrupar arreglos conocidos. Si una entrada desaparece, el tema local sigue funcionando.
+- El origen del arreglo es `incluido`, `catalogo`, `importado` o `desconocido` para datos antiguos. Las descargas conservan `catalogoId` y `paginaFuente`. El catálogo nuevo incluye un `id` estable por arreglo y un `obraId` común por obra para agrupar arreglos conocidos. Si una entrada desaparece, el tema local sigue funcionando.
 - El bloque opcional `practica` pertenece tanto a originales como a versiones. Admite los campos de práctica de [temas.json](../programming/programming.blueprint.md#biblioteca-de-temas), incluidos nombre de pista y mezcla. El último uso se guarda en UTC. Sin ajustes propios se aplican los valores del equipo. No se guarda la disponibilidad local en datos compartidos.
 - Las rutas de MIDI son relativas a la carpeta del tema, con separador `/`. Solo se aceptan archivos .mid dentro de la subcarpeta correspondiente. Se rechazan rutas absolutas, recorridos fuera de ella y enlaces que salgan del tema.
 - Para detectar duplicados se compara el contenido de los originales mediante SHA-256. Un archivo idéntico con otro nombre remite al existente. Igual nombre con contenido diferente exige elegir entre un nuevo tema y otro arreglo. Nunca se fusionan temas solo por título o artista. Las versiones creadas expresamente conservan su identidad aunque coincidan sus notas.
 
 ## Convivencia con 0.1.0
 
-El actual `repertorio.json` junto al ejecutable describe descargas. El nuevo `repertorio.json` vive en la carpeta elegida y describe la colección personal. Para distinguirlos se comprueban ubicación y estructura. La aplicación propone `catalogo.json` para personalizar las descargas, mantiene la lectura del catálogo antiguo si falta el nuevo y conserva la recuperación del catálogo incluido ante datos inválidos. Nunca convierte el catálogo antiguo en datos personales.
+El actual `repertorio.json` junto al ejecutable describe descargas. El nuevo `repertorio.json` vive en la carpeta elegida y describe la colección personal. Para distinguirlos se comprueban ubicación y estructura. La aplicación usa `catalogo.json` para personalizar las descargas, mantiene la lectura del catálogo antiguo si falta el nuevo y conserva la recuperación del catálogo incluido ante datos inválidos. Nunca convierte el catálogo antiguo en datos personales.
 
 1. Mostrar una vista previa de los MIDI de `midi/`, su historial en `temas.json`, duplicados y entradas sin archivo. Mantener `config.json` en cada equipo. Identificar el canon incluido por contenido.
 2. Con autorización, copiar los originales y trasladar los ajustes al destino elegido. Si se desconoce el origen de una copia editada, conservarla por separado y ofrecer vincularla manualmente. Un nombre parecido no prueba parentesco.
@@ -122,9 +122,8 @@ Guardar primero en un temporal de la misma carpeta, validar y sustituir el JSON 
 
 Un servicio de sincronización puede recibir dos escrituras sin que un equipo haya visto la otra. La comprobación local no garantiza detectar todos los conflictos. La primera entrega no promete edición simultánea del mismo tema ni fusión automática.
 
-## Orden de implementación propuesto
+## Detalles de Windows
 
-1. Probar lectura, validación y recuperación con carpetas temporales y dos raíces distintas.
-2. Añadir selección de carpeta y migración con vista previa y vuelta atrás.
-3. Unificar Mi repertorio y el catálogo. Adaptar los escenarios de 0.1.0 que mencionan Mis temas antes de sustituir la pantalla.
-4. Conectar Studio y Play a los arreglos y versiones. Verificar la práctica sin conexión y los cambios desde dos equipos.
+La ruta activa se conserva en `carpeta.json` junto al ejecutable. En catálogos anteriores sin ID se utiliza la URL como identificador. Los originales nuevos conservan el nombre recibido en `original` y la huella en `sha256`. Los MIDI de cada versión tienen nombres independientes. Al retirar el último arreglo sin versiones, se mueve la carpeta del tema a `retirados/` dentro del repertorio.
+
+Para revisar cambios del servicio de sincronización, usa **Reintentar**. Para recuperar un original ausente, elige **Localizar** y selecciona el MIDI correspondiente. La exportación requiere un nombre libre fuera de la carpeta activa.

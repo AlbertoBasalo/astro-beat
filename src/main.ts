@@ -1,3 +1,5 @@
+import { Collection } from "./collection";
+import { recent, type Selection } from "./repertoire";
 import { editTracks } from "./editor";
 import { loadSongs } from "./recents";
 import { files } from "./files";
@@ -21,6 +23,8 @@ const results = document.querySelector<HTMLElement>("#results")!;
 let catalog: Recent[] = [];
 const library = new Library(files, warn);
 let busy = true;
+const collection = new Collection(library, (s, edit) => openSong(recent(s.item), edit, s), resultRow);
+let locating: Selection | undefined;
 
 function showTitle(path?: string) {
   document.title = windowTitle(path);
@@ -85,6 +89,7 @@ function resultRow(entry: Entry) {
 }
 
 function display(focus?: string) {
+  if (collection.path) return collection.display(focus);
   const { local, remote } = searchSongs(catalog, search.value);
   const rows = local.map(songButton);
   list.replaceChildren(...rows);
@@ -102,6 +107,7 @@ search.oninput = () => {
 
 async function render(focus?: string) {
   try {
+    if (collection.path) return await collection.refresh(focus);
     catalog = await library.catalog();
   } catch {
     warn();
@@ -118,8 +124,9 @@ library
   .init(loadSongs)
   .then(async () => {
     if (isTauri() && !(await loadCatalog())) {
-      error.textContent = "No se pudo leer repertorio.json. Se usa el repertorio incluido.";
+      error.textContent = "No se pudo leer el catálogo. Se usa el repertorio incluido.";
     }
+    if (isTauri()) await collection.init();
     await render();
   })
   .finally(() => {
@@ -128,23 +135,43 @@ library
   });
 
 window.addEventListener("focus", () => {
-  if (!busy && !main.hidden) void render();
+  if (!busy && !main.hidden && !collection.path) void render();
 });
 
-button.onclick = () => picker.click();
+button.onclick = () => {
+  locating = undefined;
+  picker.click();
+};
 picker.onchange = () => {
   const file = picker.files?.[0];
   picker.value = "";
-  if (file) void openSong(file);
+  if (file && locating && collection.store) {
+    const target = locating;
+    locating = undefined;
+    void file
+      .arrayBuffer()
+      .then((data) => collection.store!.locate(target, new Uint8Array(data)))
+      .then(() => render(target.record.dir))
+      .catch((e) => {
+        error.textContent = String(e);
+      });
+  } else if (file) void openSong(file);
 };
 
-async function openSong(source: File | Recent | Entry, edit = false) {
+async function openSong(source: File | Recent | Entry, edit = false, selection?: Selection) {
   if (busy) return;
   busy = true;
   button.disabled = search.disabled = true;
+  document.querySelector<HTMLElement>("#folders")!.inert = true;
   list.inert = repertoire.inert = true;
   error.textContent = "";
   try {
+    const rep = collection.store;
+    if (collection.path && !rep) {
+      error.textContent = "Reintenta o elige otra carpeta.";
+      return;
+    }
+    const entry = "url" in source ? source : undefined;
     if ("url" in source) {
       try {
         source = await downloadSong(source);
@@ -155,20 +182,79 @@ async function openSong(source: File | Recent | Entry, edit = false) {
       }
     }
     const name = source instanceof File ? source.name : source.archivo.slice(5);
-    const data =
-      source instanceof File
-        ? await source.arrayBuffer()
-        : (await files.read(source.archivo))?.slice().buffer;
+    let data: ArrayBuffer | undefined;
+    if (selection && rep) {
+      try {
+        data = (await rep.read(selection)).slice().buffer;
+      } catch (e) {
+        error.textContent = name + " · No disponible. " + String(e);
+        if (
+          !String(e).includes("sincronización") &&
+          confirm("¿Localizar " + name + "? Cancelar permite reintentar.")
+        ) {
+          locating = selection;
+          picker.click();
+        }
+        return;
+      }
+    } else
+      data =
+        source instanceof File
+          ? await source.arrayBuffer()
+          : (await files.read(source.archivo))?.slice().buffer;
     if (!data) throw Error("Falta el MIDI");
+    const buffer = data;
     const practice = new Practice();
-    await practice.open({ name, arrayBuffer: async () => data });
+    await practice.open({ name, arrayBuffer: async () => buffer });
+    if (rep && source instanceof File) {
+      const imported = await collection.importFile(source, new Uint8Array(buffer), entry);
+      if (imported.existing) return;
+      selection = imported;
+      source = recent(imported.item);
+      if (firstPlayable(practice.tracks) < 0) {
+        error.textContent = "Guardado sin pistas compatibles. Abre Editar para revisar las pistas.";
+        return;
+      }
+    }
+    const target = selection;
+    const personal = target && rep ? { target, rep } : undefined;
+    let savePersonal: (() => Promise<void>) | undefined;
     const editor = (song: Recent) => {
-      editTracks(song, practice.tracks, data, library, () => {
-        showTitle();
-        void render(song.archivo);
-      });
+      editTracks(
+        song,
+        practice.tracks,
+        buffer,
+        library,
+        () => {
+          showTitle();
+          void render(target?.record.dir ?? song.archivo);
+        },
+        personal,
+        savePersonal,
+      );
       showTitle(song.archivo);
     };
+    if (personal && "ultimoUso" in source) {
+      const song = source;
+      let conflict = false;
+      savePersonal = async () => {
+        if (conflict) throw Error("Recarga el tema.");
+        try {
+          await personal.rep.practice(personal.target, song);
+        } catch (e) {
+          if (!String(e).includes("Conflicto")) throw e;
+          conflict = true;
+          if (
+            confirm(
+              "Cambio externo. ¿Guardar la edición en una copia independiente? Cancelar recarga al volver.",
+            )
+          ) {
+            await personal.rep.add(name, new Uint8Array(buffer), { legacy: song, independent: true });
+          }
+          throw e;
+        }
+      };
+    }
     if (edit && "ultimoUso" in source) return editor(source);
     if (
       !practice.tracks.some((track) => !track.reason) &&
@@ -194,7 +280,8 @@ async function openSong(source: File | Recent | Entry, edit = false) {
     try {
       const path =
         source instanceof File ? await importMidi(files, name, new Uint8Array(data)) : source.archivo;
-      active = library.touch(path);
+      active = personal && "ultimoUso" in source ? source : library.touch(path);
+      if (personal) active.ultimoUso = new Date().toISOString();
     } catch {
       warn();
     }
@@ -210,7 +297,7 @@ async function openSong(source: File | Recent | Entry, edit = false) {
       active.pista = practice.selected + 1;
       active.nombrePista = practice.tracks[practice.selected].name;
       active.velocidad ??= library.config.velocidad;
-      void library.saveHistory();
+      void library.saveHistory(savePersonal);
     }
     saveSelection();
     startSession(
@@ -228,19 +315,20 @@ async function openSong(source: File | Recent | Entry, edit = false) {
       },
       () => {
         showTitle();
-        void render(active?.archivo);
+        void render(target?.record.dir ?? active?.archivo);
         if (!active) button.focus();
       },
       active?.mezcla,
     );
     showTitle(active?.archivo ?? "midi/" + name);
     document.querySelector("#session p")!.textContent = error.textContent;
-  } catch {
-    error.textContent = "No se pudo leer el MIDI. Prueba con otro archivo .mid.";
+  } catch (e) {
+    error.textContent = "No se pudo abrir o guardar el MIDI. " + String(e);
     await render();
   } finally {
     if (error.textContent && !main.hidden) error.scrollIntoView({ block: "nearest" });
     button.disabled = search.disabled = false;
+    document.querySelector<HTMLElement>("#folders")!.inert = false;
     list.inert = repertoire.inert = false;
     busy = false;
   }

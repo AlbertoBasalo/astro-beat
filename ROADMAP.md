@@ -25,9 +25,9 @@ Consulta las funciones disponibles en el [historial de cambios](CHANGELOG.md).
 
 Consultar la [especificación de Mi repertorio](docs/product/repertorio.md) y sus [escenarios](docs/product/features/F0010.repertorio.feature).
 
-Preparar una vista de Mi repertorio que relacione los arreglos incluidos, disponibles para descargar, descargados e importados con sus versiones editadas. Distinguir qué se puede abrir sin conexión.
+F0010 implementada en local. Comprobar la sincronización con una carpeta de prueba en dos dispositivos.
 
-Permitir que el ordenador y la Surface usen el mismo repertorio mediante una carpeta sincronizada. Definir cómo conservar los datos de ambas instalaciones y resolver cambios simultáneos antes de migrar.
+Validar el uso sin conexión y los cambios externos antes de trasladar datos personales.
 
 ### Ampliar el editor de temas (Studio)
 
