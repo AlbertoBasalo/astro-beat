@@ -29,11 +29,18 @@ Abre [localhost:1420](http://127.0.0.1:1420/). Si Vite ya está en marcha, abre 
 
 - **Escritorio** · Instala los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) y ejecuta `bun start`.
 - **Formato** · `bun run format` aplica el formato a la interfaz, los scripts TypeScript, las pruebas y la configuración.
+- **Análisis de la interfaz** · `bun lint --max-warnings=0 src` comprueba solo el código de `src/`.
 - **Comprobaciones** · `bun run check` revisa formato, análisis estático y tipos en paralelo sin modificar archivos.
 - **Verificación completa** · `bun run verify` ejecuta las comprobaciones y después las pruebas.
 - **Instalador y ZIP** · `bun run release` en Windows x64. Consulta el [proceso de publicación](docs/process/process.playbook.md#release-portátil-en-windows).
 
 Al arrancar aparece **Mis temas**. Abre Canon 3 para comprobar la guía visual.
+
+## Dónde está el código
+
+[main.ts](src/main.ts) inicia la interfaz. Busca cada funcionalidad en [features](src/features/), los flujos que combinan varias en [app](src/app/) y el código reutilizable en [shared](src/shared/). El [puente de Windows](src-tauri/src/) está escrito en Rust.
+
+Consulta el [mapa de módulos](docs/programming/programming.blueprint.md#organización-de-src) y el [recorrido de un tema](docs/programming/architecture.diagram.md#cómo-se-abre-un-tema).
 
 ## Documentación del proyecto
 

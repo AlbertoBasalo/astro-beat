@@ -17,8 +17,28 @@ flowchart TD
   E --> W["Ventana con WebView2"]
   D -->|Solo en desarrollo| W
   W <-->|Plugin de archivos| P["config.json, temas.json y midi/ junto al ejecutable"]
+  W <-->|Puente de Rust| R["Mi repertorio · carpeta elegida en Windows"]
   M["Archivo MIDI local"] -->|Lo elige el usuario| W
 ```
+
+## Cómo se abre un tema
+
+El diagrama sigue una apertura desde la biblioteca. Las flechas muestran el recorrido de los datos.
+
+```mermaid
+flowchart TD
+  L["Biblioteca · rows.ts"] --> M["main.ts"]
+  C["Mi repertorio · collection.ts"] --> M
+  M --> O["app/opening.ts · openMidi"]
+  O --> S["app/songs.ts · obtener el tema"]
+  S --> T["Leer el MIDI y seleccionar la pista"]
+  T -->|Problema| A["Mostrar el aviso en la biblioteca"]
+  T -->|Tema preparado| W["app/workspace.ts"]
+  W -->|Editar pistas| E["features/editor"]
+  W -->|Practicar| P["features/practice"]
+```
+
+La [apertura](../../src/app/opening.ts) puede aprovechar las pistas ya leídas al elegir un arreglo. Si el usuario pide practicar, [firstPlayable](../../src/shared/songs/tracks.ts) intenta recuperar la pista guardada. Si ya no es compatible, elige otra entre las disponibles. Cuando hace falta revisar las pistas, la aplicación puede abrir el editor o mostrar un aviso según el origen del tema.
 
 ## Por qué hay dos carpetas de código
 
@@ -34,6 +54,6 @@ flowchart TD
 
 ## Cómo se distribuye
 
-El [proceso de release](../process/process.playbook.md#release-portátil-en-windows) genera un ZIP portátil. Extraerlo deja los archivos en una carpeta. Un instalador MSI o NSIS sería una entrega distinta que podría gestionar accesos directos, desinstalación y la instalación de WebView2.
+El [proceso de publicación](../process/process.playbook.md#release-portátil-en-windows) genera un ZIP portátil y un [instalador NSIS](../../src-tauri/installer.json) para la cuenta actual de Windows. Ambas ediciones usan el ZIP para actualizarse.
 
 Consulta la [arquitectura de Tauri](https://v2.tauri.app/concept/architecture/), los [requisitos de desarrollo](https://v2.tauri.app/start/prerequisites/) y la [distribución de WebView2](https://learn.microsoft.com/es-es/microsoft-edge/webview2/concepts/distribution).

@@ -10,9 +10,9 @@ NEXT
 
 LAST
 ----
+- Documentados el mapa de módulos, la apertura de temas y la decisión ADR 6.
 - src organizado en app, features y shared en main. Bun 1.5.0 pasó verify (79 pruebas) y build.
 - Publicada v0.2.0 estable con F0010 para Windows x64 (SC0020). El Playbook deja las pruebas manuales al usuario.
-- [S0029](docs/programming/specs/S0029.mantenibilidad-src.spec.md) integrada en main. Pasaron bun run verify (Bun 1.5.0, 79 pruebas) y bun run build. Revisados 177 enlaces y anclas y 36 ID de escenario.
 
 BLOCK
 -----

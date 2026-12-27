@@ -25,3 +25,11 @@ La carpeta podrá ser local, portátil o estar sincronizada por un servicio como
 ## ADR 5 · Referencias de práctica y persistencia
 
 [S0029](specs/S0029.mantenibilidad-src.spec.md) comparte la apertura y la edición mediante [dos adaptadores](../../src/app/songs.ts). La biblioteca anterior identifica cada MIDI por su ruta real. Mi repertorio lo identifica por tema, arreglo y versión opcional. Así se validan los ajustes sin inventar rutas y cada formato conserva su fecha de último uso. Las escrituras de práctica pasan por la misma cola que espera la aplicación antes de actualizarse. Las preferencias siguen en el equipo. Las versiones y la recuperación de conflictos pertenecen a Mi repertorio.
+
+## ADR 6 · Organización por funcionalidades
+
+La práctica y el editor necesitan aplicar las mismas reglas de selección de pistas. Además, ambos trabajan con los dos formatos de biblioteca. Para evitar que cada pantalla dependa de cómo se guarda un tema, separamos las reglas comunes de la coordinación entre funcionalidades.
+
+Cada carpeta de `features/` importa sus propios módulos y los de `shared/`. Los módulos compartidos son independientes de las pantallas. El arranque en `main.ts` y los módulos de `app/` conectan las funcionalidades. Por ejemplo, [workspace.ts](../../src/app/workspace.ts) entrega al [editor](../../src/features/editor/editor.ts) las operaciones para guardar versiones y exportar copias.
+
+Al añadir código, empieza en la funcionalidad que lo usa. Si varias necesitan la misma regla, sitúala en el [módulo compartido correspondiente](programming.blueprint.md#organización-de-src). Si necesitan coordinarse, conecta sus operaciones en `app/`.
