@@ -271,7 +271,7 @@ test("SC0041 SC0044 se reintenta la mezcla y sin selección se abre el editor", 
 });
 test("SC0042 SC0043 Solo, salto en pausa, detener y cierre con audio pendiente", async () => {
   const data = midi(solo, chord);
-  const state = editing({ archivo: "midi/a.mid", ultimoUso: "" }, readMidi(data), data);
+  const state = editing({ ultimoUso: "" }, readMidi(data), data);
   let timers = 0,
     sounds = 0;
   const audio = {
@@ -319,7 +319,7 @@ test("SC0042 SC0043 Solo, salto en pausa, detener y cierre con audio pendiente",
 test("SC0058 exclusiones, niveles de versión y exportación con una sola atenuación", () => {
   for (const data of [midi(solo, chord), midi([...solo, ...chord])]) {
     const snapshot = data.slice(0);
-    const state = editing({ archivo: "midi/a.mid", ultimoUso: "" }, readMidi(data), data);
+    const state = editing({ ultimoUso: "" }, readMidi(data), data);
     state.omit(0, true);
     state.levels[1].volume = 50;
     const { bytes, practice } = state.version(false);

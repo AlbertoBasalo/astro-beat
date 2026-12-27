@@ -232,7 +232,7 @@ test("SC0056 SC0005 la ficha entrega el análisis a la apertura", async () => {
       },
     );
     if (!choice.selection) throw Error(choice.message);
-    const result = await openMidi(operations(rep), recent(selection.item), false, selection, choice);
+    const result = await openMidi(operations(rep), selection, false, choice);
     if (result.kind !== "practice") throw Error(result.kind);
     expect(result.practice.tracks).toBe(choice.tracks);
     expect(result.practice.selected).toBe(firstPlayable(choice.tracks, pista));
@@ -282,3 +282,115 @@ test("SC0002 SC0009 SC0034 cancelación, descarga, MIDI ilegible y solo lectura"
     warning: true,
   });
 });
+
+import { songs, reference } from "../src/songs";
+for (const mode of ["biblioteca", "repertorio"]) {
+  test("SC0007 SC0008 SC0016 SC0057 dos guardados y reapertura en " + mode, async () => {
+    const map = new Map<string, Uint8Array>();
+    const files = {
+      list: async () => [],
+      read: async (p: string) => map.get(p),
+      write: async (p: string, b: Uint8Array) => {
+        map.set(p, b);
+      },
+    };
+    const rep = mode === "repertorio" ? folder(temp()) : undefined;
+    await rep?.create();
+    async function reopen() {
+      const library = new Library(files, () => {});
+      await library.init(async () => []);
+      await rep?.open();
+      return songs(library, files, rep);
+    }
+    const store = await reopen();
+    const a = await store.import("a.mid", midi, () => "theme");
+    let asked = false;
+    const b = await store.import("a.mid", other, () => {
+      asked = true;
+      return "theme";
+    });
+    if (a.kind !== "added" || b.kind !== "added") throw Error();
+    expect(asked).toBe(!!rep);
+    if (!rep) expect(b.song.name).toBe("a-2.mid");
+    store.touch(a.song);
+    a.song.settings.velocidad = 90;
+    const first = store.save(a.song, midi, () => false);
+    Object.assign(a.song.settings, {
+      velocidad: 70,
+      pista: 2,
+      mezcla: [{ volume: 25, muted: false, practice: true }],
+    });
+    const last = store.save(a.song, midi, () => false);
+    await store.flush();
+    expect(await Promise.all([first, last])).toEqual([true, true]);
+    const next = await reopen();
+    const saved = next.resolve(a.song.ref),
+      untouched = next.resolve(b.song.ref);
+    expect(saved.settings).toMatchObject({
+      pista: 2,
+      velocidad: 70,
+      mezcla: [{ volume: 25, muted: false, practice: true }],
+    });
+    expect(saved.settings.ultimoUso).toMatch(rep ? /T/ : /^\d{4}-\d{2}-\d{2}$/);
+    expect(untouched.settings.velocidad).toBeUndefined();
+    expect(untouched.settings.mezcla).toBeUndefined();
+    expect(await next.load(saved)).toEqual(midi);
+    expect(await next.load(untouched)).toEqual(other);
+  });
+}
+test("SC0058 guardar y exportar una versión mantiene el original y sus ajustes", async () => {
+  const rep = folder(temp());
+  await rep.create();
+  const original = await rep.add("canon.mid", midi);
+  await rep.version(original, "Personal", other, { mezcla: [{ volume: 50, muted: false }] });
+  await rep.open();
+  const record = rep.records[0];
+  const ref = reference({ ...entries(record.theme)[1], record });
+  const { library, files } = operations(rep);
+  const store = songs(library, files, rep);
+  const version = store.resolve(ref);
+  expect(version.settings.mezcla?.[0].volume).toBe(50);
+  version.settings.velocidad = 70;
+  expect(await store.save(version, other, () => false)).toBeTrue();
+  let output: Uint8Array | undefined;
+  rep.io.export = async (bytes) => {
+    output = bytes;
+    return true;
+  };
+  expect(await store.export(version, other)).toBeTrue();
+  expect(output).toEqual(other);
+  await rep.open();
+  expect(store.resolve(ref).settings.velocidad).toBe(70);
+  const items = entries(rep.records[0].theme);
+  expect(items).toHaveLength(2);
+  expect(items[0].item.practica).toBeUndefined();
+  expect(await rep.read({ ...items[0], record: rep.records[0] })).toEqual(midi);
+});
+test("SC0060 SC0061 solo el conflicto externo ofrece copia y la espera no pide localizar", async () => {
+  const rep = folder(temp());
+  await rep.create();
+  const selection = await rep.add("canon.mid", midi);
+  const ops = operations(rep);
+  const store = songs(ops.library, ops.files, rep);
+  const song = store.resolve(reference(selection));
+  let offers = 0;
+  for (const cause of ["Conflicto de permisos", "Pendiente de sincronización", "Conflicto externo"]) {
+    rep.io.write = async () => {
+      throw storageError(cause);
+    };
+    expect(
+      await store.save(song, midi, () => {
+        offers++;
+        return false;
+      }),
+    ).toBeFalse();
+    expect(offers).toBe(Number(cause === "Conflicto externo"));
+  }
+  rep.io.midi = async () => {
+    throw storageError("Pendiente de sincronización");
+  };
+  const result = await openMidi(ops, selection);
+  if (result.kind !== "problem") throw Error();
+  expect(result.locate).toBeUndefined();
+});
+import { storageError } from "../src/storage-error";

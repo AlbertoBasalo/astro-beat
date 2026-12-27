@@ -1,8 +1,8 @@
-import { firstPlayable, includedInPractice, playableOrder, type Recent } from "./library";
+import { firstPlayable, includedInPractice, playableOrder, type Settings } from "./library";
 import { exportMidi, type Track } from "./midi";
 import { cycleVolume, volumeOf } from "./mix";
 import { settings } from "./repertoire";
-export function editing(song: Recent, tracks: Track[], data: ArrayBuffer) {
+export function editing(song: Settings, tracks: Track[], data: ArrayBuffer) {
   const levels = tracks.map((track, i) => ({
     volume: 100,
     muted: false,

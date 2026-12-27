@@ -1,10 +1,10 @@
 import { conflict } from "./storage-error";
 import type { IO } from "./disk";
-import { describe, parseHistory, validMidiName, type Recent } from "./library";
+import { describeName, parseSettings, validMidiName, type Settings } from "./library";
 import { readMidi } from "./midi";
 import { entryFor, type Entry } from "./search";
 
-type PracticeData = Partial<Omit<Recent, "archivo">>;
+type PracticeData = Partial<Settings>;
 export type Item = { id: string; nombre: string; archivo: string; practica?: PracticeData; sha256?: string };
 export type Arrangement = Item & {
   origen: "incluido" | "catalogo" | "importado" | "desconocido";
@@ -70,8 +70,7 @@ export function parseTheme(text: string): Theme {
       paths.add(item.archivo.toLowerCase());
       if (item.practica) {
         check(typeof item.practica === "object" && !Array.isArray(item.practica));
-        const { archivo: _, ...practice } = parseHistory([{ ...item.practica, archivo: "midi/x.mid" }])[0];
-        item.practica = practice;
+        item.practica = parseSettings(item.practica);
       }
     }
   }
@@ -84,14 +83,10 @@ export const catalogId = (entry: Entry) => entry.id ?? entry.url;
 export const workId = (entry: Entry) => entry.obraId ?? catalogId(entry);
 export const entries = (theme: Theme) =>
   theme.arreglos.flatMap((arr) => [arr, ...arr.versiones].map((item) => ({ arr, item })));
-export const recent = (item: Item): Recent => ({
-  ultimoUso: "",
-  ...item.practica,
-  archivo: "midi/" + item.nombre + ".mid",
-});
-export function settings(song: Recent) {
-  const { archivo: _, ...practice } = song;
-  return practice;
+export const recent = (item: Item): Settings => ({ ultimoUso: "", ...item.practica });
+export function settings(song: Settings) {
+  const { mezcla, nombrePista, pista, velocidad, ultimoUso } = song;
+  return { mezcla, nombrePista, pista, velocidad, ultimoUso };
 }
 export class Repertoire {
   records: RecordFile[] = [];
@@ -182,7 +177,7 @@ export class Repertoire {
     change(theme);
     await this.commit(record, theme);
   }
-  async practice(selection: Selection, song: Recent) {
+  async practice(selection: Selection, song: Settings) {
     await this.update(selection.record, (t) => {
       const target = entries(t).find((x) => x.item.id === selection.item.id);
       check(target);
@@ -216,7 +211,7 @@ export class Repertoire {
   async add(
     name: string,
     data: Uint8Array,
-    options: { entry?: Entry; parent?: RecordFile; legacy?: Recent; independent?: boolean } = {},
+    options: { entry?: Entry; parent?: RecordFile; legacy?: Settings; independent?: boolean } = {},
   ) {
     readMidi(data.slice().buffer);
     const sha256 = await hash(data);
@@ -226,7 +221,7 @@ export class Repertoire {
     const entry = options.independent
       ? undefined
       : (options.entry ?? (included ? entryFor("midi/canon-3.astro-beat.mid") : undefined));
-    const { title, author } = describe("midi/" + name);
+    const { title, author } = describeName(name);
     const parent =
       options.parent ?? (entry ? this.records.find((r) => r.theme.obraId === workId(entry)) : undefined);
     const theme: Theme = parent

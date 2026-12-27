@@ -15,16 +15,13 @@ import {
   type IconNode,
 } from "lucide";
 import { isTauri } from "@tauri-apps/api/core";
-import { type Repertoire, type Selection } from "./repertoire";
-import { files } from "./files";
-import { describe, importMidi, type Library, type Recent } from "./library";
+import type { Song, Songs } from "./songs";
 import { type Track } from "./midi";
 import { audible, inPreview, volumeOf } from "./mix";
 import { drawActivity, positionAt } from "./timeline";
 import { Playback } from "./playback";
 import { editing } from "./editing";
 import { preview } from "./preview";
-import { entryFor } from "./search";
 
 const libraryScreen = document.querySelector("main")!;
 const mixer = document.querySelector<HTMLElement>("#editor")!;
@@ -39,16 +36,14 @@ const audio = new Playback();
 const clock = (s: number) => Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0");
 
 export function editTracks(
-  song: Recent,
+  item: Song,
   tracks: Track[],
   data: ArrayBuffer,
-  library: Library,
+  store: Songs,
   finish: () => void,
-  personal?: { rep: Repertoire; target: Selection },
-  savePersonal?: () => Promise<void>,
+  persist: () => Promise<boolean>,
 ) {
-  const title =
-    personal?.target.item.nombre ?? entryFor(song.archivo)?.titulo ?? describe(song.archivo).title;
+  const { settings: song, title, personal } = item;
   mixer.querySelector("h2")!.textContent = title;
   const list = mixer.querySelector<HTMLElement>("#strips")!;
   const message = mixer.querySelector<HTMLElement>('[role="status"]')!;
@@ -157,11 +152,7 @@ export function editTracks(
   }
   button("leave").onclick = leave;
   async function save() {
-    const fresh = !personal && !library.songs.includes(song);
-    if (fresh) library.songs.push(song);
-    if (!(await state.save(() => library.saveHistory(savePersonal)))) {
-      if (fresh) library.songs.splice(library.songs.indexOf(song), 1);
-
+    if (!(await state.save(persist))) {
       message.textContent = "No se pudo guardar la mezcla.";
       return;
     }
@@ -189,7 +180,7 @@ export function editTracks(
         if (confirm("Cambio externo. ¿Guardar la edición como tema independiente? Cancelar recarga."))
           await rep.add(name + ".mid", bytes, {
             independent: true,
-            legacy: { ...practice, archivo: song.archivo },
+            legacy: practice,
           });
       }
       close();
@@ -213,21 +204,16 @@ export function editTracks(
     mixer.inert = true;
     try {
       const copy = state.exportCopy();
-      if (personal) {
-        message.textContent = (await personal.rep.io.export(copy))
-          ? "MIDI exportado."
-          : "Exportación cancelada.";
+      const output = await store.export(item, copy);
+      if (typeof output === "boolean") {
+        message.textContent = output ? "MIDI exportado." : "Exportación cancelada.";
         return;
       }
-      const base = song.archivo.slice(5, -4);
-      const split = base.lastIndexOf(".");
-      const name = split > 0 ? base.slice(0, split) + "-mezcla" + base.slice(split) : base + "-mezcla";
-      const path = await importMidi(files, name + ".mid", copy);
-      message.textContent = "Copia en Mi repertorio · " + path.slice(5);
+      message.textContent = "Copia en Mi repertorio · " + output;
       if (!isTauri()) {
         const link = document.createElement("a");
         link.href = URL.createObjectURL(new Blob([copy], { type: "audio/midi" }));
-        link.download = path.slice(5);
+        link.download = output;
         link.click();
         setTimeout(() => URL.revokeObjectURL(link.href), 30000);
       }

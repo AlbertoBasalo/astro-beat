@@ -1,10 +1,9 @@
-import { StorageError } from "./storage-error";
 import { Collection } from "./collection";
-import { recent, type Selection } from "./repertoire";
+import { type Selection } from "./repertoire";
 import { editTracks } from "./editor";
 import { loadSongs } from "./recents";
 import { files } from "./files";
-import { describe, Library, windowTitle, type Recent } from "./library";
+import { describe, Library, titleForName, type Recent } from "./library";
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
 import { startSession } from "./session";
@@ -24,15 +23,11 @@ const results = document.querySelector<HTMLElement>("#results")!;
 let catalog: Recent[] = [];
 const library = new Library(files, warn);
 let busy = true;
-const collection = new Collection(
-  library,
-  (s, edit, prepared) => openSong(recent(s.item), edit, s, prepared),
-  resultRow,
-);
+const collection = new Collection(library, (s, edit, prepared) => openSong(s, edit, prepared), resultRow);
 let locating: Selection | undefined;
 
-function showTitle(path?: string) {
-  document.title = windowTitle(path);
+function showTitle(name?: string) {
+  document.title = name ? titleForName(name) : "Astro-beat";
   if (isTauri()) void getCurrentWindow().setTitle(document.title).catch(console.warn);
 }
 
@@ -163,12 +158,7 @@ picker.onchange = () => {
   } else if (file) void openSong(file);
 };
 
-async function openSong(
-  source: File | Recent | Entry,
-  edit = false,
-  selection?: Selection,
-  prepared?: Prepared,
-) {
+async function openSong(source: File | Recent | Entry | Selection, edit = false, prepared?: Prepared) {
   if (busy) return;
   busy = true;
   button.disabled = search.disabled = true;
@@ -194,7 +184,6 @@ async function openSong(
       },
       source,
       edit,
-      selection,
       prepared,
     );
     if (result.kind === "cancel") return;
@@ -210,53 +199,38 @@ async function openSong(
       if (result.refresh) await render();
       return;
     }
-    const { selection: target, name, buffer, practice, active } = result;
+    const { store, song, name, buffer, practice } = result;
     if (result.warning) warn();
-    const personal = target && rep ? { target, rep } : undefined;
-    let savePersonal: (() => Promise<void>) | undefined;
-    const editor = (song: Recent) => {
-      editTracks(
-        song,
-        practice.tracks,
-        buffer,
-        library,
-        () => {
-          showTitle();
-          void render(target?.record.dir ?? song.archivo);
-        },
-        personal,
-        savePersonal,
-      );
-      showTitle(song.archivo);
-    };
-    if (personal && active) {
-      const song = active;
-      let conflict = false;
-      savePersonal = async () => {
-        if (conflict) throw Error("Recarga el tema.");
-        try {
-          await personal.rep.practice(personal.target, song);
-        } catch (e) {
-          if (!(e instanceof StorageError && e.code === "conflict")) throw e;
-          conflict = true;
-          if (
+    const save = () =>
+      song
+        ? store.save(song, new Uint8Array(buffer), () =>
             confirm(
               "Cambio externo. ¿Guardar la edición en una copia independiente? Cancelar recarga al volver.",
-            )
-          ) {
-            await personal.rep.add(name, new Uint8Array(buffer), { legacy: song, independent: true });
-          }
-          throw e;
-        }
-      };
+            ),
+          )
+        : Promise.resolve(false);
+    if (result.kind === "edit") {
+      editTracks(
+        result.song,
+        practice.tracks,
+        buffer,
+        store,
+        () => {
+          showTitle();
+          void render(result.song.focus);
+        },
+        save,
+      );
+      showTitle(result.song.name);
+      return;
     }
-    if (result.kind === "edit") return editor(result.active);
+    const active = result.active;
     function saveSelection() {
       if (!active || practice.selected === null) return;
       active.pista = practice.selected + 1;
       active.nombrePista = practice.tracks[practice.selected].name;
       active.velocidad ??= library.config.velocidad;
-      void library.saveHistory(savePersonal);
+      void save();
     }
     saveSelection();
     startSession(
@@ -274,12 +248,12 @@ async function openSong(
       },
       () => {
         showTitle();
-        void render(target?.record.dir ?? active?.archivo);
+        void render(song?.focus);
         if (!active) button.focus();
       },
       active?.mezcla,
     );
-    showTitle(active?.archivo ?? "midi/" + name);
+    showTitle(song?.name ?? name);
     document.querySelector("#session p")!.textContent = error.textContent;
   } catch (e) {
     error.textContent = "No se pudo abrir o guardar el MIDI. " + String(e);
