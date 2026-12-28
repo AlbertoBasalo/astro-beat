@@ -72,10 +72,8 @@ Comparar dos alternativas independientes con la implementación actual antes de 
 
 ### Comparar arreglos del repertorio personal
 
-Ampliar Mis temas y el buscador existente para comparar arreglos de un mismo tema y preparar versiones mediante el editor. Antes de incorporar un tema, comprobar que una pista contiene la melodía principal y se puede tocar con una mano.
-
-Mantener la biblioteca local y separada del código y de los paquetes publicados. Permitir que el usuario importe sus propios MIDI de procedencia lícita y conserve cada original y sus adaptaciones personales sin subirlos al repositorio ni a un servidor. Distribuir únicamente temas y sonidos cuya licencia lo permita; no crear un catálogo comercial propio de canciones protegidas.
+Ampliar Mi repertorio y el buscador existente para comparar arreglos de un mismo tema y preparar versiones mediante el editor. Antes de incorporar un tema, comprobar que una pista contiene la melodía principal y se puede tocar con una mano.
 
 ### Generar un MIDI a partir de una partitura o una grabación
 
-Si el usuario no encuentra un MIDI adecuado, podrá aportar una partitura o un archivo de audio. La IA transcribirá la melodía a una pista que se pueda tocar con una mano. Antes de guardarla en «Mis temas», el usuario podrá escuchar el resultado y comprobarlo en la guía visual.
+Si el usuario no encuentra un MIDI adecuado, podrá aportar una partitura o un archivo de audio. La IA transcribirá la melodía a una pista que se pueda tocar con una mano. Antes de guardarla en «Mi repertorio», el usuario podrá escuchar el resultado y comprobarlo en la guía visual.

@@ -65,6 +65,10 @@ Las restricciones comunes están en el [Blueprint](../programming/programming.bl
 - **Sonido** — El usuario puede escuchar la pista elegida, las demás o todas. Puede usar los instrumentos MIDI o el piano y silenciar el audio.
 - **Portabilidad** — La carpeta portátil conserva los temas, la pista y la velocidad de cada tema. También conserva las preferencias generales de sonido, escucha y velocidad.
 
+### Biblioteca personal y distribución
+
+Mantener la biblioteca local y separada del código y de los paquetes publicados. Permitir que el usuario importe sus propios MIDI de procedencia lícita y conserve cada original y sus adaptaciones personales sin subirlos al repositorio ni a un servidor. Distribuir únicamente temas y sonidos cuya licencia lo permita; no crear un catálogo comercial propio de canciones protegidas.
+
 ### Fuera del alcance del MVP
 
 El MVP excluye la conexión al teclado MIDI y los ejercicios específicos de mano izquierda.
