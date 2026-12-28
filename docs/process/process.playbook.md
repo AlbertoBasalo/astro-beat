@@ -41,7 +41,7 @@ Conserva los ID F, SC, B y ADR. No reutilices los retirados. El [Blueprint](../p
 1. Comprueba los enlaces locales y sus anclas. Contrasta los ID F y SC con el [índice de pruebas](../product/features/README.md). Revisa los ID B y la coherencia entre Brief, Blueprint y Playbook.
 2. Si cambia el código, ejecuta `bun run verify` para comprobar formato, análisis estático, tipos y pruebas. Si falla una prueba, revisa el comportamiento acordado y el historial antes de modificarla.
 3. Si cambia la ventana, comprueba el resultado en el escritorio.
-4. Para la versión estable, consulta los resultados de la [prueba en Surface](PRUEBA.txt) registrados en el [Roadmap](../../ROADMAP.md). Repite la prueba solo si hay indicios de regresión.
+4. Para la versión estable, consulta los resultados de la [prueba en Surface](PRUEBA.txt) registrados en el [historial de 0.1.0](../../CHANGELOG.md#práctica-en-windows-y-surface). Repite la prueba solo si hay indicios de regresión.
 
 ### Mantenimiento del instalador y del actualizador
 

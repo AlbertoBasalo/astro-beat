@@ -1,23 +1,6 @@
 # Astro-beat — Roadmap
 
-## Completado
-
-### Practicar con la versión estable en Windows x64 desde el primer arranque
-
-Una persona principiante puede abrir Astro-beat y seguir el canon sin instalar herramientas de desarrollo.
-
-**Medida de éxito.** En un equipo Windows x64 con WebView2, la persona completa la práctica en las dos modalidades de distribución (2 de 2). Con el [instalador](docs/product/features/F0008.instalacion.feature) abre la aplicación desde Inicio. Con el ZIP la abre desde la carpeta extraída. En ambos casos sigue el canon hasta el final sin conexión.
-
-**[B6](docs/programming/constraints.md) cumplido.** El 22 de diciembre de 2026, el usuario confirmó los resultados de [SC0018](docs/product/features/F0003.surface.feature) en la [prueba en Surface](docs/process/PRUEBA.txt) con la pantalla configurada a 60 Hz en ambas velocidades.
-
-| Velocidad | Última lectura | Racha máxima bajo 55 fps | Sonido y llegada de las notas |
-| --- | --- | --- | --- |
-| 70 % | 60 fps | 0,0 s | Sincronizados |
-| 100 % | 60 fps | 0,0 s | Sincronizados |
-
-El usuario confirmó que el mezclador de la beta 12 responde bien al tacto en Surface. El 27 de diciembre se publicó [Astro-beat 0.1.0](https://github.com/AlbertoBasalo/astro-beat/releases/tag/v0.1.0) y se verificaron las dos descargas y sus sumas SHA-256. El usuario confirmó que la actualización a 0.1.0 funcionó en Surface. También validó la práctica completa del canon sin conexión con la instalación limpia y el ZIP portátil (2 de 2).
-
-Consulta las funciones disponibles en el [historial de cambios](CHANGELOG.md).
+> Consulta los resultados de objetivos cumplidos en el [historial de cambios](CHANGELOG.md).
 
 ## Ahora
 
