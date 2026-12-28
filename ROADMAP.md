@@ -4,47 +4,46 @@
 
 ## Ahora
 
-### Unificar el repertorio antes de ampliar Studio y Play
+### 1. Practicar con el mismo repertorio en el ordenador y la Surface
 
-Consultar la [especificación de Mi repertorio](docs/product/repertorio.md) y sus [escenarios](docs/product/features/F0010.repertorio.feature).
+- **Medida.** Tras actualizar desde 0.1.0, abrir la misma carpeta de prueba en dos de dos equipos, recuperar los ajustes y practicar sin conexión. Comprobar que un cambio externo permite recargar o guardar una copia sin sobrescribirlo.
+- **Función.** Validar [Mi repertorio](docs/product/repertorio.md) con [F0010](docs/product/features/F0010.repertorio.feature), en especial SC0054, SC0059 y SC0061, antes de trasladar datos personales.
 
-F0010 implementada en local. Comprobar la sincronización con una carpeta de prueba en dos dispositivos.
+## Después
 
-Validar el uso sin conexión y los cambios externos antes de trasladar datos personales.
+### 1. Preparar versiones para una mano en Studio
 
-### Ampliar el editor de temas (Studio)
-
-Evolucionar el editor de pistas de [F0009](docs/product/features/F0009.editor.feature). Ya permite escuchar pistas por separado, ajustar la mezcla, elegir las pistas de práctica y exportar una copia MIDI sin las pistas excluidas.
+**Por decidir.** ¿Qué transformaciones de [edición](docs/product/features/F0009.editor.feature) y [mezcla](docs/product/features/F0011.mezclador.feature) tendrán prioridad?
 
 - Recortar fragmentos, transponer notas y octavas, y simplificar acordes y solapamientos para tocar con una mano.
 - Conservar el MIDI original intacto. Permitir varias versiones de práctica de un mismo tema con distintos niveles de dificultad y exportarlas como copias.
 - Valorar la edición visual de notas y la cuantización como opciones posteriores.
 
-### Ampliar la práctica musical (Play)
+### 2. Ensayar pasajes en Play
 
-Evolucionar la [práctica actual](docs/product/features/F0002.practica.feature), que ya controla el tempo, la mezcla, el sonido y la guía visual.
+**Por decidir.** ¿Qué controles de [práctica](docs/product/features/F0002.practica.feature) conviene incorporar primero?
 
 - Repetir un fragmento entre dos posiciones y añadir un metrónomo sincronizado con el tempo.
 - Valorar más velocidades de práctica y la elección de instrumentos virtuales.
 - Integrar estas opciones con los modos de espera y corrección cuando se conecte un teclado MIDI.
 
-## A futuro
+## Más adelante
+
+> [!NOTE]
+> Estas propuestas se valorarán antes de decidir cuáles incorporar.
 
 ### Reconsiderar la publicación local si aumentan los tiempos de compilación
 
-Mantenemos la compilación, las pruebas y el empaquetado en GitHub Actions. La publicación de 0.1.0 tardó unos tres minutos y el flujo automatizado sirve como demostración de integración y entrega continuas.
+Evaluar si conviene trasladar la compilación, las pruebas y el empaquetado de GitHub Actions al equipo local.
 
 ### Firma opcional de las actualizaciones
 
-La edición personal comprueba las descargas con SHA-256. Activar la firma queda como opción sin fecha ni compromiso de implementación. La versión estable puede publicarse sin configurar claves.
+Valorar la firma además de la comprobación SHA-256 sin exigir claves para publicar la edición personal.
 
 ### Simplificar la instalación en Windows
 
 - Crear una página de descarga con un botón que apunte al instalador de la última versión disponible para Windows x64.
 - Evaluar Microsoft Artifact Signing en GitHub Actions para firmar automáticamente el ejecutable y el instalador con Authenticode.
-
-> [!NOTE]
-> Estas propuestas se valorarán antes de decidir cuáles incorporar.
 
 ### Valorar versiones para macOS, Android e iOS
 
@@ -71,7 +70,7 @@ Comparar dos alternativas independientes con la implementación actual antes de 
 - Valorar calidad sonora, precisión temporal, consumo de recursos, tamaño del paquete, licencias y funcionamiento sin conexión en Surface. Conservar la compatibilidad con los formatos y datos actuales.
 - Mantener la lógica de transformación y evaluación en TypeScript puro y encapsular el lector y el motor de audio en adaptadores si se incorporan estas bibliotecas. Registrar la decisión en el ADR solo tras comprobar sus ventajas.
 
-### Administrar el repertorio MIDI personal
+### Comparar arreglos del repertorio personal
 
 Ampliar Mis temas y el buscador existente para comparar arreglos de un mismo tema y preparar versiones mediante el editor. Antes de incorporar un tema, comprobar que una pista contiene la melodía principal y se puede tocar con una mano.
 
