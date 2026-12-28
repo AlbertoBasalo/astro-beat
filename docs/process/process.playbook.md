@@ -4,15 +4,15 @@
 
 ## Board
 
-- Al empezar, lee el [Board](../../BOARD.md), ejecuta `git status --short` y corrige tus elementos. Sigue [AGENTS.md](../../AGENTS.md#proceso).
+- Al empezar, lee el [Board](../../BOARD.md) o créalo si falta, ejecuta `git status --short` y corrige tus elementos. Sigue [AGENTS.md](../../AGENTS.md#proceso).
 - Consulta NEXT por prioridad. Si no hay tareas, revisa el [Roadmap](../../ROADMAP.md).
 - Al terminar un paso, actualiza LAST con el último resultado por responsable y NEXT con la acción siguiente.
 - Si no puedes continuar, mueve la tarea a BLOCK y explica la causa.
-- Si hace falta decidir, escribe la pregunta en QUESTION con `@alberto` y retírala al recibir la respuesta.
-- Si otra persona debe actuar, añade su tarea a NEXT. Respeta las tareas ajenas.
+- Si hace falta decidir, escribe la pregunta en QUESTION con `@alberto`. El agente que reciba la respuesta retirará la pregunta.
+- Si otra persona o agente debe actuar, añade la tarea a NEXT con su mención. Desde entonces, solo el responsable puede modificarla.
 - Usa una línea por elemento con el formato `` `@codex`: tarea ``. Usa `@alberto` para las tareas del usuario.
 - Admite hasta diez elementos por sección y notas de GitHub. Si sobran, lleva objetivos al Roadmap, fallos a Findings y acuerdos a la Spec.
-- Incluye el Board actualizado en el commit cuando cambie el estado.
+- Incluye el Board con el estado final en el último commit del cambio. Los commits que solo trasladan contenido no lo necesitan.
 
 ### Fallos pendientes
 
@@ -23,7 +23,7 @@ Si queda un fallo sin resolver, regístralo en `FINDINGS.md` en la raíz. Crea e
 Revisa el [alcance](../product/product.brief.md#alcance) y determina si cambia lo que el usuario puede observar. Si la petición contradice un escenario, avisa al responsable.
 
 Si el cambio cabe en la conversación, continúa sin Spec. Para cambios grandes, acuerda un plan breve y enlázalo desde el Board si queda trabajo abierto.
-Propón una Spec en `docs/programming/specs/` si necesitas validar el acuerdo por escrito, delegarlo o controlar varias partes pendientes.
+Propón una Spec en [la carpeta de Specs](../programming/specs/) si necesitas validar el acuerdo por escrito, delegarlo o controlar varias partes pendientes.
 Explica el motivo en una frase. Si hace falta aprobación antes de programar, espera a que Alberto cambie `draft` a `approved`.
 Sigue las [reglas de documentos](documents.md#dónde-registrar-cada-dato).
 
@@ -39,7 +39,7 @@ Conserva los ID F, SC, B y ADR. No reutilices los retirados. El [Blueprint](../p
 ## Verificar
 
 1. Comprueba los enlaces locales y sus anclas. Contrasta los ID F y SC con el [índice de pruebas](../product/features/README.md). Revisa los ID B y la coherencia entre Brief, Blueprint y Playbook.
-2. Si cambia el código, ejecuta `bun run verify` para comprobar formato, análisis estático, tipos y pruebas. Si falla una prueba, revisa el comportamiento acordado y el historial antes de modificarla.
+2. Si cambia el código, ejecuta el [comando de verificación](../../AGENTS.md#criterios-de-cierre) para comprobar formato, análisis estático, tipos y pruebas. Si falla una prueba, revisa el comportamiento acordado y el historial antes de modificarla.
 3. Si cambia la ventana, comprueba el resultado en el escritorio.
 4. Para la versión estable, consulta los resultados de la [prueba en Surface](surface.md) registrados en el [historial de 0.1.0](../../CHANGELOG.md#práctica-en-windows-y-surface). Repite la prueba solo si hay indicios de regresión.
 
@@ -53,16 +53,16 @@ La edición personal usa el SHA-256 de GitHub. Para exigir firma, sustituye el m
 
 ## Entregar
 
-Comprueba los [criterios de cierre](../../AGENTS.md#criterios-de-cierre). Retira el plan y su enlace al terminar. Actualiza [BOARD.md](../../BOARD.md) con el estado que quedará tras el commit.
+Comprueba los [criterios de cierre](../../AGENTS.md#criterios-de-cierre). Retira el plan y su enlace al terminar. Actualiza [BOARD.md](../../BOARD.md) con el estado que quedará tras el último commit.
 
 Revisa `git status --short` y `git diff` antes de cada commit. Incluye solo los archivos del cambio. Guarda cada avance coherente en un commit local con un mensaje descriptivo en español según `tipo(ámbito): resultado (ID)`. Omite el ámbito o el ID cuando no procedan. Documenta el motivo y las pruebas en el commit o la solicitud de integración.
 
-Archiva la Spec terminada con estado `done` en `docs/programming/specs/archive/` y corrige los enlaces. Mantén vigentes las Features.
+Archiva la Spec terminada con estado `done` en [el archivo de Specs](../programming/specs/archive/) y corrige los enlaces. Mantén vigentes las Features.
 Cuando se cumpla la medida de un objetivo, retíralo del [Roadmap](../../ROADMAP.md) y registra su resultado en el [Changelog](../../CHANGELOG.md) en el mismo commit.
 Acuerda con Alberto las nuevas funciones del [Brief](../product/product.brief.md#comportamiento) y el descarte de objetivos. Para descartar uno, retíralo y explica el motivo en el commit.
 Pide aprobación antes de integrar. Comprueba el estado final. Publica en remoto solo a petición del usuario.
 
-### Release portátil en Windows
+## Release portátil en Windows
 
 Mantén sencilla la distribución. Antes de añadir trámites, costes o gestión de claves, comprueba si Windows o GitHub los exigen para el canal elegido. La versión estable puede publicarse con las comprobaciones actuales de SHA-256, sin firmar el instalador ni activar la firma de actualizaciones.
 

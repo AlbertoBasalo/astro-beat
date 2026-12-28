@@ -16,4 +16,4 @@
 
 ## LAST
 
-- `@codex`: Separé la guía de primeros pasos de la prueba de Surface (SC0017 y SC0018) y retiré las instrucciones de las betas.
+- `@codex`: Actualicé las reglas documentales y el Playbook de Astro-beat según la revisión de AIDDbook.

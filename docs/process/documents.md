@@ -4,7 +4,7 @@
 
 ## Estructura
 
-- Mantén en AGENTS.md una introducción, Límites, Producto, Programación y Proceso.
+- Mantén en [AGENTS.md](../../AGENTS.md) una introducción, Límites, Producto, Programación y Proceso.
 - Conserva el [README](../../README.md) aparte para quienes usan o desarrollan Astro-beat.
 - Añade apartados propios solo dentro de Producto, Programación o Proceso.
 
@@ -17,9 +17,10 @@
 
 ## Cuándo separar o reunir contenido
 
-- Cuenta las líneas de texto de cada sección hasta el siguiente encabezado. Incluye las tablas.
+- Cuenta las líneas de texto de cada sección, incluidas las listas, las tablas y todas sus subsecciones.
 - Excluye líneas vacías, títulos, comentarios, bloques de código y diagramas.
 - Si hay más de 10 líneas, mueve la sección a su archivo. Deja una línea de resumen y otra con el enlace.
+- En el nuevo archivo, convierte las subsecciones en secciones con el mismo límite. Si el tema es indivisible, mantenlo en una sola sección.
 - Si un archivo tiene menos de 5 líneas de texto y un solo documento padre, propón incorporarlo al padre.
 - Entre 5 y 10 líneas, mantén el contenido donde está.
 - El padre contiene el resumen. Los demás enlaces son referencias.
@@ -28,9 +29,11 @@
 ## Límites
 
 - Cada archivo admite hasta 100 líneas físicas, incluidos los ejemplos, los diagramas, las Features y las Specs activas.
-- Si una Spec no cabe, divide el cambio. Si una Feature no cabe, divide la función y conserva los ID de los escenarios.
-- El historial de cambios, `docs/history/` y las Specs archivadas quedan exentos del máximo de 100 líneas.
-- Límites permanece en AGENTS.md y admite hasta 10 líneas de texto.
+- Si una Spec no cabe, divide el cambio.
+- Si una Feature no cabe, divide la función. Asigna el siguiente ID F libre a la nueva Feature y traslada los escenarios con sus ID SC.
+- El [historial de cambios](../../CHANGELOG.md) y los documentos archivados no tienen límite de líneas.
+- En las [Specs archivadas](../programming/specs/archive/) corrige solo enlaces rotos. Mantén intacto el [histórico protegido](../history/).
+- Límites permanece en [AGENTS.md](../../AGENTS.md#límites) y admite hasta 10 líneas de texto.
 - Board, Roadmap, Findings, Changelog, Features y Specs tienen archivo propio y sus secciones pueden superar 10 líneas.
 - El Board admite hasta 10 elementos por sección.
 
@@ -40,6 +43,7 @@
 - Reserva las casillas para tareas que una persona o un agente pueda completar.
 - Usa tablas o código cuando aclaren la información.
 - Escribe una idea por línea.
+- Enlaza los archivos que existan en el proyecto. Si faltan, escribe su ruta como código.
 - Usa español técnico simple y aplica los principios de ASD-STE100.
 
 ## Dónde registrar cada dato
