@@ -6,7 +6,9 @@
 
 **[Descargar Astro-beat para Windows x64 · 0.2.0 estable](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0/Astro-beat-0.2.0-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0/Astro-beat-0.2.0-windows-x64.zip)
 
-**[Manual de uso](MANUAL.md)** · Instalación, primera melodía, acompañamiento y gestión del repertorio.
+## Uso
+
+El [manual de uso](MANUAL.md) explica cómo instalar y actualizar Astro-beat, añadir temas, practicar y exportar una copia.
 
 ## Desarrollo
 
@@ -27,8 +29,6 @@ Abre [localhost:1420](http://127.0.0.1:1420/). Si Vite ya está en marcha, abre 
 - **Comprobaciones** · `bun run check` revisa formato, análisis estático y tipos en paralelo sin modificar archivos.
 - **Verificación completa** · `bun run verify` ejecuta las comprobaciones y después las pruebas.
 - **Instalador y ZIP** · `bun run release` en Windows x64. Consulta el [proceso de publicación](docs/process/process.playbook.md#release-portátil-en-windows).
-
-Al arrancar aparece **Mi repertorio**. Comprueba la guía con el [canon de Pachelbel](MANUAL.md#tocar-tu-primera-melodía).
 
 ## Dónde está el código
 

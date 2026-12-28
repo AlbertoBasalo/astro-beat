@@ -4,8 +4,8 @@
 
 ## Estructura
 
-- Mantén en [AGENTS.md](../../AGENTS.md) una introducción, Límites, Producto, Programación y Proceso.
-- Conserva el [README](../../README.md) aparte para quienes usan o desarrollan Astro-beat.
+- [AGENTS.md](../../AGENTS.md) es la raíz para agentes. Mantén la introducción, Límites, Producto, Programación y Proceso.
+- El [README](../../README.md) es la raíz para las personas. En Uso, explica cada tarea sin repetir las reglas de las Features.
 - Añade apartados propios solo dentro de Producto, Programación o Proceso.
 
 | Sección | Archivo al separarla |
@@ -13,7 +13,8 @@
 | Producto | [Brief](../product/product.brief.md) |
 | Programación | [Blueprint](../programming/programming.blueprint.md) |
 | Proceso | [Playbook](process.playbook.md) |
-| Apartado de estos documentos | `{sección}.md` en la misma carpeta |
+| Uso del README | [MANUAL.md](../../MANUAL.md) |
+| Apartado de estos documentos | `{sección}.md` en la misma carpeta. Para el manual, en `docs/manual/` |
 
 ## Cuándo separar o reunir contenido
 

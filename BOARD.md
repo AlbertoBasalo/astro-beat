@@ -16,4 +16,4 @@
 
 ## LAST
 
-- `@codex`: Reuní las instrucciones de uso en [MANUAL.md](MANUAL.md) y lo enlacé desde el README.
+- `@codex`: Organicé el manual de Windows por tareas y comprobé la práctica, la mezcla y la exportación en Edge con un MIDI de prueba.
