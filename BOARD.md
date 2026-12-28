@@ -16,4 +16,4 @@
 
 ## LAST
 
-- `@codex`: Actualicé las reglas documentales y el Playbook de Astro-beat según la revisión de AIDDbook.
+- `@codex`: Reuní las instrucciones de uso en [MANUAL.md](MANUAL.md) y lo enlacé desde el README.

@@ -6,15 +6,7 @@
 
 **[Descargar Astro-beat para Windows x64 · 0.2.0 estable](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0/Astro-beat-0.2.0-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0/Astro-beat-0.2.0-windows-x64.zip)
 
-Abre **Ajustes → Repertorio** para crear o elegir una carpeta y revisar la importación desde 0.1.0.
-
-El instalador aún no está firmado y Windows puede mostrar un aviso de editor desconocido. Si ya tienes Astro-beat, abre **Mi repertorio → Buscar actualizaciones**.
-
-## Cómo practicar
-
-1. Instala Astro-beat y abre el canon de Pachelbel en **Mis temas** o importa un archivo con **Abrir MIDI**.
-2. Elige una pista, empieza al **70 %** y pulsa **Reproducir**.
-3. Para preparar el acompañamiento, vuelve a **Mis temas → Pistas**. Toca la línea de tiempo para escuchar un pasaje, pulsa el porcentaje para cambiar el volumen (0 % silencia la pista) y activa **En práctica** en las pistas que quieras tocar. Pulsa **Guardar mezcla**.
+**[Manual de uso](MANUAL.md)** · Instalación, primera melodía, acompañamiento y gestión del repertorio.
 
 ## Desarrollo
 
@@ -27,7 +19,7 @@ bun run dev
 
 Abre [localhost:1420](http://127.0.0.1:1420/). Si Vite ya está en marcha, abre esa dirección directamente.
 
-### Comandos del proyecto
+## Comandos del proyecto
 
 - **Escritorio** · Instala los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) y ejecuta `bun start`.
 - **Formato** · `bun run format` aplica el formato a la interfaz, los scripts TypeScript, las pruebas y la configuración.
@@ -36,7 +28,7 @@ Abre [localhost:1420](http://127.0.0.1:1420/). Si Vite ya está en marcha, abre 
 - **Verificación completa** · `bun run verify` ejecuta las comprobaciones y después las pruebas.
 - **Instalador y ZIP** · `bun run release` en Windows x64. Consulta el [proceso de publicación](docs/process/process.playbook.md#release-portátil-en-windows).
 
-Al arrancar aparece **Mis temas**. Abre Canon 3 para comprobar la guía visual.
+Al arrancar aparece **Mi repertorio**. Comprueba la guía con el [canon de Pachelbel](MANUAL.md#tocar-tu-primera-melodía).
 
 ## Dónde está el código
 
