@@ -16,4 +16,4 @@
 
 ## LAST
 
-- `@codex`: Organicé el manual de Windows por tareas y comprobé la práctica, la mezcla y la exportación en Edge con un MIDI de prueba.
+- `@codex`: Completé la actualización documental de AIDDbook y el [manual de Windows](MANUAL.md). Verifiqué los enlaces y probé la práctica, la mezcla y la exportación en Edge con un MIDI de prueba.
