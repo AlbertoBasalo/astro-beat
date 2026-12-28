@@ -32,4 +32,4 @@ La práctica y el editor necesitan aplicar las mismas reglas de selección de pi
 
 Cada carpeta de `features/` importa sus propios módulos y los de `shared/`. Los módulos compartidos son independientes de las pantallas. El arranque en `main.ts` y los módulos de `app/` conectan las funcionalidades. Por ejemplo, [workspace.ts](../../src/app/workspace.ts) entrega al [editor](../../src/features/editor/editor.ts) las operaciones para guardar versiones y exportar copias.
 
-Al añadir código, empieza en la funcionalidad que lo usa. Si varias necesitan la misma regla, sitúala en el [módulo compartido correspondiente](programming.blueprint.md#organización-de-src). Si necesitan coordinarse, conecta sus operaciones en `app/`.
+Al añadir código, empieza en la funcionalidad que lo usa. Si varias necesitan la misma regla, sitúala en el [módulo compartido correspondiente](organizacion-src.md). Si necesitan coordinarse, conecta sus operaciones en `app/`.

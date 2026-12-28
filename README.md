@@ -40,7 +40,7 @@ Al arrancar aparece **Mis temas**. Abre Canon 3 para comprobar la guía visual.
 
 [main.ts](src/main.ts) inicia la interfaz. Busca cada funcionalidad en [features](src/features/), los flujos que combinan varias en [app](src/app/) y el código reutilizable en [shared](src/shared/). El [puente de Windows](src-tauri/src/) está escrito en Rust.
 
-Consulta el [mapa de módulos](docs/programming/programming.blueprint.md#organización-de-src) y el [recorrido de un tema](docs/programming/architecture.diagram.md#cómo-se-abre-un-tema).
+Consulta el [mapa de módulos](docs/programming/organizacion-src.md) y el [recorrido de un tema](docs/programming/architecture.diagram.md#cómo-se-abre-un-tema).
 
 ## Documentación del proyecto
 

@@ -20,24 +20,8 @@ El [diagrama de arquitectura](architecture.diagram.md) muestra el arranque y la 
 
 ### Organización de src
 
-[main.ts](../../src/main.ts) inicia la aplicación y conecta la biblioteca con la ventana. En `app/` se coordinan la [apertura](../../src/app/opening.ts), el [guardado](../../src/app/songs.ts) y el [paso al editor o a la práctica](../../src/app/workspace.ts).
-
-Cada carpeta de `features/` agrupa una funcionalidad. Puede usar módulos propios y de `shared/`. Cuando intervienen varias funcionalidades, `app/` conecta sus operaciones mediante parámetros y funciones.
-
-En `shared/` se comparten el lector MIDI, el audio, el almacenamiento y los datos de los temas. Estos módulos son independientes de `app/` y de `features/`.
-
-| Si quieres cambiar… | Empieza por… |
-| --- | --- |
-| Las filas de la biblioteca o el filtro | [Filas](../../src/features/library/rows.ts) y [búsqueda](../../src/features/library/search.ts) |
-| La ficha de un tema o la migración | [Colección](../../src/app/collection.ts), [repertorio](../../src/features/repertoire/repertoire.ts) y [migración](../../src/features/repertoire/migration.ts) |
-| La guía visual o los controles de práctica | [Guía](../../src/features/practice/guide.ts) y [sesión](../../src/features/practice/session.ts) |
-| La mezcla y la preescucha del editor | [Edición](../../src/features/editor/editing.ts) y [preescucha](../../src/features/editor/preview.ts) |
-| La consulta de versiones | [Actualizaciones](../../src/features/updates/updates.ts) |
-| La lectura de notas o la reproducción | [MIDI](../../src/shared/midi/midi.ts) y [audio](../../src/shared/audio/playback.ts) |
-| Los datos de un tema | [Catálogo](../../src/shared/songs/catalog.ts), [nombres](../../src/shared/songs/names.ts), [ajustes](../../src/shared/songs/settings.ts) y [selección de pista](../../src/shared/songs/tracks.ts) |
-| El acceso a los archivos | [Biblioteca local](../../src/shared/storage/files.ts) y [carpetas de Mi repertorio](../../src/shared/storage/disk.ts) |
-
-Consulta el [recorrido de un tema](architecture.diagram.md#cómo-se-abre-un-tema) y el [índice de escenarios y pruebas](../product/features/README.md) para seguir un cambio de principio a fin.
+El arranque coordina las funcionalidades mediante módulos comunes.
+Consulta el [mapa de módulos](organizacion-src.md).
 
 ### Actualización de Windows
 
@@ -46,25 +30,8 @@ El [script integrado](../../scripts/update.ps1) descarga en una carpeta temporal
 
 ### Biblioteca de temas
 
-La [apertura](../../src/app/opening.ts) usa un [contrato común](../../src/app/songs.ts) para la biblioteca de 0.1.0 y [Mi repertorio](../product/repertorio.md). El nombre visible es independiente de la ruta o los identificadores. La ficha pasa los bytes y las pistas a la apertura en curso. Las copias se verifican por separado. La [migración](../../src/features/repertoire/migration.ts) prepara la vista previa sin escribir y aplica las decisiones al copiar. El [adaptador de disco](../../src/shared/storage/disk.ts) concentra las órdenes del puente y la [clasificación de errores](../../src/shared/storage/storage-error.ts).
-
-El [buscador](../../src/features/library/search.ts) combina los nombres locales con el [repertorio](../../repertorio.json) incluido al compilar o con el repertorio portátil validado al abrir Astro-beat en Windows. Cada entrada identifica su archivo, título, artista, estado (`status`), URL de descarga y página de origen. El filtro local muestra todos los estados. Distingue los borradores (`draft`), los temas activos (`active`), los pendientes de revisión (`failed`) y los que carecen de pistas compatibles (`incompatible`). Reconoce los nombres de archivo del catálogo, de origen y alternativos. El lector valida el MIDI antes de guardarlo. Solo una pista compatible permite iniciar la práctica.
-
-Para MIDI-Karaoke, el servidor de desarrollo admite las URL del catálogo integrado. El puente de Windows admite también los archivos MIDI del catálogo portátil con identificador hexadecimal de ocho cifras. BitMidi admite descargas directas. Se rechazan las redirecciones.
-
-La [biblioteca](../../src/features/library/library.ts) lee los archivos `.mid` del primer nivel de `midi/`.
-Actualiza la lista al abrir la ventana, recuperar el foco o volver de la práctica.
-Al importar, copia el archivo. Si el mismo nombre identifica otro contenido, añade un sufijo numérico.
-
-En Windows, [files.ts](../../src/shared/storage/files.ts) usa el plugin oficial de Tauri con [permisos limitados](../../src-tauri/capabilities/portable.json).
-En Windows, [Mi repertorio](../product/repertorio.md) guarda un JSON por tema. El [puente nativo](../../src-tauri/src/repertoire.rs) limita las operaciones a las carpetas seleccionadas, comprueba los datos temporales y detecta cambios antes de sustituir cada documento. La ruta activa y las preferencias de equipo se conservan junto al ejecutable. Sin carpeta elegida se usa el formato anterior. El [instalador NSIS](../../src-tauri/installer.json) usa la cuenta actual. El [paso posterior a la instalación](../../src-tauri/installer.nsh) copia el canon a `midi/` solo si falta. El desinstalador gestiona la copia de `samples/` y deja intactos `midi/`, `temas.json` y `config.json`. Ambas ediciones se actualizan con el ZIP. En el navegador usa la carpeta `portable` de OPFS.
-
-- `config.json` guarda la velocidad inicial, el sonido y el modo de escucha.
-- `temas.json` guarda la ruta relativa, el último uso, la pista, la velocidad y la mezcla opcional de cada tema. Cada posición de la mezcla conserva el volumen, el silencio y la inclusión en el selector de práctica. Si falta esta preferencia, se incluyen todas las pistas compatibles.
-- La velocidad del tema tiene prioridad sobre la general. Si falta el historial, [recents.ts](../../src/features/library/recents.ts) intenta recuperar el anterior.
-
-Serializa las escrituras. Sustituye cada JSON mediante un archivo temporal.
-Aplica B3 por separado a cada archivo.
+La apertura y el guardado admiten los dos formatos de biblioteca.
+Consulta el [catálogo, los archivos y los ajustes](biblioteca.md).
 
 ### Lectura de archivos MIDI
 
