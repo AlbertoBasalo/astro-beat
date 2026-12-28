@@ -16,4 +16,4 @@
 
 ## LAST
 
-- `@codex`: Actualicé la documentación en `docs/aidd-2` y comprobé los enlaces y los 60 escenarios del índice. F0009 y F0011 conservan los pasos originales.
+- `@codex`: Separé la guía de primeros pasos de la prueba de Surface (SC0017 y SC0018) y retiré las instrucciones de las betas.

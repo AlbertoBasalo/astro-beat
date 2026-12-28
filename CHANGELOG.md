@@ -30,7 +30,7 @@ El 27 de diciembre se publicó [Astro-beat 0.1.0](https://github.com/AlbertoBasa
 
 Mantenemos la compilación, las pruebas y el empaquetado en GitHub Actions. La publicación de 0.1.0 tardó unos tres minutos y el flujo automatizado sirve como demostración de integración y entrega continuas.
 
-**[B6](docs/programming/constraints.md) cumplido.** El 22 de diciembre de 2026, el usuario confirmó los resultados de [SC0018](docs/product/features/F0003.surface.feature) en la [prueba en Surface](docs/process/surface.md) con la pantalla configurada a 60 Hz en ambas velocidades.
+**[B6](docs/programming/constraints.md#cadencia-en-surface) cumplido.** El 22 de diciembre de 2026, el usuario confirmó los resultados de [SC0018](docs/product/features/F0003.surface.feature) en la [prueba en Surface](docs/process/surface.md) con la pantalla configurada a 60 Hz en ambas velocidades.
 
 | Velocidad | Última lectura | Racha máxima bajo 55 fps | Sonido y llegada de las notas |
 | --- | --- | --- | --- |
