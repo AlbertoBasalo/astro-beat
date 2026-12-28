@@ -18,7 +18,7 @@ Estas restricciones forman parte del [Blueprint](programming.blueprint.md#requis
   **Comprobación**. Intercala una pausa entre dos rachas bajo 55 fps. Comprueba que se midan por separado.
 
 - `B6` Antes de publicar la versión estable, la validación deberá documentar sincronía, fps y racha máxima bajo 55 fps al 70 % y al 100 % en una Surface a 60 Hz.
-  **Comprobación**. Registra ambas velocidades con la [prueba en Surface](../process/PRUEBA.txt).
+  **Comprobación**. Registra ambas velocidades con la [prueba en Surface](../process/surface.md).
 
 - `B7` El empaquetado deberá verificar cada archivo frente al original y conservar las rutas relativas de los MIDI seleccionados.
   **Comprobación**. Compara las rutas y el contenido de los MIDI del paquete con los originales.

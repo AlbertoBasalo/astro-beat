@@ -8,7 +8,7 @@ Abre la característica y busca la etiqueta `@SC` con sus cuatro cifras. La últ
 | --- | --- | --- | --- |
 | [F0001 Biblioteca](F0001.abrir-midi.feature) | SC0001–SC0003, SC0005, SC0007–SC0009, SC0021, SC0036 | [Biblioteca](../../../src/features/library/library.ts) | [Lectura MIDI](../../../tests/midi.test.ts) y [recientes](../../../tests/recents.test.ts). Vuelve a abrir un tema y revisa sus ajustes. |
 | [F0002 Práctica](F0002.practica.feature) | SC0010–SC0016, SC0022–SC0023, SC0039 | [Sesión](../../../src/features/practice/session.ts) | [Reproducción](../../../tests/player.test.ts), [mezcla](../../../tests/mix.test.ts) e [indicadores](../../../tests/indicators.test.ts). Compara la guía con el sonido. |
-| [F0003 Surface](F0003.surface.feature) | SC0017–SC0018 | [Cadencia](../../../src/features/practice/cadence.ts) | Ejecuta las [pruebas de cadencia](../../../tests/cadence.test.ts) y mide el rendimiento [en Surface](../../process/PRUEBA.txt). |
+| [F0003 Surface](F0003.surface.feature) | SC0017–SC0018 | [Cadencia](../../../src/features/practice/cadence.ts) | Ejecuta las [pruebas de cadencia](../../../tests/cadence.test.ts) y mide el rendimiento [en Surface](../../process/surface.md). |
 
 ## Distribución, ventana y buscador
 
