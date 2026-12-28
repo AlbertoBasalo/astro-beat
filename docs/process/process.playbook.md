@@ -2,11 +2,11 @@
 
 > Este Playbook explica cómo acordar, desarrollar, verificar y entregar un cambio en Astro-beat.
 
-## Sesión
+## Board
 
-Lee [SESSION.txt](../../SESSION.txt) y compara su contenido con `git status --short`. Sigue las [instrucciones de inicio](../../AGENTS.md#contexto). Si falta una tarea, consulta primero NEXT y después el [Roadmap](../../ROADMAP.md).
+Lee [BOARD.md](../../BOARD.md) y compara su contenido con `git status --short`. Sigue las [instrucciones de inicio](../../AGENTS.md#contexto). Si falta una tarea, consulta primero NEXT y después el [Roadmap](../../ROADMAP.md).
 
-Actualiza el estado en cuanto cambie. Mantén hasta tres elementos por sección y retira los que dejen de ser actuales.
+Actualiza el estado en cuanto cambie. Mantén hasta diez elementos por sección y retira los que dejen de ser actuales.
 
 | Sección | Qué registrar |
 | --- | --- |
@@ -21,7 +21,7 @@ Si queda un fallo sin resolver, regístralo en `FINDINGS.md` en la raíz. Crea e
 
 Revisa el [alcance](../product/product.brief.md#alcance) y determina si cambia lo que el usuario puede observar. Si la petición contradice un escenario, avisa al responsable.
 
-Para cambios grandes, acuerda un plan breve. Si otra sesión debe continuar el trabajo, enlaza el plan desde [SESSION.txt](../../SESSION.txt).
+Para cambios grandes, acuerda un plan breve. Si otra sesión debe continuar el trabajo, enlaza el plan desde [BOARD.md](../../BOARD.md).
 
 ## Desarrollar
 
@@ -49,7 +49,7 @@ La edición personal usa el SHA-256 de GitHub. Para exigir firma, sustituye el m
 
 ## Entregar
 
-Comprueba los [criterios de cierre](../../AGENTS.md#criterios-de-cierre). Retira el plan y su enlace al terminar. Actualiza [SESSION.txt](../../SESSION.txt) con el estado que quedará tras el commit.
+Comprueba los [criterios de cierre](../../AGENTS.md#criterios-de-cierre). Retira el plan y su enlace al terminar. Actualiza [BOARD.md](../../BOARD.md) con el estado que quedará tras el commit.
 
 Revisa `git status --short` y `git diff` antes de cada commit. Incluye solo los archivos del cambio. Guarda cada avance coherente en un commit local con un mensaje descriptivo en español. Documenta el motivo y las pruebas en el commit o la solicitud de integración.
 

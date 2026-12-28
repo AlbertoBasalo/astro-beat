@@ -4,9 +4,9 @@
 
 ## Contexto
 
-1. Lee el [estado de la sesión](SESSION.txt). Actualízalo en cuanto cambie.
+1. Lee el [Board](BOARD.md). Actualízalo en cuanto cambie.
 2. Ejecuta `git status --short`. Revisa el [Brief](docs/product/product.brief.md) y el [Blueprint](docs/programming/programming.blueprint.md).
-3. Sigue el [Playbook](docs/process/process.playbook.md#sesión). Las [Features](docs/product/features/) definen el comportamiento observable.
+3. Sigue el [Playbook](docs/process/process.playbook.md#board). Las [Features](docs/product/features/) definen el comportamiento observable.
 
 ## Límites
 
@@ -18,5 +18,5 @@
 
 - Cumple la [verificación](docs/process/process.playbook.md#verificar). Si cambia el código, debe pasar `bun run verify`.
 - Si cambia el comportamiento, actualiza los escenarios y el [historial de cambios](CHANGELOG.md).
-- Deja en `SESSION.txt` el último resultado y el trabajo abierto. Registra los fallos pendientes en `FINDINGS.md` solo si los hay.
+- Deja en `BOARD.md` el último resultado y el trabajo abierto. Registra los fallos pendientes en `FINDINGS.md` solo si los hay.
 - Informa de los cambios, las pruebas, los ID de los escenarios comprobados, las comprobaciones omitidas y las decisiones pendientes.
