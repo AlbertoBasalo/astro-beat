@@ -18,7 +18,7 @@ Quien empieza a tocar el piano necesita identificar la tecla y saber cuándo pul
 Una Surface con Windows en posición horizontal sirve de atril.
 La pantalla muestra las notas que caen hacia un teclado virtual.
 
-## Intención del producto
+### Intención del producto
 
 El usuario anticipa la siguiente nota y toca sin leer una partitura.
 
@@ -26,6 +26,29 @@ El usuario anticipa la siguiente nota y toca sin leer una partitura.
 
 Una persona principiante abre un archivo MIDI local y elige una pista compatible.
 Sigue la melodía hasta el final en su teclado físico sin ayuda externa.
+
+## Comportamiento
+
+Los escenarios de las [Features](features/README.md) definen lo que el usuario puede hacer y observar.
+
+### Biblioteca y práctica
+
+- [Repertorio](features/F0010.repertorio.feature) para gestionar carpetas, arreglos, favoritos y versiones personales.
+- [Biblioteca](features/F0001.abrir-midi.feature) para descubrir, abrir y retomar temas.
+- [Práctica](features/F0002.practica.feature) para seguir la guía y controlar el sonido.
+- [Surface](features/F0003.surface.feature) para practicar por tacto y consultar la cadencia.
+- [Editor](features/F0009.editor.feature) para preparar el acompañamiento de cada tema.
+- [Mezclador](features/F0011.mezclador.feature) para escuchar pistas y controlar la mezcla.
+- [Buscador](features/F0007.buscador.feature) para localizar temas de la biblioteca y del repertorio por título o artista.
+
+### Ventana y distribución
+
+- [Actualización](features/F0004.actualizacion.feature) para buscar e instalar versiones desde Mi repertorio.
+- [Publicación](features/F0005.publicacion.feature) para preparar el borrador de una versión para Windows.
+- [Instalación](features/F0008.instalacion.feature) por usuario con acceso desde Inicio y conservación de la biblioteca.
+- [Título de la ventana](features/F0006.titulo.feature) para identificar el tema durante la práctica.
+
+Las restricciones comunes están en el [Blueprint](../programming/programming.blueprint.md#requisitos).
 
 ## Mi repertorio en Windows
 
@@ -57,20 +80,3 @@ Usa el [glosario](glossary.md) para nombrar los elementos de la biblioteca y de 
 
 El usuario debe poder elegir la pista y controlar la reproducción por tacto.
 Aplica el [sistema de diseño](DESIGN.md) a Mi repertorio, al mezclador y a la práctica.
-
-## Comportamiento
-
-Los escenarios de las [Features](features/README.md) definen lo que el usuario puede hacer y observar.
-
-- [Repertorio](features/F0010.repertorio.feature) para gestionar carpetas, arreglos, favoritos y versiones personales.
-- [Biblioteca](features/F0001.abrir-midi.feature) para descubrir, abrir y retomar temas.
-- [Práctica](features/F0002.practica.feature) para seguir la guía y controlar el sonido.
-- [Surface](features/F0003.surface.feature) para practicar por tacto y consultar la cadencia.
-- [Actualización](features/F0004.actualizacion.feature) para buscar e instalar versiones desde Mi repertorio.
-- [Publicación](features/F0005.publicacion.feature) para preparar el borrador de una versión para Windows.
-- [Instalación](features/F0008.instalacion.feature) por usuario con acceso desde Inicio y conservación de la biblioteca.
-- [Título de la ventana](features/F0006.titulo.feature) para identificar el tema durante la práctica.
-- [Editor](features/F0009.editor.feature) para preparar el acompañamiento de cada tema.
-- [Buscador](features/F0007.buscador.feature) para localizar temas de la biblioteca y del repertorio por título o artista.
-
-Las restricciones comunes están en el [Blueprint](../programming/programming.blueprint.md#requisitos).

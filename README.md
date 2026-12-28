@@ -27,6 +27,8 @@ bun run dev
 
 Abre [localhost:1420](http://127.0.0.1:1420/). Si Vite ya está en marcha, abre esa dirección directamente.
 
+### Comandos del proyecto
+
 - **Escritorio** · Instala los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) y ejecuta `bun start`.
 - **Formato** · `bun run format` aplica el formato a la interfaz, los scripts TypeScript, las pruebas y la configuración.
 - **Análisis de la interfaz** · `bun lint --max-warnings=0 src` comprueba solo el código de `src/`.
@@ -46,12 +48,15 @@ Consulta el [mapa de módulos](docs/programming/organizacion-src.md) y el [recor
 
 El proyecto sigue [AIDD](https://aiddlabs.github.io/AIDDbook/). Para localizar una función, consulta el [índice de escenarios, código y pruebas](docs/product/features/README.md).
 
+- [Reglas de documentos](docs/process/documents.md) para organizar el contenido.
 - [Brief](docs/product/product.brief.md) para el alcance y los escenarios.
 - [Blueprint](docs/programming/programming.blueprint.md) para la arquitectura y las restricciones.
 - [Playbook](docs/process/process.playbook.md) para cambios y publicaciones.
-- [AGENTS.md](AGENTS.md) para trabajar con agentes.
+- [AGENTS.md](AGENTS.md) como punto de entrada a [Producto](AGENTS.md#producto), [Programación](AGENTS.md#programación) y [Proceso](AGENTS.md#proceso).
 - [Board](BOARD.md) para retomar el trabajo.
 - [Documentación anterior a Light](docs/history/README.md) para consultar el histórico.
+
+### Recursos y licencias
 
 [Historial](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Repertorio MIDI](repertorio.json)
 

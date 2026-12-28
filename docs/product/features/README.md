@@ -1,10 +1,10 @@
 # Astro-beat — Guía de escenarios
 
-El [Brief](../product.brief.md#comportamiento) define el alcance. Cada archivo `.feature` describe el resultado que debe observar el usuario. Consulta el [Blueprint](../../programming/programming.blueprint.md#arquitectura) para seguir el recorrido de los datos.
+El [Brief](../product.brief.md#comportamiento) enumera las funciones. Cada archivo `.feature` describe el resultado que debe observar el usuario. Consulta el [Blueprint](../../programming/programming.blueprint.md#arquitectura) para seguir el recorrido de los datos.
 
 ## Del escenario a la prueba
 
-Cada función tiene escenarios y pruebas asociadas.
+Consulta las funciones de [edición](F0009.editor.feature) y [mezclador](F0011.mezclador.feature) por separado.
 Consulta la [tabla de escenarios, código y pruebas](pruebas.md).
 
 ## Ejemplo de verificación de SC0030
