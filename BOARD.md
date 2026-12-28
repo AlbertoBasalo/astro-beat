@@ -16,4 +16,4 @@
 
 ## LAST
 
-- `@codex`: Documenté el mapa de módulos, la apertura y ADR 6 tras organizar src en main (79 pruebas y build con Bun 1.5.0). La versión estable 0.2.0 incluye F0010 para Windows x64 (SC0020).
+- `@codex`: Actualicé la documentación en `docs/aidd-2` y comprobé los enlaces y los 60 escenarios del índice. F0009 y F0011 conservan los pasos originales.
