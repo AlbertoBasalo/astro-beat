@@ -13,9 +13,9 @@
 
 ### Biblioteca y práctica
 
-- **[Repertorio](product/features/F0010.repertorio.feature):** el usuario puede reunir sus temas en una carpeta, con arreglos, favoritos y versiones personales. Consulta [Mi repertorio](product/repertorio.md).
+- **[Repertorio](product/features/F0010.repertorio.feature):** el usuario puede reunir sus temas en una carpeta, con arreglos, favoritos y versiones personales. En Windows, sin carpeta elegida se mantiene la biblioteca de 0.1.0. Consulta [Mi repertorio](product/repertorio.md).
 - **[Biblioteca](product/features/F0001.abrir-midi.feature):** puede importar un MIDI, abrir un tema y retomarlo con sus ajustes. Un tema sin pistas compatibles también se puede guardar.
-- **[Buscador](product/features/F0007.buscador.feature):** puede encontrar un tema por título o artista, en la biblioteca y en las descargas.
+- **[Buscador](product/features/F0007.buscador.feature):** puede buscar por título o artista en la biblioteca y el catálogo local. Descargar un MIDI requiere conexión.
 - **[Práctica](product/features/F0002.practica.feature):** puede seguir la guía, elegir pista y sonido, y tocar al 70 %, 90 % o 100 % de la velocidad.
 - **[Surface](product/features/F0003.surface.feature):** puede practicar por tacto y consultar la cadencia.
 - **[Editor](product/features/F0009.editor.feature):** puede preparar el acompañamiento y exportar una copia sin las pistas excluidas.
