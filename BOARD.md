@@ -9,7 +9,6 @@
 
 - `@alberto`: Prueba la actualización de 0.1.0 a 0.2.0.
 - `@alberto`: Comprueba la sincronización con la Surface, el uso sin conexión y los cambios externos.
-- `@aldot`: Revisa la rama `docs/aidd-1.5`, en especial los recortes de [PROGRAMMING](docs/PROGRAMMING.md).
 
 ## BLOCK
 
@@ -19,5 +18,6 @@
 
 ## LAST
 
+- `@aldot`: Revisé `docs/aidd-1.5` frente a `origin/docs/aidd-2` y corregí la documentación. Pasaron 79 pruebas y el ensayo del actualizador con RemoteSigned. Recomiendo integrar. Queda [deuda del histórico](FINDINGS.md).
 - `@claude`: Adapté la documentación a AIDDbook 1.5.1 en `docs/aidd-1.5`. AGENTS contiene el proceso, y [PRODUCT](docs/PRODUCT.md) y [PROGRAMMING](docs/PROGRAMMING.md), el resto.
 - `@codex`: Completé la actualización documental de AIDDbook y el [manual de Windows](MANUAL.md). Verifiqué los enlaces y probé la práctica, la mezcla y la exportación en Edge con un MIDI de prueba.
