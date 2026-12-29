@@ -14,10 +14,7 @@
 
 ## QUESTION
 
-- `@alberto`: ¿Integramos en `main` la rama `docs/aidd-1.5`? Incluye tu rama `docs/aidd-2`. Recomendación: sí, tras la revisión de `@aldot`.
-
 ## LAST
 
-- `@aldot`: Revisé `docs/aidd-1.5` frente a `origin/docs/aidd-2` y corregí la documentación. Pasaron 79 pruebas y el ensayo del actualizador con RemoteSigned. Recomiendo integrar. Queda [deuda del histórico](FINDINGS.md).
+- `@codex`: Revisé `docs/aidd-1.5` frente a `docs/aidd-2` y corregí la documentación. Pasaron 79 pruebas y el ensayo del actualizador con RemoteSigned. Ajusté las reglas de AGENTS y el seguimiento para la integración aprobada. Queda [deuda del histórico](FINDINGS.md).
 - `@claude`: Adapté la documentación a AIDDbook 1.5.1 en `docs/aidd-1.5`. AGENTS contiene el proceso, y [PRODUCT](docs/PRODUCT.md) y [PROGRAMMING](docs/PROGRAMMING.md), el resto.
-- `@codex`: Completé la actualización documental de AIDDbook y el [manual de Windows](MANUAL.md). Verifiqué los enlaces y probé la práctica, la mezcla y la exportación en Edge con un MIDI de prueba.

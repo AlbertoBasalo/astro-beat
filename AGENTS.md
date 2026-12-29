@@ -7,7 +7,7 @@
 - Distribuye solo temas y sonidos cuya licencia lo permita. No subas los MIDI del usuario al repositorio ni a un servidor.
 - Conserva el [histórico](docs/history/) sin cambios. En las [Specs archivadas](docs/programming/specs/archive/) corrige solo enlaces rotos.
 - Escribe los documentos en español, con los principios de ASD-STE100: frases cortas, una idea por línea y una sola palabra para cada cosa. Escribe cada dato en un solo lugar.
-- Mantén cada documento por debajo de 100 instrucciones, o líneas con texto. Si este las supera, mueve su sección más grande a `docs/` y deja aquí un resumen y un enlace. CHANGELOG y los archivos históricos no tienen máximo.
+- Mantén cada documento por debajo de 100 instrucciones: líneas con texto, sin contar títulos, cabeceras de tabla, comentarios, código ni diagramas. Si este las supera, mueve su sección más grande a `docs/` y deja aquí un resumen y un enlace. CHANGELOG y los archivos históricos no tienen máximo.
 
 ## Producto
 
@@ -23,8 +23,6 @@ Consulta las tecnologías, la arquitectura y los requisitos en [PROGRAMMING](doc
 
 ### Ciclo de cambio
 
-Consulta `FINDINGS.md` si existe. Alberto fija las prioridades y los límites.
-
 - **Acordar** el cambio antes del código.
   - Si cambia lo que el usuario observa, cambia primero su [Feature](docs/product/features/). Si la petición contradice un escenario, avisa a Alberto.
   - Escribe una Spec en `docs/programming/specs/` solo si el cambio no cabe en la conversación o si Alberto debe aprobarlo antes del código. El siguiente ID es `S0030`.
@@ -36,7 +34,7 @@ Consulta `FINDINGS.md` si existe. Alberto fija las prioridades y los límites.
 - **Entregar** tras la aprobación de Alberto.
   - Antes de cada commit, revisa `git status --short` y `git diff`.
   - Guarda cada avance coherente en un commit en español, `tipo(ámbito): resultado (ID)`, con el motivo y las pruebas. Incluye solo los archivos del cambio.
-  - Incluye el estado final del Board en el último commit.
+  - Incluye el estado final del BOARD en el último commit.
   - Archiva la Spec con el estado `done`. La Feature sigue vigente.
   - Para publicar una versión, sigue [Distribución](docs/process/distribucion.md). La petición de Alberto autoriza el push y la publicación de esa versión.
 
@@ -53,10 +51,9 @@ Consulta `FINDINGS.md` si existe. Alberto fija las prioridades y los límites.
 
 ### Seguimiento
 
-- **[ROADMAP](ROADMAP.md):** qué queremos. Solo Alberto aprueba un cambio en los objetivos.
+- **[ROADMAP](ROADMAP.md):** qué queremos. Alberto fija las prioridades y los límites. Solo Alberto aprueba un cambio en los objetivos.
 - **[BOARD](BOARD.md):** quién hace qué ahora. Léelo al empezar y compáralo con `git status --short`. Actualízalo al terminar un paso, si no puedes continuar y cuando una persona deba decidir.
-- Lee NEXT por prioridad. Si está vacío, consulta ROADMAP. En LAST conserva el último resultado por responsable.
-- Mueve los bloqueos a BLOCK con su causa. En QUESTION menciona a `@alberto` y retira la pregunta cuando recibas la respuesta.
+- **Secciones de BOARD:** Lee NEXT por prioridad. Si está vacío, consulta ROADMAP. En LAST conserva el último resultado por responsable. Mueve los bloqueos a BLOCK con su causa. En QUESTION menciona a `@alberto` y retira la pregunta cuando recibas la respuesta.
 - **Elementos de BOARD:** una línea cada uno, `` `@nombre`: tarea ``, y un máximo de 10 por sección. Cambia solo los tuyos. Para delegar una tarea, añádela a NEXT.
-- **FINDINGS:** qué falla, es un riesgo o es deuda, y espera su corrección. Antes de cada versión, revisa el proyecto completo y elige qué corregir. Borra un hallazgo cuando su corrección pase la verificación.
+- **FINDINGS:** Léelo al empezar, si existe. Registra los fallos, riesgos y deudas pendientes de corrección. Antes de cada versión, revisa el proyecto completo y elige qué corregir. Borra un hallazgo cuando su corrección pase la verificación.
 - **[CHANGELOG](CHANGELOG.md):** qué ha cambiado para el usuario. Si cambia el comportamiento, resume el cambio aquí. Cuando se cumpla un objetivo, muévelo aquí desde ROADMAP, en el mismo commit.
