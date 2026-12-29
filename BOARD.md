@@ -16,5 +16,5 @@
 
 ## LAST
 
-- `@codex`: Revisé `docs/aidd-1.5` frente a `docs/aidd-2` y corregí la documentación. Pasaron 79 pruebas y el ensayo del actualizador con RemoteSigned. Ajusté las reglas de AGENTS y el seguimiento para la integración aprobada. Queda [deuda del histórico](FINDINGS.md).
+- `@codex`: Revisé `docs/aidd-1.5` frente a `docs/aidd-2` y corregí la documentación. Pasaron 79 pruebas y el ensayo del actualizador con RemoteSigned. Ajusté las reglas de AGENTS y el seguimiento para la integración aprobada.
 - `@claude`: Adapté la documentación a AIDDbook 1.5.1 en `docs/aidd-1.5`. AGENTS contiene el proceso, y [PRODUCT](docs/PRODUCT.md) y [PROGRAMMING](docs/PROGRAMMING.md), el resto.
