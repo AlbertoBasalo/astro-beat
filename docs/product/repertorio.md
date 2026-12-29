@@ -1,6 +1,6 @@
 # Mi repertorio
 
-**Windows · [F0010](features/F0010.repertorio.feature).** La versión 0.1.0 conserva su formato y su pantalla Mis temas. El [ADR 4](../programming/ADR.md) establece la carpeta configurable. Sin carpeta seleccionada se mantiene la biblioteca anterior. En Ajustes · Repertorio se puede crear o abrir la carpeta y revisar la importación.
+**Windows · [F0010](features/F0010.repertorio.feature).** La versión 0.1.0 conserva su formato y su pantalla Mis temas. El [ADR 4](../PROGRAMMING.md#decisiones) establece la carpeta configurable. Sin carpeta seleccionada se mantiene la biblioteca anterior. En Ajustes · Repertorio se puede crear o abrir la carpeta y revisar la importación.
 
 ## Qué ve quien practica
 
@@ -38,7 +38,7 @@ El actual `repertorio.json` junto al ejecutable describe descargas. El nuevo `re
 | Esquema más reciente | Avisar y bloquear la escritura del documento afectado. No intentar rebajarlo de versión. |
 | Dos equipos cambian el mismo tema | Si el archivo cambió desde su lectura, detener el guardado y ofrecer recargar o guardar los cambios en una copia independiente. Si aparecen copias en conflicto, mostrarlas para revisión. |
 
-Guardar primero en un temporal de la misma carpeta, validar y sustituir el JSON al final. Para una versión nueva, verificar su MIDI antes de publicar la referencia. Un error debe dejar legible el estado anterior. Respetar [B1, B2, B3 y B15](../programming/constraints.md).
+Guardar primero en un temporal de la misma carpeta, validar y sustituir el JSON al final. Para una versión nueva, verificar su MIDI antes de publicar la referencia. Un error debe dejar legible el estado anterior. Respetar [B1, B2, B3 y B15](../PROGRAMMING.md#requisitos).
 
 Un servicio de sincronización puede recibir dos escrituras sin que un equipo haya visto la otra. La comprobación local no garantiza detectar todos los conflictos. La primera entrega no promete edición simultánea del mismo tema ni fusión automática.
 

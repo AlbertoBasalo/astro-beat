@@ -1,6 +1,6 @@
 # Astro-beat — Roadmap
 
-> Consulta los resultados de objetivos cumplidos en el [historial de cambios](CHANGELOG.md).
+> Consulta los resultados de objetivos cumplidos en el [CHANGELOG](CHANGELOG.md).
 
 ## Ahora
 
@@ -68,7 +68,7 @@ Comparar dos alternativas independientes con la implementación actual antes de 
 - [@tonejs/midi](https://github.com/Tonejs/Midi) para leer, editar y exportar MIDI. Compararlo con el lector y el exportador propios, incluidos cambios de tempo, formatos SMF 0 y 1 y conservación de eventos.
 - [Tone.js](https://tonejs.github.io/) para secuenciar notas, gestionar tempo y bucles, sincronizar la guía y reproducir instrumentos. Compararlo con la planificación mediante Web Audio y WebAudio TinySynth. Tone.js no aporta por sí solo un banco General MIDI completo.
 - Valorar calidad sonora, precisión temporal, consumo de recursos, tamaño del paquete, licencias y funcionamiento sin conexión en Surface. Conservar la compatibilidad con los formatos y datos actuales.
-- Mantener la lógica de transformación y evaluación en TypeScript puro y encapsular el lector y el motor de audio en adaptadores si se incorporan estas bibliotecas. Registrar la decisión en el ADR solo tras comprobar sus ventajas.
+- Mantener la lógica de transformación y evaluación en TypeScript puro y encapsular el lector y el motor de audio en adaptadores si se incorporan estas bibliotecas. Registrar la decisión en [Decisiones](docs/PROGRAMMING.md#decisiones) solo tras comprobar sus ventajas.
 
 ### Comparar arreglos del repertorio personal
 

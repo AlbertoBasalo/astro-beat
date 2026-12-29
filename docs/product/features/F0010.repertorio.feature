@@ -1,5 +1,5 @@
 # language: es
-# Alcance en ../repertorio.md.
+# Alcance: [Funciones](../../PRODUCT.md#funciones). Detalle: [Mi repertorio](../repertorio.md)
 @F0010
 Característica: Gestionar un repertorio personal independiente de la instalación
 

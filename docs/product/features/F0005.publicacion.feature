@@ -1,5 +1,5 @@
 # language: es
-# Alcance: [Brief](../product.brief.md#alcance)
+# Alcance: [Funciones](../../PRODUCT.md#funciones)
 @F0005
 Característica: Preparar una versión portátil
 

@@ -4,52 +4,38 @@
 
 [![Versión](https://img.shields.io/github/v/tag/AlbertoBasalo/astro-beat?color=2563EB&sort=semver&include_prereleases)](CHANGELOG.md) [![Licencia](https://img.shields.io/github/license/AlbertoBasalo/astro-beat?color=047E58)](LICENSE)
 
-**[Descargar Astro-beat para Windows x64 · 0.2.0 estable](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0/Astro-beat-0.2.0-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0/Astro-beat-0.2.0-windows-x64.zip)
+Consulta [hacia dónde vamos](ROADMAP.md) y [qué hay de nuevo](CHANGELOG.md).
 
-## Uso
+## Úsalo
 
-El [manual de uso](MANUAL.md) explica cómo instalar y actualizar Astro-beat, añadir temas, practicar y exportar una copia.
+### Primeros pasos
 
-## Desarrollo
+1. **[Descargar Astro-beat para Windows x64 · 0.2.0 estable](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0/Astro-beat-0.2.0-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0/Astro-beat-0.2.0-windows-x64.zip)
+2. Abre Astro-beat y busca «Canon» en **Mi repertorio**. El canon de Pachelbel viene incluido.
+3. Elige una pista, baja la velocidad al **70 %** y pulsa **Reproducir**.
+4. Cuando una nota llegue al teclado de la pantalla, pulsa la misma tecla en tu teclado.
 
-Instala [Bun](https://bun.com/docs/installation) 1.5.0 y ejecuta estos comandos desde la raíz del proyecto.
+### Aprende más
 
-```sh
-bun install --frozen-lockfile
-bun run dev
-```
+¿Quieres añadir tus temas, preparar el acompañamiento o actualizar la aplicación? El [MANUAL](MANUAL.md) te lo explica paso a paso.
 
-Abre [localhost:1420](http://127.0.0.1:1420/). Si Vite ya está en marcha, abre esa dirección directamente.
+## Desarróllalo
 
-## Comandos del proyecto
+### Prepáralo
 
-- **Escritorio** · Instala los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/) y ejecuta `bun start`.
-- **Formato** · `bun run format` aplica el formato a la interfaz, los scripts TypeScript, las pruebas y la configuración.
-- **Análisis de la interfaz** · `bun lint --max-warnings=0 src` comprueba solo el código de `src/`.
-- **Comprobaciones** · `bun run check` revisa formato, análisis estático y tipos en paralelo sin modificar archivos.
-- **Verificación completa** · `bun run verify` ejecuta las comprobaciones y después las pruebas.
-- **Instalador y ZIP** · `bun run release` en Windows x64. Consulta el [proceso de publicación](docs/process/process.playbook.md#release-portátil-en-windows).
+1. Instala [Bun](https://bun.com/docs/installation) 1.5.0.
+2. Ejecuta `bun install --frozen-lockfile` en la raíz del proyecto.
+3. Ejecuta `bun run dev`.
+4. Abre [localhost:1420](http://127.0.0.1:1420/) y comprueba que ves **Mi repertorio**. Si Vite ya está en marcha, abre esa dirección directamente.
 
-## Dónde está el código
+### Documentos útiles
 
-[main.ts](src/main.ts) inicia la interfaz. Busca cada funcionalidad en [features](src/features/), los flujos que combinan varias en [app](src/app/) y el código reutilizable en [shared](src/shared/). El [puente de Windows](src-tauri/src/) está escrito en Rust.
+- [BOARD](BOARD.md): quién hace qué ahora, personas y agentes. Si tu nombre está en QUESTION, el trabajo te espera.
+- [AGENTS](AGENTS.md): el [producto](docs/PRODUCT.md), la [tecnología y las órdenes](docs/PROGRAMMING.md), y [cómo hacemos un cambio](AGENTS.md#proceso).
+- [Dónde está cada cosa](docs/PROGRAMMING.md#dónde-está-cada-cosa): por dónde empezar a leer el código.
 
-Consulta el [mapa de módulos](docs/programming/organizacion-src.md) y el [recorrido de un tema](docs/programming/architecture.diagram.md#cómo-se-abre-un-tema).
+---
 
-## Documentación del proyecto
+Hecho por [Alberto Basalo](https://albertobasalo.dev) · [Licencia MIT](LICENSE) para el código · [Repositorio](https://github.com/AlbertoBasalo/astro-beat) · Documentado con [AIDD](https://aiddlabs.github.io/AIDDbook/)
 
-El proyecto sigue [AIDD](https://aiddlabs.github.io/AIDDbook/). Para localizar una función, consulta el [índice de escenarios, código y pruebas](docs/product/features/README.md).
-
-- [Reglas de documentos](docs/process/documents.md) para organizar el contenido.
-- [Brief](docs/product/product.brief.md) para el alcance y los escenarios.
-- [Blueprint](docs/programming/programming.blueprint.md) para la arquitectura y las restricciones.
-- [Playbook](docs/process/process.playbook.md) para cambios y publicaciones.
-- [AGENTS.md](AGENTS.md) como punto de entrada a [Producto](AGENTS.md#producto), [Programación](AGENTS.md#programación) y [Proceso](AGENTS.md#proceso).
-- [Board](BOARD.md) para retomar el trabajo.
-- [Documentación anterior a Light](docs/history/README.md) para consultar el histórico.
-
-### Recursos y licencias
-
-[Historial](CHANGELOG.md) · [Roadmap](ROADMAP.md) · [Repertorio MIDI](repertorio.json)
-
-[Alberto Basalo](https://albertobasalo.dev) · [Licencia MIT](LICENSE) para el código. [Audiowide e Inter](src/audiowide-LICENSE.txt) y los MIDI de terceros conservan sus propias licencias.
+[Audiowide e Inter](src/audiowide-LICENSE.txt) y los MIDI de terceros conservan sus propias licencias.

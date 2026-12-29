@@ -1,7 +1,7 @@
 # Prueba en Surface
 
 Comprueba el control táctil y la cadencia de la guía en [SC0017 y SC0018](../product/features/F0003.surface.feature).
-Registra los resultados de [B6](../programming/constraints.md#cadencia-en-surface) cuando haya indicios de regresión.
+Registra los resultados de [B6](../PROGRAMMING.md#requisitos) cuando haya indicios de regresión.
 
 ## SC0017 · Tocar desde el atril
 

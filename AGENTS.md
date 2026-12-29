@@ -1,34 +1,55 @@
 # Astro-beat — Instrucciones para agentes
 
-> Astro-beat debe ayudar a una persona principiante a seguir una melodía con una mano en un teclado físico. Lee primero el [Board](BOARD.md).
+> Astro-beat debe ayudar a una persona principiante a seguir una melodía con una mano en un teclado físico. Tú eliges cómo, dentro de estos límites:
 
-## Límites
-
-- Pide autorización antes de ampliar el alcance, publicar en remoto o modificar datos personales de la biblioteca.
+- Pide aprobación a Alberto antes de ampliar el [alcance](docs/PRODUCT.md#funciones), integrar en `main` o publicar en remoto.
+- No modifiques los datos personales de la biblioteca. Usa siempre una carpeta de prueba.
+- Distribuye solo temas y sonidos cuya licencia lo permita. No subas los MIDI del usuario al repositorio ni a un servidor.
 - Conserva el [histórico](docs/history/) sin cambios.
-- Escribe en español técnico simple. Usa el [glosario](docs/product/glossary.md) y aplica el [sistema de diseño](docs/product/DESIGN.md) a la interfaz.
-- Alberto fija el objetivo, las prioridades y los límites. Decide cómo trabajar y aporta pruebas.
-- Solo Alberto puede aprobar una Spec en `draft`. Espera su aprobación antes de programarla.
+- Escribe los documentos en español, con los principios de ASD-STE100: frases cortas, una idea por línea y una sola palabra para cada cosa. Escribe cada dato en un solo lugar.
+- Mantén cada documento por debajo de 100 instrucciones, o líneas con texto. Si este las supera, mueve su sección más grande a `docs/` y deja aquí un resumen y un enlace. CHANGELOG y los archivos históricos no tienen máximo.
 
 ## Producto
 
-La guía muestra a principiantes qué teclas pulsar y cuándo, sin conectar el teclado al equipo.
-Revisa el [Brief](docs/product/product.brief.md) para conocer el alcance y las Features que definen el comportamiento observable.
+Una guía visual muestra a principiantes qué tecla pulsar y cuándo, sin conectar el teclado al ordenador.
+Consulta los usuarios, las funciones y los términos en [PRODUCT](docs/PRODUCT.md).
 
 ## Programación
 
-TypeScript coordina la guía y el audio. Tauri conecta la aplicación con Windows.
-Revisa el [Blueprint](docs/programming/programming.blueprint.md) para conocer los componentes y sus restricciones.
+TypeScript coordina la guía y el audio, y Tauri conecta la aplicación con Windows.
+Consulta las tecnologías, la arquitectura y los requisitos en [PROGRAMMING](docs/PROGRAMMING.md).
 
 ## Proceso
 
-- Compara el Board con `git status --short` y sigue el [Playbook](docs/process/process.playbook.md#board).
-- Aplica las [reglas de documentos](docs/process/documents.md) al escribir o editar documentación.
-- Consulta `FINDINGS.md` si existe.
+### Ciclo de cambio
 
-### Criterios de cierre
+- **Acordar** el cambio antes del código.
+  - Si cambia lo que el usuario observa, cambia primero su [Feature](docs/product/features/). Si la petición contradice un escenario, avisa a Alberto.
+  - Escribe una Spec en `docs/programming/specs/` solo si el cambio no cabe en la conversación o si Alberto debe aprobarlo antes del código. El siguiente ID es `S0030`.
+  - No programes una Spec en `draft`. Solo Alberto cambia su estado a `approved`.
+  - Conserva los ID F, SC, B, S y ADR. No reutilices los retirados.
+- **Desarrollar** en una rama `tipo/descripción` a partir de `main`. Tú eliges cómo.
+- **Verificar** cada punto de [Verificación](#verificación).
+- **Entregar** tras la aprobación de Alberto.
+  - Guarda cada avance coherente en un commit en español, `tipo(ámbito): resultado (ID)`, con el motivo y las pruebas. Incluye solo los archivos del cambio.
+  - Archiva la Spec con el estado `done`. La Feature sigue vigente.
+  - Para publicar una versión, sigue [Distribución](docs/process/distribucion.md). La petición de Alberto autoriza el push y la publicación de esa versión.
 
-- Cumple la [verificación](docs/process/process.playbook.md#verificar). Si cambia el código, debe pasar `bun run verify`.
-- Si cambia el comportamiento, actualiza los escenarios y el [historial de cambios](CHANGELOG.md).
-- Deja en `BOARD.md` el último resultado y el trabajo abierto. Registra los fallos pendientes en `FINDINGS.md` solo si los hay.
-- Informa de los cambios, las pruebas, los ID de los escenarios comprobados, las comprobaciones omitidas y las decisiones pendientes.
+### Verificación
+
+- **Código:** pasa `bun run verify`. Si falla una prueba, revisa el comportamiento acordado antes de modificarla.
+- **Comportamiento:** cada escenario que cambia está comprobado, y la prueba nombra su ID. Usa la [tabla de escenarios y pruebas](docs/product/features/pruebas.md).
+- **Ventana:** si cambia la interfaz, comprueba el resultado en el escritorio. Repite la [prueba en Surface](docs/process/surface.md) solo si hay indicios de regresión.
+- **Instalador:** si cambian el instalador o el actualizador, sigue sus [comprobaciones](docs/process/distribucion.md#mantenimiento-del-instalador-y-del-actualizador).
+- **Documentos:** coinciden con el código, también [MANUAL](MANUAL.md), y sus enlaces funcionan.
+- **Calidad:** lee el cambio como un revisor que no lo ha escrito. Busca errores, riesgos y deuda, como código duplicado o complejo, o un nombre que no esté en [Dominio](docs/PRODUCT.md#dominio).
+- **Hallazgos:** corrige lo que encuentres. Si ahora no puedes, escríbelo en `FINDINGS.md` como fallo, riesgo o deuda.
+- **Informe:** qué ha cambiado, las pruebas, lo que no has comprobado y lo que Alberto debe decidir.
+
+### Seguimiento
+
+- **[ROADMAP](ROADMAP.md):** qué queremos. Solo Alberto aprueba un cambio en los objetivos.
+- **[BOARD](BOARD.md):** quién hace qué ahora. Léelo al empezar y compáralo con `git status --short`. Actualízalo al terminar un paso, si no puedes continuar y cuando una persona deba decidir.
+- **Elementos de BOARD:** una línea cada uno, `` `@nombre`: tarea ``, y un máximo de 10 por sección. Cambia solo los tuyos. Para delegar una tarea, añádela a NEXT.
+- **FINDINGS:** qué falla, es un riesgo o es deuda, y espera su corrección. Antes de cada versión, revisa el proyecto completo y elige qué corregir. Borra un hallazgo cuando su corrección pase la verificación.
+- **[CHANGELOG](CHANGELOG.md):** qué ha cambiado para el usuario. Cuando se cumpla un objetivo, muévelo aquí desde ROADMAP, en el mismo commit.

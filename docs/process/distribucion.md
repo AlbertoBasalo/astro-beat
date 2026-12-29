@@ -1,0 +1,23 @@
+# Astro-beat — Distribución
+
+> Este documento explica cómo publicar una versión para Windows y cómo comprobar el instalador y el actualizador. Léelo solo cuando el cambio afecte a la distribución.
+
+## Release portátil en Windows
+
+Mantén sencilla la distribución. Antes de añadir trámites, costes o gestión de claves, comprueba si Windows o GitHub los exigen para el canal elegido. La versión estable puede publicarse con las comprobaciones actuales de SHA-256, sin firmar el instalador ni activar la firma de actualizaciones.
+
+Astro-beat es una aplicación personal. Cuando el usuario pida una release, publica una versión estable por defecto. Reserva las betas para peticiones explícitas. Desde una versión estable, el actualizador solo ofrece otras estables. La petición autoriza el push y la publicación de esa versión. Informa al terminar con el enlace de descarga. Avisa antes si hay un bloqueo.
+
+1. Actualiza la versión con `bun run version <versión>` y resume las novedades en el [historial](../../CHANGELOG.md).
+2. Confirma los cambios y sube `main` y el tag anotado `v<versión>`. Si cambian las dependencias de Rust, espera a que termine la precarga de `main` antes de enviar el tag.
+3. [GitHub Actions](../../.github/workflows/release.yml) ejecuta las pruebas, compila, comprueba las sumas y prepara el [borrador](../product/features/F0005.publicacion.feature). Si termina bien, publica el borrador con los enlaces al instalador y al ZIP. Actualiza el [README](../../README.md). El usuario se encarga de probar las descargas, la instalación y la actualización.
+
+Reserva `bun run release` local para diagnosticar fallos o probar cambios del instalador. Para publicar, basta con las comprobaciones automáticas de GitHub Actions. Evita repetirlas localmente o esperar a una prueba manual en Surface. No reutilices tags publicados.
+
+## Mantenimiento del instalador y del actualizador
+
+Si cambia el instalador, comprueba [la instalación y la conservación de datos](../product/features/F0008.instalacion.feature) con una cuenta de prueba.
+
+Para comprobar el actualizador, ejecuta `powershell.exe -NoProfile -File tests/update.ps1` y `cargo test --manifest-path src-tauri/Cargo.toml --lib`. Comprueba en una carpeta de prueba el paso de una beta a otra sin modificar los MIDI ni los JSON.
+
+La edición personal usa el SHA-256 de GitHub. Para exigir firma, sustituye el marcador de [clave pública](../../src-tauri/update-public.xml) por la exportación RSA pública XML de al menos 3072 bits y configura la privada XML solo en el secreto de Actions `ASTRO_SIGNING_KEY`. El [firmante](../../scripts/sign-update.ps1) firma la versión, un espacio y el SHA-256 hexadecimal en mayúsculas con RSA PKCS#1 y SHA-256. Distribuye la primera edición con clave por un canal de confianza. Las siguientes exigen el archivo adjunto `.zip.sig`.

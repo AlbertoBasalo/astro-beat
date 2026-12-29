@@ -1,5 +1,5 @@
 # language: es
-# Alcance: [Brief](../product.brief.md#alcance)
+# Alcance: [Funciones](../../PRODUCT.md#funciones)
 @F0002
 Característica: Practicar con guía visual y sonido MIDI o piano
   Antecedentes:

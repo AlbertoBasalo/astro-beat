@@ -11,7 +11,7 @@ aiddbot:
 
 # Astro-beat — Sistema de diseño
 
-Consulta el [Brief](product.brief.md) para el contexto de producto.
+Consulta el contexto en [PRODUCT](../PRODUCT.md).
 
 ## Visión general
 

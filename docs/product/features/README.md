@@ -1,6 +1,6 @@
 # Astro-beat — Guía de escenarios
 
-El [Brief](../product.brief.md#comportamiento) enumera las funciones. Cada archivo `.feature` describe el resultado que debe observar el usuario. Consulta el [Blueprint](../../programming/programming.blueprint.md#arquitectura) para seguir el recorrido de los datos.
+[PRODUCT](../../PRODUCT.md#funciones) enumera las funciones. Cada archivo `.feature` describe el resultado que debe observar el usuario. Consulta la [arquitectura](../../PROGRAMMING.md#arquitectura) para seguir el recorrido de los datos.
 
 ## Del escenario a la prueba
 
@@ -13,4 +13,4 @@ Consulta la [tabla de escenarios, código y pruebas](pruebas.md).
 2. Ejecuta `bun start`. En una biblioteca de prueba, abre cada archivo de la tabla de ejemplos de [SC0030](F0006.titulo.feature).
 3. Compara el título de la ventana con el de la fila correspondiente. Vuelve a **Mi repertorio** después de cada ejemplo y comprueba que el título vuelve a ser **Astro-beat**.
 
-Para localizar otras pruebas con una referencia explícita, ejecuta `git grep -n SC0030 -- tests` con el ID que te interese. Algunas pruebas se identifican solo por la función que comprueban. Sigue el [Playbook](../../process/process.playbook.md#verificar) para cerrar el cambio.
+Para localizar otras pruebas con una referencia explícita, ejecuta `git grep -n SC0030 -- tests` con el ID que te interese. Algunas pruebas se identifican solo por la función que comprueban. Sigue la [verificación](../../../AGENTS.md#verificación) para cerrar el cambio.
