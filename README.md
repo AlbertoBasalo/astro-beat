@@ -30,7 +30,7 @@ Consulta [hacia dónde vamos](ROADMAP.md) y [qué hay de nuevo](CHANGELOG.md).
 
 ### Documentos útiles
 
-- [BOARD](BOARD.md): quién hace qué ahora, personas y agentes. Si tu nombre está en QUESTION, el trabajo te espera.
+- [STATUS](STATUS.md): quién hace qué ahora, personas y agentes. Si tu nombre está en QUESTION, el trabajo te espera.
 - [AGENTS](AGENTS.md): el [producto](docs/PRODUCT.md), la [tecnología y las órdenes](docs/PROGRAMMING.md), y [cómo hacemos un cambio](AGENTS.md#proceso).
 - [Dónde está cada cosa](docs/PROGRAMMING.md#dónde-está-cada-cosa): por dónde empezar a leer el código.
 - [Publicar una versión para Windows](docs/process/distribucion.md#release-portátil-en-windows).

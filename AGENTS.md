@@ -34,7 +34,7 @@ Consulta las tecnologías, la arquitectura y los requisitos en [PROGRAMMING](doc
 - **Entregar** tras la aprobación de Alberto.
   - Antes de cada commit, revisa `git status --short` y `git diff`.
   - Guarda cada avance coherente en un commit en español, `tipo(ámbito): resultado (ID)`, con el motivo y las pruebas. Incluye solo los archivos del cambio.
-  - Incluye el estado final del BOARD en el último commit.
+  - Incluye el contenido final de STATUS en el último commit.
   - Archiva la Spec con el estado `done`. La Feature sigue vigente.
   - Para publicar una versión, sigue [Distribución](docs/process/distribucion.md). La petición de Alberto autoriza el push y la publicación de esa versión.
 
@@ -52,8 +52,8 @@ Consulta las tecnologías, la arquitectura y los requisitos en [PROGRAMMING](doc
 ### Seguimiento
 
 - **[ROADMAP](ROADMAP.md):** qué queremos. Alberto fija las prioridades y los límites. Solo Alberto aprueba un cambio en los objetivos.
-- **[BOARD](BOARD.md):** quién hace qué ahora. Léelo al empezar y compáralo con `git status --short`. Actualízalo al terminar un paso, si no puedes continuar y cuando una persona deba decidir.
-- **Secciones de BOARD:** Lee NEXT por prioridad. Si está vacío, consulta ROADMAP. En LAST conserva el último resultado por responsable. Mueve los bloqueos a BLOCK con su causa. En QUESTION menciona a `@alberto` y retira la pregunta cuando recibas la respuesta.
-- **Elementos de BOARD:** una línea cada uno, `` `@nombre`: tarea ``, y un máximo de 10 por sección. Cambia solo los tuyos. Para delegar una tarea, añádela a NEXT.
+- **[STATUS](STATUS.md):** quién hace qué ahora. Léelo al empezar y compáralo con `git status --short`. Actualízalo al terminar un paso, si no puedes continuar y cuando una persona deba decidir.
+- **Secciones de STATUS:** Lee NEXT por prioridad. Si está vacío, consulta ROADMAP. En LAST conserva el último resultado por responsable. Mueve los bloqueos a BLOCK con su causa. En QUESTION menciona a `@alberto` y retira la pregunta cuando recibas la respuesta.
+- **Elementos de STATUS:** una línea cada uno, `` `@nombre`: tarea ``, y un máximo de 10 por sección. Cambia solo los tuyos. Para delegar una tarea, añádela a NEXT.
 - **FINDINGS:** Léelo al empezar, si existe. Registra los fallos, riesgos y deudas pendientes de corrección. Antes de cada versión, revisa el proyecto completo y elige qué corregir. Borra un hallazgo cuando su corrección pase la verificación.
 - **[CHANGELOG](CHANGELOG.md):** qué ha cambiado para el usuario. Si cambia el comportamiento, resume el cambio aquí. Cuando se cumpla un objetivo, muévelo aquí desde ROADMAP, en el mismo commit.

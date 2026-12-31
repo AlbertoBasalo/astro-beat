@@ -1,4 +1,4 @@
-# Astro-beat — Board
+# Astro-beat — Estado
 
 > Lee primero las tareas pendientes. [AGENTS](AGENTS.md#seguimiento) explica cómo mantener este tablero.
 
