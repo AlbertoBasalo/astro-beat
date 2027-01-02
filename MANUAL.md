@@ -1,4 +1,6 @@
-# Astro-beat · Manual para Windows
+# Astro-beat — Manual
+
+> Este manual explica cómo hacer cada tarea a quien practica con Astro-beat en Windows.
 
 Coloca la pantalla en el atril. Puedes seguir la melodía con una mano sin conectar el teclado al ordenador.
 

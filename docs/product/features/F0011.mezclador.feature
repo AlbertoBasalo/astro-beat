@@ -45,9 +45,9 @@ Característica: Escuchar y controlar la mezcla
 
   @SC0052
   Escenario: Usar el mezclador como pantalla de la aplicación
-    Dado que Mi repertorio muestra la marca A_ publicada con el tema claro u oscuro del sistema
+    Dado que Mi repertorio muestra la marca Ab_ publicada con el tema claro u oscuro del sistema
     Cuando pulso Pistas desde Mi repertorio
-    Entonces Pistas conserva el tema y el símbolo A_ con el cursor visible sin movimiento si reduzco las animaciones
+    Entonces Pistas conserva el tema y el símbolo Ab_ con el cursor visible sin movimiento si reduzco las animaciones
     Y la mesa ocupa toda la ventana en lugar de la biblioteca
     Y al desplazar las pistas siguen visibles la reproducción, el guardado y la exportación
     Cuando pulso Escape con cambios pendientes
