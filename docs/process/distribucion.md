@@ -10,11 +10,14 @@ Astro-beat es una aplicación personal. Cuando el usuario pida una release, publ
 
 Para una versión estable, consulta los [resultados de Surface](../../CHANGELOG.md#práctica-en-windows-y-surface) de [B6](../PROGRAMMING.md#requisitos). Si hay indicios de regresión, sigue la [verificación](../../AGENTS.md#verificación).
 
-1. Actualiza la versión con `bun run version <versión>` y resume las novedades en el [historial](../../CHANGELOG.md).
-2. Confirma los cambios y sube `main` y el tag anotado `v<versión>`. Si cambian las dependencias de Rust, espera a que termine la precarga de `main` antes de enviar el tag.
-3. [GitHub Actions](../../.github/workflows/release.yml) ejecuta las pruebas, compila, comprueba las sumas y prepara el [borrador](../product/features/F0005.publicacion.feature). Si termina bien, publica el borrador con los enlaces al instalador y al ZIP. Actualiza el [README](../../README.md). El usuario se encarga de probar las descargas, la instalación y la actualización.
+1. Actualiza la versión con `bun run version <versión>` y resume las novedades en el [historial](../../CHANGELOG.md). Si es estable, pon sus enlaces en el [README](../../README.md).
+2. Integra los cambios en `main`. Si cambian las dependencias de Rust, espera a que termine la precarga de `main`.
+3. Lanza sobre `main` el flujo «Release portátil» con el número de la versión, sin la `v`. Usa **Run workflow** en [Actions](https://github.com/AlbertoBasalo/astro-beat/actions/workflows/release.yml) o `gh workflow run release.yml --ref main -f version=<versión>`.
+4. El [flujo](../../.github/workflows/release.yml) ejecuta las pruebas, compila, comprueba las sumas, crea el tag y [publica la versión](../product/features/F0005.publicacion.feature). No hay borrador que aprobar. Las notas salen del historial. El usuario se encarga de probar las descargas, la instalación y la actualización.
 
-Reserva `bun run release` local para diagnosticar fallos o probar cambios del instalador. Para publicar, basta con las comprobaciones automáticas de GitHub Actions. Evita repetirlas localmente o esperar a una prueba manual en Surface. No reutilices tags publicados.
+Reserva `bun run release` local para diagnosticar fallos o probar cambios del instalador. Para publicar, basta con las comprobaciones automáticas de GitHub Actions. Evita repetirlas localmente o esperar a una prueba manual en Surface. No crees el tag a mano: el flujo rechaza una versión que ya lo tiene. Para compilar sin publicar, lanza el flujo sin número.
+
+Si el flujo falla antes de publicar, no crea el tag. Corrige la causa y lánzalo de nuevo con el mismo número.
 
 ## Mantenimiento del instalador y del actualizador
 

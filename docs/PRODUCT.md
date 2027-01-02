@@ -26,7 +26,7 @@
 - **[Título](product/features/F0006.titulo.feature):** puede ver en la ventana qué tema practica.
 - **[Instalación](product/features/F0008.instalacion.feature):** puede instalar Astro-beat en su cuenta de Windows y conservar su biblioteca.
 - **[Actualización](product/features/F0004.actualizacion.feature):** puede buscar e instalar una versión nueva desde Mi repertorio.
-- **[Publicación](product/features/F0005.publicacion.feature):** Alberto puede preparar el borrador de una versión para Windows.
+- **[Publicación](product/features/F0005.publicacion.feature):** Alberto puede publicar una versión para Windows con solo indicar su número.
 
 ### Alcance
 
