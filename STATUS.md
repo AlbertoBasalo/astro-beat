@@ -7,7 +7,7 @@
 > [!IMPORTANT]
 > Trabajamos en [practicar con el mismo repertorio en el ordenador y la Surface](ROADMAP.md#ahora). Haz estas tareas por orden de prioridad. Usa una carpeta de prueba antes de trasladar datos personales.
 
-- `@alberto`: Prueba la actualización de 0.1.0 a 0.2.0.
+- `@alberto`: Prueba la actualización de 0.1.0 a 0.2.1.
 - `@alberto`: Comprueba la sincronización con la Surface, el uso sin conexión y los cambios externos.
 - `@alberto`: Comprueba el icono nuevo en la ventana, la barra de tareas, el acceso directo y el instalador de Windows.
 
