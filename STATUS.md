@@ -9,7 +9,7 @@
 
 - `@alberto`: Prueba la actualización de 0.1.0 a 0.2.0.
 - `@alberto`: Comprueba la sincronización con la Surface, el uso sin conexión y los cambios externos.
-- `@alberto`: Comprueba el icono nuevo en la ventana, la barra de tareas y el acceso directo de Windows.
+- `@alberto`: Comprueba el icono nuevo en la ventana, la barra de tareas, el acceso directo y el instalador de Windows.
 
 ## BLOCK
 
