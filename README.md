@@ -10,7 +10,7 @@
 
 ### Primeros pasos
 
-1. **[Descargar Astro-beat para Windows x64 · 0.2.0 estable](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0/Astro-beat-0.2.0-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.0/Astro-beat-0.2.0-windows-x64.zip)
+1. **[Descargar Astro-beat para Windows x64 · 0.2.1 estable](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.1/Astro-beat-0.2.1-windows-x64-Setup.exe)** · [ZIP portátil](https://github.com/AlbertoBasalo/astro-beat/releases/download/v0.2.1/Astro-beat-0.2.1-windows-x64.zip)
 2. Abre Astro-beat y busca «Canon» en **Mi repertorio**. El canon de Pachelbel viene incluido.
 3. Elige una pista, baja la velocidad al **70 %** y pulsa **Reproducir**.
 4. Cuando una nota llegue al teclado de la pantalla, pulsa la misma tecla en tu teclado.
