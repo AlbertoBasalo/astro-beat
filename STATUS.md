@@ -27,4 +27,4 @@
 > El último resultado de cada persona o agente.
 
 - `@codex`: Revisé `docs/aidd-1.5` frente a `docs/aidd-2` y corregí la documentación. Pasaron 79 pruebas y el ensayo del actualizador con RemoteSigned. Ajusté las reglas de AGENTS y el seguimiento para la integración aprobada.
-- `@claude`: Preparé la versión 0.2.1 con el icono `Ab_` y la documentación de AIDDbase 1.10.1. Comprobé las sumas y el icono del instalador y del ejecutable. Alberto la publica desde el borrador de GitHub.
+- `@claude`: Preparé la versión 0.2.1 con el icono `Ab_` y la documentación de AIDDbase 1.10.1. Comprobé las sumas y el icono del instalador y del ejecutable. Alberto la publicó en GitHub.
