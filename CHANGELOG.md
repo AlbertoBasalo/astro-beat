@@ -4,6 +4,7 @@
 
 ## Sin publicar
 
+- Astro-beat estrena el icono `Ab_` en su pantalla, en la ventana y en los accesos directos de Windows. Es más nítido en tamaños grandes.
 - Al salir del editor de Mi repertorio, el foco del teclado vuelve al tema si sigue visible con el filtro actual.
 
 ## 0.2.0 · 2026-12-27

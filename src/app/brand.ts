@@ -15,11 +15,12 @@ async function showMark() {
     if (svg.localName !== "svg" || !svg.querySelector("rect.ab-cursor") || dark !== theme.matches) return;
     // Solo geometría estática del símbolo publicado.
     for (const element of [svg, ...svg.querySelectorAll("*")]) {
-      if (!["svg", "path", "rect"].includes(element.localName)) return;
+      if (!["svg", "g", "path", "rect"].includes(element.localName)) return;
       for (const attr of [...element.attributes]) {
         if (
           ![
             "viewBox",
+            "transform",
             "class",
             "x",
             "y",
