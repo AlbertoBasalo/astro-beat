@@ -1,8 +1,11 @@
 # Astro-beat — Roadmap
 
-> Consulta los resultados de objetivos cumplidos en el [CHANGELOG](CHANGELOG.md).
+> Consulta qué objetivos queremos cumplir con Astro-beat. Un objetivo cumplido sale de aquí y pasa al [CHANGELOG](CHANGELOG.md).
 
 ## Ahora
+
+> [!IMPORTANT]
+> Trabajamos en estos objetivos. El 1 tiene la prioridad más alta.
 
 ### 1. Practicar con el mismo repertorio en el ordenador y la Surface
 
@@ -10,6 +13,9 @@
 - **Función.** Validar [Mi repertorio](docs/product/repertorio.md) con [F0010](docs/product/features/F0010.repertorio.feature), en especial SC0054, SC0059 y SC0061, antes de trasladar datos personales.
 
 ## Después
+
+> [!NOTE]
+> Planeamos estos objetivos, pero antes debemos responder a una pregunta.
 
 ### 1. Preparar versiones para una mano en Studio
 
@@ -29,8 +35,8 @@
 
 ## Más adelante
 
-> [!NOTE]
-> Estas propuestas se valorarán antes de decidir cuáles incorporar.
+> [!TIP]
+> Son ideas, no planes. Se valorarán antes de decidir cuáles incorporar.
 
 ### Reconsiderar la publicación local si aumentan los tiempos de compilación
 

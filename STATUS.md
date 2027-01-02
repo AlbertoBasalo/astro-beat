@@ -1,20 +1,30 @@
 # Astro-beat — Estado
 
-> Lee primero las tareas pendientes. [AGENTS](AGENTS.md#seguimiento) explica cómo mantener este tablero.
+> Consulta quién hace qué ahora en Astro-beat. Es el estado actual, no un histórico. [AGENTS](AGENTS.md#seguimiento) explica cómo mantenerlo.
 
 ## NEXT
 
 > [!IMPORTANT]
-> Usa una carpeta de prueba antes de trasladar datos personales.
+> Trabajamos en [practicar con el mismo repertorio en el ordenador y la Surface](ROADMAP.md#ahora). Haz estas tareas por orden de prioridad. Usa una carpeta de prueba antes de trasladar datos personales.
 
 - `@alberto`: Prueba la actualización de 0.1.0 a 0.2.0.
 - `@alberto`: Comprueba la sincronización con la Surface, el uso sin conexión y los cambios externos.
+- `@alberto`: Comprueba el icono nuevo en la ventana, la barra de tareas y el acceso directo de Windows.
 
 ## BLOCK
 
+> [!CAUTION]
+> Estas tareas no pueden continuar. Cada una indica la causa.
+
 ## QUESTION
+
+> [!WARNING]
+> Una persona debe decidir. El trabajo espera su respuesta.
 
 ## LAST
 
+> [!TIP]
+> El último resultado de cada persona o agente.
+
 - `@codex`: Revisé `docs/aidd-1.5` frente a `docs/aidd-2` y corregí la documentación. Pasaron 79 pruebas y el ensayo del actualizador con RemoteSigned. Ajusté las reglas de AGENTS y el seguimiento para la integración aprobada.
-- `@claude`: Adapté la documentación a AIDDbook 1.5.1 en `docs/aidd-1.5`. AGENTS contiene el proceso, y [PRODUCT](docs/PRODUCT.md) y [PROGRAMMING](docs/PROGRAMMING.md), el resto.
+- `@claude`: Adapté la documentación a AIDDbase 1.10.1, corregí la cabecera de [DESIGN](docs/product/DESIGN.md) y cambié el icono de la aplicación y de la interfaz por la marca `Ab_`.

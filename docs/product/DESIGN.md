@@ -1,12 +1,7 @@
 ---
 version: alpha
 name: "Astro-beat"
-description: "Atlántico Eléctrico para la biblioteca, el mezclador y la práctica."
-aiddbot:
-  id: design-system
-  type: design-system
-  title: "Astro-beat — Sistema de diseño"
-  status: draft
+description: "Identidad 2027 de Alberto Basalo en la biblioteca, el mezclador y la práctica."
 ---
 
 # Astro-beat — Sistema de diseño
@@ -15,7 +10,7 @@ Consulta el contexto en [PRODUCT](../PRODUCT.md).
 
 ## Visión general
 
-Cargar [Blades](https://blades.dev/), los [estilos publicados](https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/tokens.css) y después los estilos propios. Seguir el tema del sistema y la [identidad 2027](https://github.com/AlbertoBasalo/albertobasalo/blob/master/DESIGN.md). Mostrar A_ en Mi repertorio y Pistas. En horizontal, la caída de notas ocupa el área principal y el teclado virtual permanece debajo. Cada tema compatible de la biblioteca abre la práctica en pausa. Mostrar título, autor, pista y velocidad o «Sin practicar». Reservar la selección de pista para la barra de práctica. Durante la sesión, los controles se agrupan en una barra a la izquierda. La guía y el teclado ocupan toda la altura disponible bajo el indicador de progreso.
+Cargar [Blades](https://blades.dev/), los [estilos publicados](https://cdn.jsdelivr.net/gh/AlbertoBasalo/albertobasalo@master/brand/tokens.css) y después los estilos propios. Seguir el tema del sistema y la [identidad 2027](https://github.com/AlbertoBasalo/albertobasalo/blob/master/DESIGN.md). Mostrar la marca `Ab_` en Mi repertorio y Pistas. Usar su [favicon](https://github.com/AlbertoBasalo/albertobasalo/blob/master/brand/assets/mark/ab-favicon.svg) en el ejecutable. En horizontal, la caída de notas ocupa el área principal y el teclado virtual permanece debajo. Cada tema compatible de la biblioteca abre la práctica en pausa. Mostrar título, autor, pista y velocidad o «Sin practicar». Reservar la selección de pista para la barra de práctica. Durante la sesión, los controles se agrupan en una barra a la izquierda. La guía y el teclado ocupan toda la altura disponible bajo el indicador de progreso.
 
 ## Colores
 
